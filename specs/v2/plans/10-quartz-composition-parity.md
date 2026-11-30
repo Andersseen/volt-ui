@@ -98,7 +98,33 @@ Toggle, ToggleGroup); las composiciones y los starters rechazaban Quartz.
 
 ## Verificación
 
-Se completa con los resultados de la ejecución (ver el registro al final del PR).
+Local, macOS (Darwin 27.2), Node 22.23.1, Playwright 1.65.1 (2026-11-30):
+
+- `lint` 0 errores; `format:check`: 9 avisos, todos en ficheros que esta rama no toca (heredados de `8c2ddaf`).
+- `typecheck`, `typecheck:recipes`, `check:generated` (incluye `generate:backend-support`), `check:ai-docs`,
+  `check:docs-completeness`, `check:contrast`, `check:dogfood`, `docs:content:check`, `check:storybook`: pasan.
+- `test:run`: 209 ficheros, 2524 pruebas en verde tras regenerar la referencia de API. Contrato de aplicación en ambos
+  motores: 52; diferencial de DOM: 9; CLI: 304 (clasificador, backends, composiciones con `--base`).
+- `check:examples` y `check:copied-source` (63 × 2 modos): pasan. `build:recipes`: pasa.
+- `check:consumer` **Angular 21.2.0** (instalación Quartz estricta) y **22.3.0** (`--legacy-peer-deps`, detectado y
+  registrado): completo. Fase 4d: 55 composiciones Quartz instaladas por el CLI empaquetado e idénticas a la fuente
+  canónica en ambos modos, compiladas con `strictTemplates`; una no soportada rechazada sin escribir; ambos starters con
+  `--base=quartz` en ambos modos, prerenderizados con hidratación y la paleta de Theme Studio, sin ids de contador de
+  Quartz en el HTML del servidor, sin código de ng-primitives en sus bundles; e2e de starters 36/36 (por defecto y
+  Quartz, paquete y copia, Chromium).
+- La primera ejecución de 4d encontró dos fallos reales, corregidos con prueba previa: `[context]` de `voltTooltip` en
+  tres composiciones (ahora se traslada como signal y el generador rechaza cualquier input no trasladado) y el panel del
+  diálogo Quartz sin caja (oculto para Playwright).
+- `check-quartz-consumer 21.2.0`: 374 en Chromium, Firefox y WebKit; aislamiento correcto. Delta de bundle Quartz −
+  ng-primitives para las nueve familias originales: −31,3 kB gzip (paquete), −31,9 kB (copia CLI).
+- `pack:lib|cli|agent`: componentes 326,5 kB (47 ficheros), CLI 359,7 kB (406; antes 326,5 kB), agente 28,0 kB.
+  `release:readiness`: «nothing blocks».
+- Navegador real (Chromium) sobre Recipes: selector de backend por teclado, comando con `--base=quartz`, aviso de
+  disponibilidad, bloqueo explicado en `recipes/async-search`, textos en es/uk, modo oscuro, sin errores de consola.
+- GitHub Actions sobre `2c01126`: CI (46490757292) y Contract Evidence (46490757142) en verde, 37 checks; los 3 deploys se omiten en un PR.
+
+Incidente: el disco externo del repositorio se desconectó durante la sesión; el último commit quedó a medias (lock) y el
+árbol volvió a la base. Se recuperó desde el reflog (`8469ec6`, objetos íntegros, `git fsck` limpio) sin pérdida.
 
 ## Límites y pendientes
 
