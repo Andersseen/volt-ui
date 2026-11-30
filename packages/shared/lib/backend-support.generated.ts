@@ -202,6 +202,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     {
       readonly omittedExports?: readonly string[];
       readonly addedExports?: readonly string[];
+      readonly omittedInputs?: Readonly<Record<string, readonly string[]>>;
       readonly reason: string;
     }
   >

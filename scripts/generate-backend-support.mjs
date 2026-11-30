@@ -61,7 +61,7 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = $
 
 /** Public names a Quartz family deliberately does not share with its ng-primitives family. */
 export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
-  Record<string, { readonly omittedExports?: readonly string[]; readonly addedExports?: readonly string[]; readonly reason: string }>
+  Record<string, { readonly omittedExports?: readonly string[]; readonly addedExports?: readonly string[]; readonly omittedInputs?: Readonly<Record<string, readonly string[]>>; readonly reason: string }>
 > = ${JSON.stringify(support.exceptions, null, 2)};
 `;
 

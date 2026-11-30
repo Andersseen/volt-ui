@@ -276,6 +276,11 @@ export class VoltDialogService {
       ariaLabelledBy: instance.titleId,
       ariaDescribedBy: instance.descriptionId,
       panelAttributes: { role: instance.role, id },
+      // The overlay and the content are `position: fixed`, so the panel (the element with the dialog
+      // role) would have no box of its own: it fills Quartz's full-viewport wrapper instead, so it is
+      // rendered and hit-testable where the dialog is. Clicks outside the content land on the overlay.
+      width: '100%',
+      height: '100%',
     });
     // The panel's descendants exist now (Quartz renders synchronously); the content is the
     // `voltDialogContent` element, whose exit animation `close()` waits for.
