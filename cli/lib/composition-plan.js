@@ -1,0 +1,537 @@
+// One plan for a whole `volt composition add` / `volt starter add`: resolve → classify → plan →
+// validate, before anything is written, then written by the same journal-based `applyPlan` as
+// `volt add`.
+//
+// Destinations
+//   root   --path: the folder that receives one sub-folder per composition (`<root>/<folder>/`).
+//          Default: src/app of the package the command runs in.
+//   ui     --ui: the copied components (copy mode). Default: <package>/src/app/ui.
+// Both must resolve, symlinks included, inside the same consumer package; nothing is guessed across
+// workspace packages.
+//
+// Composition files: missing → create, identical → reuse, different → conflict (or replace with
+// --force). Components (copy mode) go through `planAdd` with `onDiffering: 'preserve'`: a component
+// the consumer customised is never replaced; it is kept, and the exports the composition imports
+// from it are checked. An incomplete copy (files missing next to edited ones) stops the plan.
+
+const fs = require('fs');
+const path = require('path');
+const core = require('./core');
+const { planAdd, PlanError, inspectTarget } = require('./add-plan');
+const { findPackageDir, describeProject } = require('./project');
+const {
+  requiredDependencies,
+  assessDependencies,
+  manualInstall,
+  installInvocation,
+  displayInvocation,
+  specOf,
+  installedVersion,
+} = require('./dependencies');
+const registry = require('./composition-registry');
+const records = require('./composition-provenance');
+const provenance = require('./provenance');
+
+const COMPONENTS_PACKAGE = '@voltui/components';
+
+function toPosix(value) {
+  return value.split(path.sep).join('/');
+}
+
+/** Real path of `target`, or of its nearest existing ancestor joined with the missing rest. */
+function realish(target) {
+  let current = path.resolve(target);
+  const rest = [];
+  for (;;) {
+    try {
+      return path.join(fs.realpathSync(current), ...rest);
+    } catch {
+      const parent = path.dirname(current);
+      if (parent === current) return path.resolve(target);
+      rest.unshift(path.basename(current));
+      current = parent;
+    }
+  }
+}
+
+const inside = (parent, child) => child === parent || child.startsWith(parent + path.sep);
+
+function assertDirectoryOrMissing(dir, label) {
+  let stat;
+  try {
+    stat = fs.lstatSync(dir);
+  } catch {
+    return;
+  }
+  if (!stat.isDirectory() && !stat.isSymbolicLink()) {
+    throw new PlanError(`${label} ${dir} exists and is not a directory.`, 'NOT_A_DIRECTORY');
+  }
+}
+
+/**
+ * Checks that root (and ui) stay inside the package they were resolved for. Returns real paths.
+ */
+function checkDestinations({ root, ui, mode, project }) {
+  if (!project.packageDir) {
+    throw new PlanError(
+      `No package.json found at or above ${root}. Run the command inside an Angular project, or pass --path to a folder in one.`,
+      'NO_PACKAGE'
+    );
+  }
+  if (project.voltRepository) {
+    throw new PlanError(
+      `${project.packageDir} is the Volt UI repository itself; compositions are installed into consumer projects.`,
+      'VOLT_REPOSITORY'
+    );
+  }
+  const realPackage = fs.realpathSync(project.packageDir);
+  const realRoot = realish(root);
+  assertDirectoryOrMissing(root, 'The composition folder');
+  if (!inside(realPackage, realRoot)) {
+    throw new PlanError(
+      `The composition folder ${root} resolves to ${realRoot}, outside the package ${project.packageDir}.\n` +
+        '   Choose a --path inside the application (symbolic links are followed).',
+      'OUTSIDE_PACKAGE'
+    );
+  }
+  const rootPackage = findPackageDir(root);
+  if (rootPackage && fs.realpathSync(rootPackage) !== realPackage) {
+    throw new PlanError(
+      `--path ${root} belongs to ${rootPackage}, not to ${project.packageDir}. Run the command in that package.`,
+      'OTHER_PACKAGE'
+    );
+  }
+  let realUi = null;
+  if (mode === 'copy') {
+    realUi = realish(ui);
+    assertDirectoryOrMissing(ui, 'The UI folder');
+    const uiPackage = findPackageDir(ui);
+    if (!inside(realPackage, realUi) || (uiPackage && fs.realpathSync(uiPackage) !== realPackage)) {
+      throw new PlanError(
+        `The UI folder ${ui} is not inside the package ${project.packageDir}, where the compositions go.\n` +
+          '   Compositions and the components they import must belong to the same application: pass --ui to a folder in it.',
+        'OUTSIDE_PACKAGE'
+      );
+    }
+    if (realUi === realRoot) {
+      throw new PlanError(
+        '--path and --ui name the same folder. Compositions go in their own sub-folders next to the UI folder, e.g. --path=src/app --ui=src/app/ui.',
+        'SAME_FOLDER'
+      );
+    }
+  }
+  return { realRoot, realUi };
+}
+
+/** Each composition folder must be a real directory inside the root (no symlink out of it). */
+function checkFolder(root, realRoot, folder) {
+  const dir = path.join(root, folder);
+  let stat;
+  try {
+    stat = fs.lstatSync(dir);
+  } catch {
+    return;
+  }
+  if (stat.isSymbolicLink()) {
+    const real = realish(dir);
+    if (!inside(realRoot, real)) {
+      throw new PlanError(
+        `${dir} is a symbolic link to ${real}, outside ${root}. Nothing was written.`,
+        'UNSAFE_PATH'
+      );
+    }
+  } else if (!stat.isDirectory()) {
+    throw new PlanError(
+      `${dir} exists and is not a directory. Move it away first.`,
+      'NOT_A_DIRECTORY'
+    );
+  }
+}
+
+/** Which headless backend the copied UI folder already uses. */
+function uiBackend(ui) {
+  if (!fs.existsSync(ui)) return null;
+  let quartz = false;
+  let ngp = false;
+  const stack = [ui];
+  while (stack.length) {
+    const dir = stack.pop();
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) stack.push(full);
+      else if (entry.name.endsWith('.ts')) {
+        const text = fs.readFileSync(full, 'utf-8');
+        if (/from\s+['"]@quartz-headless\//.test(text)) quartz = true;
+        if (/from\s+['"]ng-primitives(\/|['"])/.test(text)) ngp = true;
+      }
+    }
+  }
+  return quartz ? 'quartz' : ngp ? 'ng-primitives' : null;
+}
+
+/**
+ * How each component a copy-mode composition needs is present in the UI folder:
+ *   missing      no file of it exists                         → copied
+ *   identical    every file matches the CLI source            → reused
+ *   restorable   some files missing, the rest identical       → the missing ones are copied
+ *   customized   every file present, at least one edited      → preserved, exports checked
+ *   incomplete   files missing next to edited ones            → the plan stops
+ */
+function classifyComponents(names, manifest, ui) {
+  const { componentsRoot } = core.resolveRegistryPaths();
+  const result = {};
+  for (const name of names) {
+    let present = 0;
+    let missing = 0;
+    let edited = 0;
+    const editedFiles = [];
+    const missingFiles = [];
+    for (const file of core.filesFor(manifest.components[name], core.DEFAULT_BASE)) {
+      const target = path.join(ui, name, path.basename(file));
+      if (!fs.existsSync(target)) {
+        missing++;
+        missingFiles.push(path.basename(file));
+        continue;
+      }
+      present++;
+      const reference = core.transformContent(
+        fs.readFileSync(path.join(componentsRoot, file), 'utf-8')
+      );
+      const local = fs.readFileSync(target, 'utf-8');
+      if (local.replace(/\r\n/g, '\n') !== reference.replace(/\r\n/g, '\n')) {
+        edited++;
+        editedFiles.push(path.basename(file));
+      }
+    }
+    const status =
+      present === 0
+        ? 'missing'
+        : missing === 0
+          ? edited === 0
+            ? 'identical'
+            : 'customized'
+          : edited === 0
+            ? 'restorable'
+            : 'incomplete';
+    result[name] = { status, editedFiles, missingFiles };
+  }
+  return result;
+}
+
+/** Names a copy-mode source imports from `<uiImport>/<component>`. */
+function importsFromUi(source, uiImport) {
+  const out = [];
+  const re = /import\s+(type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g;
+  for (const m of source.matchAll(re)) {
+    if (!m[3].startsWith(`${uiImport}/`)) continue;
+    const component = m[3].slice(uiImport.length + 1).split('/')[0];
+    for (const part of m[2].split(',')) {
+      const name = part
+        .replace(/^\s*type\s+/, '')
+        .split(/\s+as\s+/)[0]
+        .trim();
+      if (name) out.push({ component, name });
+    }
+  }
+  return out;
+}
+
+/** Whether the local component folder still exports `name` (a declaration or an export list). */
+function exportsName(ui, component, name) {
+  const dir = path.join(ui, component);
+  let files;
+  try {
+    files = fs.readdirSync(dir).filter(f => f.endsWith('.ts'));
+  } catch {
+    return false;
+  }
+  const declared = new RegExp(
+    `\\bexport\\s+(?:declare\\s+)?(?:abstract\\s+)?(?:class|const|let|function|interface|type|enum)\\s+${name}\\b`
+  );
+  const listed = new RegExp(`\\bexport\\s+(?:type\\s+)?\\{[^}]*\\b${name}\\b[^}]*\\}`);
+  return files.some(file => {
+    const text = fs.readFileSync(path.join(dir, file), 'utf-8');
+    return declared.test(text) || listed.test(text);
+  });
+}
+
+/** `@voltui/components` range for package mode: the newest capability any requested entry needs. */
+function componentsRequirement(entries) {
+  let version = '1.0.0';
+  const capabilities = new Set();
+  for (const entry of entries) {
+    const need = entry.requires && entry.requires[COMPONENTS_PACKAGE];
+    if (!need) continue;
+    need.capabilities.forEach(c => capabilities.add(c));
+    const a = need.version.split('.').map(Number);
+    const b = version.split('.').map(Number);
+    if (a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2])))) {
+      version = need.version;
+    }
+  }
+  return { version, range: `^${version}`, capabilities: [...capabilities].sort() };
+}
+
+/**
+ * Builds the plan. Throws PlanError for anything that makes the operation impossible; conflicts and
+ * blockers are part of the plan, so --dry-run can report them.
+ */
+function planComposition({
+  ids,
+  root,
+  ui,
+  mode,
+  manifest,
+  project,
+  force = false,
+  track = false,
+  cwd = process.cwd(),
+}) {
+  if (!registry.MODES.includes(mode)) {
+    throw new PlanError(`Unknown mode "${mode}". Use --mode=package or --mode=copy.`, 'MODE');
+  }
+  const reg = registry.loadRegistry();
+  const requested = [...new Set(ids)];
+  const entries = registry.resolveIds(requested);
+  const { realRoot } = checkDestinations({ root, ui, mode, project });
+  for (const entry of entries) {
+    if (!entry.modes.includes(mode)) {
+      throw new PlanError(`${entry.id} is not available in ${mode} mode.`, 'MODE');
+    }
+    checkFolder(root, realRoot, entry.folder);
+  }
+
+  const blockers = [];
+  const notes = [];
+
+  // Compositions import the default (ng-primitives) components; never mix engines silently.
+  if (mode === 'copy') {
+    let recorded = null;
+    try {
+      recorded = core.readConfig(project.configRoot);
+    } catch (err) {
+      throw new PlanError(err.message, 'CONFIG');
+    }
+    const backend = uiBackend(ui);
+    if (
+      (recorded && recorded.base && recorded.base !== core.DEFAULT_BASE) ||
+      backend === 'quartz'
+    ) {
+      blockers.push(
+        `${toPosix(path.relative(cwd, ui)) || '.'} uses the experimental Quartz base. Compositions are verified only with the ` +
+          'ng-primitives components, so they are not installed next to Quartz copies. Use a separate --ui folder ' +
+          'with the default base, or package mode.'
+      );
+    }
+  }
+
+  // ---- Composition files -------------------------------------------------------------------------
+  const uiRelative = mode === 'copy' ? toPosix(path.relative(root, ui)) : null;
+  const compositionFiles = [];
+  for (const entry of entries) {
+    const folderDir = path.join(root, entry.folder);
+    const uiImport = mode === 'copy' ? registry.relativeImport(folderDir, ui) : null;
+    for (const file of entry.files) {
+      const content = registry.sourceFor(entry, file, mode, uiImport || '../ui');
+      const targetPath = path.join(folderDir, file.path);
+      compositionFiles.push({
+        kind: 'composition',
+        composition: entry.id,
+        owners: [entry.id],
+        file: file.path,
+        targetPath,
+        content,
+        uiImport,
+        ...inspectTarget(targetPath, content, force),
+      });
+    }
+  }
+
+  // ---- Components (copy mode) --------------------------------------------------------------------
+  let componentPlan = null;
+  let classification = {};
+  const neededComponents = [...new Set(entries.flatMap(entry => entry.components))];
+  if (mode === 'copy' && neededComponents.length > 0) {
+    const closure = [];
+    for (const name of neededComponents) {
+      if (!manifest.components[name]) {
+        throw new PlanError(
+          `The composition registry needs the component "${name}", which this CLI's component registry does not have. Reinstall @voltui/cli.`,
+          'CORRUPT_REGISTRY'
+        );
+      }
+      for (const dep of core.collectDependencies(name, manifest))
+        if (!closure.includes(dep)) closure.push(dep);
+    }
+    classification = classifyComponents(closure, manifest, ui);
+    for (const [name, info] of Object.entries(classification)) {
+      if (info.status === 'incomplete') {
+        blockers.push(
+          `ui/${name} is an incomplete copy: ${info.missingFiles.join(', ')} missing next to edited ${info.editedFiles.join(', ')}.\n` +
+            `     Restore it first (review: volt add ${name} --path=${toPosix(path.relative(cwd, ui)) || '.'} --dry-run), then add the composition again.`
+        );
+      }
+    }
+    // Exports the compositions import from a customised component must still exist.
+    for (const file of compositionFiles) {
+      for (const { component, name } of importsFromUi(file.content, file.uiImport)) {
+        const info = classification[component];
+        if (info && info.status === 'customized' && !exportsName(ui, component, name)) {
+          blockers.push(
+            `${file.composition} imports ${name} from your customised ${component}, which no longer exports it.\n` +
+              `     Export ${name} again, or compare with the reference: volt diff ${component} --path=${toPosix(path.relative(cwd, ui)) || '.'}`
+          );
+        }
+      }
+    }
+    try {
+      componentPlan = planAdd({
+        componentNames: neededComponents,
+        targetDir: ui,
+        manifest,
+        base: core.DEFAULT_BASE,
+        force: false,
+        track,
+        project,
+        onDiffering: 'preserve',
+      });
+    } catch (err) {
+      if (err instanceof PlanError) throw err;
+      throw new PlanError(err.message, err.code || 'PLAN');
+    }
+    const customized = Object.entries(classification).filter(([, i]) => i.status === 'customized');
+    if (customized.length) {
+      notes.push(
+        `Kept your customised ${customized.map(([n]) => n).join(', ')} as they are. The CLI checked that the names ` +
+          'the compositions import are still exported; it cannot prove the behaviour is unchanged — build and test after adding.'
+      );
+    }
+  }
+
+  // ---- Dependencies ------------------------------------------------------------------------------
+  const requirement = componentsRequirement(entries);
+  const runtime = {
+    angular: (manifest.runtime && manifest.runtime.angular) || {},
+    packages: {
+      ...((manifest.runtime && manifest.runtime.packages) || {}),
+      ...Object.fromEntries(
+        Object.entries(reg.packages || {}).map(([name, meta]) => [
+          name,
+          { range: meta.range, tested: null },
+        ])
+      ),
+      [COMPONENTS_PACKAGE]: { range: requirement.range, tested: null },
+    },
+  };
+  const sources = [
+    ...compositionFiles.map(f => f.content),
+    ...(componentPlan ? componentPlan.files.map(f => f.content) : []),
+  ];
+  const required = requiredDependencies({
+    sources,
+    manifest: { ...manifest, runtime },
+    base: core.DEFAULT_BASE,
+    defaultBase: core.DEFAULT_BASE,
+  });
+  const assessment = assessDependencies(project, required);
+  if (mode === 'package') {
+    const installed = project.packageDir
+      ? installedVersion(project.packageDir, COMPONENTS_PACKAGE)
+      : null;
+    if (requirement.capabilities.length) {
+      notes.push(
+        `Package mode needs @voltui/components ${requirement.range} (${requirement.capabilities.join(', ')}).` +
+          (installed ? ` Installed: ${installed.version}.` : '')
+      );
+    }
+  }
+  const missingInstall = manualInstall(project, assessment);
+  const allSpecs = required.packages.map(specOf);
+  const everything =
+    project.packageDir && project.manager.name ? installInvocation(project, allSpecs) : null;
+
+  // ---- Composition record ------------------------------------------------------------------------
+  let current;
+  try {
+    current = records.readCompositionRecord(root);
+  } catch (err) {
+    throw new PlanError(err.message, 'PROVENANCE');
+  }
+  const recordPath = path.join(root, records.COMPOSITION_RECORD_FILE);
+  let record = { action: 'none', path: recordPath, before: null, after: null };
+  if (current.exists || track) {
+    const versions = core.cliVersions(manifest);
+    const tracked = entries.map(entry => ({
+      id: entry.id,
+      folder: entry.folder,
+      mode,
+      ui: uiRelative,
+      source: { cli: versions.cli, transform: registry.COMPOSITION_TRANSFORM_VERSION },
+      files: Object.fromEntries(
+        compositionFiles
+          .filter(f => f.composition === entry.id && f.action !== 'conflict')
+          .map(f => [f.file, provenance.hashContent(f.content)])
+      ),
+    }));
+    let merged;
+    try {
+      merged = records.mergeRecord(current.exists ? current.record : null, tracked);
+    } catch (err) {
+      throw new PlanError(err.message, err.code || 'PROVENANCE');
+    }
+    const after = records.serializeRecord(merged);
+    const before = current.exists ? current.text : null;
+    record = {
+      action: before === null ? 'create' : before === after ? 'unchanged' : 'update',
+      path: recordPath,
+      before,
+      after,
+    };
+  }
+
+  const files = [...(componentPlan ? componentPlan.files : []), ...compositionFiles];
+  return {
+    label: 'composition',
+    mode,
+    root,
+    ui: mode === 'copy' ? ui : null,
+    requested,
+    entries,
+    compositionFiles,
+    components: componentPlan ? componentPlan.components : [],
+    classification,
+    files,
+    barrel: componentPlan ? componentPlan.barrel : { action: 'unchanged', path: null, added: [] },
+    provenance: componentPlan ? componentPlan.provenance : { action: 'none' },
+    records: [record],
+    record,
+    conflicts: files.filter(f => f.action === 'conflict'),
+    blockers,
+    notes,
+    project,
+    projectLabel: describeProject(project),
+    required,
+    assessment,
+    componentsRequirement: requirement,
+    installInvocation: missingInstall,
+    installCommand: everything
+      ? displayInvocation(missingInstall || everything, project.cwd)
+      : `npm install ${allSpecs.join(' ')}`,
+  };
+}
+
+module.exports = {
+  planComposition,
+  classifyComponents,
+  importsFromUi,
+  exportsName,
+  componentsRequirement,
+  checkDestinations,
+  uiBackend,
+};

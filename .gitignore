@@ -72,3 +72,6 @@ Thumbs.db
 
 # Turborepo local cache
 .turbo
+
+# Packed CLI registry (prepare-package.js)
+cli/registry/

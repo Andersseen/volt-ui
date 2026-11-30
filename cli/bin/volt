@@ -23,6 +23,7 @@ const { ArgsError, parseArgs, closest, COMMANDS } = require('../lib/args');
 const { resolveProject, ProjectError, describeProject } = require('../lib/project');
 const { DiffError, diffComponents, formatReport } = require('../lib/diff');
 const { ProvenanceError } = require('../lib/provenance');
+const { runCompositionCommand } = require('../lib/composition-cli');
 const {
   installBlockers,
   describeEntry,
@@ -360,6 +361,16 @@ Usage:
   volt list --base=quartz                    List components that have a Quartz implementation
   volt list --json                           Print component metadata as JSON
 
+Compositions (Recipes blocks, layouts, patterns) and application starters:
+  volt composition list [--kind=<kind>] [--search=<words>] [--component=<name>] [--json]
+  volt composition info <id>...              Purpose, files, components, packages, modes
+  volt composition add <id>... [--mode=package|copy] [--path=<dir>] [--ui=<dir>]
+                                             Install with every file and component it needs
+  volt composition add <id>... --dry-run     The whole plan; nothing is written
+  volt composition diff <id>... [--json]     Compare with this CLI's source (read-only)
+  volt starter list | info <name> | add <name> | diff <name>
+                                             The same for the admin and website starters
+
 Destination:
   Without --path, components go to src/app/ui of the nearest package.json above the current
   directory. --path is resolved against the current directory. The v1 positional form
@@ -371,6 +382,14 @@ Comparing a customised copy:
   (not the latest version on npm), offline, without Git, and never changes a file. Copies made with
   --track also say whether you or the reference changed each file. Move fixes across by hand.
 
+Composition destinations:
+  --path is the folder that receives one sub-folder per composition (default: src/app), and --ui
+  the folder of copied components (default: src/app/ui). Both must be inside the same package.
+  Without --mode the CLI uses what .volt-compositions.json records, else @voltui/components in
+  package.json (package) or copied components in --ui (copy); otherwise it asks for --mode.
+  Customised components are never replaced; --force only replaces composition files that differ.
+  --track records the installed composition files in <path>/.volt-compositions.json.
+
 Options take a value as --path=<dir> or --path <dir>. Unknown options are errors.
 
 Examples:
@@ -381,7 +400,9 @@ Examples:
   npx @voltui/cli add card --install
   npx @voltui/cli add button --track
   npx @voltui/cli@1.5.0 diff button --path=./src/app/ui
-  npx @voltui/cli add checkbox switch toggle --base=quartz`);
+  npx @voltui/cli add checkbox switch toggle --base=quartz
+  npx @voltui/cli composition add recipes/settings-form --mode=copy --dry-run
+  npx @voltui/cli starter add admin --mode=package --install`);
 }
 
 /**
@@ -461,7 +482,11 @@ async function main() {
   } catch (err) {
     if (err instanceof ArgsError) {
       // The diff contract reserves exit 1 for "differences found".
-      if (argv.find(arg => !arg.startsWith('-')) === 'diff') {
+      const words = argv.filter(arg => !arg.startsWith('-'));
+      if (
+        words[0] === 'diff' ||
+        (['composition', 'starter'].includes(words[0]) && words[1] === 'diff')
+      ) {
         try {
           diffFail(err.message, { json: argv.includes('--json'), code: 'INVALID_ARGUMENTS' });
         } catch {
@@ -484,6 +509,17 @@ async function main() {
 
   if (command === 'diff') {
     await runDiff(positionals, flags);
+    return;
+  }
+
+  if (command === 'composition' || command === 'starter') {
+    const manifest = await loadManifest();
+    process.exitCode = await runCompositionCommand(command, positionals, flags, {
+      cwd: process.cwd(),
+      manifest,
+      out: line => console.log(line),
+      err: line => console.error(line),
+    });
     return;
   }
 
