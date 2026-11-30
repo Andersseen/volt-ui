@@ -223,19 +223,25 @@ function distance(a, b) {
   return dp[a.length][b.length];
 }
 
-/** Ids a mistyped one probably meant: same slug in another kind, then close spellings. */
+/**
+ * Ids a mistyped one probably meant, closest first: the same slug in another kind, then small edit
+ * distances (a typo), then ids that merely contain the word.
+ */
 function suggestIds(id, limit = 3) {
-  const all = loadRegistry().compositions.map(entry => entry.id);
   const slug = id.split('/').pop();
-  const scored = all
-    .map(candidate => {
+  const scored = loadRegistry()
+    .compositions.map(entry => {
+      const candidate = entry.id;
       const candidateSlug = candidate.split('/').pop();
-      const score =
-        candidateSlug === slug
-          ? 0
-          : candidateSlug.includes(slug) || slug.includes(candidateSlug)
-            ? 1
-            : 1 + Math.min(distance(id, candidate), distance(slug, candidateSlug));
+      // The folder name is what a user sees in their project (`hero-spotlight` for `blocks/hero`).
+      let score = Math.min(
+        distance(id, candidate),
+        distance(slug, candidateSlug),
+        distance(slug, entry.folder)
+      );
+      if (candidateSlug === slug) score = 0;
+      else if (candidateSlug.includes(slug) || slug.includes(candidateSlug))
+        score = Math.min(score, 2.5);
       return { candidate, score };
     })
     .filter(({ score }) => score <= 3)

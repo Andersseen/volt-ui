@@ -479,6 +479,15 @@
               "d2": "It distinguishes components whose origin is known from ones it cannot place.",
               "d3": "Copied source keeps working if you delete the record it uses."
             }
+          },
+          "scaffolding": {
+            "title": "Whole screens you install with one command",
+            "summary": "The Recipes blocks, layouts and patterns, and two application starters built from them, install from the CLI with every file and component they need — offline, in package or CLI-copy mode.",
+            "details": {
+              "d1": "Components you already customised are kept as they are; the installer reports what it cannot prove compatible instead of replacing it.",
+              "d2": "An admin application and a product website show how the pieces fit, and leave routes, data, authentication and theme to your application.",
+              "d3": "Installed compositions can be compared later with the version of the CLI you run, read-only, like copied components."
+            }
           }
         },
         "whyTitle": "Why reliability comes before new components",

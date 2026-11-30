@@ -479,6 +479,15 @@
               "d2": "Distingue los componentes de origen conocido de los que no puede ubicar.",
               "d3": "El código copiado sigue funcionando si borras el registro que utiliza."
             }
+          },
+          "scaffolding": {
+            "title": "Pantallas completas que se instalan con un comando",
+            "summary": "Los bloques, layouts y patrones de Recipes, y dos aplicaciones de inicio construidas con ellos, se instalan desde el CLI con todos los archivos y componentes que necesitan: sin conexión, en modo paquete o copia.",
+            "details": {
+              "d1": "Los componentes que ya personalizaste se conservan tal cual; el instalador informa de lo que no puede demostrar compatible en lugar de reemplazarlo.",
+              "d2": "Una aplicación de administración y un sitio web de producto muestran cómo encajan las piezas, y dejan rutas, datos, autenticación y tema a tu aplicación.",
+              "d3": "Las composiciones instaladas se pueden comparar después con la versión del CLI que ejecutas, solo lectura, como los componentes copiados."
+            }
           }
         },
         "whyTitle": "Por qué la fiabilidad va antes que nuevos componentes",

@@ -1850,7 +1850,7 @@
       "files": [
         {
           "path": "admin-starter.ts",
-          "sha256": "5bfba2b2abad20ee074c5a5336ccff196bb5b2f4f766439bf0c24fb892317162"
+          "sha256": "c4e76c6090ac2d9f88fa7746602b9355c557313f3dabf36c4803cd9039c2aa3f"
         },
         {
           "path": "admin-invoices.ts",
@@ -1874,7 +1874,7 @@
         },
         {
           "path": "admin-starter.theme.ts",
-          "sha256": "e63b43e4f98a3270d7a5bcbfd7ffc0dd6c81f65db33b01fc4a05af322d8d92ee"
+          "sha256": "e0771d5f5d97d903a05f55352ce370929274fccc9d939e1df39370009920ed02"
         }
       ],
       "compositions": ["blocks/page-header", "recipes/data-table", "recipes/settings-form"],

@@ -284,6 +284,130 @@ never reads it; you only lose the baseline.
 4. Run your tests. Then, if you want the new reference as your baseline, the next `volt add` of an
    identical file records it; otherwise the record keeps the original baseline.
 
+### composition
+
+Installs the Recipes compositions — every block, layout and pattern on
+[recipes.voltui.dev](https://recipes.voltui.dev) — from a registry shipped **inside** the CLI. Discovery
+and installation need no network, no Git checkout and no connection to the Recipes site; only an
+explicit `--install` runs your package manager. Available from `@voltui/cli` 1.4.0.
+
+```bash
+npx @voltui/cli composition list [--kind=blocks|layouts|patterns|starters] [--group=<g>] [--search=<words>] [--component=<name>] [--json]
+npx @voltui/cli composition info <id>... [--json]
+npx @voltui/cli composition add <id>... [--mode=package|copy] [--path=<dir>] [--ui=<dir>] [--dry-run] [--install] [--force] [--track] [--json]
+npx @voltui/cli composition diff <id>... [--path=<dir>] [--mode=package|copy] [--ui=<dir>] [--json]
+```
+
+**Ids are the stable catalog ids**: `blocks/hero`, `layouts/admin-dashboard`, `recipes/settings-form`
+(patterns keep their historical `recipes/` id although their pages live under `/patterns/`). A unique
+slug alone is accepted (`settings-form`). An unknown id fails with suggestions; it is never read as a
+destination (use `--path` for that).
+
+**Destinations.** `--path` is the folder that receives one sub-folder per composition (`<path>/<folder>/`;
+default `src/app` of the package the command runs in). `--ui` is the folder of copied components
+(CLI-copy mode; default `src/app/ui`). Both are resolved against the current directory, must resolve —
+symbolic links included — inside the **same** package, and are never guessed across workspace
+applications (a workspace root without `--path` is refused, as for `volt add`). Imports are computed
+from each file's real destination to the real UI folder, e.g. `--path=src/app/features
+--ui=src/shared/ui` gives `from '../../../shared/ui/button'`.
+
+**Mode.** `--mode=package` writes the source as shown on the page (`@voltui/components`, `Volt*`);
+`--mode=copy` writes the CLI-copy form (`Ui*`, `ui-*`, imports from the UI folder) and copies the
+components it needs, with their dependencies and shared helpers, once. Without `--mode` the CLI uses
+what `.volt-compositions.json` records for those ids, else the project: `@voltui/components` declared
+and no copied components → package; copied components and no declaration → copy. Anything else stops
+and asks for `--mode`. Compositions use the default (ng-primitives) components; a UI folder or
+`volt.json` on the experimental Quartz base is refused rather than mixed.
+
+**One plan, validated first.** Every requested composition (a starter expands into the compositions it
+imports), every component, shared helper, barrel change, dependency and record is planned before the
+first write. Composition files: missing → create, identical → reuse, different → **conflict** (nothing
+is written) or replace with `--force`. Components the composition needs, in CLI-copy mode:
+
+| Component in `--ui`                    | What happens                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| missing                                | copied, with its dependencies                                                               |
+| identical to this CLI's source         | reused                                                                                      |
+| every file present, some edited        | **kept as is**; the names the composition imports must still be exported, or the plan stops |
+| some files missing, the rest untouched | the missing files are copied                                                                |
+| files missing next to edited ones      | the plan stops: restore it first (`volt add <name> --dry-run`)                              |
+
+`--force` never touches a customised component: it only replaces composition files that differ. The
+CLI checks exports, not behaviour — build and test after adding. The same journal as `volt add` writes
+the plan: a failed write rolls back this operation's writes; a file edited between planning and writing
+is not overwritten. Not crash-proof (see "Safety Notes").
+
+**Dependencies** are read from the files written: the composition's own imports (e.g. `lumen-icons`),
+and in CLI-copy mode the copied components' imports; in package mode `@voltui/components` itself (the
+range a composition needs, from the release capabilities). Installed versions in range are kept,
+Angular is never installed or upgraded, and `--install` runs **one** install with the detected package
+manager (npm, pnpm, Yarn, Bun). If the package manager fails after the files were written, the files
+stay, the command says so and prints the manual command; lockfiles and `node_modules` are whatever the
+package manager left — the CLI promises no rollback of them.
+
+**`--track`** records each installed composition in `<path>/.volt-compositions.json` (schema below);
+components are recorded in `<ui>/.volt-ui.json` as with `volt add --track`. A dry run never creates or
+changes either record, and a kept (customised) component file is never recorded as the reference.
+
+**`diff`** compares installed composition files with this CLI's source, read-only, offline, with the
+statuses of `volt diff` (`unchanged`, `reference-changed`, `local-changed`, `matches-reference`,
+`both-changed`, `missing`, `reference-removed`, `unknown-origin`). The reference is produced in the
+recorded mode and UI folder; an untracked composition needs `--mode` (and `--ui` for copy mode), and a
+flag that contradicts the record is an error. Exit 0 no differences, 1 differences, 2 invalid input or
+error. Components are compared with `volt diff <component>`. Nothing is merged, updated or deleted.
+
+#### Composition record (`.volt-compositions.json`)
+
+A separate, bounded record: `.volt-ui.json` rejects unknown fields, so extending it would make every
+earlier CLI refuse a project that used compositions.
+
+```json
+{
+  "schemaVersion": 1,
+  "compositions": {
+    "recipes/settings-form": {
+      "folder": "settings-form",
+      "mode": "copy",
+      "ui": "ui",
+      "source": { "cli": "1.4.0", "transform": 1 },
+      "files": { "settings-form.ts": { "sha256": "…" } }
+    }
+  }
+}
+```
+
+`ui` is the path from the record's folder to the UI folder (copy mode only, `null` in package mode); no
+absolute path or source text is stored. Deleting the file only loses the baseline.
+
+### starter
+
+Two application starters assembled from the compositions — `admin` (responsive sidebar shell, theme
+and account menus, an overview with loading/empty/error states and an invite dialog, the invoices data
+table, the settings form) and `website` (navigation, hero, logos, features, pricing, FAQ, sign-up,
+footer):
+
+```bash
+npx @voltui/cli starter list | info <name> | add <name>... | diff <name>...   # same flags as composition
+npx @voltui/cli starter add admin --mode=package --dry-run
+```
+
+A starter writes its own folder (`admin-starter/`, `website-starter/`) next to the compositions it
+imports. It **never** edits your routes, `app.config.ts`, bootstrap files, global styles, services or
+authentication; it prints what to connect. Integration is explicit:
+
+```ts
+// app.routes.ts
+export const routes: Routes = [
+  { path: 'admin', children: ADMIN_STARTER_ROUTES }, // guards go on this parent route
+  ...WEBSITE_STARTER_ROUTES,
+];
+// app.config.ts: provideAdminStarterTheme() (or provideWebsiteStarterTheme())
+// styles.css: @import '@voltui/components/themes/all.css' (runtime switching), then any Theme Studio export
+```
+
+A Theme Studio export works through the starter's theme entry point:
+`provideAdminStarterTheme({ color: voltCustomColor('acme'), style: 'soft' })` after importing `acme.css`.
+
 ### list
 
 ```bash
@@ -343,3 +467,10 @@ See [COMPONENT_STATUS.md](./COMPONENT_STATUS.md) for the current component list 
 - Re-running `volt init` never replaces your `index.ts`.
 - Prefer `--dry-run` when adding beta or dependency-heavy components.
 - Regenerate the manifest with `pnpm manifest` after changing component source in this repo.
+- `volt composition add` / `volt starter add` never replace a customised component and never edit your
+  routes, configuration or styles. Run them with `--dry-run` first.
+- Rollback covers this command's own writes; it is not crash-proof (a killed process or a full disk
+  during the restore can leave a partial state, which the error names), and it does not undo what a
+  package manager did during `--install`.
+- In this repository, regenerate the composition registry with `pnpm generate:compositions` after
+  changing a Recipes composition or starter; `pnpm pack:cli` refuses a stale one.

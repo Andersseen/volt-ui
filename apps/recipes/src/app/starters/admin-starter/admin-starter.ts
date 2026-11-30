@@ -20,8 +20,8 @@ import {
 } from 'volt';
 import {
   ADMIN_STARTER_COLORS,
+  ADMIN_STARTER_INITIAL_THEME,
   ADMIN_STARTER_STYLES,
-  ADMIN_STARTER_THEME,
   type AdminStarterTheme,
   injectApplyAdminStarterTheme,
 } from './admin-starter.theme';
@@ -236,7 +236,7 @@ export class AdminStarter {
 
   protected readonly colors = ADMIN_STARTER_COLORS;
   protected readonly styles = ADMIN_STARTER_STYLES;
-  protected readonly theme = signal<AdminStarterTheme>(ADMIN_STARTER_THEME);
+  protected readonly theme = signal<AdminStarterTheme>(inject(ADMIN_STARTER_INITIAL_THEME));
   protected readonly signOut = signal(false);
 
   protected setTheme(change: AdminStarterTheme): void {

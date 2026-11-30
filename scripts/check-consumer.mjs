@@ -16,11 +16,16 @@
  *             transform against the copied source, both prerendered on the server and hydrated;
  *             every example of scripts/check-examples.mjs and the full catalog in both modes, with
  *             the consumer's own ngc
- *   4b. recipes  every Recipes composition in package and CLI-copy mode: first WITHOUT the npm
+ *   4b. recipes  every Recipes composition installed by the INSTALLED `volt composition add` (network
+ *             blocked in the CLI process), in package and CLI-copy mode, equal to the source the pages
+ *             show, idempotent, tracked and diffed; compiled first WITHOUT the npm
  *             packages the pages list (must fail on them), then with exactly those installed; then
  *             four compositions as a disposable app (settings form, app shell, data table, marketing
  *             block with its data file) in both modes, prerendered and hydrated, with one copied
  *             component customised and `volt diff` reporting exactly that file
+ *   4c. starters  `volt starter add admin website` in both modes, integrated by hand (routes, theme
+ *             provider with a Theme Studio export, styles), a customised Button kept, an edited
+ *             starter file refused and diffed; built, prerendered (every route) and hydrated
  *   5. isolation  a second project with only the CLI: `volt add card` without --install must FAIL to
  *             build (clsx is missing — proof nothing resolves from the workspace); `--install` adds
  *             exactly what card imports and the build passes
@@ -524,8 +529,8 @@ for (const mode of ['package', 'copy']) {
 report.examples = json(join(app, 'examples/inventory.json'));
 
 // ---- 4b. Recipes compositions ----------------------------------------------------------------------
-step('Recipes compositions in package and CLI-copy mode, with only the dependencies the pages list');
-const { COMPOSITIONS } = await load('packages/shared/lib/compositions.generated.ts');
+step('Recipes compositions installed by the INSTALLED CLI (volt composition add), offline, both modes');
+const { COMPOSITIONS, STARTERS } = await load('packages/shared/lib/compositions.generated.ts');
 const { toConsumerSource } = await load('apps/recipes/src/app/lib/snippets/consumer-source.ts');
 const rootDeps = json(join(ROOT, 'package.json')).dependencies;
 const compositionPackages = [...new Set(COMPOSITIONS.flatMap(c => c.packages))].sort();
@@ -538,15 +543,76 @@ const writeComposition = (c, dir, mode) => {
     write(join(dir, c.folder, file), distribution.sourceFor(source, mode, '../ui'));
   }
 };
+// No network for the composition commands: any socket or DNS lookup throws inside the CLI process.
+const offlineHook = join(work, 'offline.cjs');
+write(
+  offlineHook,
+  `const net = require('net'); const dns = require('dns');
+const refuse = () => { throw new Error('network access attempted while offline'); };
+net.Socket.prototype.connect = refuse; net.connect = refuse; net.createConnection = refuse;
+dns.lookup = refuse; dns.resolve = refuse;
+`
+);
+const offline = (cwd, cmdArgs, expectStatus = 0) => {
+  const saved = env.NODE_OPTIONS;
+  env.NODE_OPTIONS = `${saved ? `${saved} ` : ''}--require ${offlineHook}`;
+  try {
+    return exec(volt, cmdArgs, { cwd, expectStatus });
+  } finally {
+    if (saved === undefined) delete env.NODE_OPTIONS;
+    else env.NODE_OPTIONS = saved;
+  }
+};
+const listedCompositions = JSON.parse(offline(app, ['composition', 'list', '--json']).out);
+assert(
+  listedCompositions.count === COMPOSITIONS.length + STARTERS.length,
+  `offline: volt composition list --json lists ${COMPOSITIONS.length} compositions and ${STARTERS.length} starters`
+);
+const settingsInfo = JSON.parse(offline(app, ['composition', 'info', 'recipes/settings-form', '--json']).out);
+assert(
+  settingsInfo.url.endsWith('/patterns/settings-form') && settingsInfo.components.includes('form-field'),
+  'offline: volt composition info keeps the stable id recipes/settings-form (URL under /patterns)'
+);
+r = offline(app, ['composition', 'add', 'recipes/settings-from', '--mode=copy'], 1);
+assert(/Did you mean "recipes\/settings-form"/.test(r.out), 'an unknown id fails with a suggestion, before any write');
+const ids = COMPOSITIONS.map(c => c.id);
+let compositionsBefore = existsSync(join(app, 'compositions')) ? tree(join(app, 'compositions')) : {};
+offline(app, ['composition', 'add', ...ids, '--mode=copy', '--path=compositions/copy', '--ui=compositions/copy/ui', '--dry-run']);
+assert(
+  JSON.stringify(existsSync(join(app, 'compositions')) ? tree(join(app, 'compositions')) : {}) === JSON.stringify(compositionsBefore),
+  '--dry-run of all compositions writes nothing'
+);
 for (const mode of ['package', 'copy']) {
-  for (const c of COMPOSITIONS) writeComposition(c, join(app, 'compositions', mode), mode);
+  offline(app, [
+    'composition',
+    'add',
+    ...ids,
+    `--mode=${mode}`,
+    `--path=compositions/${mode}`,
+    ...(mode === 'copy' ? ['--ui=compositions/copy/ui', '--track'] : []),
+  ]);
   write(join(app, `compositions/${mode}/tsconfig.json`), {
     compilerOptions: { ...compilerOptions, noEmit: true, module: 'preserve' },
     angularCompilerOptions,
     include: ['**/*.ts'],
   });
 }
-voltIn(app, ['add', ...compositionComponents, '--path=compositions/copy/ui']);
+// The CLI's output equals the official copyable source of each page, file for file.
+for (const mode of ['package', 'copy']) {
+  const expected = join(work, `expected-${mode}`);
+  for (const c of COMPOSITIONS) writeComposition(c, expected, mode);
+  const got = tree(join(app, `compositions/${mode}`));
+  const mismatch = Object.entries(tree(expected)).filter(([file, text]) => got[file] !== text).map(([f]) => f);
+  assert(mismatch.length === 0, `${mode}: the CLI wrote exactly the source the Recipes pages show (${mismatch.slice(0, 3).join(', ')})`);
+}
+compositionsBefore = tree(join(app, 'compositions/copy'));
+r = offline(app, ['composition', 'add', ...ids, '--mode=copy', '--path=compositions/copy', '--ui=compositions/copy/ui', '--track']);
+assert(
+  /0 written/.test(r.out) && JSON.stringify(tree(join(app, 'compositions/copy'))) === JSON.stringify(compositionsBefore),
+  'a repeated install of every composition changes nothing'
+);
+r = offline(app, ['composition', 'diff', ...ids.slice(0, 5), '--path=compositions/copy', '--json']);
+assert(JSON.parse(r.out).compositions.every(c => c.provenance === 'tracked' && !c.differences), 'volt composition diff: tracked and unchanged');
 const ngcBin = join(app, 'node_modules/.bin/ngc');
 // Negative proof first: nothing the pages do not list resolves from the workspace.
 r = exec(ngcBin, ['-p', join(app, 'compositions/package/tsconfig.json')], { cwd: app, expectStatus: null, quiet: true });
@@ -564,7 +630,20 @@ for (const mode of ['package', 'copy']) {
   exec(ngcBin, ['-p', join(app, `compositions/${mode}/tsconfig.json`)], { cwd: app });
   assert(true, `${mode}: all ${COMPOSITIONS.length} blocks, layouts and patterns compile (strict templates)`);
 }
-report.compositions = { count: COMPOSITIONS.length, packages: compositionPackages, components: compositionComponents.length };
+// A custom destination and UI folder, two compositions sharing components.
+offline(app, ['composition', 'add', 'recipes/settings-form', 'recipes/async-search', '--mode=copy', '--path=custom/app/features', '--ui=custom/shared/ui']);
+assert(
+  readFileSync(join(app, 'custom/app/features/settings-form/settings-form.ts'), 'utf8').includes("from '../../../shared/ui/button'"),
+  'custom --path/--ui: imports point from each file to the real UI folder'
+);
+write(join(app, 'custom/tsconfig.json'), {
+  compilerOptions: { ...compilerOptions, noEmit: true, module: 'preserve' },
+  angularCompilerOptions,
+  include: ['**/*.ts'],
+});
+exec(ngcBin, ['-p', join(app, 'custom/tsconfig.json')], { cwd: app });
+assert(true, 'custom destinations compile');
+report.compositions = { count: COMPOSITIONS.length, packages: compositionPackages, components: compositionComponents.length, installedBy: 'volt composition add (offline)' };
 
 step('onboarding: four compositions as an app, both modes, prerendered and hydrated, one copy customised');
 const ONBOARDING = join(ROOT, 'e2e/consumer-onboarding');
@@ -621,6 +700,73 @@ for (const name of ['onb-pkg', 'onb-copy']) {
   assert(html.includes('ngh=') && html.includes('Save changes') && html.includes('Recent orders'), `${name}: server-rendered with hydration annotations`);
 }
 report.onboarding = { compositions: onboardingIds, components: onboardingComponents, customised: 'button/variants.ts' };
+
+// ---- 4c. application starters ---------------------------------------------------------------------
+step('application starters: installed by the CLI, integrated by hand, prerendered and hydrated, both modes');
+const STARTERS_FIXTURE = join(ROOT, 'e2e/consumer-starters');
+const starterApps = [
+  ['starters-pkg', 'package'],
+  ['starters-copy', 'copy'],
+];
+for (const [name, mode] of starterApps) {
+  const src = join(app, `src-${name}`);
+  offline(app, [
+    'starter',
+    'add',
+    'admin',
+    'website',
+    `--mode=${mode}`,
+    `--path=src-${name}`,
+    ...(mode === 'copy' ? [`--ui=src-${name}/ui`] : []),
+    '--track',
+  ]);
+  for (const file of ['app.ts', 'main.ts', 'main.server.ts']) {
+    const text = readFileSync(join(STARTERS_FIXTURE, file), 'utf8');
+    write(join(src, file), mode === 'copy' ? distribution.toCopyMode(text) : text);
+  }
+  for (const file of ['styles.css', 'acme.css', 'index.html']) write(join(src, file), readFileSync(join(STARTERS_FIXTURE, file), 'utf8'));
+}
+// The CLI never touched what the consumer owns: it created no routes, config or styles of its own.
+assert(
+  !existsSync(join(app, 'src-starters-pkg/app.routes.ts')) && !existsSync(join(app, 'src-starters-pkg/app.config.ts')),
+  'volt starter add wrote no app.routes.ts / app.config.ts: integration stays explicit'
+);
+// A customised component survives a repeated starter install; a conflicting starter file stops it.
+const starterVariants = join(app, 'src-starters-copy/ui/button/variants.ts');
+const brandVariants = readFileSync(starterVariants, 'utf8').replace('bg-primary text-primary-foreground', 'starter-brand bg-primary text-primary-foreground');
+writeFileSync(starterVariants, brandVariants);
+r = offline(app, ['starter', 'add', 'admin', 'website', '--path=src-starters-copy', '--ui=src-starters-copy/ui']);
+assert(/customised kept/.test(r.out) && readFileSync(starterVariants, 'utf8') === brandVariants, 'a customised Button is kept by a repeated starter install');
+const overviewFile = join(app, 'src-starters-copy/admin-starter/admin-overview.ts');
+const overviewText = readFileSync(overviewFile, 'utf8');
+writeFileSync(overviewFile, `${overviewText}\n// local note\n`);
+const starterTree = tree(join(app, 'src-starters-copy'));
+r = offline(app, ['starter', 'add', 'admin', '--path=src-starters-copy', '--ui=src-starters-copy/ui'], 1);
+assert(/Refusing to overwrite/.test(r.out) && JSON.stringify(tree(join(app, 'src-starters-copy'))) === JSON.stringify(starterTree), 'an edited starter file is a conflict: nothing is written');
+r = offline(app, ['starter', 'diff', 'admin', '--path=src-starters-copy', '--json'], 1);
+assert(
+  JSON.parse(r.out).compositions[0].files.find(f => f.path === 'admin-starter/admin-overview.ts')?.status === 'local-changed' &&
+    JSON.stringify(tree(join(app, 'src-starters-copy'))) === JSON.stringify(starterTree),
+  'volt starter diff reports the edit as local-changed and writes nothing'
+);
+writeFileSync(overviewFile, overviewText);
+const angularJson = json(join(app, 'angular.json'));
+for (const [name] of starterApps) angularJson.projects[name] = project(name, true);
+write(join(app, 'angular.json'), angularJson);
+for (const [name] of starterApps) {
+  exec(ng, ['build', name], { cwd: app });
+  for (const [route, text] of [
+    ['', 'Northwind'],
+    ['admin', 'Overview'],
+    ['admin/settings', 'Save changes'],
+    ['admin/invoices', 'Invoices'],
+  ]) {
+    const file = join(app, `dist/${name}/browser`, route, 'index.html');
+    const html = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    assert(html.includes('ngh=') && html.includes(text) && html.includes('data-color="acme"'), `${name}: /${route} prerendered with hydration annotations and the Theme Studio palette`);
+  }
+}
+report.starters = { apps: starterApps.map(([name]) => name), customised: 'ui/button/variants.ts' };
 
 // ---- 5. isolation ------------------------------------------------------------------------------
 step('isolation: a project with only the CLI');
@@ -804,6 +950,34 @@ const onboardingRun = spawnSync(
   { cwd: ROOT, stdio: 'inherit', env: { ...process.env, E2E_ONBOARDING_APPS: JSON.stringify(onboardingUrls) } }
 );
 if (onboardingRun.status !== 0) fail('the onboarding browser checks failed');
+
+const starterUrls = [];
+starterApps.forEach(([name, mode], i) => {
+  const port = PORT + 4 + i;
+  servers.push(
+    spawn('node', [join(ROOT, 'scripts/serve-static.mjs'), join(app, `dist/${name}/browser`), String(port)], {
+      stdio: 'ignore',
+    })
+  );
+  starterUrls.push({ name: `starters, ${mode}`, url: `http://127.0.0.1:${port}/`, mode });
+});
+for (const { url } of starterUrls) {
+  for (const deadline = Date.now() + 15_000; ; ) {
+    try {
+      if ((await fetch(url)).ok) break;
+    } catch {
+      /* not listening yet */
+    }
+    if (Date.now() > deadline) fail(`${url} did not start`);
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+}
+const startersRun = spawnSync(
+  'pnpm',
+  ['exec', 'playwright', 'test', '-c', 'playwright.consumer-starters.config.ts', ...(projects.length ? projects : ['--project=chromium'])],
+  { cwd: ROOT, stdio: 'inherit', env: { ...process.env, E2E_STARTER_APPS: JSON.stringify(starterUrls) } }
+);
+if (startersRun.status !== 0) fail('the starter browser checks failed');
 
 write(join(ROOT, 'dist/consumer-report.json'), report);
 finished = true;

@@ -1,4 +1,4 @@
-import { DOCUMENT, inject } from '@angular/core';
+import { DOCUMENT, inject, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 import { applyVoltTheme, provideVoltTheme } from 'volt';
 
 /**
@@ -25,9 +25,19 @@ export const ADMIN_STARTER_THEME: AdminStarterTheme = {
 export const ADMIN_STARTER_COLORS = ['volt', 'ember', 'sage', 'dusk', 'glacier'] as const;
 export const ADMIN_STARTER_STYLES = ['sharp', 'soft', 'brutal', 'ghost', 'retro'] as const;
 
+/** The theme the application started with; the header's theme menu starts from it. */
+export const ADMIN_STARTER_INITIAL_THEME = new InjectionToken<AdminStarterTheme>(
+  'ADMIN_STARTER_INITIAL_THEME',
+  { factory: () => ADMIN_STARTER_THEME }
+);
+
 /** Environment providers: put `provideAdminStarterTheme()` in your application config. */
 export function provideAdminStarterTheme(theme: AdminStarterTheme = ADMIN_STARTER_THEME) {
-  return provideVoltTheme(theme);
+  const initial = { ...ADMIN_STARTER_THEME, ...theme };
+  return makeEnvironmentProviders([
+    { provide: ADMIN_STARTER_INITIAL_THEME, useValue: initial },
+    provideVoltTheme(initial),
+  ]);
 }
 
 /** Applies a theme change to the page; call it from an injection context. */
