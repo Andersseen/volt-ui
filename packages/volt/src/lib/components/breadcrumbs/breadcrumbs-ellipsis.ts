@@ -1,14 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpBreadcrumbEllipsis } from 'ng-primitives/breadcrumbs';
 import { cn } from '../../utils';
 
 @Component({
   selector: 'volt-breadcrumb-ellipsis',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpBreadcrumbEllipsis],
   host: { '[class]': 'classes()' },
   template: `
-    <span ngpBreadcrumbEllipsis class="flex h-9 w-9 items-center justify-center" aria-label="More">
+    <span
+      role="presentation"
+      aria-hidden="true"
+      class="flex h-9 w-9 items-center justify-center"
+      aria-label="More"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"

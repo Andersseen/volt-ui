@@ -3,3 +3,4 @@ export { VoltSelectContent } from './select-content';
 export { VoltSelectItem } from './select-item';
 export { VoltSelectLabel } from './select-label';
 export { VoltSelectSeparator } from './select-separator';
+export { VoltNativeSelect } from './native-select';

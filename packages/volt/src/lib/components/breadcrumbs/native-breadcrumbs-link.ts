@@ -1,5 +1,5 @@
 import { computed, Directive, input } from '@angular/core';
-import { NgpBreadcrumbLink } from 'ng-primitives/breadcrumbs';
+import { injectVoltInteractions } from '../../interactions';
 import { cn } from '../../utils';
 import { BREADCRUMB_LINK_CLASSES } from './breadcrumbs-link-variants';
 
@@ -19,7 +19,6 @@ import { BREADCRUMB_LINK_CLASSES } from './breadcrumbs-link-variants';
  */
 @Directive({
   selector: 'a[voltBreadcrumbLink]',
-  hostDirectives: [NgpBreadcrumbLink],
   host: {
     '[class]': 'classes()',
   },
@@ -28,4 +27,8 @@ export class VoltNativeBreadcrumbLink {
   readonly class = input<string>('');
 
   protected readonly classes = computed(() => cn(BREADCRUMB_LINK_CLASSES, this.class()));
+
+  constructor() {
+    injectVoltInteractions({ hover: true, press: true, focusVisible: true });
+  }
 }

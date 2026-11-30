@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { uniqueId } from 'ng-primitives/utils';
+import { uniqueId } from '../../volt-ids';
 import { cn } from '../../utils';
 
 @Component({

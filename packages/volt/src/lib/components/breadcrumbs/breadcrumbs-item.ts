@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpBreadcrumbItem } from 'ng-primitives/breadcrumbs';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
 
 @Component({
   selector: 'volt-breadcrumb-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpBreadcrumbItem],
   template: `
-    <li ngpBreadcrumbItem [class]="classes()">
+    <li role="listitem" [class]="classes()">
       <ng-content />
     </li>
   `,

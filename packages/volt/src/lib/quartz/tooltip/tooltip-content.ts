@@ -1,0 +1,27 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { VoltThemeInherit } from '../../components/theme/theme-scope';
+import { cn } from '../../utils';
+
+/*
+ * Quartz-entry tooltip surface: same classes as the ng-primitives one. Quartz positions it in its
+ * body-level overlay layer and gives it `role="tooltip"` and the id the trigger is described by.
+ */
+@Component({
+  selector: 'volt-tooltip-content',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [VoltThemeInherit],
+  host: {
+    '[class]': 'classes()',
+  },
+  template: `<ng-content />`,
+})
+export class VoltTooltipContent {
+  readonly class = input<string>('');
+
+  protected readonly classes = computed(() =>
+    cn(
+      'fixed z-50 max-w-xs select-none overflow-hidden rounded-sm bg-foreground px-3 py-1.5 text-xs leading-tight font-medium text-background shadow-md',
+      this.class()
+    )
+  );
+}
