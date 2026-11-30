@@ -70,6 +70,15 @@ consumer lacks or a file the copy transform cannot handle. Every composition pag
 (`components/composition-cli-install.ts`) in the selected mode, with the availability note of the
 `cli.composition` capability until npm serves it; the manual source below it stays.
 
+**Backends.** The registry also carries `backends` and, per unsupported backend, `unsupported` (the
+blocking component or nested composition), derived from the complete closure by
+`cli/lib/backend-support.js` — never declared on a page. The install panel offers the backend toggle
+(ng-primitives / Quartz, experimental) only for entries that support Quartz, adds `--base=quartz` to the
+command and the `cli.composition-backends` availability note; an unsupported entry shows which component
+keeps it ng-primitives-only and no Quartz command. Package-mode Quartz sources are the canonical
+`forBackend(toConsumerSource(raw), 'quartz')` (`@voltui/components/quartz`); copy-mode sources are the
+same for both backends (the copied `ui` folder holds the engine).
+
 ## Starters (`/starters`)
 
 Two application blueprints in `src/app/starters/<folder>/` (`admin-starter`, `website-starter`), each a few
@@ -81,7 +90,9 @@ Metadata in `lib/starters-metadata.ts`, English purpose and application-owned re
 preview's sidebar really navigates (those child URLs are `noindex`). A starter's source is copyable
 product source: no `t()`, excluded from the translation guard like blocks. The consumer harness
 (`check:consumer`, phase 4c) installs both with the packed CLI, integrates them by hand
-(`e2e/consumer-starters/`), prerenders and hydrates every route and runs `e2e/consumer-starters/starters.spec.ts`.
+(`e2e/consumer-starters/`), prerenders and hydrates every route and runs `e2e/consumer-starters/starters.spec.ts`;
+phase 4d does the same with `--base=quartz` in a separate consumer (both modes), and the starter pages
+list the backends from the generated metadata.
 
 ## Distribution modes
 

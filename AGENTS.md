@@ -153,7 +153,13 @@ These apply to everything under `apps/web/src/app/` (the official site), not to 
 
 Volt's behaviour contract is its own; the headless engine is an implementation detail. The default is
 ng-primitives (`@voltui/components`). `@voltui/components/quartz` is an **opt-in, experimental** secondary
-entry point with Accordion, Checkbox, Listbox, Radio, Select, Switch, Tabs, Toggle and ToggleGroup on Quartz Headless (`@quartz-headless/*`, optional peers).
+entry point on Quartz Headless (`@quartz-headless/*`, optional peers) that covers both application starters: Quartz
+implementations in `lib/quartz/<name>/` plus every engine-free family re-exported from the same source. Which family works
+with which engine is **derived**, never typed: `cli/lib/backend-support.js` classifies each family from what its code
+imports (shared / separate / ng-primitives-only) and fails `pnpm manifest`, `pnpm generate:compositions` and
+`pnpm generate:backend-support` when an entry point and the classification disagree; deliberate export differences live in
+`lib/quartz/contract-exceptions.json` with a reason. Compositions and starters support Quartz only when their whole closure
+does (`volt composition|starter add --base=quartz`).
 
 - Sources: `packages/volt/src/lib/quartz/<name>/`, exported from `packages/volt/src/quartz-api.ts`; ng-packagr entry
   `packages/volt/quartz/ng-package.json`. Same selectors, inputs, models, outputs and Tailwind classes as the default
@@ -161,10 +167,12 @@ entry point with Accordion, Checkbox, Listbox, Radio, Select, Switch, Tabs, Togg
   Keep the Volt `ControlValueAccessor` wrapper — do not add `@quartz-headless/primitives/forms` (two CVAs).
 - A component may import only one implementation of a selector. The primary entry must never import Quartz and the Quartz
   entry must never import ng-primitives; `node scripts/check-quartz-consumer.mjs <angular>` proves it on the packed tarball.
-- Contract: `packages/volt/testing/headless-contract.ts` runs against both engines (`lib/quartz/ngp-and-quartz.spec.ts`);
-  `backend-parity.spec.ts` compares attributes, classes and the public API. A new Quartz component needs a row in both.
-- CLI: `volt init|add --base=ng-primitives|quartz`, recorded in `volt.json`; the manifest `backends` field is generated from
-  `lib/quartz/`. Unsupported pairs are rejected, never silently generated with the other engine. See `docs/headless-backends.md`.
+- Contract: `packages/volt/testing/{headless,group,disclosure,selection,application}-contract.ts` run against both engines
+  (`lib/quartz/ngp-and-quartz*.spec.ts`); `backend-parity*.spec.ts` compare attributes, classes and the public API. A new
+  Quartz component needs a row in both.
+- CLI: `volt init|add|composition|starter --base=ng-primitives|quartz`, recorded in `volt.json` / `.volt-compositions.json`;
+  the manifest `backends` field and the registry's `backends`/`unsupported` come from the classification. Unsupported pairs
+  are rejected before any write, never silently generated with the other engine. See `docs/headless-backends.md`.
 
 ## Theme system
 

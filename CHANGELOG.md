@@ -7,6 +7,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Quartz backend for whole applications (`specs/v2/plans/10-quartz-composition-parity.md`). Folded into the versions
+already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0, rechecked 2026-11-30; nothing bumped or skipped):
+`@voltui/components` **minor** content in pending 1.4.1 (additive Quartz exports; the default entry's public API is
+unchanged), `@voltui/cli` **minor** content in pending 1.4.0 (additive `--base` for compositions and starters),
+`@voltui/agent` **patch** content in pending 0.6.1 (the distribution skill). Recipes, the docs and the MCP server are
+deployed, not versioned.
+
+### Quartz covers both application starters (`@voltui/components`, minor)
+
+- `@voltui/components/quartz` now has Quartz implementations of **Avatar, Button, Dialog, Dropdown Menu, Form Field,
+  Input, Meter, Pagination, Search, Sidebar and Tooltip** (and `VoltNativeSelect`, `toggleVariants`,
+  `toggleGroupItemVariants`), and re-exports every engine-free family (Alert, Badge, Breadcrumbs, Card, Empty State,
+  Resizable, Separator, Skeleton, Spinner, Table, Theme) — one import path for a Quartz application. Same selectors,
+  inputs, models, outputs, classes and `data-*` hooks; each family runs one contract against both engines and a DOM
+  differential. Deliberate differences (ng-primitives re-exports, tooltip / menu options Quartz 0.16 has no counterpart
+  for, the dialog role on Quartz's panel) are recorded in `lib/quartz/contract-exceptions.json` and
+  `docs/headless-backends.md`.
+- Table, Separator and Breadcrumbs became engine-free in **both** entry points: three ng-primitives directives that only
+  wrote static attributes were replaced by the same attributes written by Volt (identical rendered attributes, checked
+  against the previous DOM; breadcrumb links keep their `data-hover` / `data-press` / `data-focus-visible` hooks through
+  Volt's `injectVoltInteractions`). `VoltSidebarItem` moved to its own file (same export).
+- Bundle isolation holds: no Quartz production bundle contains ng-primitives (checked on the packed starters).
+
+### One canonical backend classification (all generated consumers)
+
+- `cli/lib/backend-support.js` classifies each family from what its code imports, transitively: shared, Quartz
+  implementation, unpublished, or ng-primitives only. The CLI manifest (`backends`, `backendSupport`), the composition
+  registry (`backends`, `unsupported`, `componentClosure`), `packages/shared/lib/backend-support.generated.ts`, the
+  tables in `docs/headless-backends.md` and `COMPONENT_STATUS.md`, Recipes and the MCP server all derive from it
+  (`pnpm generate:backend-support`, part of `pnpm check:generated`). Generation fails when an entry point and the
+  classification disagree or an export difference is not recorded.
+- A composition or starter supports Quartz only when its whole closure does: 57 of 63 compositions and both starters
+  today (blocked: Progress, Slider, Textarea, Navigation Menu, Combobox).
+
+### Backend-aware compositions and starters (`@voltui/cli`, minor)
+
+- `volt composition|starter add … --base=ng-primitives|quartz`, independent of `--mode`; `list --base=quartz` filters;
+  `info` lists supported backends and what blocks the others. Unsupported combinations are refused before any write,
+  naming the component or nested composition. Package mode imports `@voltui/components/quartz` and plans the Quartz
+  packages; copy mode copies the Quartz components. Engines are never mixed (UI folder, `volt.json`, record).
+- `.volt-compositions.json` records `"backend": "quartz"` (absent = ng-primitives, so existing records are unchanged);
+  `composition diff` compares with the recorded backend's reference; re-adding with the other backend is refused.
+- Release capabilities `components.quartz-application` (1.4.1) and `cli.composition-backends` (1.4.0).
+
+### Recipes, MCP and agents (deployed / `@voltui/agent` patch)
+
+- The install panel offers ng-primitives / Quartz (experimental) only for entries that support Quartz and shows mode,
+  backend, the CLI version it needs, destination and tracking; unsupported entries name the blocking component. Starter
+  pages list their backends with integration notes and known differences. New copy in en/es/uk through Glossa.
+- MCP: `find_compositions` returns `backends` (supported, unsupported with reasons, component families, Quartz packages
+  and capabilities) and filters by `backend`; `generate_composition_command` takes `base` and refuses a Quartz install
+  for an unsupported entry. The distribution skill and `VOLT_UI_PROMPT.md` teach the same rule.
+
+### Known limitations
+
+- Quartz stays experimental. Quartz 0.16.0 declares `@angular/*` ^21 peers: Angular 22 installs need
+  `--legacy-peer-deps`. The Quartz Select, Switch and Checkbox do not register with the Quartz form field (Input and
+  Native Select do); name them with `htmlFor` / `aria-label`.
+
+---
+
+### Earlier in this release: composition CLI and application starters
+
 Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`). Per package,
 folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing bumped or
 skipped): `@voltui/cli` **minor** content in pending 1.4.0 (new commands, additive); `@voltui/components`
@@ -56,6 +119,7 @@ and the MCP server are deployed, not versioned.
   and every intrinsic keyword are ignored there; reproduced, no compatible CSS fix without changing how a
   consumer `h-*` replaces the height). Two lines fit in every engine.
 - Compositions are verified with the default ng-primitives components only; the CLI refuses Quartz folders.
+  (Superseded by the Quartz work above.)
 
 ---
 
