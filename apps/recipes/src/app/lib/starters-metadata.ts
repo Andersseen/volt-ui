@@ -33,5 +33,11 @@ export const STARTERS: readonly StarterMetadata[] = [
   },
 ];
 
-export const starterBySlug = (slug: string): StarterMetadata | undefined =>
-  STARTERS.find(starter => starter.slug === slug);
+export function starterBySlug(slug: StarterMetadata['slug']): StarterMetadata {
+  const found = STARTERS.find(starter => starter.slug === slug);
+  if (!found) throw new Error(`Unknown starter "${slug}"`);
+  return found;
+}
+
+/** The listing path. */
+export const STARTERS_PATH = '/starters';

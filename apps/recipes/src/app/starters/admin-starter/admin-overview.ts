@@ -5,7 +5,7 @@ import {
   inject,
   input,
   signal,
-  type TemplateRef,
+  TemplateRef,
   viewChild,
 } from '@angular/core';
 import {
@@ -163,7 +163,7 @@ import { AdminDataSource, type DemoScenario, type Overview } from './admin-start
 export class AdminOverview {
   private readonly data = inject(AdminDataSource);
   private readonly dialogs = inject(VoltDialogService);
-  private readonly invite = viewChild.required<TemplateRef<unknown>>('invite');
+  private readonly invite = viewChild.required('invite', { read: TemplateRef });
 
   /** Demonstration only: `empty` and `error` show the other states. */
   readonly scenario = input<DemoScenario>('ok');

@@ -1408,6 +1408,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/patterns/section-nav"/>
   </url>
   <url>
+    <loc>https://recipes.voltui.dev/starters</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/starters</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/starters</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/starters/admin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/admin"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/starters/admin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/admin"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/starters/admin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/admin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/admin"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/starters/website</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/website"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/starters/website</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/website"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/starters/website</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/starters/website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/starters/website"/>
+  </url>
+  <url>
     <loc>https://recipes.voltui.dev/docs/adding-a-recipe</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/docs/adding-a-recipe"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/docs/adding-a-recipe"/>

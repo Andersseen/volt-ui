@@ -227,10 +227,10 @@ config that connects to it.
 
 Two kinds of text are deliberately **not** translated:
 
-| Not translated                                      | Why                                                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/recipes/src/app/{blocks,layouts,patterns}/**` | Read with `?raw` and shown as source to copy. A `t()` call would break in a consumer's project, which has no `Translations`.          |
-| The live demo inside `<app-code-panel>`             | It is an exhibit of the code shown beside it. A demo reading "Manzana" next to a snippet saying `Apple` looks broken, not translated. |
+| Not translated                                               | Why                                                                                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/recipes/src/app/{blocks,layouts,patterns,starters}/**` | Read with `?raw` and shown as source to copy. A `t()` call would break in a consumer's project, which has no `Translations`.          |
+| The live demo inside `<app-code-panel>`                      | It is an exhibit of the code shown beside it. A demo reading "Manzana" next to a snippet saying `Apple` looks broken, not translated. |
 
 The guard recognises both structurally; the handful of specimens that sit outside a code
 panel are listed with their reasons at the top of `no-hardcoded-copy.spec.ts`.

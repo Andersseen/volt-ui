@@ -70,7 +70,13 @@
     "patterns": {
       "title": "Patrones"
     },
-    "copyPlacement": "Copia con el CLI: guarda los archivos en `src/app/{$folder}/`. `volt add` copia los componentes en `src/app/ui/`, que es adonde apuntan los imports."
+    "copyPlacement": "Copia con el CLI: guarda los archivos en `src/app/{$folder}/`. `volt add` copia los componentes en `src/app/ui/`, que es adonde apuntan los imports.",
+    "cli": {
+      "title": "Instalar con el CLI",
+      "id": "Id estable `{$id}`. Un solo comando escribe todos los archivos de abajo y, en modo copia del CLI, los componentes que importa; los componentes que hayas personalizado se conservan tal cual.",
+      "destination": "Los archivos van a `src/app/<carpeta>/` y los componentes copiados a `src/app/ui/`; elige otras carpetas con `--path` y `--ui`. Añade `--dry-run` para ver antes cada archivo.",
+      "track": "Añade `--track` para registrar lo instalado; después, `{$diff}` muestra qué cambiaste tú o la referencia sin tocar tus archivos."
+    }
   },
   "language": {
     "switch": "Cambiar idioma",
@@ -1858,7 +1864,15 @@
       "title": "Patrón {$name} para Angular — Volt UI",
       "description": "Un patrón {$name} probado para Angular que muestra el flujo con componentes de Volt UI, incluidos validación y estados de error."
     },
-    "imageAlt": "Volt UI — componentes Angular accesibles"
+    "imageAlt": "Volt UI — componentes Angular accesibles",
+    "starters": {
+      "title": "Plantillas de inicio de aplicaciones — Volt UI Recipes",
+      "description": "Una aplicación de administración y un sitio web de producto montados con bloques, layouts y patrones de Volt UI, instalables con un comando del CLI en modo paquete o copia."
+    },
+    "starter": {
+      "title": "Starter «{$name}» para Angular — Volt UI Recipes",
+      "description": "{$name}: un conjunto completo de pantallas Angular construido con composiciones de Volt UI, con vista previa en vivo, código en modo paquete y copia del CLI, y un comando de instalación."
+    }
   },
   "recipes": {
     "title": "Recetas",
@@ -1947,6 +1961,29 @@
       "required": "Se requiere un valor.",
       "previewError": "No se pudo crear la vista previa: {$message}",
       "codeExampleError": "// No se pudo generar este ejemplo de código: {$message}"
+    }
+  },
+  "starters": {
+    "title": "Plantillas de inicio",
+    "lede": "Dos aplicaciones completas montadas con los bloques, layouts y patrones de este sitio: instala una con un solo comando y conecta después tus datos, rutas y tema.",
+    "open": "Abrir {$name}",
+    "preview": "Vista previa en vivo",
+    "assembledFrom": "Construido con",
+    "themesTitle": "Temas",
+    "themes": "Funciona con todas las paletas y estilos oficiales, el modo claro y oscuro y las tres densidades. Un tema exportado desde Theme Studio es una hoja de estilos más un nombre: importa su CSS después de los temas de Volt y declara el nombre con `voltCustomColor()` (`@voltui/components` 1.4.1 o posterior).",
+    "ownedTitle": "Qué queda en manos de tu aplicación",
+    "source": "Código del starter",
+    "integrationTitle": "Conéctalo a tu aplicación",
+    "integration": "El CLI solo escribe archivos: nunca edita tus rutas, `app.config.ts`, archivos de arranque, estilos globales ni servicios. Añade estas líneas tú mismo.",
+    "admin": {
+      "name": "Aplicación de administración",
+      "tagline": "Un shell con barra lateral adaptable y menú de tema, un resumen con estados de carga, vacío y error, una tabla de facturas y un formulario de ajustes.",
+      "owned": "Monta `ADMIN_STARTER_ROUTES` bajo una ruta tuya y pon los guards en esa ruta. Sustituye `AdminDataSource` (`admin-starter.data.ts`) por tu servicio, pasa `[fetch]` a la tabla de facturas y `[save]` al formulario de ajustes, y decide quién es la cuenta conectada y qué hace **Sign out**. La autenticación, los roles y los datos reales nunca forman parte del starter."
+    },
+    "website": {
+      "name": "Sitio web de producto",
+      "tagline": "Navegación, portada, logotipos de clientes, funciones, precios, preguntas frecuentes, un registro final y el pie de página: una sola página con una sola marca.",
+      "owned": "Añade `WEBSITE_STARTER_ROUTES` a tus rutas y edita los textos, enlaces y marca de cada bloque. Lo que hacen los botones de precios y el formulario del boletín lo conectas tú: el starter no envía nada a ningún sitio y no incluye CMS, pagos ni analítica."
     }
   }
 }

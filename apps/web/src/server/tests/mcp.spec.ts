@@ -40,6 +40,7 @@ describe('Volt UI MCP Server', () => {
       'get_project_info',
       'find_compositions',
       'generate_cli_command',
+      'generate_composition_command',
     ]);
   });
 

@@ -51,8 +51,8 @@ describe('LayoutShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /layout source/i })).toBeInTheDocument();
-    // One copy button for the source, one for the install command shown above it.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(2);
+    // The CLI composition command, the source, and the install command shown above the source.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(3);
     expect(screen.getByText(/^pnpm add @voltui\/components/)).toBeInTheDocument();
   });
 

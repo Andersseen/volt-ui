@@ -56,8 +56,8 @@ describe('BlockShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /block source/i })).toBeInTheDocument();
-    // One copy button for the source, one for the install command shown above it.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(2);
+    // The CLI composition command, the source, and the install command shown above the source.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(3);
     expect(screen.getByText(/^pnpm add @voltui\/components/)).toBeInTheDocument();
   });
 });
@@ -81,8 +81,8 @@ describe('BlockShowcase with sibling files', () => {
     await render(HostWithData, { providers: [provideRouter([])] });
 
     expect(screen.getByRole('heading', { name: 'contact-map.data.ts' })).toBeInTheDocument();
-    // Source, install command, and the data file: each copyable on its own.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(3);
+    // CLI command, source, install command, and the data file: each copyable on its own.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
   });
 
   it('copies exactly the complete block it shows, in the package a consumer installs', async () => {
@@ -99,7 +99,10 @@ describe('BlockShowcase with sibling files', () => {
     const { fixture, container } = await render(RealBlock, { providers: [provideRouter([])] });
     const shown = fixture.debugElement.query(By.directive(CodeEditor)).componentInstance.code();
 
-    await userEvent.click(container.querySelector('app-copy-button button') as HTMLElement);
+    // The source panel's own copy button (the first one belongs to the CLI command).
+    await userEvent.click(
+      container.querySelector('app-code-panel app-copy-button button') as HTMLElement
+    );
 
     expect(writeText).toHaveBeenCalledWith(shown);
     expect(shown).toContain("from '@voltui/components'");

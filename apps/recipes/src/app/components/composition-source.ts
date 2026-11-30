@@ -5,6 +5,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import { COMPOSITIONS } from '@shared/lib/compositions.generated';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { externalPackages } from '../lib/snippets/consumer-source';
+import { CompositionCliInstall } from './composition-cli-install';
 
 export interface CompositionFile {
   /** The file name the composition imports it by, e.g. `contact-map.data.ts`. */
@@ -19,13 +20,17 @@ export interface CompositionFile {
  * the same text through the transform the docs site and `pnpm check:copied-source` use: `Ui*`,
  * `ui-*`, imports from `../ui/<component>` (the composition lives in `src/app/<folder>/`, the
  * components in `src/app/ui/`, where `volt add` writes them). The panel shows and copies one value,
- * the supporting files follow the same toggle, and the install commands change with it.
+ * the supporting files follow the same toggle, and the install commands change with it. Above it,
+ * `volt composition add <id>` installs the same files (and the components) in one step.
  */
 @Component({
   selector: 'app-composition-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodePanel, Prose],
+  imports: [CodePanel, CompositionCliInstall, Prose],
   template: `
+    <!-- One command for everything below; the manual source stays the reference. -->
+    <app-composition-cli-install [id]="entryId()" />
+
     <app-code-panel
       [title]="title()"
       [code]="code()"

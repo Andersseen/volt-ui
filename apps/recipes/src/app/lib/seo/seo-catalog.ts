@@ -1,5 +1,6 @@
 import { CATALOG, listingPath, type CatalogKind } from '../catalog';
 import { DOC_PAGES } from './docs-pages';
+import { STARTERS, STARTERS_PATH } from '../starters-metadata';
 
 /**
  * Every public, indexable route of Volt UI Recipes, derived from the catalog.
@@ -13,7 +14,9 @@ export type SeoEntry =
   | { readonly kind: 'home'; readonly path: '/' }
   | { readonly kind: 'listing'; readonly path: string; readonly section: CatalogKind }
   | { readonly kind: 'entry'; readonly path: string; readonly id: string }
-  | { readonly kind: 'doc'; readonly path: string; readonly slug: string };
+  | { readonly kind: 'doc'; readonly path: string; readonly slug: string }
+  | { readonly kind: 'starters'; readonly path: string }
+  | { readonly kind: 'starter'; readonly path: string; readonly slug: string };
 
 const KINDS: readonly CatalogKind[] = ['blocks', 'layouts', 'patterns'];
 
@@ -21,6 +24,14 @@ export const SEO_ENTRIES: readonly SeoEntry[] = [
   { kind: 'home', path: '/' },
   ...KINDS.map((section): SeoEntry => ({ kind: 'listing', path: listingPath(section), section })),
   ...CATALOG.map((entry): SeoEntry => ({ kind: 'entry', path: entry.path, id: entry.id })),
+  // The starters and their landing pages; the preview's inner routes (/starters/admin/settings) are
+  // demonstrations of the starter's own navigation and stay noindex.
+  { kind: 'starters', path: STARTERS_PATH },
+  ...STARTERS.map((starter): SeoEntry => ({
+    kind: 'starter',
+    path: starter.path,
+    slug: starter.slug,
+  })),
   // The bare /docs index is a table of contents, not content worth indexing: it stays noindex.
   ...DOC_PAGES.map((page): SeoEntry => ({ kind: 'doc', path: page.path, slug: page.slug })),
 ];

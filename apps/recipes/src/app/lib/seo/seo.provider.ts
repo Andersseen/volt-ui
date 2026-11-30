@@ -9,6 +9,7 @@ import { filter } from 'rxjs';
 import { injectAppI18n, LOCALES } from '@shared/i18n/i18n';
 import { plainText } from '@shared/seo/paths';
 import { SeoService } from '@shared/seo/seo.service';
+import { STARTERS, STARTERS_PATH } from '../starters-metadata';
 import {
   KIND_TITLE_KEY,
   entryForPath,
@@ -113,6 +114,16 @@ function describe(entry: SeoEntry, t: T, locale: string): { title: string; descr
     }
     case 'home':
       return { title: homeTitle(t), description: homeDescription(t) };
+    case 'starters':
+      return { title: t('seo.starters.title'), description: t('seo.starters.description') };
+    case 'starter': {
+      const starter = STARTERS.find(candidate => candidate.slug === entry.slug);
+      const name = starter ? t(starter.labelKey) : entry.slug;
+      return {
+        title: t('seo.starter.title', { name }),
+        description: t('seo.starter.description', { name }),
+      };
+    }
     case 'listing':
       switch (entry.section) {
         case 'blocks':
@@ -160,6 +171,22 @@ function structuredData(entry: SeoEntry, locale: string, t: T): JsonLd[] {
           { name: t('nav.docs'), path: localizedPath('/docs', locale) },
           {
             name: page?.titles[locale] ?? page?.titles['en'] ?? entry.slug,
+            path: localizedPath(entry.path, locale),
+          },
+        ],
+        absoluteUrl
+      ),
+    ];
+  }
+  if (entry.kind === 'starter') {
+    const starter = STARTERS.find(candidate => candidate.slug === entry.slug);
+    return [
+      breadcrumbJsonLd(
+        [
+          { name: SITE_NAME, path: localizedPath('/', locale) },
+          { name: t('starters.title'), path: localizedPath(STARTERS_PATH, locale) },
+          {
+            name: starter ? t(starter.labelKey) : entry.slug,
             path: localizedPath(entry.path, locale),
           },
         ],

@@ -70,7 +70,13 @@
     "patterns": {
       "title": "Patterns"
     },
-    "copyPlacement": "CLI copy: save the files in `src/app/{$folder}/`. `volt add` copies the components into `src/app/ui/`, which is where the imports point."
+    "copyPlacement": "CLI copy: save the files in `src/app/{$folder}/`. `volt add` copies the components into `src/app/ui/`, which is where the imports point.",
+    "cli": {
+      "title": "Install with the CLI",
+      "id": "Stable id `{$id}`. One command writes every file below and, in CLI-copy mode, the components it imports; components you customised are kept as they are.",
+      "destination": "Files go to `src/app/<folder>/` and copied components to `src/app/ui/`; choose others with `--path` and `--ui`. Add `--dry-run` to see every file first.",
+      "track": "Add `--track` to record what was installed; later, `{$diff}` shows what you or the reference changed without touching your files."
+    }
   },
   "language": {
     "switch": "Change language",
@@ -1858,7 +1864,15 @@
       "title": "Angular {$name} Pattern — Volt UI",
       "description": "A tested {$name} pattern for Angular showing the workflow with Volt UI components, including validation and failure states."
     },
-    "imageAlt": "Volt UI — accessible Angular components"
+    "imageAlt": "Volt UI — accessible Angular components",
+    "starters": {
+      "title": "Application starters — Volt UI Recipes",
+      "description": "An admin application and a product website assembled from Volt UI blocks, layouts and patterns, installable with one CLI command in package or copy mode."
+    },
+    "starter": {
+      "title": "{$name} starter for Angular — Volt UI Recipes",
+      "description": "{$name}: a complete set of Angular screens built from Volt UI compositions, with a live preview, source in package and CLI-copy mode, and one install command."
+    }
   },
   "recipes": {
     "title": "Recipes",
@@ -1947,6 +1961,29 @@
       "required": "A value is required.",
       "previewError": "The preview could not be created: {$message}",
       "codeExampleError": "// This code example could not be generated: {$message}"
+    }
+  },
+  "starters": {
+    "title": "Starters",
+    "lede": "Two complete applications assembled from the blocks, layouts and patterns on this site: install one with a single command, then connect your own data, routes and theme.",
+    "open": "Open {$name}",
+    "preview": "Live preview",
+    "assembledFrom": "Assembled from",
+    "themesTitle": "Themes",
+    "themes": "Works with every official palette and style, light and dark mode and the three densities. A theme exported from Theme Studio is a stylesheet plus a name: import its CSS after the Volt themes and declare the name with `voltCustomColor()` (`@voltui/components` 1.4.1 or later).",
+    "ownedTitle": "What your application owns",
+    "source": "Starter source",
+    "integrationTitle": "Connect it to your application",
+    "integration": "The CLI only writes files: it never edits your routes, `app.config.ts`, bootstrap files, global styles or services. Add these lines yourself.",
+    "admin": {
+      "name": "Admin application",
+      "tagline": "A responsive sidebar shell with a theme menu, an overview with loading, empty and error states, an invoices table and a settings form.",
+      "owned": "Mount `ADMIN_STARTER_ROUTES` under a path of your own and put guards on that route. Replace `AdminDataSource` (`admin-starter.data.ts`) with your service, pass `[fetch]` to the invoices table and `[save]` to the settings form, and decide who the signed-in account is and what **Sign out** does. Authentication, roles and real data are never part of the starter."
+    },
+    "website": {
+      "name": "Product website",
+      "tagline": "Navigation, hero, customer logos, features, pricing, FAQ, a closing sign-up and the footer — one page under one brand.",
+      "owned": "Add `WEBSITE_STARTER_ROUTES` to your routes and edit the copy, links and brand in each block. What the pricing buttons and the newsletter form do is yours to connect: the starter sends nothing anywhere and includes no CMS, payments or analytics."
     }
   }
 }

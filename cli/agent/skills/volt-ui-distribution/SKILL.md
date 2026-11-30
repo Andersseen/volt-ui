@@ -3,8 +3,9 @@ name: volt-ui-distribution
 description: >
   Install, use and update Volt UI correctly in either distribution mode: the @voltui/components
   package (Volt* classes, volt-* selectors) or copy-and-own via @voltui/cli (Ui* classes, ui-*
-  selectors under ./ui). Use to detect the project's mode, add components, compare a customised copy
-  with a newer CLI (volt diff), fix wrong imports or prefixes, or set up the agent.
+  selectors under ./ui). Use to detect the project's mode, add components or Recipes compositions and
+  starters (volt composition / volt starter), compare a customised copy with a newer CLI (volt diff),
+  fix wrong imports or prefixes, or set up the agent.
 ---
 
 # Package vs copy-and-own
@@ -28,9 +29,8 @@ copy-mode project must not import `@voltui/components`.
 | package | `volt-*` / `[voltXxx]`                    | `VoltXxx` | `'@voltui/components'` |
 | copy    | `ui-*` / `[uiXxx]` (the CLI renames them) | `UiXxx`   | `'./ui/<component>'`   |
 
-`'volt'` is only a path alias inside the Volt monorepo; it never exists in a consumer project. The
-MCP server's `get_component` / `get_usage_example` accept `mode: "package" | "copy"`; pass the
-project's mode and you get matching selectors and imports.
+`'volt'` is only a monorepo alias; it never exists in a consumer project. Pass the project's mode
+(`"package" | "copy"`) to `get_component` / `get_usage_example` for matching selectors and imports.
 
 ## Package mode
 
@@ -47,8 +47,8 @@ migration notes for a major.
 @import '@voltui/components/themes.css';
 ```
 
-Components are styled on top of Tailwind's preflight reset. Importing only `tailwindcss/theme.css` +
-`utilities.css` leaves native buttons, links and inputs with the browser's font, padding and colours.
+Components are styled on Tailwind's preflight: `theme.css` + `utilities.css` alone leave native
+controls unstyled.
 
 ## Copy mode
 
@@ -74,21 +74,28 @@ exactly which packages the copied files need (with ranges); `--install` installs
 right package, keeps compatible versions and never upgrades Angular. Do not install a fixed list.
 Component examples on voltui.dev and from `get_usage_example` come in both modes.
 
-## Compositions (blocks, layouts, patterns)
+## Compositions and starters
 
-Before hand-building a page section, an app shell or a workflow (settings form, server search, data
-table), call the MCP tool `find_compositions`: it returns copyable Recipes compositions
-(recipes.voltui.dev) with the components they use, install commands per mode and what stays with the
-app. They are source to copy, not package exports. In copy mode put the files in
-`src/app/<folder>/`; they import `../ui/<component>`, where `volt add` writes. Replace the `fake*`
-function a pattern names with your service; keep its state in your component.
+Before hand-building a page section, app shell, workflow or a whole admin or marketing app, call
+`find_compositions` (blocks, layouts, patterns, starters). They are source you own, not exports.
+
+1. With the CLI version `install.cli.capability.since` names: `npx @voltui/cli composition add <id>
+--mode=<package|copy> --dry-run` (or `starter add admin`), read the plan, run it without
+   `--dry-run`. `--path`/`--ui` pick other folders; `--track` enables `volt composition diff <id>`.
+   `generate_composition_command` builds the command for a given `cliVersion`.
+2. Older CLI: `install.cli.fallback` — files into `src/app/<folder>/`, then `npx @voltui/cli add`.
+3. Customised components are kept, never replaced. If the plan stops (removed export, incomplete
+   copy, Quartz folder), fix that; do not `--force` (it only replaces composition files).
+4. Read what was written, connect the `fake*` function or data source it names to your service, and
+   add routes and theme providers yourself: the CLI never edits `app.routes.ts`, `app.config.ts` or
+   styles. Build and test.
 
 ## Source vs published
 
 voltui.dev and the MCP server describe the **source**; npm can be behind it. `get_project_info`
 lists what npm serves (`versions.publishedOnNpm`) and every capability that is not published yet.
 Pass the project's versions (`componentsVersion`, `cliVersion`) to it and to `get_component` /
-`generate_cli_command` to learn what that project can use. With an older CLI, use the positional
+`generate_cli_command` / `generate_composition_command` to learn what that project can use. With an older CLI, use the positional
 destination instead of `--path`, and skip `--track` / `volt diff`. Never pin an unpublished version
 (`npx @voltui/cli@<next>`) or tell a user to install one.
 
@@ -123,7 +130,7 @@ only read a rules file it writes a short routing block.
 
 - Detect the mode first: `@voltui/components` (package: `Volt*`, `volt-*`) or a copied `ui/` folder (copy: `Ui*`, `ui-*`). Never mix them; `'volt'` is not importable in a consumer.
 - Docs and MCP describe the source; check `get_project_info` (`publishedOnNpm`, unreleased capabilities) and pass the installed versions. Never recommend an unpublished version.
-- Page sections, app shells and workflows: `find_compositions` first; copy the composition instead of rebuilding it.
+- Page sections, app shells, workflows and whole apps: `find_compositions` first; install with `volt composition add <id> --dry-run` / `volt starter add <name>` when the CLI has it (else its manual fallback), keep customised components, then connect your data, routes and theme yourself.
 - Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`.
 - Before updating an edited copy: `npx @voltui/cli@<version> diff <name>` (read-only, local → that CLI's source); apply hunks by hand, never `--force` over edits.
 - CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then `@import '@voltui/components/themes.css'`.
