@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpBreadcrumbPage } from 'ng-primitives/breadcrumbs';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
 
 @Component({
   selector: 'volt-breadcrumb-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpBreadcrumbPage],
   template: `
-    <span ngpBreadcrumbPage [class]="classes()">
+    <span aria-current="page" [class]="classes()">
       <ng-content />
     </span>
   `,

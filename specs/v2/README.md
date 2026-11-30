@@ -7,7 +7,8 @@
 `feat/consumer-adoption-release-fidelity` y reconcilió el estado del plan 04. El plan 08 (autoría de temas y
 sistemas de diseño accesibles) se ejecutó en `feat/theme-authoring-accessible-design-systems` (2026-11-27) y
 completó la parte automatizable de la fase C del plan 04. El plan 09 (CLI de composiciones y aplicaciones de inicio) se
-ejecutó en `feat/composition-cli-application-scaffolding` (2026-11-30). Pendiente de publicar: ver «Publicación».
+ejecutó en `feat/composition-cli-application-scaffolding` (2026-11-30). El plan 10 (Quartz para composiciones y
+starters) se ejecutó en `feat/quartz-composition-starter-support` (2026-11-30). Pendiente de publicar: ver «Publicación».
 
 La siguiente etapa debería hacer que Volt sea fácil de instalar, componer, adaptar y
 mantener en una aplicación real. El catálogo ya es suficientemente amplio para demostrar
@@ -20,19 +21,20 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 
 ## Documentos y orden de lectura
 
-| Documento                                                            | Para qué sirve                                                       |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [AUDIT.md](AUDIT.md)                                                 | Valoración, evolución, fallos reproducidos y límites de la revisión  |
-| [SDD.md](SDD.md)                                                     | Diseño propuesto, decisiones, límites y criterios de salida          |
-| [01-cli-integrity.md](plans/01-cli-integrity.md)                     | Evitar pérdida de código y operaciones parciales al copiar           |
-| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)               | Hacer coincidir código, ejemplos, CLI, web y contexto para IA        |
-| [03-consumer-contract.md](plans/03-consumer-contract.md)             | Probar paquetes e instalación fuera del monorepo                     |
-| [04-component-contracts.md](plans/04-component-contracts.md)         | Mejorar composición, HTML nativo, accesibilidad y personalización    |
-| [05-safe-diff.md](plans/05-safe-diff.md)                             | Comparar versiones sin sobrescribir las modificaciones locales       |
-| [06-recipes.md](plans/06-recipes.md)                                 | Resolver tres tareas reales con componentes existentes               |
-| [07-consumer-adoption.md](plans/07-consumer-adoption.md)             | Releases trazables, Recipes en ambos modos, docs y MCP por versión   |
-| [08-theme-authoring.md](plans/08-theme-authoring.md)                 | Temas propios, Theme Studio 2.0, contraste, composición adaptable    |
-| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md) | Instalar composiciones y starters con el CLI, sin red, y compararlos |
+| Documento                                                                | Para qué sirve                                                       |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [AUDIT.md](AUDIT.md)                                                     | Valoración, evolución, fallos reproducidos y límites de la revisión  |
+| [SDD.md](SDD.md)                                                         | Diseño propuesto, decisiones, límites y criterios de salida          |
+| [01-cli-integrity.md](plans/01-cli-integrity.md)                         | Evitar pérdida de código y operaciones parciales al copiar           |
+| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                   | Hacer coincidir código, ejemplos, CLI, web y contexto para IA        |
+| [03-consumer-contract.md](plans/03-consumer-contract.md)                 | Probar paquetes e instalación fuera del monorepo                     |
+| [04-component-contracts.md](plans/04-component-contracts.md)             | Mejorar composición, HTML nativo, accesibilidad y personalización    |
+| [05-safe-diff.md](plans/05-safe-diff.md)                                 | Comparar versiones sin sobrescribir las modificaciones locales       |
+| [06-recipes.md](plans/06-recipes.md)                                     | Resolver tres tareas reales con componentes existentes               |
+| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                 | Releases trazables, Recipes en ambos modos, docs y MCP por versión   |
+| [08-theme-authoring.md](plans/08-theme-authoring.md)                     | Temas propios, Theme Studio 2.0, contraste, composición adaptable    |
+| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)     | Instalar composiciones y starters con el CLI, sin red, y compararlos |
+| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md) | Instalar ambos starters y sus composiciones con el backend Quartz    |
 
 ## Hoja de ruta
 
@@ -47,6 +49,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 7     | Lo que la web anuncia funciona con lo que npm sirve hoy           | P1        | M               | 1–6                  | Hecho: plan 07 (publicación bloqueada en npm)  |
 | 8     | Un tema diseñado en Theme Studio funciona igual en la app         | P1        | M               | 1–7                  | Hecho: plan 08 (AT manual pendiente)           |
 | 9     | Una pantalla completa se instala con un comando y se mantiene     | P1        | M               | 1–8                  | Hecho: plan 09 (AT manual pendiente)           |
+| 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta   | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)           |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar
@@ -75,7 +78,7 @@ por máquina; ver `CLAUDE.md`). Todos los comandos citados en los planes existen
 
 Ningún PR de esta iniciativa publica. Estado real (`pnpm release:readiness`, 2026-11-27): `@voltui/components` 1.4.1 y
 `@voltui/cli` 1.4.0 pendientes (npm `latest` 1.3.3), `@voltui/agent` 0.6.1 pendiente (npm 0.6.0; sale después del
-CLI). Los planes 08 y 09 se pliegan en esas mismas versiones pendientes (npm revisado de nuevo el 2026-11-30). La publicación está bloqueada por la configuración de Trusted Publishing en npm (acción del propietario,
+CLI). Los planes 08, 09 y 10 se pliegan en esas mismas versiones pendientes (npm revisado de nuevo el 2026-11-30). La publicación está bloqueada por la configuración de Trusted Publishing en npm (acción del propietario,
 `RELEASING.md`). Clasificación por paquete en `CHANGELOG.md` `[Unreleased]`.
 
 ## Relación con los planes anteriores

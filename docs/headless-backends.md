@@ -4,78 +4,176 @@ Volt UI exposes one component experience over interchangeable headless engines. 
 accessibility contract belongs to Volt; the engine is an implementation detail of the backend you pick.
 
 > **Availability.** `@voltui/components/quartz` and `volt add --base=quartz` first ship in `@voltui/components` /
-> `@voltui/cli` **1.4.0**. They are not in 1.3.3 or earlier. The whole backend is experimental.
+> `@voltui/cli` **1.4.0** (pending; npm still serves 1.3.3). The application families below and
+> `volt composition|starter … --base=quartz` are in the same pending versions (`components.quartz-application`,
+> `cli.composition-backends`). The whole backend is experimental; ng-primitives stays the recommended default.
 
-|                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                        |
-| --------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Package import  | `@voltui/components`           | `@voltui/components/quartz`                                                                           |
-| CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`                                                                     |
-| Components      | every component                | Accordion, Checkbox, Listbox, Radio, Select, Switch, Tabs, Toggle, ToggleGroup (groups + their parts) |
-| Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.16.0` (optional peers)                     |
-| Angular         | 21.2+ and 22                   | 21.2+; 22 needs `--legacy-peer-deps`¹                                                                 |
-| Quartz version  | n/a                            | `0.16.0` (the only published release)                                                                 |
+|                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                   |
+| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Package import  | `@voltui/components`           | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
+| CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
+| Components      | every family                   | the families marked below: both application starters and 55 of the 63 compositions               |
+| Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.16.0` (optional peers)                |
+| Angular         | 21.2+ and 22                   | 21.2+; 22 needs `--legacy-peer-deps`¹                                                            |
+| Quartz version  | n/a                            | `0.16.0` (the only published release)                                                            |
 
-¹ Quartz 0.16.0 declares `@angular/*` peers of `^21.0.0`. The components pass the whole suite on Angular 22.2.4,
-but a strict `npm install` reports `ERESOLVE` until Quartz widens its ranges.
+¹ Quartz 0.16.0 declares `@angular/*` peers of `^21.0.0`. The components pass the whole suite on Angular 22, but a
+strict `npm install` reports `ERESOLVE` until Quartz widens its ranges (`scripts/check-quartz-consumer.mjs` and the
+Quartz consumer of `scripts/check-consumer.mjs` try a strict install first and report the gap).
 
-Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro)
-are independent of the backend: the Quartz components write the same `data-*` styling hooks and carry the same classes.
+Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro),
+density, dark mode, scoped `[voltTheme]` and Theme Studio exports are independent of the backend: the Quartz
+components write the same `data-*` styling hooks and carry the same classes. There is no Quartz theme system.
+
+## Which families work with Quartz
+
+One function decides it — `cli/lib/backend-support.js` — from what each family's code **imports, transitively**
+(its files, the lib-root helpers they import, the other families they reach), never from its name. Everything else is
+generated from that answer: the CLI manifest (`backends`, `backendSupport`), the composition registry
+(`backends`, `unsupported`), Recipes' install panels, the MCP server (`find_compositions`), and the table below.
+
+- **shared** — no headless engine anywhere in the closure. One source compiles into both entry points;
+  `quartz-api.ts` re-exports it. Making Table, Separator and Breadcrumbs shared replaced three ng-primitives
+  directives that only wrote static attributes (`role`, `aria-orientation`, `aria-current`, a per-prefix id) with the
+  same attributes written by Volt; the rendered attributes are identical (checked against the previous DOM).
+- **Quartz implementation** — `lib/quartz/<name>/`, exported by `quartz-api.ts`. It may reuse same-family default files
+  that are engine-free (variants, the Dropdown Menu label, the Sidebar layout).
+- **ng-primitives only** — the family (or something it imports) needs ng-primitives and has no Quartz version.
+
+The generator **fails** when the two disagree: an entry point exporting a family that reaches the other engine, a
+Quartz file reaching ng-primitives, an engine-free family not exported from `quartz-api.ts`, or a Quartz family whose
+exports differ from the default family's beyond `lib/quartz/contract-exceptions.json` (each difference recorded there
+with its reason; a stale exception fails too).
+
+<!-- backend-support:start — generated by scripts/generate-backend-support.mjs; edit cli/lib/backend-support.js inputs, not this table -->
+
+45 families: 20 with a Quartz implementation, 11 shared (no headless engine), 14 ng-primitives only.
+
+| Family          | Quartz                           | Why                                                                                                   |
+| --------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| accordion       | Quartz implementation            | Quartz implementation in lib/quartz/accordion                                                         |
+| alert           | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| autofill        | ng-primitives only               | imports ng-primitives/autofill                                                                        |
+| avatar          | Quartz implementation            | Quartz implementation in lib/quartz/avatar                                                            |
+| badge           | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| breadcrumbs     | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| button          | Quartz implementation            | Quartz implementation in lib/quartz/button                                                            |
+| card            | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| checkbox        | Quartz implementation            | Quartz implementation in lib/quartz/checkbox                                                          |
+| combobox        | ng-primitives only               | imports ng-primitives/combobox, ng-primitives/portal                                                  |
+| date-picker     | ng-primitives only               | imports ng-primitives/date-picker, ng-primitives/date-time                                            |
+| dialog          | Quartz implementation            | Quartz implementation in lib/quartz/dialog                                                            |
+| drawer          | ng-primitives only               | imports ng-primitives/dialog                                                                          |
+| dropdown-menu   | Quartz implementation            | Quartz implementation in lib/quartz/dropdown-menu                                                     |
+| empty-state     | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| file-upload     | ng-primitives only               | imports ng-primitives/file-upload                                                                     |
+| form-field      | Quartz implementation            | Quartz implementation in lib/quartz/form-field                                                        |
+| input           | Quartz implementation            | Quartz implementation in lib/quartz/input                                                             |
+| input-otp       | ng-primitives only               | imports ng-primitives/input-otp                                                                       |
+| listbox         | Quartz implementation            | Quartz implementation in lib/quartz/listbox                                                           |
+| meter           | Quartz implementation            | Quartz implementation in lib/quartz/meter                                                             |
+| navigation-menu | ng-primitives only               | imports ng-primitives/navigation-menu, ng-primitives/portal                                           |
+| pagination      | Quartz implementation            | Quartz implementation in lib/quartz/pagination                                                        |
+| popover         | ng-primitives only               | imports ng-primitives/popover, ng-primitives/portal                                                   |
+| progress        | ng-primitives only               | imports ng-primitives/progress                                                                        |
+| radio           | Quartz implementation            | Quartz implementation in lib/quartz/radio                                                             |
+| range-slider    | ng-primitives only               | imports ng-primitives/slider, ng-primitives/common                                                    |
+| resizable       | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| search          | Quartz implementation            | Quartz implementation in lib/quartz/search                                                            |
+| select          | Quartz implementation            | Quartz implementation in lib/quartz/select                                                            |
+| separator       | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| sidebar         | Quartz implementation            | Quartz implementation in lib/quartz/sidebar                                                           |
+| skeleton        | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| slider          | ng-primitives only               | imports ng-primitives/slider, ng-primitives/common                                                    |
+| spinner         | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| switch          | Quartz implementation            | Quartz implementation in lib/quartz/switch                                                            |
+| table           | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| tabs            | Quartz implementation            | Quartz implementation in lib/quartz/tabs                                                              |
+| textarea        | ng-primitives only               | imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field                         |
+| theme           | shared (engine-free, one source) | no headless engine in its closure                                                                     |
+| toast           | ng-primitives only               | imports ng-primitives/toast                                                                           |
+| toggle          | Quartz implementation            | Quartz implementation in lib/quartz/toggle                                                            |
+| toggle-group    | Quartz implementation            | Quartz implementation in lib/quartz/toggle-group                                                      |
+| toolbar         | ng-primitives only               | imports ng-primitives/toolbar, ng-primitives/common, ng-primitives/roving-focus, ng-primitives/button |
+| tooltip         | Quartz implementation            | Quartz implementation in lib/quartz/tooltip                                                           |
+
+<!-- backend-support:end -->
+
+A composition or starter supports Quartz only when its **whole closure** does: its components, every nested
+composition and every name its files import from the entry point. `pnpm generate:compositions` derives it and records
+what blocks the rest (today: Progress, Slider, Textarea, Navigation Menu, Combobox).
 
 ## Package mode
 
 ```bash
 npm install @voltui/components @quartz-headless/core @quartz-headless/primitives
+# Angular 22: npm install … --legacy-peer-deps (see ¹)
 ```
+
+Import **every** Volt symbol of a Quartz application from `@voltui/components/quartz` — the Quartz implementations and
+the engine-free families it re-exports (Card, Badge, Table, Theme, `provideVoltTheme`, …):
 
 ```ts
 import {
-  VoltAccordion,
-  VoltAccordionContent,
-  VoltAccordionItem,
-  VoltAccordionTrigger,
-  VoltCheckbox,
-  VoltListbox,
-  VoltListboxHeader,
-  VoltListboxOption,
-  VoltListboxSection,
-  VoltRadioGroup,
-  VoltRadioItem,
+  VoltButton,
+  VoltCard,
+  VoltDialogService,
   VoltSelect,
-  VoltSelectContent,
-  VoltSelectItem,
-  VoltSelectLabel,
-  VoltSelectSeparator,
-  VoltSwitch,
-  VoltTabs,
-  VoltTabsContent,
-  VoltTabsList,
-  VoltTabsTrigger,
-  VoltToggle,
-  VoltToggleGroup,
-  VoltToggleGroupItem,
+  provideVoltTheme,
 } from '@voltui/components/quartz';
 ```
 
-Same class names, selectors, inputs, models and outputs as the main entry point. Do **not** put both
-implementations of a component in the same Angular `imports` array (two classes, one selector). The
-entry points are independent: using Quartz's Checkbox never loads ng-primitives, and the main entry never loads Quartz.
+Same class names, selectors, inputs, models and outputs as the main entry point. The entry points compile their own
+copies: do **not** put both implementations of a component in the same Angular `imports` array (two classes, one
+selector), and do not mix the two entry points in one application — services and tokens (`VoltDialogService`, the
+theme scope) are separate instances per entry point. Using the Quartz entry never loads ng-primitives, and the main
+entry never loads Quartz (checked on the production bundles of the packed-tarball consumers).
 
 ## CLI mode
 
 ```bash
 npx @voltui/cli init --base=quartz        # records { "base": "quartz" } in volt.json
-npx @voltui/cli add checkbox radio switch toggle toggle-group tabs accordion listbox select --base=quartz
+npx @voltui/cli add button dialog select --base=quartz
 npx @voltui/cli list --base=quartz        # what the base supports
+
+npx @voltui/cli composition list --base=quartz
+npx @voltui/cli composition info recipes/async-search     # backends, and what blocks Quartz
+npx @voltui/cli composition add recipes/settings-form --mode=copy --base=quartz
+npx @voltui/cli starter add website --mode=package --base=quartz
 ```
 
-- Without `--base` and without `volt.json`, behaviour is exactly as before (ng-primitives, no config written).
-- An explicit `--base` is remembered; later `volt add` calls reuse it. A flag that contradicts `volt.json` is an error.
-- A component with no Quartz implementation is rejected with the list of supported ones; the CLI never writes ng-primitives
-  source while claiming Quartz. Nothing is written when any requested component is unsupported.
-- A Quartz copy into a directory that already holds ng-primitives copies is refused (no silent mixing). Existing files are never
-  overwritten without `--force`.
-- `--install` installs only what the copied source imports (`@quartz-headless/*`, plus `class-variance-authority` / `clsx` /
-  `tailwind-merge` where used) — not ng-primitives.
+- `--mode` (package | copy) and `--base` (ng-primitives | quartz) are independent.
+- Without `--base` and without `volt.json`, behaviour is exactly as before (ng-primitives, no config written). An
+  explicit `--base` is remembered; later commands reuse it. A flag that contradicts `volt.json` is an error.
+- A component, composition or starter Quartz does not support is rejected **before anything is written**, naming the
+  component (or nested composition) that blocks it. The CLI never writes ng-primitives source while claiming Quartz.
+- A copy into a directory that already holds the other engine's copies is refused (no silent mixing). Existing files
+  are never overwritten without `--force`; customised components are kept.
+- Package-mode compositions import `@voltui/components/quartz`; the plan adds the Quartz packages to what it installs.
+  CLI-copy compositions import the copied `ui` folder, which holds the Quartz components.
+- `.volt-compositions.json` records `"backend": "quartz"`; `volt composition diff` compares with the Quartz reference,
+  and re-adding with the other backend is refused (installed sources are never rewritten to switch engines).
+- `--install` installs only what the copied source imports (`@quartz-headless/*`, plus `class-variance-authority` /
+  `clsx` / `tailwind-merge` where used) — not ng-primitives.
+
+## Application families
+
+Added for the application starters. Each runs the shared contract (`packages/volt/testing/application-contract.ts`,
+both engines) and the DOM differential (`quartz/backend-parity-application.spec.ts`); the packed Quartz starters run
+the same browser suite as the default ones.
+
+| Family                           | Quartz implementation                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button                           | Native `<button>`; Quartz has no button primitive, so the `data-hover` / `data-press` / `data-focus-visible` hooks the variants key on come from Volt's `injectVoltInteractions` (same rules: touch never hovers, Enter / Space press).                                                                                                                                   |
+| Search                           | Volt's own (no Quartz primitive): `data-empty`, Escape clears the field and does not reach an enclosing dialog or menu, the clear button follows the field's disabled / read-only state.                                                                                                                                                                                  |
+| Avatar                           | Volt's own: Quartz's `AvatarComponent` has its own template (`src` / `fallback` inputs) and cannot host Volt's projected image and fallback. Same `data-status`, fallback after `delay`.                                                                                                                                                                                  |
+| Meter                            | Quartz `MeterDirective` (`role="meter"`, `aria-value*` from Volt's inputs, `valueLabel` → `valueText`); the label that names it is Volt's.                                                                                                                                                                                                                                |
+| Pagination                       | Quartz `PaginationDirective` (clamping, disabled controls, focus recovery at a boundary). The buttons are Volt's markup: Quartz's control directives write a fixed English `aria-label` that would override the translatable `label`. `pageChange` only on user action.                                                                                                   |
+| Form Field, Input, Native Select | Volt's registry: Quartz's form field finds its parts with content queries, which cannot see the `<label>` / `<span>` rendered inside `volt-label`, `volt-hint`, `volt-error`. Same wiring as ng-primitives: label `for` and `aria-labelledby`, hints and failing errors in `aria-describedby`, Forms status as `data-*`, a label click focuses (and toggles) its control. |
+| Tooltip                          | Quartz `TooltipDirective`, given a Volt template so a string tooltip has Volt's surface; a template tooltip receives `context` as its `$implicit` **signal** (`let-label`, `{{ label() }}`), as with ng-primitives. Focus on a descendant of the host shows it and describes that element.                                                                                |
+| Dropdown Menu                    | Quartz `MenuTriggerDirective` / `MenuDirective` / `MenuItemDirective`: `aria-haspopup`, `aria-expanded`, `aria-controls`, roving focus, typeahead, Escape / Tab / outside close, focus returns to the trigger. Enter / Space on an item fire a DOM `click`, so a consumer's `(click)` runs for every activation.                                                          |
+| Dialog                           | Quartz `DialogService`: the rest of the page is `inert`, focus is trapped and restored, the page does not scroll. Volt adds the `let-close` context, the overlay click, Escape with a live `dismissible`, the exit animation and the title / description ids.                                                                                                             |
+| Sidebar                          | The layout is shared; only `volt-sidebar-item` differs (it uses the Quartz tooltip while collapsed).                                                                                                                                                                                                                                                                      |
 
 ## What is guaranteed to match
 
@@ -210,7 +308,21 @@ it opens in the browser, so they never reach the server HTML; they are unique wi
   Quartz overlay). The ng-primitives popup uses Floating UI.
 - **Listbox**: Quartz sets `aria-orientation="vertical"` and an `aria-activedescendant` before the listbox is focused; ng-primitives writes `aria-multiselectable="false"` and sets
   the active descendant on focus.
-- Engine-owned attributes differ (`data-qz-*`; `data-hover`, `data-press`, `data-focus-visible`, `ngp*`). They are not part of Volt's contract; do not style them.
+- **Dialog**: the `role="dialog"` (or `alertdialog`), `aria-modal` and accessible name are on Quartz's panel, which wraps
+  `voltDialogOverlay` and `voltDialogContent`; with ng-primitives they are on the `voltDialogContent` element. A static
+  `role` written on the content moves to the panel. The rest of the page is `inert` with Quartz.
+- **Dialog API**: the default entry re-exports ng-primitives' low-level dialog APIs (`injectDialogRef`, `NgpDialogManager`,
+  `provideDialogConfig`, …); the Quartz entry does not. Component content reads `inject(VoltDialogRef)` (with `data`).
+- **Tooltip / Dropdown Menu, not carried over** (no Quartz 0.16 counterpart; a template that sets one fails to compile):
+  `shift`, `container`, `scrollBehavior`, `cooldown`, `context` (menu), hover/focus `triggers`, `showDelay` / `hideDelay` (menu),
+  `showOnOverflow`, `useTextContent`, `trackPosition`, `position` (tooltip), a component type as content, and the
+  `volt-tooltip-arrow` part. `offset` is a number and `flip` a boolean. A submenu opens at the inline end with a 4 px offset.
+- **Pagination**: a page beyond `pageCount` is clamped by Quartz for its own controls (the Volt model keeps the value and
+  never emits); when a boundary control disables itself, focus moves to the current page (ng-primitives loses it).
+- **Avatar**: the fallback honours `delay` (the ng-primitives fallback reads it before its inputs are set).
+- **Quartz Select, Switch, Checkbox inside `volt-form-field`**: only Input and Native Select register with the Quartz
+  form field; name the others with `htmlFor` / `aria-label`, as the starters do.
+- Engine-owned attributes differ (`data-qz-*`, `--qz-*` custom properties, `ngp*`). They are not part of Volt's contract; do not style them.
 
 ## Resolved in the 1.4 contract verification
 
@@ -238,5 +350,7 @@ accordions from the keyboard and the pointer instead of pre-opening them.
 
 ## Adding the next component
 
-Create `packages/volt/src/lib/quartz/<name>/` with the same public contract, export it from `src/quartz-api.ts`, add a row to
-`ngp-and-quartz.spec.ts` / `backend-parity.spec.ts`, and re-run `pnpm manifest` — the CLI and the generated `backends` field follow from the folder.
+Create `packages/volt/src/lib/quartz/<name>/` with the same public contract (or make the family engine-free), export it
+from `src/quartz-api.ts`, add it to the shared contract and the differential specs, record any deliberate export
+difference in `lib/quartz/contract-exceptions.json`, then run `pnpm manifest`, `pnpm generate:compositions` and
+`pnpm generate:backend-support`: the CLI, the composition registry, the MCP server, Recipes and the table above follow.

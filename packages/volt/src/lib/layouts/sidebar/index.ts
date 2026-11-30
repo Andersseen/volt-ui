@@ -4,6 +4,6 @@ export {
   VoltSidebarHeader,
   VoltSidebarContent,
   VoltSidebarGroup,
-  VoltSidebarItem,
   VoltSidebarFooter,
 } from './sidebar';
+export { VoltSidebarItem } from './sidebar-item';

@@ -97,7 +97,8 @@
     "check:examples": "node scripts/check-examples.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
     "check:published": "node scripts/check-published.mjs",
-    "generate:compositions": "node scripts/generate-compositions.mjs"
+    "generate:compositions": "node scripts/generate-compositions.mjs",
+    "generate:backend-support": "node scripts/generate-backend-support.mjs"
   },
   "lint-staged": {
     "*.{ts,html}": [

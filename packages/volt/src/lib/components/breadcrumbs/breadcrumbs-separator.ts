@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpBreadcrumbSeparator } from 'ng-primitives/breadcrumbs';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
 
 @Component({
   selector: 'volt-breadcrumb-separator',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpBreadcrumbSeparator],
   template: `
-    <li ngpBreadcrumbSeparator aria-hidden="true" [class]="classes()">
+    <li role="presentation" aria-hidden="true" [class]="classes()">
       <ng-content>
         <svg
           xmlns="http://www.w3.org/2000/svg"

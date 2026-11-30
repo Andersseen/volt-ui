@@ -558,6 +558,9 @@ CLI-copy mode, the components it imports, offline: `npx @voltui/cli composition 
 CLI never edits routes, `app.config.ts` or styles: add the starter's routes and theme provider yourself,
 then connect its `fake*` functions or data source to your services. `volt composition diff <id>` compares
 an installed composition with the CLI's reference, read-only. With an older CLI, copy the files by hand.
+Headless backend: ng-primitives is the default and installs everything. `--base=quartz` installs with the
+experimental Quartz backend (package mode imports `@voltui/components/quartz`) — only for an entry whose
+`find_compositions` `backends.supported` lists `quartz`; never mix the two engines in one project.
 
 Blocked-but-focusable actions use `aria-disabled="true"` (+ `aria-describedby` for the reason) on
 `uiButton`; Volt only dims it, so guard the handler yourself (`if (blocked()) return;`). Use `disabled`

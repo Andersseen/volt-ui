@@ -67,6 +67,26 @@ import { CompositionSource } from './composition-source';
         </volt-card>
       </div>
 
+      <section aria-labelledby="starter-backends" class="space-y-2">
+        <h2 id="starter-backends" class="text-lg font-semibold">
+          {{ t('starters.backendsTitle') }}
+        </h2>
+        <ul class="flex flex-wrap gap-1.5">
+          @for (backend of backends(); track backend) {
+            <li>
+              <volt-badge variant="outline"
+                ><code class="font-mono text-xs">{{ backend }}</code></volt-badge
+              >
+            </li>
+          }
+        </ul>
+        <app-prose class="block text-sm text-muted-foreground" [text]="t('starters.backends')" />
+        <app-prose
+          class="block text-sm text-muted-foreground"
+          [text]="t('starters.backendsLimits')"
+        />
+      </section>
+
       <section aria-labelledby="starter-owned" class="space-y-2">
         <h2 id="starter-owned" class="text-lg font-semibold">{{ t('starters.ownedTitle') }}</h2>
         <app-prose class="block text-sm text-muted-foreground" [text]="t(ownedKey())" />
@@ -98,6 +118,12 @@ export class StarterShowcase {
   protected readonly ownedKey = computed(() =>
     this.starter().slug === 'admin' ? 'starters.admin.owned' : 'starters.website.owned'
   );
+
+  private readonly manifest = computed(() =>
+    STARTER_MANIFEST.find(entry => entry.id === `starters/${this.starter().slug}`)
+  );
+  /** Headless backends the generated metadata verifies for this starter's whole closure. */
+  protected readonly backends = computed(() => this.manifest()?.backends ?? ['ng-primitives']);
 
   /** The catalog entries the generated blueprint says this starter imports. */
   protected readonly compositions = computed(() => {

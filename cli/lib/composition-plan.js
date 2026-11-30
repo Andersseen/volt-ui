@@ -183,7 +183,7 @@ function uiBackend(ui) {
  *   customized   every file present, at least one edited      → preserved, exports checked
  *   incomplete   files missing next to edited ones            → the plan stops
  */
-function classifyComponents(names, manifest, ui) {
+function classifyComponents(names, manifest, ui, base = core.DEFAULT_BASE) {
   const { componentsRoot } = core.resolveRegistryPaths();
   const result = {};
   for (const name of names) {
@@ -192,7 +192,7 @@ function classifyComponents(names, manifest, ui) {
     let edited = 0;
     const editedFiles = [];
     const missingFiles = [];
-    for (const file of core.filesFor(manifest.components[name], core.DEFAULT_BASE)) {
+    for (const file of core.filesFor(manifest.components[name], base)) {
       const target = path.join(ui, name, path.basename(file));
       if (!fs.existsSync(target)) {
         missing++;
@@ -286,11 +286,12 @@ function exportsName(ui, component, name) {
 }
 
 /** `@voltui/components` range for package mode: the newest capability any requested entry needs. */
-function componentsRequirement(entries) {
+function componentsRequirement(entries, backend = core.DEFAULT_BASE) {
   let version = '1.0.0';
   const capabilities = new Set();
   for (const entry of entries) {
-    const need = entry.requires && entry.requires[COMPONENTS_PACKAGE];
+    const byBackend = entry.requiresByBackend && entry.requiresByBackend[backend];
+    const need = (byBackend || entry.requires || {})[COMPONENTS_PACKAGE];
     if (!need) continue;
     need.capabilities.forEach(c => capabilities.add(c));
     const a = need.version.split('.').map(Number);
@@ -315,10 +316,17 @@ function planComposition({
   project,
   force = false,
   track = false,
+  backend = core.DEFAULT_BASE,
   cwd = process.cwd(),
 }) {
   if (!registry.MODES.includes(mode)) {
     throw new PlanError(`Unknown mode "${mode}". Use --mode=package or --mode=copy.`, 'MODE');
+  }
+  if (!core.BASES.includes(backend)) {
+    throw new PlanError(
+      `Unknown backend "${backend}". Use --base=${core.BASES.join(' or --base=')}.`,
+      'BACKEND'
+    );
   }
   const reg = registry.loadRegistry();
   const requested = [...new Set(ids)];
@@ -330,11 +338,31 @@ function planComposition({
     }
     checkFolder(root, realRoot, entry.folder);
   }
+  // Refused before anything is planned or written: every entry's complete closure must be verified
+  // with the backend (the registry derives this from cli/lib/backend-support.js).
+  const unsupported = entries.filter(entry => !(entry.backends || []).includes(backend));
+  if (unsupported.length) {
+    const lines = unsupported.map(entry => {
+      const blockers = ((entry.unsupported || {})[backend] || []).map(b =>
+        b.component ? `${b.component} (${b.reason})` : `${b.composition} (${b.reason})`
+      );
+      return `${entry.id} does not support the ${backend} backend${blockers.length ? `: ${blockers.join('; ')}` : ''}.`;
+    });
+    const supporting = registry
+      .filterCompositions({})
+      .filter(e => (e.backends || []).includes(backend));
+    const starters = supporting.filter(e => e.kind === 'starters').length;
+    const supported = `${supporting.length - starters} compositions${starters ? ` and ${starters} starters` : ''}`;
+    throw new PlanError(
+      `${lines.join('\n   ')}\n   ${supported} support ${backend}: volt composition list --base=${backend}. Nothing was written.`,
+      'BACKEND_UNSUPPORTED'
+    );
+  }
 
   const blockers = [];
   const notes = [];
 
-  // Compositions import the default (ng-primitives) components; never mix engines silently.
+  // Never mix engines silently: the copied UI folder (and volt.json) must use the requested backend.
   if (mode === 'copy') {
     let recorded = null;
     try {
@@ -342,15 +370,17 @@ function planComposition({
     } catch (err) {
       throw new PlanError(err.message, 'CONFIG');
     }
-    const backend = uiBackend(ui);
-    if (
-      (recorded && recorded.base && recorded.base !== core.DEFAULT_BASE) ||
-      backend === 'quartz'
-    ) {
+    const existing = uiBackend(ui);
+    const where = toPosix(path.relative(cwd, ui)) || '.';
+    if (recorded && recorded.base && recorded.base !== backend) {
       blockers.push(
-        `${toPosix(path.relative(cwd, ui)) || '.'} uses the experimental Quartz base. Compositions are verified only with the ` +
-          'ng-primitives components, so they are not installed next to Quartz copies. Use a separate --ui folder ' +
-          'with the default base, or package mode.'
+        `volt.json records the ${recorded.base} base, but these compositions were requested with ${backend}. ` +
+          `Use --base=${recorded.base}, or install them with another --ui folder in a project that uses ${backend}.`
+      );
+    } else if (existing && existing !== backend) {
+      blockers.push(
+        `${where} holds components copied with the ${existing} base; the ${backend} components would be mixed with them. ` +
+          `Use --base=${existing}, or a separate --ui folder for ${backend}.`
       );
     }
   }
@@ -362,7 +392,7 @@ function planComposition({
     const folderDir = path.join(root, entry.folder);
     const uiImport = mode === 'copy' ? registry.relativeImport(folderDir, ui) : null;
     for (const file of entry.files) {
-      const content = registry.sourceFor(entry, file, mode, uiImport || '../ui');
+      const content = registry.sourceFor(entry, file, mode, uiImport || '../ui', backend);
       const targetPath = path.join(folderDir, file.path);
       compositionFiles.push({
         kind: 'composition',
@@ -390,10 +420,16 @@ function planComposition({
           'CORRUPT_REGISTRY'
         );
       }
-      for (const dep of core.collectDependencies(name, manifest))
+      if (backend !== core.DEFAULT_BASE && !(manifest.components[name].backends || {})[backend]) {
+        throw new PlanError(
+          `The composition registry says ${backend} supports "${name}", but this CLI's component registry has no ${backend} implementation. Reinstall @voltui/cli.`,
+          'CORRUPT_REGISTRY'
+        );
+      }
+      for (const dep of core.collectDependencies(name, manifest, new Set(), backend))
         if (!closure.includes(dep)) closure.push(dep);
     }
-    classification = classifyComponents(closure, manifest, ui);
+    classification = classifyComponents(closure, manifest, ui, backend);
     for (const [name, info] of Object.entries(classification)) {
       if (info.status === 'incomplete') {
         blockers.push(
@@ -419,7 +455,7 @@ function planComposition({
         componentNames: neededComponents,
         targetDir: ui,
         manifest,
-        base: core.DEFAULT_BASE,
+        base: backend,
         force: false,
         track,
         project,
@@ -439,7 +475,7 @@ function planComposition({
   }
 
   // ---- Dependencies ------------------------------------------------------------------------------
-  const requirement = componentsRequirement(entries);
+  const requirement = componentsRequirement(entries, backend);
   const runtime = {
     angular: (manifest.runtime && manifest.runtime.angular) || {},
     packages: {
@@ -460,7 +496,9 @@ function planComposition({
   const required = requiredDependencies({
     sources,
     manifest: { ...manifest, runtime },
-    base: core.DEFAULT_BASE,
+    // A Quartz install needs the Quartz packages in package mode too: they are optional peers of
+    // @voltui/components that its `/quartz` entry point imports.
+    base: backend,
     defaultBase: core.DEFAULT_BASE,
   });
   const assessment = assessDependencies(project, required);
@@ -496,6 +534,7 @@ function planComposition({
       folder: entry.folder,
       mode,
       ui: uiRelative,
+      backend,
       source: { cli: versions.cli, transform: registry.COMPOSITION_TRANSFORM_VERSION },
       files: Object.fromEntries(
         compositionFiles
@@ -523,6 +562,7 @@ function planComposition({
   return {
     label: 'composition',
     mode,
+    backend,
     root,
     ui: mode === 'copy' ? ui : null,
     requested,

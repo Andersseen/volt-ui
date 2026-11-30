@@ -85,7 +85,11 @@ const fail = message => {
 const work = mkdtempSync(join(tmpdir(), `volt-quartz-${major}-`));
 let tarballs;
 try {
-  tarballs = packAll({ root: ROOT, dest: work, build: !noBuild || !existsSync(join(ROOT, 'dist/volt/package.json')) });
+  tarballs = packAll({
+    root: ROOT,
+    dest: work,
+    build: !noBuild || !existsSync(join(ROOT, 'dist/volt/package.json')),
+  });
 } catch (error) {
   fail(error.message);
 }
@@ -198,7 +202,9 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
     const base = name.startsWith('quartz') ? ['--base=quartz'] : [];
     // The binary installed from the packed @voltui/cli tarball, not the repository's source.
     const cli = join(app, 'node_modules/@voltui/cli/bin/volt');
-    run(`volt init (${name})`, 'node', [cli, 'init', `--path=${join(src, 'ui')}`, ...base], { cwd: root });
+    run(`volt init (${name})`, 'node', [cli, 'init', `--path=${join(src, 'ui')}`, ...base], {
+      cwd: root,
+    });
     run(
       `volt add checkbox radio switch toggle toggle-group tabs accordion listbox select (${name})`,
       'node',
@@ -425,7 +431,9 @@ const MARKERS = {
     /ngpCheckbox|ngpSwitch|ngpToggle|ngpRadio|ngpToggleGroup|ngpTabset|ngpTabButton|ngpAccordion|ngpListbox|ngpSelect/,
     /ng-primitives/,
     /NgpCheckbox|NgpSwitch|NgpToggle|NgpRadio|NgpToggleGroup|NgpTabset|NgpAccordion|NgpListbox|NgpSelect/,
-    /data-hover|ngpInteractions/,
+    // `data-hover` / `data-press` are Volt's styling hooks now (injectVoltInteractions writes them for the
+    // Quartz Button, links and menu items), so only ng-primitives' own interaction API marks the engine.
+    /ngpInteractions|ngpFocusVisible|NgpInteractions/,
   ],
 };
 const leaks = [];

@@ -4,6 +4,14 @@
 
 export type CompositionKind = 'blocks' | 'layouts' | 'patterns';
 
+export type CompositionBackend = 'ng-primitives' | 'quartz';
+
+export interface BackendBlocker {
+  readonly component?: string;
+  readonly composition?: string;
+  readonly reason: string;
+}
+
 export interface CompositionManifestEntry {
   /** Stable catalog id, e.g. `blocks/hero`. */
   readonly id: string;
@@ -23,6 +31,12 @@ export interface CompositionManifestEntry {
   readonly packages: readonly string[];
   /** The Volt classes the catalog names as building blocks. */
   readonly atoms: readonly string[];
+  /** Headless backends the complete closure is verified with (see cli/lib/backend-support.js). */
+  readonly backends: readonly CompositionBackend[];
+  /** Per unsupported backend, what blocks it: a component (and why) or a nested composition. */
+  readonly unsupported: Partial<Record<CompositionBackend, readonly BackendBlocker[]>>;
+  /** Every component family the entry needs, nested compositions included. */
+  readonly componentClosure: readonly string[];
 }
 
 export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
@@ -37,6 +51,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button'],
   },
   {
     id: 'blocks/navbar-app',
@@ -49,6 +66,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'button'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'button'],
   },
   {
     id: 'blocks/page-header',
@@ -61,6 +81,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['breadcrumbs', 'button'],
     packages: [],
     atoms: ['VoltBreadcrumbs', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['breadcrumbs', 'button'],
   },
   {
     id: 'blocks/header-editorial',
@@ -73,6 +96,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: [],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/footer-compact',
@@ -85,6 +111,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['separator'],
     packages: [],
     atoms: ['VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['separator'],
   },
   {
     id: 'blocks/footer-curtain',
@@ -97,6 +126,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'separator', 'tooltip'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton', 'VoltSeparator', 'VoltTooltip'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'separator', 'tooltip'],
   },
   {
     id: 'blocks/hero',
@@ -109,6 +141,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button'],
   },
   {
     id: 'blocks/hero-split',
@@ -121,6 +156,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'card', 'progress'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltCard', 'VoltProgress'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'progress',
+          reason: 'imports ng-primitives/progress',
+        },
+      ],
+    },
+    componentClosure: ['badge', 'button', 'card', 'progress'],
   },
   {
     id: 'blocks/hero-rail',
@@ -133,6 +178,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'toggle-group', 'tooltip'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton', 'VoltBadge', 'VoltToggleGroup', 'VoltTooltip'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button', 'toggle-group', 'tooltip'],
   },
   {
     id: 'blocks/hero-product',
@@ -145,6 +193,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'card', 'progress', 'switch', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltCard', 'VoltProgress', 'VoltSwitch', 'VoltToggleGroup'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'progress',
+          reason: 'imports ng-primitives/progress',
+        },
+      ],
+    },
+    componentClosure: ['badge', 'button', 'card', 'progress', 'switch', 'toggle-group'],
   },
   {
     id: 'blocks/hero-install',
@@ -157,6 +215,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton', 'VoltToggleGroup'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'toggle-group'],
   },
   {
     id: 'blocks/hero-glyphs',
@@ -169,6 +230,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button'],
   },
   {
     id: 'blocks/particle-wave',
@@ -181,6 +245,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: [],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/light-threads',
@@ -193,6 +260,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: [],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/glyph-field',
@@ -205,6 +275,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: [],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/bento',
@@ -217,6 +290,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'card'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'card'],
   },
   {
     id: 'blocks/feature-showcase',
@@ -229,6 +305,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'card', 'meter'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltBadge', 'VoltMeter'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'card', 'meter'],
   },
   {
     id: 'blocks/scroll-story',
@@ -241,6 +320,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'card'],
     packages: [],
     atoms: ['VoltCard', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'card'],
   },
   {
     id: 'blocks/service-panels',
@@ -253,6 +335,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'card'],
   },
   {
     id: 'blocks/swap-story',
@@ -265,6 +350,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge'],
     packages: [],
     atoms: ['VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge'],
   },
   {
     id: 'blocks/gallery-tabs',
@@ -277,6 +365,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'dialog', 'tabs', 'toggle-group', 'tooltip'],
     packages: ['lumen-icons'],
     atoms: ['VoltTabs', 'VoltToggleGroup', 'VoltDialog', 'VoltButton', 'VoltTooltip'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'dialog', 'tabs', 'toggle-group', 'tooltip'],
   },
   {
     id: 'blocks/source-preview',
@@ -289,6 +380,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['alert', 'badge', 'button', 'card', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltAlert', 'VoltCard', 'VoltToggleGroup', 'VoltButton', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['alert', 'badge', 'button', 'card', 'toggle-group'],
   },
   {
     id: 'blocks/feature-tour',
@@ -301,6 +395,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'switch', 'tabs'],
     packages: [],
     atoms: ['VoltTabs', 'VoltCard', 'VoltSwitch', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'card', 'switch', 'tabs'],
   },
   {
     id: 'blocks/feature-carousel',
@@ -313,6 +410,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button'],
   },
   {
     id: 'blocks/playground',
@@ -325,6 +425,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'select', 'slider', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltSelect', 'VoltToggleGroup', 'VoltSlider', 'VoltCard', 'VoltButton'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'slider',
+          reason: 'imports ng-primitives/slider, ng-primitives/common',
+        },
+      ],
+    },
+    componentClosure: ['button', 'card', 'select', 'slider', 'toggle-group'],
   },
   {
     id: 'blocks/services',
@@ -337,6 +447,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'separator'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button', 'separator'],
   },
   {
     id: 'blocks/testimonials',
@@ -349,6 +462,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'card'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'card'],
   },
   {
     id: 'blocks/pricing',
@@ -361,6 +477,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'card', 'switch'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltSwitch', 'VoltButton', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button', 'card', 'switch'],
   },
   {
     id: 'blocks/contact',
@@ -373,6 +492,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'input', 'select', 'textarea'],
     packages: ['lumen-icons'],
     atoms: ['VoltInput', 'VoltTextarea', 'VoltSelect', 'VoltButton'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'textarea',
+          reason: 'imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field',
+        },
+      ],
+    },
+    componentClosure: ['button', 'input', 'select', 'textarea'],
   },
   {
     id: 'blocks/contact-map',
@@ -393,6 +522,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltAlert',
       'VoltBadge',
     ],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'textarea',
+          reason: 'imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field',
+        },
+      ],
+    },
+    componentClosure: ['alert', 'badge', 'button', 'card', 'form-field', 'input', 'textarea'],
   },
   {
     id: 'blocks/cta',
@@ -405,6 +544,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'input'],
     packages: ['lumen-icons'],
     atoms: ['VoltButton', 'VoltInput'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'input'],
   },
   {
     id: 'blocks/login',
@@ -417,6 +559,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'button', 'checkbox', 'form-field', 'input', 'separator'],
     packages: ['lumen-icons'],
     atoms: ['VoltFormField', 'VoltInput', 'VoltButton', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'button', 'checkbox', 'form-field', 'input', 'separator'],
   },
   {
     id: 'blocks/footer',
@@ -429,6 +574,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'input', 'separator'],
     packages: ['lumen-icons'],
     atoms: ['VoltInput', 'VoltButton', 'VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'input', 'separator'],
   },
   {
     id: 'blocks/dashboard',
@@ -441,6 +589,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button', 'card', 'sidebar', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltSidebar', 'VoltCard', 'VoltBadge', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'card', 'sidebar', 'toggle-group'],
   },
   {
     id: 'blocks/navbar-docs',
@@ -453,6 +604,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'breadcrumbs', 'input', 'button', 'search', 'select'],
     packages: ['lumen-icons'],
     atoms: ['VoltBreadcrumbs', 'VoltSelect', 'VoltInput', 'VoltSearch', 'VoltButton', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'breadcrumbs', 'button', 'input', 'search', 'select'],
   },
   {
     id: 'blocks/hero-waitlist',
@@ -465,6 +619,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button', 'form-field', 'input'],
     packages: ['lumen-icons'],
     atoms: ['VoltFormField', 'VoltInput', 'VoltButton', 'VoltAvatar', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'form-field', 'input'],
   },
   {
     id: 'blocks/dot-ripple',
@@ -477,6 +634,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/glow-grid',
@@ -489,6 +649,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['card'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['card'],
   },
   {
     id: 'blocks/service-steps',
@@ -501,6 +664,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: [],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/logo-cloud',
@@ -513,6 +679,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button'],
   },
   {
     id: 'blocks/stats-band',
@@ -525,6 +694,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['card', 'separator'],
     packages: [],
     atoms: ['VoltCard', 'VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['card', 'separator'],
   },
   {
     id: 'blocks/pricing-compare',
@@ -537,6 +709,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'table', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltTable', 'VoltToggleGroup', 'VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button', 'table', 'toggle-group'],
   },
   {
     id: 'blocks/contact-faq',
@@ -557,6 +732,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltBadge',
       'VoltButton',
     ],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['accordion', 'badge', 'button', 'card', 'empty-state', 'input', 'search'],
   },
   {
     id: 'blocks/cta-newsletter',
@@ -569,6 +747,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'form-field', 'input'],
     packages: ['lumen-icons'],
     atoms: ['VoltFormField', 'VoltInput', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'form-field', 'input'],
   },
   {
     id: 'blocks/footer-columns',
@@ -581,6 +762,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['accordion', 'badge', 'button', 'separator'],
     packages: ['lumen-icons'],
     atoms: ['VoltAccordion', 'VoltSeparator', 'VoltBadge', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['accordion', 'badge', 'button', 'separator'],
   },
   {
     id: 'blocks/signup',
@@ -601,6 +785,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltSeparator',
       'VoltButton',
     ],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'card', 'checkbox', 'form-field', 'input', 'meter', 'separator'],
   },
   {
     id: 'blocks/orders',
@@ -620,6 +807,17 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltBadge',
       'VoltEmptyState',
       'VoltButton',
+    ],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: [
+      'badge',
+      'button',
+      'empty-state',
+      'input',
+      'search',
+      'table',
+      'toggle-group',
     ],
   },
   {
@@ -643,6 +841,19 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     ],
     packages: ['lumen-icons'],
     atoms: ['VoltSidebar', 'VoltCard', 'VoltTable', 'VoltAvatar', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: [
+      'avatar',
+      'badge',
+      'breadcrumbs',
+      'button',
+      'card',
+      'input',
+      'separator',
+      'sidebar',
+      'table',
+    ],
   },
   {
     id: 'layouts/top-nav',
@@ -655,6 +866,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'button', 'card', 'dropdown-menu', 'navigation-menu'],
     packages: ['lumen-icons'],
     atoms: ['VoltNavigationMenu', 'VoltAvatar', 'VoltCard', 'VoltButton'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'navigation-menu',
+          reason: 'imports ng-primitives/navigation-menu, ng-primitives/portal',
+        },
+      ],
+    },
+    componentClosure: ['avatar', 'button', 'card', 'dropdown-menu', 'navigation-menu'],
   },
   {
     id: 'layouts/analytics',
@@ -667,6 +888,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'progress', 'select', 'tabs'],
     packages: [],
     atoms: ['VoltCard', 'VoltSelect', 'VoltTabs', 'VoltProgress'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'progress',
+          reason: 'imports ng-primitives/progress',
+        },
+      ],
+    },
+    componentClosure: ['button', 'card', 'progress', 'select', 'tabs'],
   },
   {
     id: 'layouts/sidebar',
@@ -679,6 +910,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'card', 'button', 'separator', 'sidebar'],
     packages: ['lumen-icons'],
     atoms: ['VoltSidebar', 'VoltAvatar'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'card', 'separator', 'sidebar'],
   },
   {
     id: 'layouts/settings',
@@ -691,6 +925,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'form-field', 'input', 'select', 'separator', 'switch'],
     packages: [],
     atoms: ['VoltInput', 'VoltSwitch', 'VoltSelect', 'VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'form-field', 'input', 'select', 'separator', 'switch'],
   },
   {
     id: 'layouts/profile',
@@ -703,6 +940,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button', 'card', 'separator', 'tabs'],
     packages: [],
     atoms: ['VoltAvatar', 'VoltTabs', 'VoltCard', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'card', 'separator', 'tabs'],
   },
   {
     id: 'layouts/kanban',
@@ -715,6 +955,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button', 'card'],
     packages: ['lumen-icons'],
     atoms: ['VoltCard', 'VoltAvatar', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'card'],
   },
   {
     id: 'layouts/chat',
@@ -727,6 +970,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'badge', 'button', 'input'],
     packages: ['lumen-icons'],
     atoms: ['VoltAvatar', 'VoltInput', 'VoltButton', 'VoltBadge'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['avatar', 'badge', 'button', 'input'],
   },
   {
     id: 'layouts/login',
@@ -739,6 +985,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'checkbox', 'form-field', 'input', 'separator'],
     packages: [],
     atoms: ['VoltFormField', 'VoltInput', 'VoltCheckbox', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'card', 'checkbox', 'form-field', 'input', 'separator'],
   },
   {
     id: 'layouts/sign-up',
@@ -751,6 +1000,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'checkbox', 'form-field', 'input'],
     packages: [],
     atoms: ['VoltFormField', 'VoltInput', 'VoltCheckbox', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['button', 'card', 'checkbox', 'form-field', 'input'],
   },
   {
     id: 'recipes/settings-form',
@@ -770,6 +1022,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltAlert',
       'VoltButton',
     ],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['alert', 'button', 'form-field', 'input', 'select', 'spinner', 'switch'],
   },
   {
     id: 'recipes/async-search',
@@ -782,6 +1037,16 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['alert', 'combobox', 'form-field', 'button'],
     packages: [],
     atoms: ['VoltCombobox', 'VoltFormField', 'VoltAlert', 'VoltButton'],
+    backends: ['ng-primitives'],
+    unsupported: {
+      quartz: [
+        {
+          component: 'combobox',
+          reason: 'imports ng-primitives/combobox, ng-primitives/portal',
+        },
+      ],
+    },
+    componentClosure: ['alert', 'button', 'combobox', 'form-field'],
   },
   {
     id: 'recipes/data-table',
@@ -804,6 +1069,19 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     ],
     packages: [],
     atoms: ['VoltTable', 'VoltPagination', 'VoltInput', 'VoltBadge', 'VoltSkeleton', 'VoltAlert'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: [
+      'alert',
+      'badge',
+      'button',
+      'empty-state',
+      'input',
+      'pagination',
+      'skeleton',
+      'spinner',
+      'table',
+    ],
   },
   {
     id: 'recipes/live-playground',
@@ -816,6 +1094,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['alert', 'button', 'input', 'switch', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltAlert', 'VoltToggleGroup', 'VoltInput', 'VoltSwitch', 'VoltButton'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['alert', 'button', 'input', 'switch', 'toggle-group'],
   },
   {
     id: 'recipes/component-explorer',
@@ -828,6 +1109,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'spinner', 'switch', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltToggleGroup', 'VoltButton', 'VoltBadge', 'VoltSwitch', 'VoltSpinner'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['badge', 'button', 'spinner', 'switch', 'toggle-group'],
   },
   {
     id: 'recipes/section-nav',
@@ -840,6 +1124,9 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['separator'],
     packages: [],
     atoms: ['VoltSeparator'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: ['separator'],
   },
 ];
 
@@ -858,6 +1145,9 @@ export interface StarterManifestEntry {
   /** Components the starter's own files import (the compositions add theirs). */
   readonly components: readonly string[];
   readonly packages: readonly string[];
+  readonly backends: readonly CompositionBackend[];
+  readonly unsupported: Partial<Record<CompositionBackend, readonly BackendBlocker[]>>;
+  readonly componentClosure: readonly string[];
 }
 
 export const STARTERS: readonly StarterManifestEntry[] = [
@@ -890,6 +1180,29 @@ export const STARTERS: readonly StarterManifestEntry[] = [
       'theme',
     ],
     packages: ['lumen-icons'],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: [
+      'alert',
+      'avatar',
+      'badge',
+      'breadcrumbs',
+      'button',
+      'card',
+      'dialog',
+      'dropdown-menu',
+      'empty-state',
+      'form-field',
+      'input',
+      'pagination',
+      'select',
+      'sidebar',
+      'skeleton',
+      'spinner',
+      'switch',
+      'table',
+      'theme',
+    ],
   },
   {
     id: 'starters/website',
@@ -911,5 +1224,22 @@ export const STARTERS: readonly StarterManifestEntry[] = [
     ],
     components: ['theme'],
     packages: [],
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
+    componentClosure: [
+      'accordion',
+      'avatar',
+      'badge',
+      'button',
+      'card',
+      'empty-state',
+      'form-field',
+      'input',
+      'meter',
+      'search',
+      'separator',
+      'switch',
+      'theme',
+    ],
   },
 ];

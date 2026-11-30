@@ -358,7 +358,7 @@ describe('CLI integrity', () => {
         project,
         'add',
         'checkbox',
-        'button',
+        'combobox',
         join(project, 'q'),
         '--base=quartz'
       );

@@ -362,10 +362,12 @@ Usage:
   volt list --json                           Print component metadata as JSON
 
 Compositions (Recipes blocks, layouts, patterns) and application starters:
-  volt composition list [--kind=<kind>] [--search=<words>] [--component=<name>] [--json]
+  volt composition list [--kind=<kind>] [--search=<words>] [--component=<name>] [--base=<base>] [--json]
   volt composition info <id>...              Purpose, files, components, packages, modes
   volt composition add <id>... [--mode=package|copy] [--path=<dir>] [--ui=<dir>]
                                              Install with every file and component it needs
+  volt composition add <id>... --base=quartz Install with the experimental Quartz backend (when the
+                                             composition supports it: "info" lists its backends)
   volt composition add <id>... --dry-run     The whole plan; nothing is written
   volt composition diff <id>... [--json]     Compare with this CLI's source (read-only)
   volt starter list | info <name> | add <name> | diff <name>

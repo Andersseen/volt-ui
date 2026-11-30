@@ -1,17 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpSeparator } from 'ng-primitives/separator';
 import { cn } from '../../utils';
 
 @Component({
   selector: 'volt-separator',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [
-    {
-      directive: NgpSeparator,
-      inputs: ['ngpSeparatorOrientation: orientation'],
-    },
-  ],
+  // The separator semantics are three static attributes, written here rather than borrowed from a
+  // headless engine, so one implementation serves the ng-primitives and Quartz entry points.
   host: {
+    role: 'separator',
+    '[attr.aria-orientation]': 'orientation()',
+    '[attr.data-orientation]': 'orientation()',
     '[class]': 'classes()',
   },
   template: ``,

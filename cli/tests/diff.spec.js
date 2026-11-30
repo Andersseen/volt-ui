@@ -235,14 +235,37 @@ describe('volt add --track and volt diff', () => {
 
     it.each([
       ['not JSON', '{ nope'],
-      ['an unsupported schema', JSON.stringify({ schemaVersion: 2, base: 'ng-primitives', files: {} })],
-      ['a path outside the directory', JSON.stringify({ schemaVersion: 1, base: 'ng-primitives', files: { '../x.ts': { sha256: 'a'.repeat(64), owners: ['button'], source: { cli: null, registry: null, transform: 1 } } } })],
-      ['an unknown field', JSON.stringify({ schemaVersion: 1, base: 'ng-primitives', files: {}, extra: 1 })],
+      [
+        'an unsupported schema',
+        JSON.stringify({ schemaVersion: 2, base: 'ng-primitives', files: {} }),
+      ],
+      [
+        'a path outside the directory',
+        JSON.stringify({
+          schemaVersion: 1,
+          base: 'ng-primitives',
+          files: {
+            '../x.ts': {
+              sha256: 'a'.repeat(64),
+              owners: ['button'],
+              source: { cli: null, registry: null, transform: 1 },
+            },
+          },
+        }),
+      ],
+      [
+        'an unknown field',
+        JSON.stringify({ schemaVersion: 1, base: 'ng-primitives', files: {}, extra: 1 }),
+      ],
     ])('an add refuses %s before writing anything', (_label, content) => {
       run(current, project, ['add', 'badge']);
       writeFileSync(join(ui, RECORD), content);
       const before = fingerprint(project);
-      for (const args of [['add', 'button'], ['add', 'button', '--track'], ['add', 'button', '--dry-run']]) {
+      for (const args of [
+        ['add', 'button'],
+        ['add', 'button', '--track'],
+        ['add', 'button', '--dry-run'],
+      ]) {
         const result = run(current, project, args);
         expect(result.status).toBe(1);
         expect(result.stderr).toMatch(/\.volt-ui\.json/);
@@ -285,7 +308,10 @@ describe('volt add --track and volt diff', () => {
 
     it('matches-reference when the local copy already has the reference change', () => {
       run(current, project, ['add', 'button', '--track']);
-      const nextButton = readFileSync(join(clis, 'next/registry/src/lib/components/button/button.ts'), 'utf-8');
+      const nextButton = readFileSync(
+        join(clis, 'next/registry/src/lib/components/button/button.ts'),
+        'utf-8'
+      );
       writeFileSync(join(ui, BUTTON_TS), core.transformContent(nextButton));
       const { report } = diffJson(['button'], next);
       expect(statusOf(report, BUTTON_TS)).toBe('matches-reference');
@@ -312,7 +338,9 @@ describe('volt add --track and volt diff', () => {
       cpSync(join(project, 'src/app/other/badge'), join(ui, 'badge'), { recursive: true });
       const { report } = diffJson(['button', 'badge']);
       expect(report.provenance.status).toBe('partial');
-      expect(report.files.find(f => f.path === 'badge/badge.ts').notes.join()).toMatch(/not listed/);
+      expect(report.files.find(f => f.path === 'badge/badge.ts').notes.join()).toMatch(
+        /not listed/
+      );
     });
 
     it('notes a different transform version', () => {
@@ -372,7 +400,10 @@ describe('volt add --track and volt diff', () => {
 
     it('the unified diff is local → reference and applies with git apply', () => {
       run(current, project, ['add', 'button']);
-      writeFileSync(join(ui, BUTTON_TS), readFileSync(join(ui, BUTTON_TS), 'utf-8').replace('cn(', 'cn( '));
+      writeFileSync(
+        join(ui, BUTTON_TS),
+        readFileSync(join(ui, BUTTON_TS), 'utf-8').replace('cn(', 'cn( ')
+      );
       const file = diffJson(['button'], next).report.files.find(f => f.path === BUTTON_TS);
       const git = spawnSync('git', ['--version']);
       if (git.status !== 0) return; // git is optional for volt diff; this check uses it when present
@@ -383,8 +414,13 @@ describe('volt add --track and volt diff', () => {
         writeFileSync(join(work, 'patch.diff'), file.diff);
         const applied = spawnSync('git', ['apply', 'patch.diff'], { cwd: work, encoding: 'utf-8' });
         expect(applied.stderr).toBe('');
-        const nextButton = readFileSync(join(clis, 'next/registry/src/lib/components/button/button.ts'), 'utf-8');
-        expect(readFileSync(join(work, BUTTON_TS), 'utf-8')).toBe(core.transformContent(nextButton));
+        const nextButton = readFileSync(
+          join(clis, 'next/registry/src/lib/components/button/button.ts'),
+          'utf-8'
+        );
+        expect(readFileSync(join(work, BUTTON_TS), 'utf-8')).toBe(
+          core.transformContent(nextButton)
+        );
       } finally {
         rmSync(work, { recursive: true, force: true });
       }
@@ -443,7 +479,10 @@ describe('volt add --track and volt diff', () => {
 
     it('corrupt or unsupported metadata exits 2', () => {
       run(current, project, ['add', 'button', '--track']);
-      writeFileSync(join(ui, RECORD), JSON.stringify({ schemaVersion: 7, base: 'ng-primitives', files: {} }));
+      writeFileSync(
+        join(ui, RECORD),
+        JSON.stringify({ schemaVersion: 7, base: 'ng-primitives', files: {} })
+      );
       const result = diffJson(['button']);
       expect(result.status).toBe(2);
       expect(result.report.error.code).toBe('UNSUPPORTED');
@@ -507,7 +546,7 @@ describe('volt add --track and volt diff', () => {
 
     it('does not need git on PATH', () => {
       run(current, project, ['add', 'button']);
-      const result = diffJson(['button'], current, { PATH: '' , GIT_DIR: '/nonexistent' });
+      const result = diffJson(['button'], current, { PATH: '', GIT_DIR: '/nonexistent' });
       expect(result.status).toBe(0);
     });
   });
@@ -520,7 +559,16 @@ describe('unified diff', () => {
 
   it('marks a missing final newline', () => {
     expect(unifiedDiff('a\nb', 'a\nb\n', { fromLabel: 'x', toLabel: 'y' })).toBe(
-      ['--- x', '+++ y', '@@ -1,2 +1,2 @@', ' a', '-b', '\\ No newline at end of file', '+b', ''].join('\n')
+      [
+        '--- x',
+        '+++ y',
+        '@@ -1,2 +1,2 @@',
+        ' a',
+        '-b',
+        '\\ No newline at end of file',
+        '+b',
+        '',
+      ].join('\n')
     );
   });
 
@@ -579,7 +627,8 @@ describe('unified diff', () => {
 
 describe('provenance schema helpers', () => {
   it('accepts only relative paths inside the directory', () => {
-    for (const ok of ['utils.ts', 'button/button.ts']) expect(provenance.isSafeRelativePath(ok)).toBe(true);
+    for (const ok of ['utils.ts', 'button/button.ts'])
+      expect(provenance.isSafeRelativePath(ok)).toBe(true);
     for (const bad of ['', '/etc/passwd', '../x', 'a/../b', 'a//b', './a', 'a\\b', 'C:x', 'a\0b']) {
       expect(provenance.isSafeRelativePath(bad)).toBe(false);
     }

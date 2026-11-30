@@ -12,6 +12,9 @@
 
 const fs = require('fs');
 const path = require('path');
+
+/** Headless backends a registry entry may name (core.BASES; not required here to avoid a cycle). */
+const KNOWN_BACKENDS = ['ng-primitives', 'quartz'];
 const { loadCanonical } = require('./canonical');
 const { hashContent, isSafeRelativePath } = require('./provenance');
 
@@ -98,6 +101,18 @@ function validateRegistry(data) {
         throw broken(`${label} has an invalid "${field}".`);
       }
     }
+    if (
+      !entry.backends.includes('ng-primitives') ||
+      entry.backends.some(b => !KNOWN_BACKENDS.includes(b))
+    ) {
+      throw broken(`${label} has an invalid "backends".`);
+    }
+    if (
+      entry.unsupported !== undefined &&
+      (typeof entry.unsupported !== 'object' || Array.isArray(entry.unsupported))
+    ) {
+      throw broken(`${label} has an invalid "unsupported".`);
+    }
   }
   for (const entry of data.compositions) {
     for (const dep of entry.compositions) {
@@ -147,7 +162,7 @@ function resetRegistry() {
  * The package-mode text of one registry file, verified against the hash the registry records, so a
  * stale or edited registry never reaches a consumer.
  */
-function readSource(entry, file) {
+function readSource(entry, file, backend = 'ng-primitives') {
   const { sourceRoot } = loadRegistry().location;
   const full = path.join(sourceRoot, ...entry.source.split('/'), file.path);
   let raw;
@@ -167,7 +182,8 @@ function readSource(entry, file) {
       'STALE_REGISTRY'
     );
   }
-  return text;
+  // Verified as the default package-mode text; the backend's entry point is the only difference.
+  return loadCanonical().forBackend(text, backend);
 }
 
 /** POSIX relative import from `fromDir` to `toDir`, always starting with `./` or `../`. */
@@ -181,9 +197,10 @@ function relativeImport(fromDir, toDir) {
  * The consumer text of a file in `mode`. `uiImport` is the specifier from the file's folder to the
  * copied UI directory (`../ui`), used in copy mode only.
  */
-function sourceFor(entry, file, mode, uiImport = '../ui') {
+function sourceFor(entry, file, mode, uiImport = '../ui', backend = 'ng-primitives') {
+  if (mode === 'package') return readSource(entry, file, backend);
+  // CLI-copy imports name the copied UI folder, which holds the backend's components.
   const text = readSource(entry, file);
-  if (mode === 'package') return text;
   try {
     return loadCanonical().distribution.toCopyMode(text, uiImport);
   } catch (err) {

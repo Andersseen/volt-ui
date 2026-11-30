@@ -1,0 +1,94 @@
+{
+  "$comment": "Every public name or input a Quartz family deliberately does not share with its ng-primitives family, with the reason. Read by cli/lib/backend-support.js, which fails when an export difference is not listed here or an entry no longer describes a real one; omittedInputs (by selector) are checked against both sources, and a composition that binds one is not advertised for Quartz. Shown in docs/headless-backends.md.",
+  "dialog": {
+    "omittedExports": [
+      "injectDialogRef",
+      "injectDialogState",
+      "NgpDialogManager",
+      "NgpDialogRef",
+      "provideDialogConfig",
+      "provideDialogState",
+      "NgpDialogConfig"
+    ],
+    "reason": "Low-level ng-primitives dialog APIs re-exported by the default entry for 1.x compatibility. VoltDialogService, VoltDialogRef and voltDialogRoot are the engine-neutral API; component content reads inject(VoltDialogRef) (with `data`) instead of injectDialogRef()."
+  },
+  "dropdown-menu": {
+    "omittedExports": [
+      "injectMenuContext",
+      "injectMenuItemState",
+      "injectMenuState",
+      "injectMenuTriggerState",
+      "injectSubmenuTriggerState",
+      "provideMenuConfig",
+      "provideMenuItemState",
+      "provideMenuState",
+      "provideMenuTriggerState",
+      "provideSubmenuTriggerState",
+      "NgpMenuConfig",
+      "NgpMenuPlacement"
+    ],
+    "addedExports": ["VoltDropdownMenuPlacement"],
+    "reason": "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
+    "omittedInputs": {
+      "voltDropdownMenu": [
+        "shift",
+        "container",
+        "scrollBehavior",
+        "cooldown",
+        "context",
+        "triggers",
+        "showDelay",
+        "hideDelay"
+      ],
+      "volt-dropdown-menu-submenu-trigger": ["placement", "offset"]
+    }
+  },
+  "listbox": {
+    "addedExports": ["VoltListboxMode"],
+    "reason": "The Quartz listbox names the type of its `mode` input; the default entry types the same input inline."
+  },
+  "search": {
+    "omittedExports": ["injectSearchState", "provideSearchState"],
+    "reason": "ng-primitives search state APIs re-exported by the default entry. The Quartz search keeps its state in VoltSearch."
+  },
+  "select": {
+    "omittedExports": [
+      "injectNativeSelectState",
+      "injectSelectConfig",
+      "injectSelectState",
+      "provideNativeSelectState",
+      "provideSelectConfig",
+      "provideSelectState"
+    ],
+    "reason": "ng-primitives select state and config APIs re-exported by the default entry.",
+    "omittedInputs": {
+      "volt-select": ["container", "scrollToOption", "allOptions"]
+    }
+  },
+  "tooltip": {
+    "omittedExports": [
+      "VoltTooltipArrow",
+      "injectTooltipArrowState",
+      "injectTooltipContext",
+      "provideTooltipArrowState",
+      "provideTooltipConfig",
+      "NgpTooltipArrowProps",
+      "NgpTooltipArrowState"
+    ],
+    "addedExports": ["VoltTooltipPlacement"],
+    "reason": "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values).",
+    "omittedInputs": {
+      "voltTooltip": [
+        "flip",
+        "shift",
+        "container",
+        "showOnOverflow",
+        "useTextContent",
+        "trackPosition",
+        "position",
+        "scrollBehavior",
+        "cooldown"
+      ]
+    }
+  }
+}

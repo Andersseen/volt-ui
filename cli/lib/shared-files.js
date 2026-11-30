@@ -13,6 +13,7 @@ const SHARED_LIB_FILES = [
   'roving-focus.ts',
   'quartz-ids.ts',
   'quartz-attributes.ts',
+  'interactions.ts',
 ];
 
 module.exports = { SHARED_LIB_FILES };

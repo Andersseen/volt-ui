@@ -114,6 +114,7 @@ function loadCanonical() {
     copyName: distributionModule.copyName,
     PACKAGE_NAME: distributionModule.PACKAGE_NAME,
     toConsumerSource: consumer.toConsumerSource,
+    forBackend: consumer.forBackend,
     importSpecifiers: consumer.importSpecifiers,
     externalPackages: consumer.externalPackages,
     VOLT_NAMES: names.VOLT_NAMES,

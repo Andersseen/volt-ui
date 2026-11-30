@@ -292,10 +292,10 @@ and installation need no network, no Git checkout and no connection to the Recip
 explicit `--install` runs your package manager. Available from `@voltui/cli` 1.4.0.
 
 ```bash
-npx @voltui/cli composition list [--kind=blocks|layouts|patterns|starters] [--group=<g>] [--search=<words>] [--component=<name>] [--json]
+npx @voltui/cli composition list [--kind=blocks|layouts|patterns|starters] [--group=<g>] [--search=<words>] [--component=<name>] [--base=<base>] [--json]
 npx @voltui/cli composition info <id>... [--json]
-npx @voltui/cli composition add <id>... [--mode=package|copy] [--path=<dir>] [--ui=<dir>] [--dry-run] [--install] [--force] [--track] [--json]
-npx @voltui/cli composition diff <id>... [--path=<dir>] [--mode=package|copy] [--ui=<dir>] [--json]
+npx @voltui/cli composition add <id>... [--mode=package|copy] [--base=ng-primitives|quartz] [--path=<dir>] [--ui=<dir>] [--dry-run] [--install] [--force] [--track] [--json]
+npx @voltui/cli composition diff <id>... [--path=<dir>] [--mode=package|copy] [--base=<base>] [--ui=<dir>] [--json]
 ```
 
 **Ids are the stable catalog ids**: `blocks/hero`, `layouts/admin-dashboard`, `recipes/settings-form`
@@ -316,8 +316,27 @@ from each file's real destination to the real UI folder, e.g. `--path=src/app/fe
 components it needs, with their dependencies and shared helpers, once. Without `--mode` the CLI uses
 what `.volt-compositions.json` records for those ids, else the project: `@voltui/components` declared
 and no copied components → package; copied components and no declaration → copy. Anything else stops
-and asks for `--mode`. Compositions use the default (ng-primitives) components; a UI folder or
-`volt.json` on the experimental Quartz base is refused rather than mixed.
+and asks for `--mode`.
+
+**Backend** (`--base`, independent of `--mode`). `ng-primitives` is the default and installs every
+composition. `--base=quartz` installs with the experimental Quartz backend — package mode imports
+`@voltui/components/quartz` and the plan adds `@quartz-headless/core` and `@quartz-headless/primitives`;
+copy mode copies the Quartz components into the UI folder. Without `--base` the CLI uses what
+`.volt-compositions.json` records for those ids, else `volt.json`'s base (copy mode), else
+`ng-primitives`. A composition supports Quartz only when its whole closure does (its components, nested
+compositions and imported names; `cli/lib/backend-support.js`); `composition list --base=quartz` filters
+by it and `composition info` lists the backends and what blocks the others. An unsupported combination
+is refused **before anything is written**, naming the blocking component:
+
+```text
+❌ recipes/async-search does not support the quartz backend: combobox (imports ng-primitives/combobox, …).
+   55 compositions and 2 starters support quartz: volt composition list --base=quartz. Nothing was written.
+```
+
+Engines are never mixed: a UI folder that holds the other engine's copies, or a `volt.json` recording the
+other base, stops the plan. An explicit `--base` in copy mode is recorded in `volt.json` (as with
+`volt add`). Re-adding a recorded composition with the other backend is refused — installed sources are
+never rewritten to switch engines; install into another `--path` instead.
 
 **One plan, validated first.** Every requested composition (a starter expands into the compositions it
 imports), every component, shared helper, barrel change, dependency and record is planned before the
@@ -353,7 +372,8 @@ changes either record, and a kept (customised) component file is never recorded 
 statuses of `volt diff` (`unchanged`, `reference-changed`, `local-changed`, `matches-reference`,
 `both-changed`, `missing`, `reference-removed`, `unknown-origin`). The reference is produced in the
 recorded mode and UI folder; an untracked composition needs `--mode` (and `--ui` for copy mode), and a
-flag that contradicts the record is an error. Exit 0 no differences, 1 differences, 2 invalid input or
+flag that contradicts the record is an error. The reference uses the recorded backend: a Quartz install
+is never compared with the ng-primitives source. Exit 0 no differences, 1 differences, 2 invalid input or
 error. Components are compared with `volt diff <component>`. Nothing is merged, updated or deleted.
 
 #### Composition record (`.volt-compositions.json`)
@@ -369,6 +389,7 @@ earlier CLI refuse a project that used compositions.
       "folder": "settings-form",
       "mode": "copy",
       "ui": "ui",
+      "backend": "quartz",
       "source": { "cli": "1.4.0", "transform": 1 },
       "files": { "settings-form.ts": { "sha256": "…" } }
     }
@@ -376,8 +397,9 @@ earlier CLI refuse a project that used compositions.
 }
 ```
 
-`ui` is the path from the record's folder to the UI folder (copy mode only, `null` in package mode); no
-absolute path or source text is stored. Deleting the file only loses the baseline.
+`ui` is the path from the record's folder to the UI folder (copy mode only, `null` in package mode);
+`backend` is present only for a non-default backend (absent = `ng-primitives`). No absolute path or
+source text is stored. Deleting the file only loses the baseline.
 
 ### starter
 
@@ -407,6 +429,11 @@ export const routes: Routes = [
 
 A Theme Studio export works through the starter's theme entry point:
 `provideAdminStarterTheme({ color: voltCustomColor('acme'), style: 'soft' })` after importing `acme.css`.
+
+Both starters support the experimental Quartz backend in both modes:
+`npx @voltui/cli starter add admin --mode=copy --base=quartz`. The routes, theme providers and styles
+are the same; in package mode the starter's files import `@voltui/components/quartz`, so import every Volt
+symbol of that application from there (see `docs/headless-backends.md`).
 
 ### list
 

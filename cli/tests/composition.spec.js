@@ -61,6 +61,20 @@ function snapshot(root) {
   return entries;
 }
 
+/** Every file under `dir`. */
+function sources(dir) {
+  const out = [];
+  const walk = d => {
+    for (const entry of readdirSync(d, { withFileTypes: true })) {
+      const full = join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else out.push(full);
+    }
+  };
+  walk(dir);
+  return out;
+}
+
 let root;
 let app;
 beforeEach(() => {
@@ -160,7 +174,124 @@ describe('composition registry', () => {
     expect(info.compositions).toEqual(
       expect.arrayContaining(['recipes/settings-form', 'recipes/data-table'])
     );
-    expect(info.backends).toEqual(['ng-primitives']);
+    expect(info.backends).toEqual(['ng-primitives', 'quartz']);
+    expect(info.unsupportedBackends).toEqual({});
+  });
+
+  it('filters by backend and explains why a composition does not support one', () => {
+    const quartz = JSON.parse(volt(app, ['composition', 'list', '--base=quartz', '--json']).stdout);
+    const all = JSON.parse(volt(app, ['composition', 'list', '--json']).stdout);
+    expect(quartz.items.every(i => i.backends.includes('quartz'))).toBe(true);
+    expect(quartz.count).toBeLessThan(all.count);
+    for (const id of [
+      'blocks/page-header',
+      'recipes/data-table',
+      'recipes/settings-form',
+      'blocks/contact-faq',
+      'blocks/cta-newsletter',
+      'blocks/feature-showcase',
+      'blocks/footer-columns',
+      'blocks/hero',
+      'blocks/logo-cloud',
+      'blocks/navbar-marketing',
+      'blocks/pricing',
+    ]) {
+      expect(quartz.items.map(i => i.id)).toContain(id);
+    }
+    const blocked = JSON.parse(
+      volt(app, ['composition', 'info', 'recipes/async-search', '--json']).stdout
+    );
+    expect(blocked.backends).toEqual(['ng-primitives']);
+    expect(blocked.unsupportedBackends.quartz).toEqual([
+      { component: 'combobox', reason: expect.stringContaining('ng-primitives') },
+    ]);
+    expect(volt(app, ['composition', 'info', 'recipes/async-search']).out).toMatch(
+      /Not with quartz:\n\s+- combobox/
+    );
+    expect(volt(app, ['composition', 'list', '--base=solid']).status).toBe(1);
+  });
+});
+
+describe('composition backends', () => {
+  it('refuses an unsupported backend before writing, naming the component', () => {
+    const before = snapshot(app);
+    const r = volt(app, [
+      'composition',
+      'add',
+      'blocks/hero',
+      'recipes/async-search',
+      '--mode=copy',
+      '--base=quartz',
+    ]);
+    expect(r.status).toBe(1);
+    expect(r.out).toContain('recipes/async-search does not support the quartz backend: combobox');
+    expect(r.out).toContain('Nothing was written');
+    expect(snapshot(app)).toEqual(before);
+  });
+
+  it('package mode imports the Quartz entry point and needs the Quartz packages', () => {
+    const r = volt(app, [
+      'starter',
+      'add',
+      'website',
+      '--mode=package',
+      '--base=quartz',
+      '--track',
+      '--json',
+    ]);
+    expect(r.status).toBe(0);
+    const plan = JSON.parse(r.stdout);
+    expect(plan.backend).toBe('quartz');
+    expect(plan.dependencies.map(d => d.name)).toEqual(
+      expect.arrayContaining([
+        '@quartz-headless/core',
+        '@quartz-headless/primitives',
+        '@voltui/components',
+      ])
+    );
+    const hero = readFileSync(join(app, 'src/app/hero-spotlight/hero-spotlight.ts'), 'utf-8');
+    expect(hero).toContain("from '@voltui/components/quartz'");
+    expect(hero).not.toMatch(/from '@voltui\/components'/);
+    const record = JSON.parse(readFileSync(join(app, 'src/app/.volt-compositions.json'), 'utf-8'));
+    expect(record.compositions['starters/website'].backend).toBe('quartz');
+    // The reference is the Quartz source: an untouched install compares clean.
+    const diff = volt(app, ['starter', 'diff', 'website', '--json']);
+    expect(diff.status).toBe(0);
+    expect(JSON.parse(diff.stdout).compositions.every(c => c.backend === 'quartz')).toBe(true);
+    // Switching engines is never done in place.
+    const switched = volt(app, [
+      'starter',
+      'add',
+      'website',
+      '--mode=package',
+      '--base=ng-primitives',
+    ]);
+    expect(switched.status).toBe(1);
+    expect(switched.out).toMatch(/records these compositions with the quartz backend/);
+  });
+
+  it('copy mode installs the Quartz components and no ng-primitives import', () => {
+    const r = volt(app, ['starter', 'add', 'admin', '--mode=copy', '--base=quartz', '--track']);
+    expect(r.status).toBe(0);
+    const ui = join(app, 'src/app/ui');
+    const files = sources(ui);
+    const text = files.map(f => readFileSync(f, 'utf-8')).join('\n');
+    expect(text).not.toMatch(/from\s+['"]ng-primitives/);
+    expect(text).toContain("from '@quartz-headless/primitives'");
+    expect(readFileSync(join(ui, 'dialog/dialog-service.ts'), 'utf-8')).toContain('DialogService');
+    expect(JSON.parse(readFileSync(join(app, 'volt.json'), 'utf-8')).base).toBe('quartz');
+    const admin = readFileSync(join(app, 'src/app/admin-starter/admin-starter.ts'), 'utf-8');
+    expect(admin).toContain("from '../ui/sidebar'");
+    // A default-base composition is not installed into the Quartz folder.
+    const mixed = volt(app, [
+      'composition',
+      'add',
+      'blocks/cta',
+      '--mode=copy',
+      '--base=ng-primitives',
+    ]);
+    expect(mixed.status).toBe(1);
+    expect(volt(app, ['starter', 'diff', 'admin']).status).toBe(0);
   });
 });
 
@@ -362,11 +493,22 @@ describe('volt composition add', () => {
     expect(ui.out).toMatch(/same application|not inside the package/);
   });
 
-  it('does not install next to Quartz copies', () => {
+  it('never mixes engines: a Quartz project gets Quartz components, not ng-primitives ones', () => {
     writeFileSync(join(app, 'volt.json'), JSON.stringify({ base: 'quartz' }));
-    const r = volt(app, ['composition', 'add', 'blocks/cta', '--mode=copy', '--dry-run']);
-    expect(r.status).toBe(1);
-    expect(r.out).toMatch(/Quartz/);
+    const mixed = volt(app, [
+      'composition',
+      'add',
+      'blocks/cta',
+      '--mode=copy',
+      '--base=ng-primitives',
+      '--dry-run',
+    ]);
+    expect(mixed.status).toBe(1);
+    expect(mixed.out).toMatch(/volt\.json records the quartz base/);
+    // Without --base the project's recorded base is used.
+    const quartz = volt(app, ['composition', 'add', 'blocks/cta', '--mode=copy', '--dry-run']);
+    expect(quartz.status).toBe(0);
+    expect(quartz.out).toMatch(/Backend: quartz \(volt\.json\)/);
   });
 
   it('rejects a corrupt composition record before writing', () => {

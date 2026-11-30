@@ -75,7 +75,13 @@
       "title": "Instalar con el CLI",
       "id": "Id estable `{$id}`. Un solo comando escribe todos los archivos de abajo y, en modo copia del CLI, los componentes que importa; los componentes que hayas personalizado se conservan tal cual.",
       "destination": "Los archivos van a `src/app/<carpeta>/` y los componentes copiados a `src/app/ui/`; elige otras carpetas con `--path` y `--ui`. Añade `--dry-run` para ver antes cada archivo.",
-      "track": "Añade `--track` para registrar lo instalado; después, `{$diff}` muestra qué cambiaste tú o la referencia sin tocar tus archivos."
+      "track": "Añade `--track` para registrar lo instalado; después, `{$diff}` muestra qué cambiaste tú o la referencia sin tocar tus archivos.",
+      "backendLabel": "Backend headless",
+      "backendDefault": "ng-primitives (por defecto)",
+      "backendQuartz": "Quartz (experimental)",
+      "selection": "Modo `{$mode}` · backend `{$backend}` · necesita `@voltui/cli` `{$version}` o posterior.",
+      "quartz": "Quartz es experimental. En modo paquete los archivos importan `@voltui/components/quartz` y necesitan `@quartz-headless/core` y `@quartz-headless/primitives`; con Angular 22, npm necesita `--legacy-peer-deps` hasta que Quartz amplíe sus rangos de peers. Los temas, los exports de Theme Studio y las clases son los mismos con ambos backends.",
+      "quartzUnsupported": "Solo se instala con ng-primitives: Quartz aún no tiene implementación de `{$components}`."
     }
   },
   "language": {
@@ -1993,6 +1999,9 @@
       "name": "Sitio web de producto",
       "tagline": "Navegación, portada, logotipos de clientes, funciones, precios, preguntas frecuentes, un registro final y el pie de página: una sola página con una sola marca.",
       "owned": "Añade `WEBSITE_STARTER_ROUTES` a tus rutas y edita los textos, enlaces y marca de cada bloque. Lo que hacen los botones de precios y el formulario del boletín lo conectas tú: el starter no envía nada a ningún sitio y no incluye CMS, pagos ni analítica."
-    }
+    },
+    "backendsTitle": "Backends headless",
+    "backends": "Se instala con ng-primitives (por defecto) o con el backend experimental Quartz, en modo paquete o copia con el CLI: añade `--base=quartz` al comando. Con Quartz, importa cada símbolo de Volt desde `@voltui/components/quartz`, o mantén la carpeta `ui` copiada solo con Quartz. Las rutas, el proveedor de tema y los exports de Theme Studio no cambian.",
+    "backendsLimits": "Diferencias conocidas con Quartz: el rol y el nombre del diálogo están en el panel de Quartz que envuelve el contenido, los tooltips y menús aceptan menos opciones de posición y una ventana emergente no está posicionada en su primer fotograma."
   }
 }
