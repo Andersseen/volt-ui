@@ -345,6 +345,27 @@ export function describeTooltipContract(label: string, imports: Imports): void {
       }
     });
 
+    it('a template tooltip receives context as its $implicit signal', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        await render(
+          `<button [voltTooltip]="tip" [context]="'GitHub'" [delay]="0" [closeDelay]="0">G</button>
+           <ng-template #tip let-label><volt-tooltip-content>Open {{ label() }}</volt-tooltip-content></ng-template>`,
+          { imports }
+        );
+        const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+        await u.tab();
+        await vi.advanceTimersByTimeAsync(50);
+        await waitFor(() =>
+          expect(
+            document.querySelector('[role="tooltip"]')?.textContent?.replace(/\s+/g, ' ')
+          ).toContain('Open GitHub')
+        );
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('a disabled tooltip never shows', async () => {
       await render(`<button voltTooltip="Hidden" [disabled]="true" [delay]="0">X</button>`, {
         imports,

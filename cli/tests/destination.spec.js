@@ -367,7 +367,9 @@ describe('--install policy', () => {
     installed(app, 'clsx', '2.1.1'); // hoisted from some other dependency, not in package.json
     const result = volt(app, ['add', 'card', '--install']);
     expect(result.status, result.out).toBe(0);
-    expect(result.out).toContain("declare  clsx ^2.0.0 (2.1.1 is only installed as another package's dependency)");
+    expect(result.out).toContain(
+      "declare  clsx ^2.0.0 (2.1.1 is only installed as another package's dependency)"
+    );
     expect(calls()[0].args).toContain('clsx@^2.0.0');
   });
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Every public name a Quartz family deliberately does not share with its ng-primitives family, with the reason. Read by cli/lib/backend-support.js, which fails when a difference is not listed here or an entry no longer describes a real one. Shown in docs/headless-backends.md.",
+  "$comment": "Every public name or input a Quartz family deliberately does not share with its ng-primitives family, with the reason. Read by cli/lib/backend-support.js, which fails when an export difference is not listed here or an entry no longer describes a real one; omittedInputs (by selector) are checked against both sources, and a composition that binds one is not advertised for Quartz. Shown in docs/headless-backends.md.",
   "dialog": {
     "omittedExports": [
       "injectDialogRef",
@@ -28,7 +28,20 @@
       "NgpMenuPlacement"
     ],
     "addedExports": ["VoltDropdownMenuPlacement"],
-    "reason": "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement."
+    "reason": "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
+    "omittedInputs": {
+      "voltDropdownMenu": [
+        "shift",
+        "container",
+        "scrollBehavior",
+        "cooldown",
+        "context",
+        "triggers",
+        "showDelay",
+        "hideDelay"
+      ],
+      "volt-dropdown-menu-submenu-trigger": ["placement", "offset"]
+    }
   },
   "listbox": {
     "addedExports": ["VoltListboxMode"],
@@ -47,7 +60,10 @@
       "provideSelectConfig",
       "provideSelectState"
     ],
-    "reason": "ng-primitives select state and config APIs re-exported by the default entry."
+    "reason": "ng-primitives select state and config APIs re-exported by the default entry.",
+    "omittedInputs": {
+      "volt-select": ["container", "scrollToOption", "allOptions"]
+    }
   },
   "tooltip": {
     "omittedExports": [
@@ -60,6 +76,19 @@
       "NgpTooltipArrowState"
     ],
     "addedExports": ["VoltTooltipPlacement"],
-    "reason": "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values)."
+    "reason": "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values).",
+    "omittedInputs": {
+      "voltTooltip": [
+        "flip",
+        "shift",
+        "container",
+        "showOnOverflow",
+        "useTextContent",
+        "trackPosition",
+        "position",
+        "scrollBehavior",
+        "cooldown"
+      ]
+    }
   }
 }

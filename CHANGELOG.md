@@ -38,7 +38,7 @@ deployed, not versioned.
   tables in `docs/headless-backends.md` and `COMPONENT_STATUS.md`, Recipes and the MCP server all derive from it
   (`pnpm generate:backend-support`, part of `pnpm check:generated`). Generation fails when an entry point and the
   classification disagree or an export difference is not recorded.
-- A composition or starter supports Quartz only when its whole closure does: 57 of 63 compositions and both starters
+- A composition or starter supports Quartz only when its whole closure does: 55 of 63 compositions and both starters
   today (blocked: Progress, Slider, Textarea, Navigation Menu, Combobox).
 
 ### Backend-aware compositions and starters (`@voltui/cli`, minor)

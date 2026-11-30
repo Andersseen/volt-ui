@@ -50,9 +50,9 @@ const { PUBLISHED_COMPOSITION_EXCEPTIONS } = await load(
 );
 const distribution = createDistribution(VOLT_NAMES);
 // The canonical backend classification (cli/lib/backend-support.js): which families Quartz supports.
-const { assertBackendSupport, classifyBackends, supportFor } = createRequire(import.meta.url)(
-  '../cli/lib/backend-support.js'
-);
+const { assertBackendSupport, classifyBackends, omittedInputBindings, supportFor } = createRequire(
+  import.meta.url
+)('../cli/lib/backend-support.js');
 let backendSupport;
 try {
   backendSupport = assertBackendSupport(classifyBackends(ROOT));
@@ -465,15 +465,30 @@ function backendsOf(e, sources) {
             n => !quartzNames.has(n) && !blockedFamilies.has(VOLT_NAMES.exportOwners[n])
           )
         : [];
+    // An input the Quartz implementation does not carry over, bound in the source, blocks it too.
+    const omitted =
+      backend === 'quartz'
+        ? [
+            ...new Map(
+              sources
+                .flatMap(source => omittedInputBindings(source, backendSupport.exceptions))
+                .map(b => [`${b.selector}.${b.input}`, b])
+            ).values(),
+          ]
+        : [];
     for (const id of e.compositions ?? []) {
       const nested = byIdForBackends.get(id);
       const nestedSupport = supportFor(backendSupport.families, nested.components, backend);
       if (!nestedSupport.supported) nestedBlockers.push({ backend, composition: id });
     }
-    if (supported && !missingNames.length) {
+    if (supported && !missingNames.length && !omitted.length) {
       backends.push(backend);
     } else {
       unsupported[backend] = [
+        ...omitted.map(b => ({
+          component: b.family,
+          reason: `binds "${b.input}" on ${b.selector}, which the Quartz implementation does not carry over`,
+        })),
         ...blocked.map(b => ({ component: b.component, reason: b.reason })),
         ...missingNames.map(n => ({
           component: VOLT_NAMES.exportOwners[n] ?? n,

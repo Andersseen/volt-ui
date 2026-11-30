@@ -25,15 +25,15 @@ export type VoltTooltipPlacement = OverlayPlacement;
 /*
  * Quartz Headless backend for `[voltTooltip]`.
  *
- * Carried over: the content (a string, or a `TemplateRef` — typically a `volt-tooltip-content`),
- * `placement`, `offset` (a number), `delay`, `closeDelay` and `disabled`, with the same defaults
+ * Carried over: the content (a string, or a `TemplateRef` — typically a `volt-tooltip-content` — given
+ * `context` as its `$implicit`, as a signal), `placement`, `offset` (a number), `delay`, `closeDelay` and `disabled`, with the same defaults
  * (300 ms show, 100 ms hide, 8 px). Hover and keyboard focus show it — including focus on a
  * descendant of the host, which is then the element described — and Escape, blur or leaving the
  * trigger hide it.
  *
  * Not carried over, because Quartz 0.16 has no counterpart; a template that sets one fails to compile
  * rather than being ignored: `flip` (Quartz always flips), `shift`, `container` (Quartz always uses
- * its body-level layer), `showOnOverflow`, `context`, `useTextContent`, `trackPosition`, `position`,
+ * its body-level layer), `showOnOverflow`, `useTextContent`, `trackPosition`, `position`,
  * `scrollBehavior` (Quartz hides on scroll), `cooldown`; a component type as content; and the
  * `volt-tooltip-arrow` part.
  */
@@ -52,6 +52,8 @@ export class VoltTooltip {
   readonly delay = input<number>(300);
   readonly closeDelay = input<number>(100);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+  /** The `$implicit` of a template tooltip, delivered as a signal (`let-label`, then `label()`). */
+  readonly context = input<unknown>(undefined);
 
   private readonly quartz = inject(TooltipDirective, { self: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -64,6 +66,7 @@ export class VoltTooltip {
   constructor() {
     this.text.changeDetectorRef.detectChanges();
     const textTemplate = this.text.instance.template();
+    const wrappedTemplate = this.text.instance.wrapped();
     inject(DestroyRef).onDestroy(() => this.text.destroy());
 
     overrideQuartzInput(
@@ -71,7 +74,8 @@ export class VoltTooltip {
       'qzTooltip',
       computed(() => {
         const content = this.voltTooltip();
-        return typeof content === 'string' ? (content ? textTemplate : null) : content;
+        if (typeof content === 'string') return content ? textTemplate : null;
+        return content ? wrappedTemplate : null;
       })
     );
     overrideQuartzInput(this.quartz, 'tooltipPlacement', this.placement);
@@ -82,7 +86,12 @@ export class VoltTooltip {
 
     effect(() => {
       const content = this.voltTooltip();
-      untracked(() => this.text.instance.value.set(typeof content === 'string' ? content : ''));
+      const context = this.context();
+      untracked(() => {
+        this.text.instance.value.set(typeof content === 'string' ? content : '');
+        this.text.instance.content.set(typeof content === 'string' ? null : content);
+        this.text.instance.context.set(context);
+      });
     });
 
     // Quartz describes the host; a screen reader reads the description of what is focused.

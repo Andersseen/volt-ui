@@ -348,11 +348,13 @@ function planComposition({
       );
       return `${entry.id} does not support the ${backend} backend${blockers.length ? `: ${blockers.join('; ')}` : ''}.`;
     });
-    const supported = registry
+    const supporting = registry
       .filterCompositions({})
-      .filter(e => (e.backends || []).includes(backend)).length;
+      .filter(e => (e.backends || []).includes(backend));
+    const starters = supporting.filter(e => e.kind === 'starters').length;
+    const supported = `${supporting.length - starters} compositions${starters ? ` and ${starters} starters` : ''}`;
     throw new PlanError(
-      `${lines.join('\n   ')}\n   ${supported} compositions support ${backend}: volt composition list --base=${backend}. Nothing was written.`,
+      `${lines.join('\n   ')}\n   ${supported} support ${backend}: volt composition list --base=${backend}. Nothing was written.`,
       'BACKEND_UNSUPPORTED'
     );
   }

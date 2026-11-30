@@ -237,6 +237,19 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     addedExports: ['VoltDropdownMenuPlacement'],
     reason:
       "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
+    omittedInputs: {
+      voltDropdownMenu: [
+        'shift',
+        'container',
+        'scrollBehavior',
+        'cooldown',
+        'context',
+        'triggers',
+        'showDelay',
+        'hideDelay',
+      ],
+      'volt-dropdown-menu-submenu-trigger': ['placement', 'offset'],
+    },
   },
   listbox: {
     addedExports: ['VoltListboxMode'],
@@ -258,6 +271,9 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       'provideSelectState',
     ],
     reason: 'ng-primitives select state and config APIs re-exported by the default entry.',
+    omittedInputs: {
+      'volt-select': ['container', 'scrollToOption', 'allOptions'],
+    },
   },
   tooltip: {
     omittedExports: [
@@ -272,5 +288,18 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     addedExports: ['VoltTooltipPlacement'],
     reason:
       "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values).",
+    omittedInputs: {
+      voltTooltip: [
+        'flip',
+        'shift',
+        'container',
+        'showOnOverflow',
+        'useTextContent',
+        'trackPosition',
+        'position',
+        'scrollBehavior',
+        'cooldown',
+      ],
+    },
   },
 };

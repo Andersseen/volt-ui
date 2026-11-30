@@ -343,6 +343,49 @@ function classifyBackends(repoRoot) {
       );
   }
 
+  // Inputs a Quartz implementation does not carry over: real in the default source, absent in Quartz's.
+  const declaresInput = (files, input) =>
+    files.some(file =>
+      new RegExp(`\\breadonly\\s+${input}\\s*=\\s*(?:input|model)\\b`).test(
+        fs.readFileSync(file, 'utf-8')
+      )
+    );
+  for (const [name, exception] of Object.entries(exceptions)) {
+    const fam = families[name];
+    if (!fam || fam.status !== 'separate') continue;
+    const defaultFiles = fam.files.map(f => path.join(lib, f));
+    const quartzFiles = tsFiles(path.join(lib, 'quartz', name)).map(f =>
+      path.join(lib, 'quartz', name, f)
+    );
+    // The class with that selector: `selector: 'volt-select'` or `selector: '[voltTooltip]'`.
+    const declaring = (files, selector) =>
+      files.filter(file =>
+        new RegExp(`selector:\\s*['"](?:[^'"]*[\\s,\\[])?${selector}[\\]\\s,'"]`).test(
+          fs.readFileSync(file, 'utf-8')
+        )
+      );
+    for (const [selector, inputs] of Object.entries(exception.omittedInputs ?? {})) {
+      const defaultOwner = declaring(defaultFiles, selector);
+      const quartzOwner = declaring(quartzFiles, selector);
+      if (!defaultOwner.length || !quartzOwner.length) {
+        problems.push(
+          `contract-exceptions.json: ${name}.omittedInputs names "${selector}", which is not a selector of both implementations`
+        );
+        continue;
+      }
+      for (const input of inputs) {
+        if (!declaresInput(defaultOwner, input))
+          problems.push(
+            `contract-exceptions.json: ${name}.omittedInputs["${selector}"] lists "${input}", which lib/${fam.category}/${name} does not declare`
+          );
+        if (declaresInput(quartzOwner, input))
+          problems.push(
+            `contract-exceptions.json: ${name}.omittedInputs["${selector}"] lists "${input}", which lib/quartz/${name} does declare`
+          );
+      }
+    }
+  }
+
   const quartzEntry = { values: new Set(), types: new Set() };
   const apiNames = exportedNames(path.join(volt, 'src/quartz-api.ts'));
   apiNames.values.forEach(v => quartzEntry.values.add(v));
@@ -357,6 +400,49 @@ function readExceptions(lib) {
   const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
   delete data.$comment;
   return data;
+}
+
+/**
+ * `{ family, selector, input }` triples a source binds that a Quartz implementation does not carry over
+ * (`contract-exceptions.json` → `omittedInputs`). Reads the opening tags of inline templates: an
+ * element selector (`volt-select`) matches the tag name, an attribute selector (`voltTooltip`) any
+ * attribute of the tag; `[x]`, `x=`, `[(x)]` and a bare `x` count as binding input `x`.
+ */
+function omittedInputBindings(source, exceptions) {
+  const rules = Object.entries(exceptions).flatMap(([family, e]) =>
+    Object.entries(e.omittedInputs ?? {}).map(([selector, inputs]) => [family, selector, inputs])
+  );
+  if (!rules.length) return [];
+  const found = [];
+  const tags = [];
+  for (let i = source.indexOf('<'); i !== -1; i = source.indexOf('<', i + 1)) {
+    if (!/[a-zA-Z]/.test(source[i + 1] ?? '')) continue;
+    let quote = null;
+    let j = i + 1;
+    for (; j < source.length; j++) {
+      const c = source[j];
+      if (quote) {
+        if (c === quote) quote = null;
+      } else if (c === '"' || c === "'") quote = c;
+      else if (c === '>') break;
+    }
+    tags.push(source.slice(i + 1, j));
+  }
+  for (const tag of tags) {
+    const tagName = tag.match(/^[a-zA-Z][\w-]*/)[0];
+    const attrs = [
+      ...tag.slice(tagName.length).matchAll(/(?:^|\s)\[?\(?([a-zA-Z][\w.-]*)\)?\]?(?=\s*=|\s|$)/g),
+    ].map(m => m[1]);
+    for (const [family, selector, inputs] of rules) {
+      const matches = selector.startsWith('volt-')
+        ? tagName === selector
+        : attrs.includes(selector);
+      if (!matches) continue;
+      for (const input of inputs)
+        if (attrs.includes(input)) found.push({ family, selector, input });
+    }
+  }
+  return found;
 }
 
 /** Throws with every problem `classifyBackends` found. */
@@ -392,5 +478,6 @@ module.exports = {
   assertBackendSupport,
   exportedNames,
   supportFor,
+  omittedInputBindings,
   SHARED_LIB_FILES,
 };

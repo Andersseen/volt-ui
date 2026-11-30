@@ -330,7 +330,7 @@ is refused **before anything is written**, naming the blocking component:
 
 ```text
 ❌ recipes/async-search does not support the quartz backend: combobox (imports ng-primitives/combobox, …).
-   57 compositions support quartz: volt composition list --base=quartz. Nothing was written.
+   55 compositions and 2 starters support quartz: volt composition list --base=quartz. Nothing was written.
 ```
 
 Engines are never mixed: a UI folder that holds the other engine's copies, or a `volt.json` recording the
