@@ -148,7 +148,9 @@ describe('composition registry', () => {
     const json = JSON.parse(r.stdout);
     expect(json.items.map(i => i.id)).toContain('recipes/data-table');
     expect(json.items.every(i => i.kind === 'patterns')).toBe(true);
-    const byComponent = JSON.parse(volt(app, ['composition', 'list', '--component=table', '--json']).stdout);
+    const byComponent = JSON.parse(
+      volt(app, ['composition', 'list', '--component=table', '--json']).stdout
+    );
     expect(byComponent.items.every(i => i.components.includes('table'))).toBe(true);
     const search = volt(app, ['composition', 'list', '--search=pricing']);
     expect(search.out).toContain('blocks/pricing');
@@ -279,7 +281,9 @@ describe('volt composition add', () => {
     const before = snapshot(app);
     const blocked = volt(app, ['composition', 'add', 'blocks/hero', '--mode=copy']);
     expect(blocked.status).toBe(1);
-    expect(blocked.out).toMatch(/imports UiButton from your customised button, which no longer exports it/);
+    expect(blocked.out).toMatch(
+      /imports UiButton from your customised button, which no longer exports it/
+    );
     expect(snapshot(app)).toEqual(before);
   });
 
@@ -323,9 +327,9 @@ describe('volt composition add', () => {
   it('refuses destinations outside the package, through symlinks, and non-file targets', () => {
     const outside = join(root, 'outside');
     mkdirSync(outside);
-    expect(volt(app, ['composition', 'add', 'blocks/cta', '--mode=package', '--path=../outside']).out).toMatch(
-      /package/i
-    );
+    expect(
+      volt(app, ['composition', 'add', 'blocks/cta', '--mode=package', '--path=../outside']).out
+    ).toMatch(/package/i);
     expect(readdirSync(outside)).toEqual([]);
 
     const pkgAppDir = join(app, 'src/app');
@@ -366,7 +370,10 @@ describe('volt composition add', () => {
   });
 
   it('rejects a corrupt composition record before writing', () => {
-    writeFileSync(join(app, 'src/app/.volt-compositions.json'), '{"schemaVersion":1,"compositions":{"x":1}}');
+    writeFileSync(
+      join(app, 'src/app/.volt-compositions.json'),
+      '{"schemaVersion":1,"compositions":{"x":1}}'
+    );
     const before = snapshot(app);
     const r = volt(app, ['composition', 'add', 'blocks/cta', '--mode=package']);
     expect(r.status).toBe(1);
@@ -478,9 +485,15 @@ describe('composition provenance and diff', () => {
     expect(twoWay.status).toBe(0);
     expect(JSON.parse(twoWay.stdout).compositions[0].files[0].status).toBe('matches-reference');
 
-    expect(volt(app, ['composition', 'add', 'recipes/data-table', '--mode=copy', '--track']).status).toBe(0);
+    expect(
+      volt(app, ['composition', 'add', 'recipes/data-table', '--mode=copy', '--track']).status
+    ).toBe(0);
     const record = JSON.parse(read(join(app, 'src/app/.volt-compositions.json')));
-    expect(record.compositions['recipes/data-table']).toMatchObject({ folder: 'data-table', mode: 'copy', ui: 'ui' });
+    expect(record.compositions['recipes/data-table']).toMatchObject({
+      folder: 'data-table',
+      mode: 'copy',
+      ui: 'ui',
+    });
     expect(JSON.stringify(record)).not.toContain(app);
 
     const file = join(app, 'src/app/data-table/data-table.ts');
@@ -496,7 +509,9 @@ describe('composition provenance and diff', () => {
     expect(mismatch.out).toMatch(/records recipes\/data-table in copy mode/);
 
     rmSync(file);
-    const missing = JSON.parse(volt(app, ['composition', 'diff', 'recipes/data-table', '--json']).stdout);
+    const missing = JSON.parse(
+      volt(app, ['composition', 'diff', 'recipes/data-table', '--json']).stdout
+    );
     expect(missing.compositions[0].files[0].status).toBe('missing');
   });
 

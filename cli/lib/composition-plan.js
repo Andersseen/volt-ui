@@ -269,7 +269,13 @@ function exportsName(ui, component, name) {
     }
     if (declared.test(text)) return true;
     for (const m of text.matchAll(lists)) {
-      const names = m[1].split(',').map(part => part.replace(/^\s*type\s+/, '').split(/\s+as\s+/).pop().trim());
+      const names = m[1].split(',').map(part =>
+        part
+          .replace(/^\s*type\s+/, '')
+          .split(/\s+as\s+/)
+          .pop()
+          .trim()
+      );
       if (!names.includes(name)) continue;
       if (!m[2]) return true; // `export { X }` of a local declaration
       if (m[2].startsWith('./') && declares(`${m[2].slice(2)}.ts`, depth + 1)) return true;
