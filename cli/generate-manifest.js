@@ -31,11 +31,15 @@ const CHECKOUT = path.resolve(__dirname, '..');
 const LIB_DIR = path.join(ROOT, 'packages/volt/src/lib');
 const COMPONENTS_DIR = path.join(LIB_DIR, 'components');
 const LAYOUTS_DIR = path.join(LIB_DIR, 'layouts');
-const QUARTZ_DIR = path.join(LIB_DIR, 'quartz');
 const LIB_PACKAGE = path.join(ROOT, 'packages/volt/package.json');
 const OUTPUT = path.join(ROOT, 'apps/web/public/manifest.json');
 
 const { bareImports, packageName, isFrameworkPackage: isFramework } = require('./lib/imports');
+const {
+  assertBackendSupport,
+  classifyBackends,
+  QUARTZ_SUPPORTED,
+} = require('./lib/backend-support');
 
 // Lib-root helpers a component may import with a relative path (`../../utils`). Kept in sync with
 // cli/lib/core.js, which copies them flat next to each component.
@@ -176,45 +180,30 @@ async function buildManifest() {
   }
 
   /*
-   * Alternative headless backends. `components.<name>.files` stays the default (ng-primitives)
-   * source; a component with a Quartz implementation gets `backends.quartz = { files, dependencies,
-   * packages }`. A Quartz folder may import a pure helper that lives with the default component
-   * (Toggle's `variants.ts`); that file is listed too, so a copy is self-contained.
+   * Alternative headless backends, from the canonical classification (cli/lib/backend-support.js).
+   * `components.<name>.files` stays the default (ng-primitives) source. A family that works with
+   * Quartz gets `backends.quartz = { source, files, dependencies, packages }`: `source: 'own'` for a
+   * lib/quartz/<name> implementation (with any same-family default file it imports, Toggle's
+   * `variants.ts`), `source: 'shared'` for an engine-free family whose one source serves both.
+   * Every component records `backendSupport.quartz` (shared | separate | unverified |
+   * ng-primitives-only) and why, so `volt list`, the composition registry and the MCP agree.
    */
+  const support = assertBackendSupport(classifyBackends(ROOT));
   const quartz = {};
-  if (fs.existsSync(QUARTZ_DIR)) {
-    for (const entry of fs.readdirSync(QUARTZ_DIR, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const name = entry.name;
-      if (!components[name]) {
-        throw new ManifestError(
-          `lib/quartz/${name} has no ng-primitives counterpart in lib/components/${name}.`
-        );
-      }
-      const dir = path.join(QUARTZ_DIR, name);
-      const own = sourceFiles(dir);
-      const files = own.map(f => path.posix.join('quartz', name, f));
-      const dependencies = new Set();
-      for (const file of own) {
-        const content = fs.readFileSync(path.join(dir, file), 'utf-8');
-        for (const [, importPath] of content.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
-          const sameComponentFile = importPath.match(/^(?:\.\.\/)+components\/([^/]+)\/([^/]+)$/);
-          if (sameComponentFile && sameComponentFile[1] === name) {
-            const shared = path.posix.join('components', name, `${sameComponentFile[2]}.ts`);
-            if (!files.includes(shared)) files.push(shared);
-            continue;
-          }
-          const target = resolveInternalImport(importPath, name);
-          if (target && names.has(target)) dependencies.add(target);
-        }
-      }
-      quartz[name] = {
-        files,
-        dependencies: [...dependencies].sort(),
-        packages: packagesFor(files, declared, `${name}, quartz`),
-      };
-      components[name].backends = { quartz: quartz[name] };
-    }
+  for (const [name, family] of Object.entries(support.families)) {
+    if (!components[name]) continue;
+    components[name].backendSupport = {
+      quartz: family.status,
+      reason: family.reason,
+    };
+    if (!QUARTZ_SUPPORTED.has(family.status)) continue;
+    quartz[name] = {
+      source: family.quartz.source,
+      files: family.quartz.files,
+      dependencies: family.quartz.dependencies.filter(dep => names.has(dep)),
+      packages: packagesFor(family.quartz.files, declared, `${name}, quartz`),
+    };
+    components[name].backends = { quartz: quartz[name] };
   }
 
   // A copy brings its component dependencies along (sidebar → tooltip), so what it needs installed
@@ -290,6 +279,15 @@ async function buildManifest() {
           pkg => `${pkg}@${libPackage.peerDependencies[pkg]}`
         ),
         components: Object.keys(quartz).sort(),
+        // Families without a Quartz implementation, and why (what a Quartz `volt add` refuses).
+        unsupported: Object.fromEntries(
+          Object.entries(components)
+            .filter(([name]) => !quartz[name])
+            .map(([name, meta]) => [
+              name,
+              meta.backendSupport?.reason ?? 'no Quartz implementation',
+            ])
+        ),
       },
     },
     components,

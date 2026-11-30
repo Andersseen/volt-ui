@@ -14,6 +14,7 @@
 //         "folder": "<folder>",                        // its sub-folder of the composition root
 //         "mode": "package" | "copy",
 //         "ui": "<relative posix path>" | null,        // copy mode: root → UI directory, e.g. "ui"
+//         "backend": "quartz",                         // optional; absent = "ng-primitives"
 //         "source": { "cli": "<version>"|null, "transform": <int> },
 //         "files": { "<file>": { "sha256": "<64 hex>" } }   // bytes the CLI wrote, CRLF → LF
 //       }
@@ -27,6 +28,10 @@ const path = require('path');
 const { isSafeRelativePath } = require('./provenance');
 
 const COMPOSITION_RECORD_FILE = '.volt-compositions.json';
+const BACKENDS = ['ng-primitives', 'quartz'];
+const DEFAULT_BACKEND = 'ng-primitives';
+/** The backend a record entry was installed with; absent means the default. */
+const backendOf = entry => (entry && entry.backend) || DEFAULT_BACKEND;
 const COMPOSITION_RECORD_SCHEMA = 1;
 const MAX_BYTES = 1024 * 1024;
 
@@ -73,7 +78,7 @@ function validateRecord(record, file = COMPOSITION_RECORD_FILE) {
       throw fail(file, `has an invalid entry for ${label}.`);
     }
     const keys = Object.keys(entry).filter(
-      k => !['folder', 'mode', 'ui', 'source', 'files'].includes(k)
+      k => !['folder', 'mode', 'ui', 'backend', 'source', 'files'].includes(k)
     );
     if (keys.length) throw fail(file, `has unknown fields for ${label}: ${keys.join(', ')}.`);
     if (typeof entry.folder !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(entry.folder)) {
@@ -81,6 +86,9 @@ function validateRecord(record, file = COMPOSITION_RECORD_FILE) {
     }
     if (entry.mode !== 'package' && entry.mode !== 'copy') {
       throw fail(file, `has an invalid mode for ${label}.`);
+    }
+    if (entry.backend !== undefined && !BACKENDS.includes(entry.backend)) {
+      throw fail(file, `has an invalid backend for ${label}.`);
     }
     if (entry.mode === 'copy') {
       // `..` is allowed here: the UI directory may sit beside the composition root. It is only ever
@@ -163,6 +171,7 @@ function serializeRecord(record) {
       folder: entry.folder,
       mode: entry.mode,
       ui: entry.ui,
+      ...(backendOf(entry) !== DEFAULT_BACKEND ? { backend: entry.backend } : {}),
       source: { cli: entry.source.cli, transform: entry.source.transform },
       files,
     };
@@ -187,6 +196,13 @@ function mergeRecord(existing, entries) {
         'MODE_MISMATCH'
       );
     }
+    if (previous && backendOf(previous) !== backendOf(entry)) {
+      throw new CompositionRecordError(
+        `${COMPOSITION_RECORD_FILE} records ${entry.id} with the ${backendOf(previous)} backend, but this add uses ${backendOf(entry)}.\n` +
+          '   Volt never rewrites installed sources to switch engines. Add it to another --path, or remove it deliberately first. Nothing was changed.',
+        'BACKEND_MISMATCH'
+      );
+    }
     const files = { ...(previous ? previous.files : {}) };
     for (const [name, sha256] of Object.entries(entry.files)) files[name] = { sha256 };
     const unchanged =
@@ -196,6 +212,7 @@ function mergeRecord(existing, entries) {
       folder: entry.folder,
       mode: entry.mode,
       ui: entry.ui,
+      ...(backendOf(entry) !== DEFAULT_BACKEND ? { backend: entry.backend } : {}),
       source: unchanged ? previous.source : { ...entry.source },
       files,
     };
@@ -211,4 +228,5 @@ module.exports = {
   readCompositionRecord,
   serializeRecord,
   mergeRecord,
+  backendOf,
 };

@@ -15,6 +15,8 @@
  *   public/{robots.txt,sitemap.xml,llms.txt}  crawler files                    (pnpm generate:seo-files)
  *   shared/lib/compositions.generated.ts  every Recipes composition: files, components, packages
  *                                                                              (pnpm generate:compositions)
+ *   shared/lib/backend-support.generated.ts and the backend tables in docs/headless-backends.md and
+ *                          COMPONENT_STATUS.md: which families work with Quartz (pnpm generate:backend-support)
  *   shared/lib/release-availability.generated.ts  source and npm versions of the three packages
  *                                                                              (pnpm stats)
  *   stories/components/*.mdx   Storybook component pages                      (pnpm generate:storybook-docs)
@@ -36,6 +38,7 @@ const CHECKS = [
   ['scripts/generate-storybook-docs.mjs', 'pnpm generate:storybook-docs'],
   ['scripts/generate-seo-files.mjs', 'pnpm generate:seo-files'],
   ['scripts/generate-compositions.mjs', 'pnpm generate:compositions'],
+  ['scripts/generate-backend-support.mjs', 'pnpm generate:backend-support'],
   ['scripts/check-dogfood.mjs', 'pnpm generate:dogfood'],
 ];
 

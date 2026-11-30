@@ -13,18 +13,16 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const core = require('../lib/core.js');
+const { classifyBackends, QUARTZ_SUPPORTED } = require('../lib/backend-support.js');
+const { SHARED_LIB_FILES } = require('../lib/shared-files.js');
 const CLI = resolve(__dirname, '../bin/volt');
-const QUARTZ = [
-  'accordion',
-  'checkbox',
-  'listbox',
-  'radio',
-  'select',
-  'switch',
-  'tabs',
-  'toggle',
-  'toggle-group',
-];
+// The families with a Quartz implementation (own or shared engine-free source), read from the
+// canonical classification rather than typed here a second time.
+const SUPPORT = classifyBackends(resolve(__dirname, '../..'));
+const QUARTZ = Object.entries(SUPPORT.families)
+  .filter(([, family]) => QUARTZ_SUPPORTED.has(family.status))
+  .map(([name]) => name)
+  .sort();
 const QUARTZ_LIST = QUARTZ.join(', ');
 
 /** Runs the real binary in a throwaway project root, as a consumer would. */
@@ -69,7 +67,14 @@ describe('headless bases', () => {
         expect(manifest.components[name].backends.quartz.files.length).toBeGreaterThan(0);
       // The default source of every component is untouched.
       expect(manifest.components.checkbox.files).toContain('components/checkbox/checkbox.ts');
-      expect(manifest.components.button.backends).toBeUndefined();
+      // Starter families now have a Quartz implementation; a family without one has no backend.
+      expect(QUARTZ).toEqual(
+        expect.arrayContaining(['button', 'dialog', 'dropdown-menu', 'sidebar', 'card', 'table'])
+      );
+      expect(manifest.components.button.backends.quartz.source).toBe('own');
+      expect(manifest.components.card.backends.quartz.source).toBe('shared');
+      expect(manifest.components.combobox.backends).toBeUndefined();
+      expect(manifest.components.combobox.backendSupport.quartz).toBe('ng-primitives-only');
     });
 
     it('lists the shared Toggle variants so a copy is self-contained', () => {
@@ -123,54 +128,21 @@ describe('headless bases', () => {
       const result = volt(project, 'add', ...QUARTZ, ui(), '--base=quartz');
       expect(result.status).toBe(0);
       const files = sources(ui());
-      expect(files.map(f => f.slice(ui().length + 1)).sort()).toEqual(
-        [
-          'accordion/accordion-content.ts',
-          'accordion/accordion-item.ts',
-          'accordion/accordion-trigger.ts',
-          'accordion/accordion.ts',
-          'accordion/index.ts',
-          'checkbox/checkbox.ts',
-          'checkbox/index.ts',
-          'form-control-state.ts',
-          'host-forwarding.ts',
-          'index.ts',
-          'listbox/index.ts',
-          'listbox/listbox-header.ts',
-          'listbox/listbox-option.ts',
-          'listbox/listbox-section.ts',
-          'listbox/listbox-trigger.ts',
-          'listbox/listbox.ts',
-          'listbox/variants.ts',
-          'quartz-attributes.ts',
-          'quartz-ids.ts',
-          'radio/index.ts',
-          'radio/radio-group.ts',
-          'radio/radio-item.ts',
-          'select/index.ts',
-          'select/select-content.ts',
-          'select/select-item.ts',
-          'select/select-label.ts',
-          'select/select-separator.ts',
-          'select/select.ts',
-          'switch/index.ts',
-          'switch/switch.ts',
-          'tabs/index.ts',
-          'tabs/tabs-content.ts',
-          'tabs/tabs-list.ts',
-          'tabs/tabs-trigger.ts',
-          'tabs/tabs.ts',
-          'toggle-group/index.ts',
-          'toggle-group/toggle-group-item.ts',
-          'toggle-group/toggle-group.ts',
-          'toggle-group/variants.ts',
-          'toggle/index.ts',
-          'toggle/toggle.ts',
-          'toggle/variants.ts',
-          'utils.ts',
-          'volt-ids.ts',
-        ].sort()
-      );
+      // Exactly what the manifest says each family's Quartz copy is, plus the lib-root helpers.
+      const manifest = core.getLocalManifest();
+      const expected = new Set(['index.ts']);
+      for (const name of QUARTZ) {
+        for (const file of manifest.components[name].backends.quartz.files)
+          expected.add(`${name}/${file.split('/').pop()}`);
+      }
+      const copied = files.map(f => f.slice(ui().length + 1));
+      for (const file of copied.filter(f => !f.includes('/'))) expected.add(file);
+      expect(copied.sort()).toEqual([...expected].sort());
+      expect(
+        copied
+          .filter(f => !f.includes('/'))
+          .every(f => SHARED_LIB_FILES.includes(f) || f === 'index.ts')
+      ).toBe(true);
       const all = files.map(f => readFileSync(f, 'utf-8')).join('\n');
       expect(all).not.toMatch(/from\s+['"]ng-primitives/);
       expect(all).not.toMatch(/\bVolt[A-Z]|selector:\s*'volt-/);
@@ -264,8 +236,16 @@ describe('headless bases', () => {
       expect(copied).toEqual(
         [
           'form-control-state.ts',
+          // The Quartz native select registers with the Quartz form field, which comes along.
+          'form-field/form-field-error.ts',
+          'form-field/form-field-hint.ts',
+          'form-field/form-field-label.ts',
+          'form-field/form-field-state.ts',
+          'form-field/form-field.ts',
+          'form-field/index.ts',
           'host-forwarding.ts',
           'index.ts',
+          'interactions.ts',
           'listbox/index.ts',
           'listbox/listbox-header.ts',
           'listbox/listbox-option.ts',
@@ -275,12 +255,14 @@ describe('headless bases', () => {
           'listbox/variants.ts',
           'quartz-ids.ts',
           'select/index.ts',
+          'select/native-select.ts',
           'select/select-content.ts',
           'select/select-item.ts',
           'select/select-label.ts',
           'select/select-separator.ts',
           'select/select.ts',
           'utils.ts',
+          'volt-ids.ts',
         ].sort()
       );
       const all = copied.map(f => readFileSync(join(ui(), f), 'utf-8')).join('\n');
@@ -398,9 +380,9 @@ describe('headless bases', () => {
     });
 
     it('rejects an unsupported component, explains, and writes nothing — even in a mixed request', () => {
-      const result = volt(project, 'add', 'checkbox', 'button', ui(), '--base=quartz');
+      const result = volt(project, 'add', 'checkbox', 'combobox', ui(), '--base=quartz');
       expect(result.status).toBe(1);
-      expect(result.out).toContain('does not support: button');
+      expect(result.out).toContain('does not support: combobox');
       expect(result.out).toContain(QUARTZ_LIST);
       expect(result.out).toContain('without --base');
       expect(existsSync(ui())).toBe(false);
@@ -417,9 +399,11 @@ describe('headless bases', () => {
 
     it('a quartz-configured project rejects components Quartz does not have', () => {
       volt(project, 'init', ui(), '--base=quartz');
-      const result = volt(project, 'add', 'card', ui());
+      const result = volt(project, 'add', 'drawer', ui());
       expect(result.status).toBe(1);
-      expect(result.out).toContain('does not support: card');
+      expect(result.out).toContain('does not support: drawer');
+      // An engine-free family is supported by both bases.
+      expect(volt(project, 'add', 'card', ui()).status).toBe(0);
     });
 
     it('does not mix Quartz into a directory that already holds ng-primitives copies', () => {
@@ -454,7 +438,8 @@ describe('headless bases', () => {
 
     it('every component reports its bases', () => {
       const all = JSON.parse(volt(project, 'list', '--json').out);
-      expect(all.find(c => c.name === 'button').bases).toEqual(['ng-primitives']);
+      expect(all.find(c => c.name === 'combobox').bases).toEqual(['ng-primitives']);
+      expect(all.find(c => c.name === 'button').bases).toEqual(['ng-primitives', 'quartz']);
       expect(all.find(c => c.name === 'checkbox').bases).toEqual(['ng-primitives', 'quartz']);
     });
 

@@ -20,10 +20,10 @@ const { planComposition } = require('./composition-plan');
 const { diffCompositions, formatCompositionReport } = require('./composition-diff');
 
 const SUBCOMMANDS = {
-  list: ['kind', 'group', 'search', 'component', 'json', 'help'],
+  list: ['kind', 'group', 'search', 'component', 'base', 'json', 'help'],
   info: ['json', 'help'],
-  add: ['path', 'ui', 'mode', 'install', 'dry-run', 'force', 'track', 'json', 'help'],
-  diff: ['path', 'ui', 'mode', 'json', 'help'],
+  add: ['path', 'ui', 'mode', 'base', 'install', 'dry-run', 'force', 'track', 'json', 'help'],
+  diff: ['path', 'ui', 'mode', 'base', 'json', 'help'],
 };
 
 class CommandError extends Error {
@@ -59,6 +59,12 @@ function checkFlags(group, sub, flags) {
   if (flags.mode && !registry.MODES.includes(flags.mode)) {
     throw new CommandError(
       `Unknown --mode "${flags.mode}". Use --mode=package or --mode=copy.`,
+      'INVALID_ARGUMENTS'
+    );
+  }
+  if (flags.base !== undefined && !core.BASES.includes(flags.base)) {
+    throw new CommandError(
+      `Unknown --base "${flags.base}". Use ${core.BASES.map(b => `--base=${b}`).join(' or ')} (the headless backend; --mode chooses package or copy).`,
       'INVALID_ARGUMENTS'
     );
   }
@@ -174,6 +180,51 @@ function resolveMode(flags, proj, root, ui, ids) {
   );
 }
 
+/**
+ * The headless backend: --base, else what `.volt-compositions.json` records for these ids, else the
+ * project's `volt.json` base (copy mode), else ng-primitives. A --base that contradicts the record is
+ * an error: installed sources are never rewritten to switch engines.
+ */
+function resolveBackend(flags, proj, root, ids, mode) {
+  let recorded = null;
+  try {
+    const current = records.readCompositionRecord(root);
+    if (current.exists) {
+      const found = [
+        ...new Set(
+          ids
+            .map(id => current.record.compositions[id])
+            .filter(Boolean)
+            .map(entry => records.backendOf(entry))
+        ),
+      ];
+      if (found.length === 1) recorded = found[0];
+    }
+  } catch {
+    // A corrupt record is reported by the planner with its own message.
+  }
+  if (flags.base) {
+    if (recorded && recorded !== flags.base) {
+      throw new CommandError(
+        `${records.COMPOSITION_RECORD_FILE} records these compositions with the ${recorded} backend, but --base=${flags.base} was given. ` +
+          'Volt never rewrites installed sources to switch engines; add them to another --path instead.',
+        'BACKEND_MISMATCH'
+      );
+    }
+    return { backend: flags.base, source: '--base' };
+  }
+  if (recorded) return { backend: recorded, source: records.COMPOSITION_RECORD_FILE };
+  if (mode === 'copy') {
+    try {
+      const config = core.readConfig(proj.configRoot);
+      if (config && config.base) return { backend: config.base, source: 'volt.json' };
+    } catch {
+      // Reported by the planner.
+    }
+  }
+  return { backend: core.DEFAULT_BASE, source: 'default' };
+}
+
 function describe(entry, versions) {
   return {
     id: entry.id,
@@ -188,6 +239,13 @@ function describe(entry, versions) {
     packages: entry.packages,
     modes: entry.modes,
     backends: entry.backends,
+    unsupportedBackends: Object.fromEntries(
+      core.BASES.filter(b => !entry.backends.includes(b)).map(b => [
+        b,
+        ((entry.unsupported || {})[b] || []).map(x => ({ ...x })),
+      ])
+    ),
+    componentClosure: entry.componentClosure || entry.components,
     requires: entry.requires,
     url: entry.url,
     reference: { cli: versions.cli },
@@ -201,12 +259,14 @@ function describe(entry, versions) {
 
 function runList(group, flags, out) {
   const kind = group === 'starter' ? 'starters' : flags.kind;
-  const items = registry.filterCompositions({
-    kind,
-    group: flags.group,
-    query: flags.search,
-    component: flags.component,
-  });
+  const items = registry
+    .filterCompositions({
+      kind,
+      group: flags.group,
+      query: flags.search,
+      component: flags.component,
+    })
+    .filter(e => !flags.base || (e.backends || []).includes(flags.base));
   if (flags.json) {
     out(
       JSON.stringify(
@@ -221,6 +281,7 @@ function runList(group, flags, out) {
             description: e.description,
             components: e.components,
             compositions: e.compositions,
+            backends: e.backends,
             url: e.url,
           })),
         },
@@ -244,7 +305,9 @@ function runList(group, flags, out) {
     }
     out(`  ${e.id.padEnd(30)} ${e.description}`);
   }
-  out(`\n${items.length} item(s). Details: volt ${group} info <id>`);
+  out(
+    `\n${items.length} item(s)${flags.base ? ` supporting the ${flags.base} backend` : ''}. Details: volt ${group} info <id>`
+  );
   return 0;
 }
 
@@ -264,7 +327,16 @@ function runInfo(group, ids, flags, out, manifest) {
     if (d.compositions.length) out(`  Includes: ${d.compositions.join(', ')}`);
     out(`  Components: ${d.components.join(', ') || '(none)'}`);
     out(`  Packages: ${d.packages.join(', ') || '(none besides Angular and Volt UI)'}`);
-    out(`  Modes: ${d.modes.join(', ')} · Backend: ${d.backends.join(', ')}`);
+    out(`  Modes: ${d.modes.join(', ')} · Backends: ${d.backends.join(', ')}`);
+    for (const [backend, blockers] of Object.entries(d.unsupportedBackends)) {
+      out(`  Not with ${backend}:`);
+      blockers.forEach(b => out(`    - ${b.component || b.composition}: ${b.reason}`));
+    }
+    if (d.backends.includes('quartz')) {
+      out(
+        '  Quartz (experimental): package mode imports @voltui/components/quartz and needs @quartz-headless/core and @quartz-headless/primitives.'
+      );
+    }
     out(`  Package mode needs @voltui/components >= ${d.requires['@voltui/components'].version}`);
     out(`  Reference: this @voltui/cli ${d.reference.cli || 'unknown'}`);
     out(`  Docs: ${d.url}`);
@@ -273,7 +345,9 @@ function runInfo(group, ids, flags, out, manifest) {
       d.applicationOwned.state.forEach(s => out(`    - ${s}`));
       out(`  Connect: ${d.applicationOwned.connect}`);
     }
-    out(`  Install: ${d.install} [--mode=package|copy] [--path=<dir>] [--ui=<dir>] [--dry-run]`);
+    out(
+      `  Install: ${d.install} [--mode=package|copy] [--base=${d.backends.join('|')}] [--path=<dir>] [--ui=<dir>] [--dry-run]`
+    );
     out('');
   }
   return 0;
@@ -299,6 +373,7 @@ function planSummary(plan, cwd) {
   return {
     schemaVersion: 1,
     mode: plan.mode,
+    backend: plan.backend,
     root: display(plan.root, cwd),
     ui: plan.ui ? display(plan.ui, cwd) : null,
     project: plan.project.packageDir,
@@ -342,6 +417,9 @@ function printPlan(plan, out, cwd) {
     `Project: ${plan.projectLabel} (${plan.project.manager.name || 'ambiguous'} via ${plan.project.manager.source})`
   );
   out(`Mode: ${plan.mode}${plan.modeSource ? ` (${plan.modeSource})` : ''}`);
+  out(
+    `Backend: ${plan.backend}${plan.backendSource ? ` (${plan.backendSource})` : ''}${plan.backend === 'quartz' ? ' — experimental' : ''}`
+  );
   out(
     `Compositions: ${plan.entries.map(e => e.id).join(', ')} → ${display(plan.root, cwd)}/<folder>/`
   );
@@ -392,6 +470,13 @@ async function runAdd(group, ids, flags, ctx) {
     ui,
     registry.resolveIds(ids).map(e => e.id)
   );
+  const { backend, source: backendSource } = resolveBackend(
+    flags,
+    proj,
+    root,
+    registry.resolveIds(ids).map(e => e.id),
+    mode
+  );
   let plan;
   try {
     plan = planComposition({
@@ -403,6 +488,7 @@ async function runAdd(group, ids, flags, ctx) {
       project: proj,
       force: !!flags.force,
       track: !!flags.track,
+      backend,
       cwd,
     });
   } catch (e) {
@@ -411,6 +497,7 @@ async function runAdd(group, ids, flags, ctx) {
     throw e;
   }
   plan.modeSource = source;
+  plan.backendSource = backendSource;
   const dryRun = !!flags['dry-run'];
   const blockers = flags.install ? installBlockers(proj, plan.assessment) : [];
   const stops = stopReasons(plan, { dryRun });
@@ -452,6 +539,21 @@ async function runAdd(group, ids, flags, ctx) {
   }
 
   const written = plan.files.filter(f => f.action === 'create' || f.action === 'replace').length;
+  // As with `volt add`: an explicit --base in copy mode is remembered for the copied UI folder, so a
+  // later `volt add` there uses the same engine. Only when volt.json records no base yet.
+  let recordedBase = null;
+  if (plan.mode === 'copy' && flags.base) {
+    let config = null;
+    try {
+      config = core.readConfig(proj.configRoot);
+    } catch {
+      config = null;
+    }
+    if (!config || !config.base) {
+      core.writeConfig(flags.base, proj.configRoot);
+      recordedBase = path.join(display(proj.configRoot, cwd), core.CONFIG_FILE);
+    }
+  }
   let installResult = null;
   let installError = null;
   if (flags.install) {
@@ -486,6 +588,7 @@ async function runAdd(group, ids, flags, ctx) {
     out(
       `   Files: ${written} written, ${plan.files.filter(f => f.action === 'reuse').length} identical, ${plan.files.filter(f => f.action === 'preserve').length} customised kept`
     );
+    if (recordedBase) out(`   Recorded base "${flags.base}" in ${recordedBase}`);
     plan.notes.forEach(n => out(`ℹ️  ${n}`));
     for (const entry of plan.entries.filter(e => e.applicationOwned)) {
       out(`\n${entry.id}: ${entry.applicationOwned.connect}`);
@@ -535,6 +638,7 @@ function runDiff(group, ids, flags, ctx) {
       displayRoot: display(root, cwd),
       mode: flags.mode || null,
       ui,
+      backend: flags.base || null,
       manifest,
     });
   } catch (e) {

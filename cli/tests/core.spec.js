@@ -297,7 +297,7 @@ describe('CLI Core', () => {
     it('should rewrite a cross-component relative import to the flat sibling layout', async () => {
       await core.copyComponent('sidebar', testDir, manifest);
 
-      const content = readFileSync(join(testDir, 'sidebar', 'sidebar.ts'), 'utf-8');
+      const content = readFileSync(join(testDir, 'sidebar', 'sidebar-item.ts'), 'utf-8');
       expect(content).toContain("from '../tooltip'");
       expect(content).not.toContain('components/tooltip');
     });

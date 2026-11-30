@@ -10,6 +10,15 @@
 
 const PACKAGE = '@voltui/components';
 
+/** The headless engines a composition can be installed with. */
+export type CompositionBackend = 'ng-primitives' | 'quartz';
+
+/** The package entry point each backend's components are imported from. */
+export const BACKEND_ENTRY_POINTS: Readonly<Record<CompositionBackend, string>> = {
+  'ng-primitives': PACKAGE,
+  quartz: `${PACKAGE}/quartz`,
+};
+
 /**
  * `from 'volt'` → `from '@voltui/components'`, for static and dynamic imports alike.
  *
@@ -18,10 +27,30 @@ const PACKAGE = '@voltui/components';
  * and starter side by side in one folder (`src/app/<folder>/`, `volt composition add`), so that
  * prefix becomes `../<folder>/…`. Compositions themselves never import outside their folder.
  */
-export function toConsumerSource(raw: string): string {
-  return raw
-    .replace(/(from\s+|import\(\s*)(['"])volt\2/g, `$1$2${PACKAGE}$2`)
-    .replace(/(from\s+|import\(\s*)(['"])\.\.\/\.\.\/(?:blocks|layouts|patterns)\//g, '$1$2../');
+export function toConsumerSource(
+  raw: string,
+  backend: CompositionBackend = 'ng-primitives'
+): string {
+  return forBackend(
+    raw
+      .replace(/(from\s+|import\(\s*)(['"])volt\2/g, `$1$2${PACKAGE}$2`)
+      .replace(/(from\s+|import\(\s*)(['"])\.\.\/\.\.\/(?:blocks|layouts|patterns)\//g, '$1$2../'),
+    backend
+  );
+}
+
+/**
+ * A package-mode source for `backend`: with Quartz every Volt import comes from
+ * `@voltui/components/quartz`, which exports the Quartz implementations and re-exports the
+ * engine-free families, so one import line serves the whole composition. The default backend is
+ * returned unchanged. (CLI-copy sources need no change: the copied UI folder holds the backend.)
+ */
+export function forBackend(packageSource: string, backend: CompositionBackend): string {
+  if (backend === 'ng-primitives') return packageSource;
+  return packageSource.replace(
+    /(from\s+|import\(\s*)(['"])@voltui\/components\2/g,
+    `$1$2${BACKEND_ENTRY_POINTS[backend]}$2`
+  );
 }
 
 /**

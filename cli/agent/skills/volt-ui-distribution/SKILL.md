@@ -85,7 +85,7 @@ Before hand-building a page section, app shell, workflow or a whole admin or mar
    `generate_composition_command` builds the command for a given `cliVersion`.
 2. Older CLI: `install.cli.fallback` — files into `src/app/<folder>/`, then `npx @voltui/cli add`.
 3. Customised components are kept, never replaced. If the plan stops (removed export, incomplete
-   copy, Quartz folder), fix that; do not `--force` (it only replaces composition files).
+   copy, the other engine's folder), fix that; do not `--force` (it only replaces composition files).
 4. Read what was written, connect the `fake*` function or data source it names to your service, and
    add routes and theme providers yourself: the CLI never edits `app.routes.ts`, `app.config.ts` or
    styles. Build and test.
@@ -131,7 +131,7 @@ only read a rules file it writes a short routing block.
 - Detect the mode first: `@voltui/components` (package: `Volt*`, `volt-*`) or a copied `ui/` folder (copy: `Ui*`, `ui-*`). Never mix them; `'volt'` is not importable in a consumer.
 - Docs and MCP describe the source; check `get_project_info` (`publishedOnNpm`, unreleased capabilities) and pass the installed versions. Never recommend an unpublished version.
 - Page sections, app shells, workflows and whole apps: `find_compositions` first; install with `volt composition add <id> --dry-run` / `volt starter add <name>` when the CLI has it (else its manual fallback), keep customised components, then connect your data, routes and theme yourself.
-- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`.
+- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`. Backend: ng-primitives by default; `--base=quartz` (experimental, `@voltui/components/quartz`) only where `find_compositions` `backends.supported` lists it; never mix engines.
 - Before updating an edited copy: `npx @voltui/cli@<version> diff <name>` (read-only, local → that CLI's source); apply hunks by hand, never `--force` over edits.
 - CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then `@import '@voltui/components/themes.css'`.
 - Pass the project's mode (`package` | `copy`) to the MCP tools to get matching selectors and imports.

@@ -107,6 +107,15 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: { kind: 'cli-help', includes: 'volt starter' },
   },
   {
+    id: 'cli.composition-backends',
+    label: 'volt composition --base=quartz',
+    package: '@voltui/cli',
+    since: '1.4.0',
+    summary:
+      '`volt composition` / `volt starter` with `--base=ng-primitives|quartz`: install a composition or starter with the experimental Quartz backend when its whole closure supports it, and filter by backend.',
+    probe: { kind: 'cli-help', includes: 'volt composition add <id>... --base=quartz' },
+  },
+  {
     id: 'components.theme-scope',
     label: 'voltTheme',
     package: '@voltui/components',
@@ -256,6 +265,32 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     since: '1.4.1',
     summary: 'The experimental `@voltui/components/quartz` entry point (Quartz Headless backend).',
     probe: { kind: 'package-export', subpath: './quartz' },
+  },
+  {
+    id: 'components.quartz-application',
+    label: '@voltui/components/quartz',
+    components: [
+      'avatar',
+      'button',
+      'dialog',
+      'dropdown-menu',
+      'form-field',
+      'input',
+      'meter',
+      'pagination',
+      'search',
+      'sidebar',
+      'tooltip',
+    ],
+    package: '@voltui/components',
+    since: '1.4.1',
+    summary:
+      'The Quartz entry point covers whole applications: Quartz implementations of Avatar, Button, Dialog, Dropdown Menu, Form Field, Input, Meter, Pagination, Search, Sidebar and Tooltip, and every engine-free family (Card, Table, Badge, Theme…) re-exported, so both application starters install with Quartz.',
+    probe: {
+      kind: 'package-file',
+      file: 'types/voltui-components-quartz.d.ts',
+      includes: 'VoltDialogService',
+    },
   },
   {
     id: 'components.input-describedby',

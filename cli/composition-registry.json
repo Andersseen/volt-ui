@@ -32,8 +32,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/navbar-app",
@@ -60,8 +69,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "button"]
     },
     {
       "id": "blocks/page-header",
@@ -88,8 +106,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["breadcrumbs", "button"]
     },
     {
       "id": "blocks/header-editorial",
@@ -116,8 +143,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/footer-compact",
@@ -144,8 +180,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["separator"]
     },
     {
       "id": "blocks/footer-curtain",
@@ -172,8 +217,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "separator", "tooltip"]
     },
     {
       "id": "blocks/hero",
@@ -200,8 +254,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button"]
     },
     {
       "id": "blocks/hero-split",
@@ -228,8 +291,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "progress",
+            "reason": "imports ng-primitives/progress"
+          }
+        ]
+      },
+      "componentClosure": ["badge", "button", "card", "progress"]
     },
     {
       "id": "blocks/hero-rail",
@@ -256,8 +336,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "toggle-group", "tooltip"]
     },
     {
       "id": "blocks/hero-product",
@@ -284,8 +373,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "progress",
+            "reason": "imports ng-primitives/progress"
+          }
+        ]
+      },
+      "componentClosure": ["badge", "button", "card", "progress", "switch", "toggle-group"]
     },
     {
       "id": "blocks/hero-install",
@@ -312,8 +418,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "toggle-group"]
     },
     {
       "id": "blocks/hero-glyphs",
@@ -340,8 +455,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/particle-wave",
@@ -368,8 +492,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/light-threads",
@@ -396,8 +529,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/glyph-field",
@@ -424,8 +566,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/bento",
@@ -452,8 +603,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "card"]
     },
     {
       "id": "blocks/feature-showcase",
@@ -480,8 +640,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "card", "meter"]
     },
     {
       "id": "blocks/scroll-story",
@@ -508,8 +677,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "card"]
     },
     {
       "id": "blocks/service-panels",
@@ -536,8 +714,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "card"]
     },
     {
       "id": "blocks/swap-story",
@@ -564,8 +751,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge"]
     },
     {
       "id": "blocks/gallery-tabs",
@@ -592,8 +788,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "dialog", "tabs", "toggle-group", "tooltip"]
     },
     {
       "id": "blocks/source-preview",
@@ -620,8 +825,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["alert", "badge", "button", "card", "toggle-group"]
     },
     {
       "id": "blocks/feature-tour",
@@ -648,8 +862,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "card", "switch", "tabs"]
     },
     {
       "id": "blocks/feature-carousel",
@@ -676,8 +899,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/playground",
@@ -704,8 +936,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "slider",
+            "reason": "imports ng-primitives/slider, ng-primitives/common"
+          }
+        ]
+      },
+      "componentClosure": ["button", "card", "select", "slider", "toggle-group"]
     },
     {
       "id": "blocks/services",
@@ -732,8 +981,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "separator"]
     },
     {
       "id": "blocks/testimonials",
@@ -760,8 +1018,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "card"]
     },
     {
       "id": "blocks/pricing",
@@ -788,8 +1055,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "card", "switch"]
     },
     {
       "id": "blocks/contact",
@@ -816,8 +1092,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "textarea",
+            "reason": "imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field"
+          }
+        ]
+      },
+      "componentClosure": ["button", "input", "select", "textarea"]
     },
     {
       "id": "blocks/contact-map",
@@ -848,8 +1141,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "textarea",
+            "reason": "imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field"
+          }
+        ]
+      },
+      "componentClosure": ["alert", "badge", "button", "card", "form-field", "input", "textarea"]
     },
     {
       "id": "blocks/cta",
@@ -876,8 +1186,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "input"]
     },
     {
       "id": "blocks/login",
@@ -904,8 +1223,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "button", "checkbox", "form-field", "input", "separator"]
     },
     {
       "id": "blocks/footer",
@@ -932,8 +1260,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "input", "separator"]
     },
     {
       "id": "blocks/dashboard",
@@ -960,8 +1297,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "card", "sidebar", "toggle-group"]
     },
     {
       "id": "blocks/navbar-docs",
@@ -988,8 +1334,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "breadcrumbs", "button", "input", "search", "select"]
     },
     {
       "id": "blocks/hero-waitlist",
@@ -1016,8 +1371,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "form-field", "input"]
     },
     {
       "id": "blocks/dot-ripple",
@@ -1044,8 +1408,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/glow-grid",
@@ -1072,8 +1445,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["card"]
     },
     {
       "id": "blocks/service-steps",
@@ -1100,8 +1482,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/logo-cloud",
@@ -1128,8 +1519,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/stats-band",
@@ -1156,8 +1556,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["card", "separator"]
     },
     {
       "id": "blocks/pricing-compare",
@@ -1184,8 +1593,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "table", "toggle-group"]
     },
     {
       "id": "blocks/contact-faq",
@@ -1212,8 +1630,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["accordion", "badge", "button", "card", "empty-state", "input", "search"]
     },
     {
       "id": "blocks/cta-newsletter",
@@ -1240,8 +1667,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "form-field", "input"]
     },
     {
       "id": "blocks/footer-columns",
@@ -1268,8 +1704,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["accordion", "badge", "button", "separator"]
     },
     {
       "id": "blocks/signup",
@@ -1296,8 +1741,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "button",
+        "card",
+        "checkbox",
+        "form-field",
+        "input",
+        "meter",
+        "separator"
+      ]
     },
     {
       "id": "blocks/orders",
@@ -1324,8 +1786,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "badge",
+        "button",
+        "empty-state",
+        "input",
+        "search",
+        "table",
+        "toggle-group"
+      ]
     },
     {
       "id": "layouts/admin-dashboard",
@@ -1362,8 +1841,27 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "avatar",
+        "badge",
+        "breadcrumbs",
+        "button",
+        "card",
+        "input",
+        "separator",
+        "sidebar",
+        "table"
+      ]
     },
     {
       "id": "layouts/top-nav",
@@ -1390,8 +1888,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "navigation-menu",
+            "reason": "imports ng-primitives/navigation-menu, ng-primitives/portal"
+          }
+        ]
+      },
+      "componentClosure": ["avatar", "button", "card", "dropdown-menu", "navigation-menu"]
     },
     {
       "id": "layouts/analytics",
@@ -1418,8 +1933,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "progress",
+            "reason": "imports ng-primitives/progress"
+          }
+        ]
+      },
+      "componentClosure": ["button", "card", "progress", "select", "tabs"]
     },
     {
       "id": "layouts/sidebar",
@@ -1446,8 +1978,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "card", "separator", "sidebar"]
     },
     {
       "id": "layouts/settings",
@@ -1474,8 +2015,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "form-field", "input", "select", "separator", "switch"]
     },
     {
       "id": "layouts/profile",
@@ -1502,8 +2052,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "card", "separator", "tabs"]
     },
     {
       "id": "layouts/kanban",
@@ -1530,8 +2089,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "card"]
     },
     {
       "id": "layouts/chat",
@@ -1558,8 +2126,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "badge", "button", "input"]
     },
     {
       "id": "layouts/login",
@@ -1586,8 +2163,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "card", "checkbox", "form-field", "input", "separator"]
     },
     {
       "id": "layouts/sign-up",
@@ -1614,8 +2200,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"]
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "card", "checkbox", "form-field", "input"]
     },
     {
       "id": "recipes/settings-form",
@@ -1642,8 +2237,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["alert", "button", "form-field", "input", "select", "spinner", "switch"],
       "applicationOwned": {
         "state": [
           "the FormGroup and its validators",
@@ -1679,8 +2283,25 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives"],
+      "unsupported": {
+        "quartz": [
+          {
+            "component": "combobox",
+            "reason": "imports ng-primitives/combobox, ng-primitives/portal"
+          }
+        ]
+      },
+      "componentClosure": ["alert", "button", "combobox", "form-field"],
       "applicationOwned": {
         "state": [
           "the query, results, loading and error signals",
@@ -1726,8 +2347,27 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "alert",
+        "badge",
+        "button",
+        "empty-state",
+        "input",
+        "pagination",
+        "skeleton",
+        "spinner",
+        "table"
+      ],
       "applicationOwned": {
         "state": [
           "query (filter, sort, direction, page, page size)",
@@ -1763,8 +2403,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["alert", "button", "input", "switch", "toggle-group"],
       "applicationOwned": {
         "state": ["the settings signal the preview and the code are computed from"],
         "connect": "Nothing to connect: it is local state. Add a control by adding a field to the settings signal.",
@@ -1796,8 +2445,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "spinner", "switch", "toggle-group"],
       "applicationOwned": {
         "state": ["the selected component, variant and state"],
         "connect": "Nothing to connect: add a component with one entry, one @case and one usage branch.",
@@ -1829,8 +2487,17 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["separator"],
       "applicationOwned": {
         "state": ["the list of sections and the active one"],
         "connect": "Give it your sections and the sticky header height (`offset`); one IntersectionObserver tracks them in the browser.",
@@ -1896,8 +2563,37 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "alert",
+        "avatar",
+        "badge",
+        "breadcrumbs",
+        "button",
+        "card",
+        "dialog",
+        "dropdown-menu",
+        "empty-state",
+        "form-field",
+        "input",
+        "pagination",
+        "select",
+        "sidebar",
+        "skeleton",
+        "spinner",
+        "switch",
+        "table",
+        "theme"
+      ],
       "applicationOwned": {
         "state": [
           "the routes the shell is mounted under, and any guards on them",
@@ -1951,8 +2647,31 @@
           "capabilities": []
         }
       },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": [
+        "accordion",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "empty-state",
+        "form-field",
+        "input",
+        "meter",
+        "search",
+        "separator",
+        "switch",
+        "theme"
+      ],
       "applicationOwned": {
         "state": [
           "the copy, links and brand in each block",

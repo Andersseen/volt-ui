@@ -65,6 +65,7 @@ function diffCompositions({
   displayRoot,
   mode: flagMode = null,
   ui: flagUi = null,
+  backend: flagBackend = null,
   manifest,
 }) {
   const requested = [...new Set(ids)];
@@ -96,7 +97,19 @@ function diffCompositions({
     const tracked = record.exists ? record.record.compositions[id] || null : null;
     let mode = flagMode;
     let uiRelative = null;
+    // The reference is the backend the composition was installed with: a Quartz copy is never
+    // compared with the ng-primitives source.
+    let backend = flagBackend || core.DEFAULT_BASE;
     if (tracked) {
+      const recordedBackend = records.backendOf(tracked);
+      if (flagBackend && flagBackend !== recordedBackend) {
+        throw new DiffError(
+          `${records.COMPOSITION_RECORD_FILE} records ${id} with the ${recordedBackend} backend, but --base=${flagBackend} was given. ` +
+            'Remove --base to compare with the recorded backend.',
+          'BACKEND_MISMATCH'
+        );
+      }
+      backend = recordedBackend;
       if (flagMode && flagMode !== tracked.mode) {
         throw new DiffError(
           `${records.COMPOSITION_RECORD_FILE} records ${id} in ${tracked.mode} mode, but --mode=${flagMode} was given. ` +
@@ -157,7 +170,9 @@ function diffCompositions({
     ].sort();
     for (const name of names) {
       const file = entry.files.find(f => f.path === name);
-      const reference = file ? registry.sourceFor(entry, file, mode, uiImport || '../ui') : null;
+      const reference = file
+        ? registry.sourceFor(entry, file, mode, uiImport || '../ui', backend)
+        : null;
       const local = readContained(realRoot, entry.folder, name);
       if (local === null && reference === null) continue;
       const baseline = tracked && tracked.files[name] ? tracked.files[name].sha256 : null;
@@ -201,6 +216,7 @@ function diffCompositions({
       id,
       folder: entry.folder,
       mode,
+      backend,
       ui: uiRelative,
       provenance: tracked ? 'tracked' : 'untracked',
       differences: files.some(f => f.different),

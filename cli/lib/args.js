@@ -53,6 +53,7 @@ const COMMANDS = {
       'path',
       'ui',
       'mode',
+      'base',
       'kind',
       'group',
       'search',
@@ -65,13 +66,14 @@ const COMMANDS = {
       'help',
     ],
     usage:
-      'volt composition list|info|add|diff <id>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--dry-run] [--install] [--force] [--track] [--json]',
+      'volt composition list|info|add|diff <id>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--base=ng-primitives|quartz] [--dry-run] [--install] [--force] [--track] [--json]',
   },
   starter: {
     flags: [
       'path',
       'ui',
       'mode',
+      'base',
       'kind',
       'group',
       'search',
@@ -84,7 +86,7 @@ const COMMANDS = {
       'help',
     ],
     usage:
-      'volt starter list|info|add|diff <name>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--dry-run] [--install] [--force] [--track] [--json]',
+      'volt starter list|info|add|diff <name>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--base=ng-primitives|quartz] [--dry-run] [--install] [--force] [--track] [--json]',
   },
   help: { flags: [], usage: 'volt help' },
 };
