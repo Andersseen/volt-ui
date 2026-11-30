@@ -98,12 +98,27 @@ Tarball del CLI antes: 129 076 B empaquetado, 557 259 B descomprimido, 266 fiche
 
 ## Verificación
 
-Local, macOS (Darwin 27.2), Node 22.23.1, Playwright 1.65.1. Resultados en el informe del PR; resumen:
+Local, macOS (Darwin 27.2), Node 22.23.1, Playwright 1.65.1:
 
-- CLI: `vitest tests/` 248 pruebas (26 nuevas de composición). MCP: 59 pruebas de servidor.
-- `check:consumer` Angular **21.2.0** y **22.3.0**: completo en verde, incluidas 4b, 4c y las suites de navegador
-  (starters: 18 pruebas × 2 modos; en 21.2.0 además Firefox y WebKit: 54/54).
-- `generate:compositions --check`, `check:generated`, `check:ai-docs`, `check:dogfood`, `lint` (0 errores).
+- `lint` 0 errores (7 avisos preexistentes); `format:check`: 14 fallos, todos presentes en `e2cae0e`.
+- `typecheck`, `typecheck:recipes`, `typecheck:storybook`, `check:generated`, `check:ai-docs`,
+  `check:docs-completeness`, `check:contrast`, `check:dogfood`, `docs:content:check`, `check:storybook`: pasan.
+- `test:coverage`: 207 ficheros, 2458 pruebas (4 omitidas preexistentes). CLI: 248 (26 nuevas). MCP: 59.
+- `check:examples`, `check:copied-source` (63 × 2 modos), `pack:lib|cli|agent`, `release:readiness` («nothing blocks»).
+- `check:published` contra npm `latest`: las 6 capacidades nuevas o afectadas, «no publicadas»; 97/97 comandos; 65/65
+  composiciones y starters compilan en ambos modos contra 1.3.3.
+- `check:consumer` Angular **21.2.0** y **22.3.0**: completo (4b, 4c, navegador). Starters en 21.2.0 también en
+  Firefox y WebKit: 54/54.
+- `check-angular-compat` 21 y 22; `check-quartz-consumer` 21.2.0 (374).
+- Contratos: Chromium + Firefox 377. WebKit 180/181: el fallo local conocido de macOS (`polish.spec.ts`, orden de
+  tabulación del estado vacío), presente en `main` y en un fichero que esta rama no toca.
+- `test:e2e:consumer` 26, `test:e2e:consumer-cli` 22.
+- Recipes: build, SSR 83/83, SEO, e2e 300 (nuevo `starters.spec.ts`, 12/12 en Chromium y Firefox).
+- Docs: build, e2e 92 (255 omitidos por sus condiciones de entorno, como en el modo `preview` de CI), SSR 61/61,
+  SEO, redirecciones heredadas 65.
+- Storybook: build y smoke 29.
+- GitHub Actions: la primera ejecución detectó `mcp/content.generated.ts` obsoleto (corregido); resultado final en
+  el PR #265.
 
 ## Límites y pendientes
 
