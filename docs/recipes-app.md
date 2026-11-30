@@ -52,7 +52,36 @@ gallery layout adds `CatalogSidebar` from `lg` up, built on `volt-sidebar-item`.
 3. Source for display: export in `lib/snippets/{blocks,layouts,recipes}.ts` via `?raw` + `toConsumerSource`.
 4. Page: `pages/(gallery)/<kind>/<slug>.page.ts` using `app-block-showcase` / `app-layout-showcase` / `app-recipe-showcase`.
 5. Copy: Glossa keys through the `glossa` MCP (`blocks.items.*`, `layouts.items.*`). Recipe names are `recipes.items.*`.
-6. `pnpm generate:compositions` (the manifest: fails if the page, its preview and its copyable source disagree, or the source imports something a consumer lacks), `pnpm generate:seo-files`, `pnpm check:copied-source` (both modes, CLI copy from the CLI tarball), `pnpm test:e2e:recipes`.
+6. `pnpm generate:compositions` (the manifest and the CLI registry `cli/composition-registry.json`: fails if the page, its preview and its copyable source disagree, the source imports something a consumer lacks, or the entry has no English purpose in `packages/shared/lib/composition-guides.ts`), `pnpm generate:seo-files`, `pnpm check:copied-source` (both modes, CLI copy from the CLI tarball), `pnpm test:e2e:recipes`.
+
+The stable catalog id (`blocks/<slug>`, `layouts/<slug>`, `recipes/<slug>` for patterns) is what
+`volt composition add` installs; never rename one — agents and consumers' `.volt-compositions.json`
+records refer to it.
+
+## Installing with the CLI (`volt composition`, `volt starter`)
+
+The CLI ships the whole catalog. `scripts/generate-compositions.mjs` writes `cli/composition-registry.json`
+(ids, folders, files with SHA-256 of the package-mode source, components, packages, the minimum
+`@voltui/components` a package-mode copy needs, starters' compositions); `cli/prepare-package.js` copies
+the sources into the tarball's `registry/compositions/` and the canonical transforms
+(`distribution.ts`, `volt-names.generated.ts`, `consumer-source.ts`), transpiled, into
+`registry/canonical/`. Packing fails on a stale registry, a missing file, a hash mismatch, an import a
+consumer lacks or a file the copy transform cannot handle. Every composition page shows the command
+(`components/composition-cli-install.ts`) in the selected mode, with the availability note of the
+`cli.composition` capability until npm serves it; the manual source below it stays.
+
+## Starters (`/starters`)
+
+Two application blueprints in `src/app/starters/<folder>/` (`admin-starter`, `website-starter`), each a few
+files that import the compositions they assemble from `../../<kind>/<folder>/` — that import list **is**
+the blueprint (`toConsumerSource` turns it into `../<folder>/`, the layout `volt starter add` writes).
+Metadata in `lib/starters-metadata.ts`, English purpose and application-owned responsibilities in
+`STARTER_GUIDES`. Pages: `pages/starters/index.page.ts`, `starters/website.page.ts`, and
+`starters/admin.page.ts` whose children (`starters/admin/*.page.ts`) are the starter's own routes, so the
+preview's sidebar really navigates (those child URLs are `noindex`). A starter's source is copyable
+product source: no `t()`, excluded from the translation guard like blocks. The consumer harness
+(`check:consumer`, phase 4c) installs both with the packed CLI, integrates them by hand
+(`e2e/consumer-starters/`), prerenders and hydrates every route and runs `e2e/consumer-starters/starters.spec.ts`.
 
 ## Distribution modes
 

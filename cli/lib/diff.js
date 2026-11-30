@@ -76,7 +76,10 @@ function resolveTarget(targetDir) {
  */
 function readContained(realTarget, relPath) {
   if (!provenance.isSafeRelativePath(relPath)) {
-    throw new DiffError(`Refusing to read "${relPath}": not a path inside the target.`, 'UNSAFE_PATH');
+    throw new DiffError(
+      `Refusing to read "${relPath}": not a path inside the target.`,
+      'UNSAFE_PATH'
+    );
   }
   const candidate = path.join(realTarget, ...relPath.split('/'));
   try {

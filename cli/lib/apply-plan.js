@@ -5,8 +5,15 @@
 // Nothing it did not create or replace is touched. This is not crash-proof: a killed process or a
 // full disk during the restore can still leave a partial state, which the error then names.
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+
+const sha256 = data =>
+  crypto
+    .createHash('sha256')
+    .update(data.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+    .digest('hex');
 
 class ApplyError extends Error {
   constructor(message, { cause, restoreFailures }) {
@@ -44,9 +51,27 @@ function writeNewFile(target, content, journal, io) {
   }
 }
 
-function replaceFile(target, content, journal, io) {
-  journal.backups.push({ path: target, data: io.readFileSync(target) });
+/** `expected`: the hash planning saw; a file edited since then is not overwritten. */
+function replaceFile(target, content, journal, io, expected) {
+  const data = io.readFileSync(target);
+  if (expected && sha256(data) !== expected) {
+    throw new Error(
+      `${target} changed after the plan was made; run the command again to review it`
+    );
+  }
+  journal.backups.push({ path: target, data });
   io.writeFileSync(target, content);
+}
+
+/** A record file (provenance) written last, inside the same rollback. */
+function writeRecord(record, journal, io) {
+  if (!record) return;
+  if (record.action === 'create') {
+    ensureDirectory(path.dirname(record.path), journal, io);
+    writeNewFile(record.path, record.after, journal, io);
+  } else if (record.action === 'update') {
+    replaceFile(record.path, record.after, journal, io);
+  }
 }
 
 function rollback(journal, io) {
@@ -89,7 +114,7 @@ function applyPlan(plan, io = fs) {
     for (const file of writes) {
       ensureDirectory(path.dirname(file.targetPath), journal, io);
       if (file.action === 'create') writeNewFile(file.targetPath, file.content, journal, io);
-      else replaceFile(file.targetPath, file.content, journal, io);
+      else replaceFile(file.targetPath, file.content, journal, io, file.beforeSha256);
     }
     const { barrel } = plan;
     if (barrel.action === 'create') {
@@ -99,16 +124,12 @@ function applyPlan(plan, io = fs) {
       replaceFile(barrel.path, barrel.after, journal, io);
     }
     // Provenance goes last, once every copied byte is on disk, inside the same rollback.
-    const { provenance } = plan;
-    if (provenance && provenance.action === 'create') {
-      ensureDirectory(path.dirname(provenance.path), journal, io);
-      writeNewFile(provenance.path, provenance.after, journal, io);
-    } else if (provenance && provenance.action === 'update') {
-      replaceFile(provenance.path, provenance.after, journal, io);
-    }
+    writeRecord(plan.provenance, journal, io);
+    // Further records (`.volt-compositions.json`), same rules.
+    for (const record of plan.records || []) writeRecord(record, journal, io);
   } catch (err) {
     const restoreFailures = rollback(journal, io);
-    const lines = [`Could not write the component files: ${err.message}`];
+    const lines = [`Could not write the ${plan.label || 'component'} files: ${err.message}`];
     if (restoreFailures.length === 0) {
       lines.push('Every file this command wrote was rolled back; your project is as it was.');
     } else {

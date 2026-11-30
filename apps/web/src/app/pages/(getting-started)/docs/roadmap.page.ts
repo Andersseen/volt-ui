@@ -129,7 +129,7 @@ export default class RoadmapPage {
   protected readonly t = this.translations.t;
   protected readonly path = this.translations.path;
 
-  // The post-1.0 sequence of specs/v2 (plans 01–05). The headless layer and the Tailwind-free
+  // The post-1.0 sequence of specs/v2 (plans 01–05, and 09: installable compositions and starters). The headless layer and the Tailwind-free
   // distribution of the 1.0 roadmap are deferred (specs/v2/SDD.md D01, D02) and said so below.
   readonly items: RoadmapItem[] = [
     {
@@ -166,6 +166,18 @@ export default class RoadmapPage {
         'guide.roadmapPage.v2.items.updates.details.d1',
         'guide.roadmapPage.v2.items.updates.details.d2',
         'guide.roadmapPage.v2.items.updates.details.d3',
+      ],
+    },
+    {
+      order: 4,
+      titleKey: 'guide.roadmapPage.v2.items.scaffolding.title',
+      scope: 'Library',
+      status: 'Next',
+      summaryKey: 'guide.roadmapPage.v2.items.scaffolding.summary',
+      detailKeys: [
+        'guide.roadmapPage.v2.items.scaffolding.details.d1',
+        'guide.roadmapPage.v2.items.scaffolding.details.d2',
+        'guide.roadmapPage.v2.items.scaffolding.details.d3',
       ],
     },
   ];

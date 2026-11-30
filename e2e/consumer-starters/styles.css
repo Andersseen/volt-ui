@@ -1,0 +1,14 @@
+/* What the starter pages tell a consumer to add: Tailwind with preflight, every palette and style
+   (the admin theme menu switches at runtime), then the Theme Studio export. */
+@import 'tailwindcss' source(none);
+@source './**/*.{html,ts}';
+
+@import '@voltui/components/themes/all.css';
+@import './acme.css';
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}

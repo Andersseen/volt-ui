@@ -21,6 +21,7 @@
  * Consumed by the MCP server (`find_compositions`), scripts/check-copied-source.mjs and
  * scripts/check-consumer.mjs. Recipes pages compute the same facts from the code they display.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -28,6 +29,8 @@ import { createServer } from 'vite';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'packages/shared/lib/compositions.generated.ts');
+/** What the installed `volt composition` reads: ids, files and hashes, never the source itself. */
+const REGISTRY_OUT = join(ROOT, 'cli/composition-registry.json');
 const APP = join(ROOT, 'apps/recipes/src/app');
 const CHECK = process.argv.includes('--check');
 
@@ -37,6 +40,13 @@ const { toConsumerSource, externalPackages, importSpecifiers } = await load(
 );
 const { VOLT_NAMES } = await load('packages/shared/lib/volt-names.generated.ts');
 const { createDistribution } = await load('packages/shared/lib/distribution.ts');
+const { compositionPurpose, COMPOSITION_PURPOSES, PATTERN_GUIDES, STARTER_GUIDES } = await load(
+  'packages/shared/lib/composition-guides.ts'
+);
+const { RELEASE_CAPABILITIES } = await load('packages/shared/lib/release-capabilities.ts');
+const { PUBLISHED_COMPOSITION_EXCEPTIONS } = await load(
+  'packages/shared/lib/published-exceptions.ts'
+);
 const distribution = createDistribution(VOLT_NAMES);
 
 const vite = await createServer({
@@ -49,9 +59,11 @@ const vite = await createServer({
 });
 let catalog;
 let site;
+let starters;
 try {
   catalog = await vite.ssrLoadModule('/apps/recipes/src/app/lib/catalog.ts');
   site = await vite.ssrLoadModule('/apps/recipes/src/app/lib/site.ts');
+  starters = await vite.ssrLoadModule('/apps/recipes/src/app/lib/starters-metadata.ts');
 } finally {
   await vite.close();
 }
@@ -182,6 +194,96 @@ for (const entry of catalog.CATALOG) {
   });
 }
 
+// ---- Starters: application blueprints assembled from the compositions above ----------------------
+// A starter's own files live in src/app/starters/<folder>/ and import the compositions they assemble
+// from ../../<kind>/<folder>/. Which compositions a starter needs is read off those imports, never
+// listed by hand, so the blueprint cannot drift from its code.
+const byLocation = new Map(entries.map(e => [`${e.kind}/${e.folder}`, e]));
+const starterEntries = [];
+for (const starter of starters.STARTERS) {
+  const where = `starters/${starter.slug}`;
+  const dir = join(APP, 'starters', starter.folder);
+  if (!existsSync(dir)) {
+    problems.push(`${where}: no folder at apps/recipes/src/app/starters/${starter.folder}`);
+    continue;
+  }
+  const files = readdirSync(dir)
+    .filter(f => f.endsWith('.ts') && !f.endsWith('.spec.ts'))
+    .sort((a, b) =>
+      a === `${starter.folder}.ts` ? -1 : b === `${starter.folder}.ts` ? 1 : a.localeCompare(b)
+    );
+  if (files[0] !== `${starter.folder}.ts`) {
+    problems.push(`${where}: starters/${starter.folder}/${starter.folder}.ts is missing`);
+    continue;
+  }
+  const raw = files.map(f => ({ name: f, source: read(join(dir, f)) }));
+  const used = [];
+  for (const { name, source } of raw) {
+    for (const spec of importSpecifiers(source)) {
+      const m = spec.match(/^\.\.\/\.\.\/(blocks|layouts|patterns)\/([\w-]+)\/([\w.-]+)$/);
+      if (m) {
+        const target = byLocation.get(`${m[1]}/${m[2]}`);
+        if (!target)
+          problems.push(`${where}: ${name} imports ${spec}, which is not a catalog composition`);
+        else if (!target.files.includes(`${m[3]}.ts`)) {
+          problems.push(`${where}: ${name} imports ${spec}, which that composition does not ship`);
+        } else if (!used.includes(target.id)) used.push(target.id);
+      } else if (spec.startsWith('./')) {
+        if (!files.includes(`${spec.slice(2)}.ts`))
+          problems.push(`${where}: ${name} imports ${spec}, which is not shipped beside it`);
+      } else if (spec.startsWith('.') || spec.startsWith('@shared') || /apps\//.test(spec)) {
+        problems.push(`${where}: ${name} imports "${spec}", which a consumer does not have`);
+      }
+    }
+  }
+  const consumer = raw.map(f => ({ name: f.name, source: toConsumerSource(f.source) }));
+  starterEntries.push({
+    id: where,
+    kind: 'starters',
+    slug: starter.slug,
+    group: null,
+    url: `${site.SITE_ORIGIN}${starter.path}`,
+    folder: starter.folder,
+    files,
+    compositions: used,
+    components: [...new Set(consumer.flatMap(f => distribution.componentsUsed(f.source)))],
+    packages: [...new Set(consumer.flatMap(f => externalPackages(f.source)))].filter(
+      p => p !== '@voltui/components' && !p.startsWith('@angular/') && p !== 'rxjs'
+    ),
+  });
+  if (!STARTER_GUIDES[starter.slug]) {
+    problems.push(`${where}: no STARTER_GUIDES entry in packages/shared/lib/composition-guides.ts`);
+  }
+}
+
+// Every catalog entry has its English purpose, and nothing is described that does not exist.
+for (const e of entries) {
+  if (!compositionPurpose(e.id)) {
+    problems.push(`${e.id}: no purpose in packages/shared/lib/composition-guides.ts`);
+  }
+}
+const ids = new Set(entries.map(e => e.id));
+for (const id of Object.keys(COMPOSITION_PURPOSES)) {
+  if (!ids.has(id))
+    problems.push(`composition-guides.ts describes ${id}, which the catalog does not have`);
+}
+for (const slug of Object.keys(PATTERN_GUIDES)) {
+  if (!ids.has(`recipes/${slug}`))
+    problems.push(
+      `composition-guides.ts describes recipes/${slug}, which the catalog does not have`
+    );
+}
+const allIds = [...entries, ...starterEntries].map(e => e.id);
+const allFolders = [...entries, ...starterEntries].map(e => e.folder);
+for (const [label, list] of [
+  ['id', allIds],
+  ['folder', allFolders],
+]) {
+  const dupes = list.filter((v, i) => list.indexOf(v) !== i);
+  if (dupes.length)
+    problems.push(`two compositions share the ${label} ${[...new Set(dupes)].join(', ')}`);
+}
+
 if (problems.length) {
   console.error(
     `Recipes compositions are not consistent with their pages:\n  - ${problems.join('\n  - ')}`
@@ -217,22 +319,164 @@ export interface CompositionManifestEntry {
 }
 
 export const COMPOSITIONS: readonly CompositionManifestEntry[] = ${JSON.stringify(entries, null, 2)};
+
+export interface StarterManifestEntry {
+  /** Stable id, e.g. \`starters/admin\`. */
+  readonly id: string;
+  readonly kind: 'starters';
+  readonly slug: string;
+  readonly group: null;
+  readonly url: string;
+  /** Folder name under src/app/starters/ in Volt UI Recipes, and beside the compositions in a copy. */
+  readonly folder: string;
+  readonly files: readonly string[];
+  /** Catalog ids of the compositions the starter imports, read off its source. */
+  readonly compositions: readonly string[];
+  /** Components the starter's own files import (the compositions add theirs). */
+  readonly components: readonly string[];
+  readonly packages: readonly string[];
+}
+
+export const STARTERS: readonly StarterManifestEntry[] = ${JSON.stringify(starterEntries, null, 2)};
 `;
+
+// ---- The registry the CLI ships (cli/composition-registry.json) ------------------------------------
+const hash = text => createHash('sha256').update(text.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+const rootPackage = JSON.parse(read(join(ROOT, 'package.json')));
+const rootDeps = { ...rootPackage.devDependencies, ...rootPackage.dependencies };
+const sourceDir = e => `${e.kind === 'patterns' ? 'patterns' : e.kind}/${e.folder}`;
+const compareVersions = (a, b) => {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] < pb[i] ? -1 : 1;
+  return 0;
+};
+const PACKAGE_IMPORT = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]@voltui\/components['"]/g;
+const exportCapabilities = RELEASE_CAPABILITIES.filter(
+  c => c.package === '@voltui/components' && c.probe.kind === 'package-exports'
+);
+/** The oldest @voltui/components a package-mode copy of these sources needs. */
+function minimumComponents(id, sources) {
+  const names = new Set(
+    sources.flatMap(source =>
+      [...source.matchAll(PACKAGE_IMPORT)].flatMap(m =>
+        m[1]
+          .split(',')
+          .map(part =>
+            part
+              .replace(/^\s*type\s+/, '')
+              .split(/\s+as\s+/)[0]
+              .trim()
+          )
+          .filter(Boolean)
+      )
+    )
+  );
+  let min = '1.0.0';
+  const needs = [];
+  for (const capability of exportCapabilities) {
+    if (capability.probe.names.some(name => names.has(name))) needs.push(capability);
+  }
+  for (const exception of PUBLISHED_COMPOSITION_EXCEPTIONS.filter(
+    e => e.id === id && e.mode === 'package'
+  )) {
+    const capability = RELEASE_CAPABILITIES.find(c => c.id === exception.capability);
+    if (capability) needs.push(capability);
+  }
+  for (const capability of needs)
+    if (compareVersions(capability.since, min) > 0) min = capability.since;
+  return { version: min, capabilities: [...new Set(needs.map(c => c.id))].sort() };
+}
+const registryEntries = [...entries, ...starterEntries].map(e => {
+  const dir = join(APP, sourceDir(e));
+  const sources = e.files.map(f => toConsumerSource(read(join(dir, f))));
+  const slug = e.id.split('/').pop();
+  const guide =
+    e.kind === 'patterns'
+      ? PATTERN_GUIDES[slug]
+      : e.kind === 'starters'
+        ? STARTER_GUIDES[slug]
+        : null;
+  return {
+    id: e.id,
+    kind: e.kind,
+    slug: e.slug,
+    folder: e.folder,
+    group: e.group,
+    name:
+      e.kind === 'starters' && guide
+        ? guide.name
+        : slug.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()),
+    description: (e.kind === 'starters' ? guide?.purpose : compositionPurpose(e.id)) ?? '',
+    url: e.url,
+    source: sourceDir(e),
+    files: e.files.map((f, i) => ({ path: f, sha256: hash(sources[i]) })),
+    compositions: e.compositions ?? [],
+    components: e.components,
+    packages: e.packages,
+    requires: { '@voltui/components': minimumComponents(e.id, sources) },
+    modes: ['package', 'copy'],
+    // Compositions import the default entry point; no Quartz consumer evidence exists for them.
+    backends: ['ng-primitives'],
+    ...(guide && 'connect' in guide
+      ? {
+          applicationOwned: {
+            state: guide.consumerState,
+            connect: guide.connect,
+            loadingAndErrors: guide.loadingAndErrors,
+          },
+        }
+      : {}),
+  };
+});
+const registryPackages = Object.fromEntries(
+  [...new Set(registryEntries.flatMap(e => e.packages))].sort().map(name => {
+    if (!rootDeps[name])
+      problems.push(`compositions import ${name}, which the workspace does not declare`);
+    return [name, { range: rootDeps[name] ?? null }];
+  })
+);
+const registry = `${JSON.stringify(
+  {
+    schemaVersion: 1,
+    generatedBy: 'scripts/generate-compositions.mjs — do not edit',
+    packages: registryPackages,
+    compositions: registryEntries,
+  },
+  null,
+  2
+)}\n`;
+
+if (problems.length) {
+  console.error(`The composition registry is not consistent:\n  - ${problems.join('\n  - ')}`);
+  process.exit(1);
+}
 
 const prettier = await import('prettier');
 const formatted = await prettier.format(body, {
   ...(await prettier.resolveConfig(OUT)),
   filepath: OUT,
 });
+const formattedRegistry = await prettier.format(registry, {
+  ...(await prettier.resolveConfig(REGISTRY_OUT)),
+  filepath: REGISTRY_OUT,
+});
 
+const summary = `${entries.length} compositions, ${starterEntries.length} starters`;
 if (CHECK) {
-  const current = existsSync(OUT) ? read(OUT) : '';
-  if (current !== formatted) {
-    console.error('packages/shared/lib/compositions.generated.ts is stale.');
+  const stale = [
+    [OUT, formatted],
+    [REGISTRY_OUT, formattedRegistry],
+  ].filter(([file, text]) => (existsSync(file) ? read(file) : '') !== text);
+  if (stale.length) {
+    console.error(`${stale.map(([file]) => file.slice(ROOT.length + 1)).join(' and ')} stale.`);
     process.exit(1);
   }
-  console.log(`compositions.generated.ts is current (${entries.length} compositions).`);
+  console.log(`compositions.generated.ts and composition-registry.json are current (${summary}).`);
 } else {
   writeFileSync(OUT, formatted);
-  console.log(`Wrote ${OUT.slice(ROOT.length + 1)} (${entries.length} compositions).`);
+  writeFileSync(REGISTRY_OUT, formattedRegistry);
+  console.log(
+    `Wrote ${OUT.slice(ROOT.length + 1)} and ${REGISTRY_OUT.slice(ROOT.length + 1)} (${summary}).`
+  );
 }

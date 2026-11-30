@@ -1,0 +1,1966 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/generate-compositions.mjs — do not edit",
+  "packages": {
+    "lumen-icons": {
+      "range": "^0.3.1"
+    }
+  },
+  "compositions": [
+    {
+      "id": "blocks/navbar-marketing",
+      "kind": "blocks",
+      "slug": "navbar-marketing",
+      "folder": "navbar-marketing",
+      "group": "navigation",
+      "name": "Navbar marketing",
+      "description": "Marketing navigation: brand, links and one call to action, with a disclosure menu on small screens.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-marketing",
+      "source": "blocks/navbar-marketing",
+      "files": [
+        {
+          "path": "navbar-marketing.ts",
+          "sha256": "f17650f8c27a03fce38ec1e2b24ffae06d807191effcc126150e3b61e6ff8324"
+        }
+      ],
+      "compositions": [],
+      "components": ["button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/navbar-app",
+      "kind": "blocks",
+      "slug": "navbar-app",
+      "folder": "navbar-app",
+      "group": "navigation",
+      "name": "Navbar app",
+      "description": "Application top bar: workspace, destinations, contextual actions and the signed-in account in one compact bar.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-app",
+      "source": "blocks/navbar-app",
+      "files": [
+        {
+          "path": "navbar-app.ts",
+          "sha256": "da574364b8eb53d37ef5bf8488df2442c62735bf428fc48c0a07a99944af9500"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/page-header",
+      "kind": "blocks",
+      "slug": "page-header",
+      "folder": "page-header",
+      "group": "navigation",
+      "name": "Page header",
+      "description": "Page header with breadcrumbs, title, description and wired actions for dashboards, settings and detail pages.",
+      "url": "https://recipes.voltui.dev/blocks/page-header",
+      "source": "blocks/page-header",
+      "files": [
+        {
+          "path": "page-header.ts",
+          "sha256": "f80eac3232005ee7aa72c88def2d6dc41d0c0be7a5fde89d845d0559bf01446d"
+        }
+      ],
+      "compositions": [],
+      "components": ["breadcrumbs", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/header-editorial",
+      "kind": "blocks",
+      "slug": "header-editorial",
+      "folder": "header-editorial",
+      "group": "navigation",
+      "name": "Header editorial",
+      "description": "Editorial header: category, title, standfirst and metadata for articles, guides and case studies.",
+      "url": "https://recipes.voltui.dev/blocks/header-editorial",
+      "source": "blocks/header-editorial",
+      "files": [
+        {
+          "path": "header-editorial.ts",
+          "sha256": "845d1c04fe778b1fbcedf41cb996af3206ac3c08cd064eece149d1aab1fd9571"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/footer-compact",
+      "kind": "blocks",
+      "slug": "footer-compact",
+      "folder": "footer-compact",
+      "group": "footer",
+      "name": "Footer compact",
+      "description": "Compact footer: brand, ownership line and links on one row, wrapping cleanly on narrow screens.",
+      "url": "https://recipes.voltui.dev/blocks/footer-compact",
+      "source": "blocks/footer-compact",
+      "files": [
+        {
+          "path": "footer-compact.ts",
+          "sha256": "c4aafd06bc5b24db1ae7fa5fe6faac5b61b257c63b23a345e46b78db0bb369b2"
+        }
+      ],
+      "compositions": [],
+      "components": ["separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/footer-curtain",
+      "kind": "blocks",
+      "slug": "footer-curtain",
+      "folder": "footer-curtain",
+      "group": "footer",
+      "name": "Footer curtain",
+      "description": "A footer revealed behind the page as it lifts away like a curtain (static with reduced motion).",
+      "url": "https://recipes.voltui.dev/blocks/footer-curtain",
+      "source": "blocks/footer-curtain",
+      "files": [
+        {
+          "path": "footer-curtain.ts",
+          "sha256": "7dd20c13dca17aff22fe26e00d1ff19d217de43d78809d1400e6b4f4382e2c22"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "separator", "tooltip"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero",
+      "kind": "blocks",
+      "slug": "hero",
+      "folder": "hero-spotlight",
+      "group": "hero",
+      "name": "Hero",
+      "description": "Centred hero with a spotlight that follows the pointer.",
+      "url": "https://recipes.voltui.dev/blocks/hero",
+      "source": "blocks/hero-spotlight",
+      "files": [
+        {
+          "path": "hero-spotlight.ts",
+          "sha256": "a0438d1eab23ee583fdca7323f3a330c3e19d917f9f0ef7a3024091f32877a8a"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-split",
+      "kind": "blocks",
+      "slug": "hero-split",
+      "folder": "hero-split",
+      "group": "hero",
+      "name": "Hero split",
+      "description": "Split hero: copy on the left, a live product panel on the right, tilted toward the reader.",
+      "url": "https://recipes.voltui.dev/blocks/hero-split",
+      "source": "blocks/hero-split",
+      "files": [
+        {
+          "path": "hero-split.ts",
+          "sha256": "67f010a33c7c6b62b28b09e44b49a9b10eae4c3f2c7c74f04de5c393d4f1d961"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "card", "progress"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-rail",
+      "kind": "blocks",
+      "slug": "hero-rail",
+      "folder": "hero-rail",
+      "group": "hero",
+      "name": "Hero rail",
+      "description": "Hero with a tall photo and a strip of thumbnails beside the headline and two calls to action.",
+      "url": "https://recipes.voltui.dev/blocks/hero-rail",
+      "source": "blocks/hero-rail",
+      "files": [
+        {
+          "path": "hero-rail.ts",
+          "sha256": "bb8c63715f6bc151e4fef546a8c2f77fc744157b66ba9bdf9a104626191806ec"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "toggle-group", "tooltip"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-product",
+      "kind": "blocks",
+      "slug": "hero-product",
+      "folder": "hero-product",
+      "group": "hero",
+      "name": "Hero product",
+      "description": "Centred hero whose preview is a working product: filter, tick tasks and watch the progress move.",
+      "url": "https://recipes.voltui.dev/blocks/hero-product",
+      "source": "blocks/hero-product",
+      "files": [
+        {
+          "path": "hero-product.ts",
+          "sha256": "2bd17d9e9e7a5782630c25ff22092e5471c37b7d16aba93d8362520dae6be2cf"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "card", "progress", "switch", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-install",
+      "kind": "blocks",
+      "slug": "hero-install",
+      "folder": "hero-install",
+      "group": "hero",
+      "name": "Hero install",
+      "description": "Library hero that ends in the install command for the visitor’s package manager, one click from the clipboard.",
+      "url": "https://recipes.voltui.dev/blocks/hero-install",
+      "source": "blocks/hero-install",
+      "files": [
+        {
+          "path": "hero-install.ts",
+          "sha256": "24f3d26a3ffdf1b67f5a6553187bacaf891a6d7147d3d593a72b9e5f4f65457e"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-glyphs",
+      "kind": "blocks",
+      "slug": "hero-glyphs",
+      "folder": "hero-glyphs",
+      "group": "hero",
+      "name": "Hero glyphs",
+      "description": "Headline over a field of code glyphs that settles towards the bottom edge.",
+      "url": "https://recipes.voltui.dev/blocks/hero-glyphs",
+      "source": "blocks/hero-glyphs",
+      "files": [
+        {
+          "path": "hero-glyphs.ts",
+          "sha256": "32aff3e636e6391f1e1deed99d5e635b391f45fac90f196cb5e721e3c1756922"
+        }
+      ],
+      "compositions": [],
+      "components": ["button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/particle-wave",
+      "kind": "blocks",
+      "slug": "particle-wave",
+      "folder": "bg-particle-wave",
+      "group": "backgrounds",
+      "name": "Particle wave",
+      "description": "Decorative section background: ribbons of particles that swell slowly across it.",
+      "url": "https://recipes.voltui.dev/blocks/particle-wave",
+      "source": "blocks/bg-particle-wave",
+      "files": [
+        {
+          "path": "bg-particle-wave.ts",
+          "sha256": "31cadcc618ce532b22a9918820e184331a88717bcfb4fcfd482837c0f63f45a2"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/light-threads",
+      "kind": "blocks",
+      "slug": "light-threads",
+      "folder": "bg-light-threads",
+      "group": "backgrounds",
+      "name": "Light threads",
+      "description": "Decorative section background: threads of light converging on one point, in SVG and CSS.",
+      "url": "https://recipes.voltui.dev/blocks/light-threads",
+      "source": "blocks/bg-light-threads",
+      "files": [
+        {
+          "path": "bg-light-threads.ts",
+          "sha256": "97dafd7ade1e1c2d8b334e8c771ccf1a42634487ca40abd180ccb866c022e356"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/glyph-field",
+      "kind": "blocks",
+      "slug": "glyph-field",
+      "folder": "bg-glyph-field",
+      "group": "backgrounds",
+      "name": "Glyph field",
+      "description": "Decorative grid of code glyphs that lights up around the pointer.",
+      "url": "https://recipes.voltui.dev/blocks/glyph-field",
+      "source": "blocks/bg-glyph-field",
+      "files": [
+        {
+          "path": "bg-glyph-field.ts",
+          "sha256": "f5ac1b07a479a5c5a9a1fd6b49c077cb755b2e8fdbe15fa1905f1ab4c7e8f5dd"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/bento",
+      "kind": "blocks",
+      "slug": "bento",
+      "folder": "feature-bento",
+      "group": "features",
+      "name": "Bento",
+      "description": "Asymmetric feature grid where each card lights its own border under the cursor.",
+      "url": "https://recipes.voltui.dev/blocks/bento",
+      "source": "blocks/feature-bento",
+      "files": [
+        {
+          "path": "feature-bento.ts",
+          "sha256": "2b34c26d2b4c22d9fc36e9293febcf02a8df5bf79243f4c868ce6884963605d8"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/feature-showcase",
+      "kind": "blocks",
+      "slug": "feature-showcase",
+      "folder": "feature-showcase",
+      "group": "features",
+      "name": "Feature showcase",
+      "description": "Features: one large capability and three supporting ones, each drawn the way its content needs.",
+      "url": "https://recipes.voltui.dev/blocks/feature-showcase",
+      "source": "blocks/feature-showcase",
+      "files": [
+        {
+          "path": "feature-showcase.ts",
+          "sha256": "f5c866b0ecfb7de1524289399a20bc5aa402082f0f88c1273eb20e0dde47836e"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "card", "meter"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/scroll-story",
+      "kind": "blocks",
+      "slug": "scroll-story",
+      "folder": "scroll-story",
+      "group": "features",
+      "name": "Scroll story",
+      "description": "Steps that stack as you scroll, in plain CSS — an ordinary list on small screens and with reduced motion.",
+      "url": "https://recipes.voltui.dev/blocks/scroll-story",
+      "source": "blocks/scroll-story",
+      "files": [
+        {
+          "path": "scroll-story.ts",
+          "sha256": "57a55b21913e7b8457971211a235829b11f4d0257341e6429cdf2cf10c73afd8"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "card"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/service-panels",
+      "kind": "blocks",
+      "slug": "service-panels",
+      "folder": "service-panels",
+      "group": "features",
+      "name": "Service panels",
+      "description": "Three service cards in a row: one open with its description, two folded to their titles.",
+      "url": "https://recipes.voltui.dev/blocks/service-panels",
+      "source": "blocks/service-panels",
+      "files": [
+        {
+          "path": "service-panels.ts",
+          "sha256": "62861dd8860a3881d86e1db6e9c3ca56f3fd5cdae35c2053d1c763b1fb00c459"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/swap-story",
+      "kind": "blocks",
+      "slug": "swap-story",
+      "folder": "swap-story",
+      "group": "features",
+      "name": "Swap story",
+      "description": "Chapters that alternate sides, with one photo that follows the reader down the page.",
+      "url": "https://recipes.voltui.dev/blocks/swap-story",
+      "source": "blocks/swap-story",
+      "files": [
+        {
+          "path": "swap-story.ts",
+          "sha256": "2cc47dc998ed66b6c49bbc8e8fbbf5ed15300e54ef9afa313ead7e79aab44e01"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/gallery-tabs",
+      "kind": "blocks",
+      "slug": "gallery-tabs",
+      "folder": "gallery-tabs",
+      "group": "features",
+      "name": "Gallery tabs",
+      "description": "Photo gallery with a tab per category, a featured photo that opens full size, and thumbnails.",
+      "url": "https://recipes.voltui.dev/blocks/gallery-tabs",
+      "source": "blocks/gallery-tabs",
+      "files": [
+        {
+          "path": "gallery-tabs.ts",
+          "sha256": "e2d5c443bc4d0ac9951d920e01e535efb475e4368d8eb0841f7019f8a00f2e02"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "dialog", "tabs", "toggle-group", "tooltip"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/source-preview",
+      "kind": "blocks",
+      "slug": "source-preview",
+      "folder": "source-preview",
+      "group": "features",
+      "name": "Source preview",
+      "description": "A configuration beside the component it produces, both read from one value so they cannot disagree.",
+      "url": "https://recipes.voltui.dev/blocks/source-preview",
+      "source": "blocks/source-preview",
+      "files": [
+        {
+          "path": "source-preview.ts",
+          "sha256": "56210a45c9cf7459fc2cd89c6e32ec5629178e7fde849cfa3dae7545d3746b82"
+        }
+      ],
+      "compositions": [],
+      "components": ["alert", "badge", "button", "card", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/feature-tour",
+      "kind": "blocks",
+      "slug": "feature-tour",
+      "folder": "feature-tour",
+      "group": "features",
+      "name": "Feature tour",
+      "description": "Guided feature tour: the explanation on one side, the feature running live on the other.",
+      "url": "https://recipes.voltui.dev/blocks/feature-tour",
+      "source": "blocks/feature-tour",
+      "files": [
+        {
+          "path": "feature-tour.ts",
+          "sha256": "da1dd189766ad3bc5d042bd13806fb0c386832d45d8e4487f85a46884fd32ea7"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "switch", "tabs"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/feature-carousel",
+      "kind": "blocks",
+      "slug": "feature-carousel",
+      "folder": "feature-carousel",
+      "group": "features",
+      "name": "Feature carousel",
+      "description": "Feature carousel that scrolls with snap points, arrows and the keyboard.",
+      "url": "https://recipes.voltui.dev/blocks/feature-carousel",
+      "source": "blocks/feature-carousel",
+      "files": [
+        {
+          "path": "feature-carousel.ts",
+          "sha256": "32bc350f93e9b8c0e724e1e7fb964603bfc1787627ef6e3ac705b7eba60af209"
+        }
+      ],
+      "compositions": [],
+      "components": ["button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/playground",
+      "kind": "blocks",
+      "slug": "playground",
+      "folder": "config-playground",
+      "group": "features",
+      "name": "Playground",
+      "description": "Change a setting, watch the result, copy the CSS that produces it.",
+      "url": "https://recipes.voltui.dev/blocks/playground",
+      "source": "blocks/config-playground",
+      "files": [
+        {
+          "path": "config-playground.ts",
+          "sha256": "f1987885861722546ab370ef8ce5dc07aa41095522933786c3a20a460472b7de"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "select", "slider", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/services",
+      "kind": "blocks",
+      "slug": "services",
+      "folder": "service-list",
+      "group": "services",
+      "name": "Services",
+      "description": "Services as numbered rows that open as you point at them, instead of four equal cards.",
+      "url": "https://recipes.voltui.dev/blocks/services",
+      "source": "blocks/service-list",
+      "files": [
+        {
+          "path": "service-list.ts",
+          "sha256": "c67e133aefea5ea83aff709b991a8f49d3e7bf49a1fdc4cba95300e93e47aa5e"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/testimonials",
+      "kind": "blocks",
+      "slug": "testimonials",
+      "folder": "testimonial-marquee",
+      "group": "proof",
+      "name": "Testimonials",
+      "description": "Two rows of testimonials sliding in opposite directions, pausing under the pointer.",
+      "url": "https://recipes.voltui.dev/blocks/testimonials",
+      "source": "blocks/testimonial-marquee",
+      "files": [
+        {
+          "path": "testimonial-marquee.ts",
+          "sha256": "b4934c6307ac1236080884678b42d5b5747237174524a61d545af52f1521a9c6"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/pricing",
+      "kind": "blocks",
+      "slug": "pricing",
+      "folder": "pricing-tiers",
+      "group": "pricing",
+      "name": "Pricing",
+      "description": "Pricing: three plans with an annual switch, animated prices and a highlighted featured tier.",
+      "url": "https://recipes.voltui.dev/blocks/pricing",
+      "source": "blocks/pricing-tiers",
+      "files": [
+        {
+          "path": "pricing-tiers.ts",
+          "sha256": "998bba35c5d29d4fa5ae1f42bfbf22d16fca7eb21cd6cd7abfaa25307cbb394c"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "card", "switch"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/contact",
+      "kind": "blocks",
+      "slug": "contact",
+      "folder": "contact-split",
+      "group": "contact",
+      "name": "Contact",
+      "description": "Contact section: a real form beside the other ways of reaching you.",
+      "url": "https://recipes.voltui.dev/blocks/contact",
+      "source": "blocks/contact-split",
+      "files": [
+        {
+          "path": "contact-split.ts",
+          "sha256": "e772b878c9068352dad85cbca9b805c64d7c083987d0747cacdcfe0df3b00fff"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "input", "select", "textarea"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/contact-map",
+      "kind": "blocks",
+      "slug": "contact-map",
+      "folder": "contact-map",
+      "group": "contact",
+      "name": "Contact map",
+      "description": "Contact details and a form side by side over a dotted map of where you work.",
+      "url": "https://recipes.voltui.dev/blocks/contact-map",
+      "source": "blocks/contact-map",
+      "files": [
+        {
+          "path": "contact-map.ts",
+          "sha256": "5f540dc6fc9a5f767679567719d646f4e5b6a92ada56cf7baa7c10c8fa6d5d3e"
+        },
+        {
+          "path": "contact-map.data.ts",
+          "sha256": "bd5971bb5ba979ee1e1d2a8fd5c1c2bfd25d0d5bc146894866312e3315636a0b"
+        }
+      ],
+      "compositions": [],
+      "components": ["alert", "badge", "button", "card", "form-field", "input", "textarea"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/cta",
+      "kind": "blocks",
+      "slug": "cta",
+      "folder": "cta-magnetic",
+      "group": "cta",
+      "name": "Cta",
+      "description": "Closing call to action with a rotating gradient border.",
+      "url": "https://recipes.voltui.dev/blocks/cta",
+      "source": "blocks/cta-magnetic",
+      "files": [
+        {
+          "path": "cta-magnetic.ts",
+          "sha256": "d8f5366a07d6d4ecfbbf4a3e2cdb79c7d1326d5d1e5761e6cf58bcb3fcf9ac5a"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/login",
+      "kind": "blocks",
+      "slug": "login",
+      "folder": "auth-login",
+      "group": "auth",
+      "name": "Login",
+      "description": "Login screen: a marketing panel beside the credential form.",
+      "url": "https://recipes.voltui.dev/blocks/login",
+      "source": "blocks/auth-login",
+      "files": [
+        {
+          "path": "auth-login.ts",
+          "sha256": "1ca9f999b8493971ac0032759a8b7998c0c21099ad9972e063b1fbb5d7517d7c"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "button", "checkbox", "form-field", "input", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/footer",
+      "kind": "blocks",
+      "slug": "footer",
+      "folder": "footer-sitemap",
+      "group": "footer",
+      "name": "Footer",
+      "description": "Footer with four link columns, a newsletter field and a live status line.",
+      "url": "https://recipes.voltui.dev/blocks/footer",
+      "source": "blocks/footer-sitemap",
+      "files": [
+        {
+          "path": "footer-sitemap.ts",
+          "sha256": "f32216680d663d269c6c9880ee76d91258eb4322d4d1c100ad6006d42fb54b9e"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "input", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/dashboard",
+      "kind": "blocks",
+      "slug": "dashboard",
+      "folder": "app-dashboard",
+      "group": "app",
+      "name": "Dashboard",
+      "description": "Branded dashboard shell with figures that count up and a chart that draws itself.",
+      "url": "https://recipes.voltui.dev/blocks/dashboard",
+      "source": "blocks/app-dashboard",
+      "files": [
+        {
+          "path": "app-dashboard.ts",
+          "sha256": "67577c20b6bd970533a652ab510617c3efe60b419cbcc548a27c39ab73541bf5"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button", "card", "sidebar", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/navbar-docs",
+      "kind": "blocks",
+      "slug": "navbar-docs",
+      "folder": "navbar-docs",
+      "group": "navigation",
+      "name": "Navbar docs",
+      "description": "Documentation header: brand, version, search and section tabs over a breadcrumb trail, with reading progress.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-docs",
+      "source": "blocks/navbar-docs",
+      "files": [
+        {
+          "path": "navbar-docs.ts",
+          "sha256": "f76dbf69a37544b541cdcbb362b06592e2f7d36607b462a687ed6deb2e633e09"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "breadcrumbs", "input", "button", "search", "select"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/hero-waitlist",
+      "kind": "blocks",
+      "slug": "hero-waitlist",
+      "folder": "hero-waitlist",
+      "group": "hero",
+      "name": "Hero waitlist",
+      "description": "Waitlist hero whose one job is an email address: validated on submit, confirmed out loud.",
+      "url": "https://recipes.voltui.dev/blocks/hero-waitlist",
+      "source": "blocks/hero-waitlist",
+      "files": [
+        {
+          "path": "hero-waitlist.ts",
+          "sha256": "ffb9d1adb04996f141f784a3f7274d0120dbe76685efe77184e206baed90a810"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button", "form-field", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/dot-ripple",
+      "kind": "blocks",
+      "slug": "dot-ripple",
+      "folder": "bg-dot-ripple",
+      "group": "backgrounds",
+      "name": "Dot ripple",
+      "description": "Decorative dotted surface with rings of light travelling out from the middle.",
+      "url": "https://recipes.voltui.dev/blocks/dot-ripple",
+      "source": "blocks/bg-dot-ripple",
+      "files": [
+        {
+          "path": "bg-dot-ripple.ts",
+          "sha256": "be9b47caac2315cd181221bf1dc6ac4cf7d03f7d679d8d361715e29daaf101b9"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/glow-grid",
+      "kind": "blocks",
+      "slug": "glow-grid",
+      "folder": "feature-glow-grid",
+      "group": "features",
+      "name": "Glow grid",
+      "description": "Six feature cards whose borders catch one light that follows the pointer across all of them.",
+      "url": "https://recipes.voltui.dev/blocks/glow-grid",
+      "source": "blocks/feature-glow-grid",
+      "files": [
+        {
+          "path": "feature-glow-grid.ts",
+          "sha256": "5ed103a364972f0bf0393a24a045e3e8614da4ab1817041ae8ebdb8a47c04d8d"
+        }
+      ],
+      "compositions": [],
+      "components": ["card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/service-steps",
+      "kind": "blocks",
+      "slug": "service-steps",
+      "folder": "service-steps",
+      "group": "services",
+      "name": "Service steps",
+      "description": "How an engagement runs, as numbered steps joined by a line — a column on phones, a row on desktop.",
+      "url": "https://recipes.voltui.dev/blocks/service-steps",
+      "source": "blocks/service-steps",
+      "files": [
+        {
+          "path": "service-steps.ts",
+          "sha256": "c3f5c805013bfc4cbf7cb7e5dddf97058b985009b1abe5d8fbb2688f7ee4099e"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/logo-cloud",
+      "kind": "blocks",
+      "slug": "logo-cloud",
+      "folder": "logo-cloud",
+      "group": "proof",
+      "name": "Logo cloud",
+      "description": "Customer logos that settle into place as the section arrives.",
+      "url": "https://recipes.voltui.dev/blocks/logo-cloud",
+      "source": "blocks/logo-cloud",
+      "files": [
+        {
+          "path": "logo-cloud.ts",
+          "sha256": "4980eeb38d8309a88500d579a94140f49339c14b8e3a86c72be215ef9fca050e"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/stats-band",
+      "kind": "blocks",
+      "slug": "stats-band",
+      "folder": "stats-band",
+      "group": "proof",
+      "name": "Stats band",
+      "description": "Figures that count up once, the first time they are scrolled into view.",
+      "url": "https://recipes.voltui.dev/blocks/stats-band",
+      "source": "blocks/stats-band",
+      "files": [
+        {
+          "path": "stats-band.ts",
+          "sha256": "6dd69c55851fe953649e2a041b440d4b1fbe7fa3a29ac27c4554c63bd57975aa"
+        }
+      ],
+      "compositions": [],
+      "components": ["card", "separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/pricing-compare",
+      "kind": "blocks",
+      "slug": "pricing-compare",
+      "folder": "pricing-compare",
+      "group": "pricing",
+      "name": "Pricing compare",
+      "description": "Plan comparison: every plan against every feature in a real table, with one plan highlighted.",
+      "url": "https://recipes.voltui.dev/blocks/pricing-compare",
+      "source": "blocks/pricing-compare",
+      "files": [
+        {
+          "path": "pricing-compare.ts",
+          "sha256": "dd335cce97931ca6c5c4b13124d7606fb199f81c02910cfe35aa2d33bf3402ac"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "table", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/contact-faq",
+      "kind": "blocks",
+      "slug": "contact-faq",
+      "folder": "contact-faq",
+      "group": "contact",
+      "name": "Contact faq",
+      "description": "FAQ: searchable questions in an accessible accordion, with a person to ask when the answer is missing.",
+      "url": "https://recipes.voltui.dev/blocks/contact-faq",
+      "source": "blocks/contact-faq",
+      "files": [
+        {
+          "path": "contact-faq.ts",
+          "sha256": "dfafa6668328bf93bf61eac98e926f7ab213edcf494962836af557edc76a1a61"
+        }
+      ],
+      "compositions": [],
+      "components": ["accordion", "badge", "button", "card", "empty-state", "input", "search"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/cta-newsletter",
+      "kind": "blocks",
+      "slug": "cta-newsletter",
+      "folder": "cta-newsletter",
+      "group": "cta",
+      "name": "Cta newsletter",
+      "description": "Closing newsletter sign-up band with a visible label, a hint and an error wired by the form field.",
+      "url": "https://recipes.voltui.dev/blocks/cta-newsletter",
+      "source": "blocks/cta-newsletter",
+      "files": [
+        {
+          "path": "cta-newsletter.ts",
+          "sha256": "8aea2184f7b64047e22848902efffc405e88033d05ffe9562972527507166c97"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "form-field", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/footer-columns",
+      "kind": "blocks",
+      "slug": "footer-columns",
+      "folder": "footer-columns",
+      "group": "footer",
+      "name": "Footer columns",
+      "description": "Footer with brand, four columns of links and the legal row — an accordion on phones, columns on desktop.",
+      "url": "https://recipes.voltui.dev/blocks/footer-columns",
+      "source": "blocks/footer-columns",
+      "files": [
+        {
+          "path": "footer-columns.ts",
+          "sha256": "fb051396609a3c1ecc784a67f8a8efeb72d721aaf183d4cddcd50be337d6808a"
+        }
+      ],
+      "compositions": [],
+      "components": ["accordion", "badge", "button", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/signup",
+      "kind": "blocks",
+      "slug": "signup",
+      "folder": "auth-signup",
+      "group": "auth",
+      "name": "Signup",
+      "description": "Sign-up form: name, email, a password with a strength meter and the terms, with errors that say what to fix.",
+      "url": "https://recipes.voltui.dev/blocks/signup",
+      "source": "blocks/auth-signup",
+      "files": [
+        {
+          "path": "auth-signup.ts",
+          "sha256": "cb1fca5f7f36f0e5dd16c34aad4b7ab6ffb7f1ede05665d892b864b8a73c0ae1"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "checkbox", "form-field", "input", "meter", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "blocks/orders",
+      "kind": "blocks",
+      "slug": "orders",
+      "folder": "app-orders",
+      "group": "app",
+      "name": "Orders",
+      "description": "Admin orders screen: search, a status filter, the table and a running total that always agree.",
+      "url": "https://recipes.voltui.dev/blocks/orders",
+      "source": "blocks/app-orders",
+      "files": [
+        {
+          "path": "app-orders.ts",
+          "sha256": "519921def0994aad220a4bceab7aeade34acd0580c67d10a6fc8b038875a7712"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "empty-state", "input", "search", "table", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/admin-dashboard",
+      "kind": "layouts",
+      "slug": "admin-dashboard",
+      "folder": "admin-dashboard",
+      "group": "shells",
+      "name": "Admin dashboard",
+      "description": "Application shell: collapsible sidebar, top bar, and a content area with stats and a table.",
+      "url": "https://recipes.voltui.dev/layouts/admin-dashboard",
+      "source": "layouts/admin-dashboard",
+      "files": [
+        {
+          "path": "admin-dashboard.ts",
+          "sha256": "e0970e02133da20c46c562c2bcc591f913ef28439684d4bb21323f764bfbcf0b"
+        }
+      ],
+      "compositions": [],
+      "components": [
+        "avatar",
+        "badge",
+        "breadcrumbs",
+        "card",
+        "button",
+        "input",
+        "separator",
+        "sidebar",
+        "table"
+      ],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/top-nav",
+      "kind": "layouts",
+      "slug": "top-nav",
+      "folder": "top-nav",
+      "group": "shells",
+      "name": "Top nav",
+      "description": "Application shell with horizontal navigation instead of a sidebar, for apps with few sections.",
+      "url": "https://recipes.voltui.dev/layouts/top-nav",
+      "source": "layouts/top-nav",
+      "files": [
+        {
+          "path": "top-nav.ts",
+          "sha256": "f09314141bc462b91a8520f309f4464fb7592f8cfe5ea3d8e9c5f31b9cb2c9e7"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "button", "card", "dropdown-menu", "navigation-menu"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/analytics",
+      "kind": "layouts",
+      "slug": "analytics",
+      "folder": "analytics",
+      "group": "shells",
+      "name": "Analytics",
+      "description": "Metrics page: filter bar, KPI row, and panels sized by importance.",
+      "url": "https://recipes.voltui.dev/layouts/analytics",
+      "source": "layouts/analytics",
+      "files": [
+        {
+          "path": "analytics.ts",
+          "sha256": "2bbb06a387020d68b8c71a0a4b42cb4adfac4d8acc0b81061db490d682fcf624"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "progress", "select", "tabs"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/sidebar",
+      "kind": "layouts",
+      "slug": "sidebar",
+      "folder": "sidebar",
+      "group": "shells",
+      "name": "Sidebar",
+      "description": "The Sidebar component in a page: collapse behaviour and width control.",
+      "url": "https://recipes.voltui.dev/layouts/sidebar",
+      "source": "layouts/sidebar",
+      "files": [
+        {
+          "path": "sidebar.ts",
+          "sha256": "648d58c6d78bf069e5dec744dab687b4f080624f5ee7f6b68a3e81d56a14d8c6"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "card", "button", "separator", "sidebar"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/settings",
+      "kind": "layouts",
+      "slug": "settings",
+      "folder": "settings",
+      "group": "account",
+      "name": "Settings",
+      "description": "Settings page: section navigation beside a form column, the shape every settings page has.",
+      "url": "https://recipes.voltui.dev/layouts/settings",
+      "source": "layouts/settings",
+      "files": [
+        {
+          "path": "settings.ts",
+          "sha256": "a6b2691efb4e38f02b2b1434d74d43357bc25196bcac62d6e2a53032d81517cb"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "form-field", "input", "select", "separator", "switch"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/profile",
+      "kind": "layouts",
+      "slug": "profile",
+      "folder": "profile",
+      "group": "account",
+      "name": "Profile",
+      "description": "Profile page: an identity header over tabbed detail panels.",
+      "url": "https://recipes.voltui.dev/layouts/profile",
+      "source": "layouts/profile",
+      "files": [
+        {
+          "path": "profile.ts",
+          "sha256": "29eccb74859148b1db04bdc6ea9069bff885031e3f94657a1d620632b080b99b"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button", "card", "separator", "tabs"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/kanban",
+      "kind": "layouts",
+      "slug": "kanban",
+      "folder": "kanban",
+      "group": "productivity",
+      "name": "Kanban",
+      "description": "Kanban board: columns that scroll horizontally with cards that scroll inside them.",
+      "url": "https://recipes.voltui.dev/layouts/kanban",
+      "source": "layouts/kanban",
+      "files": [
+        {
+          "path": "kanban.ts",
+          "sha256": "7cd1b7f9e23c17a7c62e1b98889955e2f8984138f1d6ee3eaa52cd47c31547d1"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button", "card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/chat",
+      "kind": "layouts",
+      "slug": "chat",
+      "folder": "chat",
+      "group": "productivity",
+      "name": "Chat",
+      "description": "Chat screen: a conversation list, a message thread, and a composer pinned to the bottom.",
+      "url": "https://recipes.voltui.dev/layouts/chat",
+      "source": "layouts/chat",
+      "files": [
+        {
+          "path": "chat.ts",
+          "sha256": "49f1c6d7e4a814df60f26a0c9d3146b52747b27956f132292bc5e18fd9cb85ec"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "badge", "button", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/login",
+      "kind": "layouts",
+      "slug": "login",
+      "folder": "login",
+      "group": "auth",
+      "name": "Login",
+      "description": "A centred credential form with the fields wired to form-field.",
+      "url": "https://recipes.voltui.dev/layouts/login",
+      "source": "layouts/login",
+      "files": [
+        {
+          "path": "login.ts",
+          "sha256": "bf05e5f71bcbf29e68a9d4ab87a7d134acb4a6b7620d776b9b1bb29e03e640f6"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "checkbox", "form-field", "input", "separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "layouts/sign-up",
+      "kind": "layouts",
+      "slug": "sign-up",
+      "folder": "sign-up",
+      "group": "auth",
+      "name": "Sign up",
+      "description": "Registration with validation slots and the terms checkbox that gates submit.",
+      "url": "https://recipes.voltui.dev/layouts/sign-up",
+      "source": "layouts/sign-up",
+      "files": [
+        {
+          "path": "sign-up.ts",
+          "sha256": "d0729c2e4068580f125611bd9f2edb92955f03e37c1324ee21701e457b404fa2"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "card", "checkbox", "form-field", "input"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"]
+    },
+    {
+      "id": "recipes/settings-form",
+      "kind": "patterns",
+      "slug": "settings-form",
+      "folder": "settings-form",
+      "group": null,
+      "name": "Settings form",
+      "description": "A settings form with validation, exactly one in-flight save, and recovery that never loses what the user typed.",
+      "url": "https://recipes.voltui.dev/patterns/settings-form",
+      "source": "patterns/settings-form",
+      "files": [
+        {
+          "path": "settings-form.ts",
+          "sha256": "419b46105b3054b7e3397c94190459fee0feaaa7096ef01358855f4aa4fd2fce"
+        }
+      ],
+      "compositions": [],
+      "components": ["alert", "form-field", "input", "button", "select", "spinner", "switch"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": [
+          "the FormGroup and its validators",
+          "the last saved values (the baseline that defines \"unsaved changes\")",
+          "the pending flag and the last result (saved / failed message)"
+        ],
+        "connect": "Replace `fakeSave` or pass your own `(value) => Promise<Settings>` to the `[save]` input; the resolved value becomes the new baseline.",
+        "loadingAndErrors": "Save and Cancel use aria-disabled while a save is pending so focus is kept; failure keeps the input and a second Save retries; input typed during a save stays as unsaved."
+      }
+    },
+    {
+      "id": "recipes/async-search",
+      "kind": "patterns",
+      "slug": "async-search",
+      "folder": "async-search",
+      "group": null,
+      "name": "Async search",
+      "description": "Server-side search with a combobox: debounced queries, latest-response-wins, selection kept by id.",
+      "url": "https://recipes.voltui.dev/patterns/async-search",
+      "source": "patterns/async-search",
+      "files": [
+        {
+          "path": "async-search.ts",
+          "sha256": "b9644595b22446d8354392fa57325a1995e702b385688b4724d169b35fe00b21"
+        }
+      ],
+      "compositions": [],
+      "components": ["alert", "combobox", "form-field", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": [
+          "the query, results, loading and error signals",
+          "the request ticket that discards stale responses",
+          "the selected item, kept separately from the result list"
+        ],
+        "connect": "Replace `fakeSearch` or pass your own `(query) => Promise<Person[]>` to `[search]`. Keep `filterMode=\"manual\"` so Volt does not re-filter server results.",
+        "loadingAndErrors": "The combobox shows loading and empty text; a failed search shows an alert with Retry and keeps the current selection."
+      }
+    },
+    {
+      "id": "recipes/data-table",
+      "kind": "patterns",
+      "slug": "data-table",
+      "folder": "data-table",
+      "group": null,
+      "name": "Data table",
+      "description": "A data table with sort, filter, pagination and every state: first load, reload, empty dataset, no match, error.",
+      "url": "https://recipes.voltui.dev/patterns/data-table",
+      "source": "patterns/data-table",
+      "files": [
+        {
+          "path": "data-table.ts",
+          "sha256": "ad3a800484823a5b752cdce8676bfc28eeb37c85bf8d466a667351e72a336dae"
+        }
+      ],
+      "compositions": [],
+      "components": [
+        "alert",
+        "badge",
+        "empty-state",
+        "input",
+        "button",
+        "pagination",
+        "skeleton",
+        "spinner",
+        "table"
+      ],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": [
+          "query (filter, sort, direction, page, page size)",
+          "the current page of rows and the total counts",
+          "loading and error"
+        ],
+        "connect": "Replace `fakeFetch` with your `(query) => Promise<InvoicePage>`; keep the request shape (query, sort, page).",
+        "loadingAndErrors": "Skeleton rows on first load, previous rows dimmed with aria-busy while reloading, separate empty states for \"no data\" and \"no match\", and an alert with Retry on failure."
+      }
+    },
+    {
+      "id": "recipes/live-playground",
+      "kind": "patterns",
+      "slug": "live-playground",
+      "folder": "live-playground",
+      "group": null,
+      "name": "Live playground",
+      "description": "Controls, state, live preview and generated code that cannot disagree, from one signal.",
+      "url": "https://recipes.voltui.dev/patterns/live-playground",
+      "source": "patterns/live-playground",
+      "files": [
+        {
+          "path": "live-playground.ts",
+          "sha256": "54c06b38617ec65e11d8f50874fc402de0a866c44564d27e84f0aeeef0a515d4"
+        }
+      ],
+      "compositions": [],
+      "components": ["alert", "button", "input", "switch", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": ["the settings signal the preview and the code are computed from"],
+        "connect": "Nothing to connect: it is local state. Add a control by adding a field to the settings signal.",
+        "loadingAndErrors": "No asynchronous work."
+      }
+    },
+    {
+      "id": "recipes/component-explorer",
+      "kind": "patterns",
+      "slug": "component-explorer",
+      "folder": "component-explorer",
+      "group": null,
+      "name": "Component explorer",
+      "description": "Pick a component, a variant and a state; see it working and copy the matching code.",
+      "url": "https://recipes.voltui.dev/patterns/component-explorer",
+      "source": "patterns/component-explorer",
+      "files": [
+        {
+          "path": "component-explorer.ts",
+          "sha256": "bff85d10c7e5cb77ed3f539910cf9effd66d29f59a66c5126b70cedf66b65f32"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "spinner", "switch", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": ["the selected component, variant and state"],
+        "connect": "Nothing to connect: add a component with one entry, one @case and one usage branch.",
+        "loadingAndErrors": "No asynchronous work; the spinner example only shows a loading state."
+      }
+    },
+    {
+      "id": "recipes/section-nav",
+      "kind": "patterns",
+      "slug": "section-nav",
+      "folder": "section-nav",
+      "group": null,
+      "name": "Section nav",
+      "description": "A scroll-spy section navigation: native `#id` links, the section on screen highlighted, arrow keys between links.",
+      "url": "https://recipes.voltui.dev/patterns/section-nav",
+      "source": "patterns/section-nav",
+      "files": [
+        {
+          "path": "section-nav.ts",
+          "sha256": "88078b26ce8bd66a7efed65992c463c9b128f1c23a77af8250f8f4d39e05fb98"
+        }
+      ],
+      "compositions": [],
+      "components": ["separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": ["the list of sections and the active one"],
+        "connect": "Give it your sections and the sticky header height (`offset`); one IntersectionObserver tracks them in the browser.",
+        "loadingAndErrors": "No asynchronous work."
+      }
+    },
+    {
+      "id": "starters/admin",
+      "kind": "starters",
+      "slug": "admin",
+      "folder": "admin-starter",
+      "group": null,
+      "name": "Admin application",
+      "description": "An admin application shell — responsive sidebar, header with theme and account menus — with an overview (loading, empty and error states, an invite dialog), an invoices table and a settings form.",
+      "url": "https://recipes.voltui.dev/starters/admin",
+      "source": "starters/admin-starter",
+      "files": [
+        {
+          "path": "admin-starter.ts",
+          "sha256": "c4e76c6090ac2d9f88fa7746602b9355c557313f3dabf36c4803cd9039c2aa3f"
+        },
+        {
+          "path": "admin-invoices.ts",
+          "sha256": "d46c4809398082e4231e550a61a837894209bbaeebf2939233d6b5ea9ffc3fa9"
+        },
+        {
+          "path": "admin-overview.ts",
+          "sha256": "f994c3e3101256fdbef2689d3376d5296995eeac022c5d8de8b2717bc89d7a62"
+        },
+        {
+          "path": "admin-settings.ts",
+          "sha256": "3426d789f44112d8c1ad0336bdecea1c552e113e3c2504d0492d2350f248a62e"
+        },
+        {
+          "path": "admin-starter.data.ts",
+          "sha256": "12972f74de2bf0bb58b34ef18187d61ebbada09caeee06b04d32c522457cf4d4"
+        },
+        {
+          "path": "admin-starter.routes.ts",
+          "sha256": "8bdf0662d37d7ae50ed58dd80417f65de5a328e42999e4835cbdbcd33a473956"
+        },
+        {
+          "path": "admin-starter.theme.ts",
+          "sha256": "e0771d5f5d97d903a05f55352ce370929274fccc9d939e1df39370009920ed02"
+        }
+      ],
+      "compositions": ["blocks/page-header", "recipes/data-table", "recipes/settings-form"],
+      "components": [
+        "avatar",
+        "dropdown-menu",
+        "button",
+        "sidebar",
+        "alert",
+        "card",
+        "dialog",
+        "skeleton",
+        "theme"
+      ],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": [
+          "the routes the shell is mounted under, and any guards on them",
+          "AdminDataSource (admin-starter.data.ts): replace the fake loadOverview with your service",
+          "the data-table fetch and settings-form save functions",
+          "the signed-in account and what \"Sign out\" does"
+        ],
+        "connect": "Mount ADMIN_STARTER_ROUTES under a path in app.routes.ts, register provideAdminStarterTheme() in app.config.ts, then replace AdminDataSource and pass [fetch] / [save] to the pattern components.",
+        "loadingAndErrors": "The overview renders skeletons while loading, an empty state when there is no activity, and an alert with Retry on failure; the invoices table and settings form keep their pattern states."
+      }
+    },
+    {
+      "id": "starters/website",
+      "kind": "starters",
+      "slug": "website",
+      "folder": "website-starter",
+      "group": null,
+      "name": "Product website",
+      "description": "A one-page product website — navigation, hero, customer logos, features, pricing, FAQ, closing sign-up and footer — from existing marketing blocks under one brand.",
+      "url": "https://recipes.voltui.dev/starters/website",
+      "source": "starters/website-starter",
+      "files": [
+        {
+          "path": "website-starter.ts",
+          "sha256": "c58cc72a7944833a2024407cbb701e62e870791706322d20326df1753fd15186"
+        },
+        {
+          "path": "website-starter.routes.ts",
+          "sha256": "b007083d32538e2817a4aaf11b1f7164aa6074d38b7a13c3f04941e964f340af"
+        },
+        {
+          "path": "website-starter.theme.ts",
+          "sha256": "a84c84a6560a92debbf476b083bd023d5444c6a39e644afa7cd974e0dcd64deb"
+        }
+      ],
+      "compositions": [
+        "blocks/contact-faq",
+        "blocks/cta-newsletter",
+        "blocks/feature-showcase",
+        "blocks/footer-columns",
+        "blocks/hero",
+        "blocks/logo-cloud",
+        "blocks/navbar-marketing",
+        "blocks/pricing"
+      ],
+      "components": ["theme"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives"],
+      "applicationOwned": {
+        "state": [
+          "the copy, links and brand in each block",
+          "what the sign-up and pricing buttons do"
+        ],
+        "connect": "Add WEBSITE_STARTER_ROUTES to app.routes.ts, register provideWebsiteStarterTheme() in app.config.ts, and connect the newsletter and pricing actions to your services.",
+        "loadingAndErrors": "No asynchronous work; the newsletter form validates on submit and shows its own confirmation."
+      }
+    }
+  ]
+}

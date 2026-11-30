@@ -37,12 +37,14 @@ import {
 } from '../../../../../packages/shared/lib/release-capabilities';
 import {
   buildCliCommand,
+  buildCompositionCommand,
   capabilityReport,
   isPlainVersion,
   versionContext,
   type ConsumerVersions,
 } from './mcp/consumer-context';
 import { findCompositions } from './mcp/compositions';
+import { COMPOSITIONS, STARTERS } from '../../../../../packages/shared/lib/compositions.generated';
 
 // ---------------------------------------------------------------------------
 // Component metadata (inlined — CF Workers have no filesystem access)
@@ -533,6 +535,10 @@ export const SERVER_INVENTORY = {
       name: 'generate_cli_command',
       description: 'Generate Volt UI CLI commands (init, add, diff, list)',
     },
+    {
+      name: 'generate_composition_command',
+      description: 'Generate volt composition / volt starter commands (list, info, add, diff)',
+    },
   ],
   resources: [
     { uri: 'component://{name}', description: 'Component metadata' },
@@ -789,13 +795,18 @@ export function createMcpServer(): McpServer {
     'find_compositions',
     {
       description:
-        'Find Volt UI Recipes compositions — blocks (page sections), layouts (page skeletons) and workflow patterns (forms, async search, data tables) — with their purpose, the Volt components they use, install commands for package and CLI-copy mode, where the source is, and which logic stays with the application. Use this before hand-building a page section, app shell or workflow.',
+        'Find Volt UI Recipes compositions — blocks (page sections), layouts (page skeletons), workflow patterns (forms, async search, data tables) and application starters (admin app, product website) — with their purpose, the Volt components they use, install commands for package and CLI-copy mode (`volt composition add` / `volt starter add`, with the manual fallback for older CLIs), where the source is, and which logic stays with the application. Use this before hand-building a page section, app shell or workflow.',
       inputSchema: {
         intent: z
           .string()
           .optional()
           .describe('What you need, e.g. "pricing section", "settings form", "dashboard shell".'),
-        kind: z.enum(['blocks', 'layouts', 'patterns']).optional(),
+        kind: z
+          .enum(['blocks', 'layouts', 'patterns', 'starters'])
+          .optional()
+          .describe(
+            '"starters" are whole applications (admin, product website) built from the others.'
+          ),
         component: z
           .string()
           .optional()
@@ -901,6 +912,96 @@ export function createMcpServer(): McpServer {
       };
       return {
         content: [{ type: 'text', text: JSON.stringify(body, null, 2) }],
+      };
+    }
+  );
+
+  server.registerTool(
+    'generate_composition_command',
+    {
+      description:
+        'Generate a `volt composition` or `volt starter` command (list, info, add, diff) for Recipes compositions and application starters. Validates ids and flag combinations, never executes anything, and is version-aware: with cliVersion older than the release that ships the command it returns an error with the manual fallback instead of a command that cannot run.',
+      inputSchema: {
+        target: z
+          .enum(['composition', 'starter'])
+          .describe(
+            '"composition" for blocks, layouts and patterns; "starter" for application starters.'
+          ),
+        action: z.enum(['list', 'info', 'add', 'diff']),
+        ids: z
+          .array(z.string())
+          .optional()
+          .describe(
+            'Composition ids from find_compositions (e.g. "recipes/settings-form") or starter slugs ("admin", "website").'
+          ),
+        mode: z
+          .enum(['package', 'copy'])
+          .optional()
+          .describe('Distribution mode; the CLI asks for it when the project does not say.'),
+        path: z
+          .string()
+          .optional()
+          .describe('Composition root (--path), relative to the project, no ".." segments.'),
+        ui: z.string().optional().describe('Copied components folder (--ui), copy mode only.'),
+        dryRun: z
+          .boolean()
+          .optional()
+          .describe('"add": print the whole plan, write nothing. Recommended first.'),
+        track: z
+          .boolean()
+          .optional()
+          .describe('"add": record installed files in .volt-compositions.json for a later diff.'),
+        install: z
+          .boolean()
+          .optional()
+          .describe(
+            '"add": install missing npm dependencies once, with the project\'s package manager.'
+          ),
+        force: z
+          .boolean()
+          .optional()
+          .describe('"add": replace composition files that differ (never customised components).'),
+        json: z.boolean().optional().describe('Machine-readable output.'),
+        cliVersion: z.string().optional().describe('The @voltui/cli version the project runs.'),
+      },
+    },
+    async ({
+      target,
+      action,
+      ids,
+      mode,
+      path,
+      ui,
+      dryRun,
+      track,
+      install,
+      force,
+      json,
+      cliVersion,
+    }) => {
+      const result = buildCompositionCommand(
+        {
+          target,
+          action,
+          ids: ids ?? [],
+          mode,
+          path,
+          ui,
+          dryRun,
+          track,
+          install,
+          force,
+          json,
+          cliVersion,
+        },
+        {
+          compositions: COMPOSITIONS.map(c => c.id),
+          starters: STARTERS.map(s => s.slug),
+        }
+      );
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(result, null, 2) }],
+        ...('error' in result ? { isError: true } : {}),
       };
     }
   );

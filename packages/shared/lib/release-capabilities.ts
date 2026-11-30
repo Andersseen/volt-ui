@@ -89,6 +89,24 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: { kind: 'cli-add', components: ['tooltip', 'sidebar'] },
   },
   {
+    id: 'cli.composition',
+    label: 'volt composition',
+    package: '@voltui/cli',
+    since: '1.4.0',
+    summary:
+      '`volt composition list|info|add|diff`: install a Recipes block, layout or pattern with its files and components, offline, and compare it later.',
+    probe: { kind: 'cli-help', includes: 'volt composition' },
+  },
+  {
+    id: 'cli.starter',
+    label: 'volt starter',
+    package: '@voltui/cli',
+    since: '1.4.0',
+    summary:
+      '`volt starter list|info|add|diff`: install the admin or product-website application starter and the compositions it assembles.',
+    probe: { kind: 'cli-help', includes: 'volt starter' },
+  },
+  {
     id: 'components.theme-scope',
     label: 'voltTheme',
     package: '@voltui/components',
@@ -259,6 +277,15 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     since: '0.6.1',
     summary: 'The installed distribution skill teaches `volt add --track` and `volt diff`.',
     probe: { kind: 'agent-skill', skill: 'volt-ui-distribution', includes: 'volt diff' },
+  },
+  {
+    id: 'agent.composition-guidance',
+    label: 'volt-ui-distribution',
+    package: '@voltui/agent',
+    since: '0.6.1',
+    summary:
+      'The installed distribution skill teaches `volt composition add` / `volt starter add` with the manual fallback for older CLIs.',
+    probe: { kind: 'agent-skill', skill: 'volt-ui-distribution', includes: 'volt composition add' },
   },
 ];
 

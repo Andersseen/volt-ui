@@ -7,6 +7,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`). Per package,
+folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing bumped or
+skipped): `@voltui/cli` **minor** content in pending 1.4.0 (new commands, additive); `@voltui/components`
+no source change; `@voltui/agent` **patch** content in pending 0.6.1 (skills). Recipes, the docs roadmap
+and the MCP server are deployed, not versioned.
+
+### Compositions from the CLI (`@voltui/cli`, minor)
+
+- **`volt composition list|info|add|diff`** installs any Recipes block, layout or pattern (63 today) from a
+  registry shipped in the tarball — offline, no Git, no website. Stable catalog ids (`recipes/settings-form`
+  keeps its id although its page is under `/patterns/`); unknown ids fail with suggestions and are never
+  read as a destination.
+- **Package or CLI-copy mode** (`--mode`, else the project's record or its evidence; ambiguous → asks).
+  Copy mode writes `Ui*` source with imports computed from each file to `--ui`, and copies the components
+  it needs once. The transform is the canonical TypeScript the websites use, transpiled into the tarball.
+- **One validated plan** (`--dry-run`, `--json`): composition files, components, shared helpers, barrel,
+  records and dependencies before any write; conflicts stop the command (`--force` replaces only composition
+  files); **customised components are kept**, their imported exports checked; incomplete copies and Quartz
+  folders stop it; destinations must resolve (symlinks included) inside one package. Writes go through the
+  journal of `volt add`: rollback of this operation's writes, a file edited after planning is not
+  overwritten. `--install` runs one install with npm, pnpm, Yarn or Bun and reports what it did if it fails.
+- **`--track`** writes `.volt-compositions.json` (separate from `.volt-ui.json`, whose readers reject
+  unknown fields); **`volt composition diff`** compares read-only with the running CLI's source, with the
+  `volt diff` statuses and exit codes.
+- **`volt starter list|info|add|diff`**: two application starters assembled from the compositions — an
+  admin application (responsive sidebar shell, theme and account menus, overview with loading/empty/error
+  states and an invite dialog, invoices data table, settings form) and a product website (navigation,
+  hero, logos, features, pricing, FAQ, sign-up, footer). They never edit routes, configuration, bootstrap
+  files or styles: integration is explicit, documented, and works with Theme Studio exports.
+- Packed size: 129 076 → 326 544 bytes (unpacked 557 259 → 1 299 743; 266 → 350 files), the composition
+  sources and the transpiled transforms; no tests, pages or website assets.
+
+### Recipes, MCP and agents (deployed / `@voltui/agent` patch)
+
+- Every composition page shows **Install with the CLI** in the selected mode, with a version notice until
+  npm serves `@voltui/cli` 1.4.0; the manual source stays. New `/starters` section with live previews (the
+  admin starter navigates its own routes), integration guidance and what the application owns, in en/es/uk.
+- MCP: `find_compositions` adds `install.cli` (capability, commands, manual fallback) and returns starters
+  (`kind: "starters"`); new `generate_composition_command` (validated ids and paths, argv, version-aware).
+  Release capabilities `cli.composition`, `cli.starter`, `agent.composition-guidance`.
+- Skills (distribution, adoption, forms, styling, router) and `VOLT_UI_PROMPT.md` teach inspect → discover
+  → install (or fall back) → keep customisations → connect app logic → validate.
+
+### Known limitations (no package)
+
+- Firefox still does not grow a Button whose label wraps to three or more lines (`min-height: fit-content`
+  and every intrinsic keyword are ignored there; reproduced, no compatible CSS fix without changing how a
+  consumer `h-*` replaces the height). Two lines fit in every engine.
+- Compositions are verified with the default ng-primitives components only; the CLI refuses Quartz folders.
+
+---
+
 Theme authoring and accessible design systems (`specs/v2/plans/08-theme-authoring.md`). Per package, all
 folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing is bumped or
 skipped): `@voltui/components` **minor** content in pending 1.4.1 (additive theme API, two additive inputs,
@@ -658,7 +710,7 @@ passes on Angular 22.2); Quartz `Select` lacks `container`, `scrollToOption` and
   written. `--install` installs only the packages the copied source imports.
 - The manifest gains an additive `backends` field; its existing shape is unchanged.
 
-### Known limitations
+### Known limitations (no package)
 
 - Quartz 0.16.0 declares `@angular/*` peers of `^21.0.0`: Angular 22 works (the full suite passes on 22.2.4) but npm
   needs `--legacy-peer-deps` until Quartz widens its ranges.
@@ -930,7 +982,7 @@ see [MIGRATION.md](./MIGRATION.md).
 - **Admin Dashboard layout:** named mobile-navigation trigger with `aria-expanded`, a single page
   heading with an actions area, real breadcrumbs, a keyboard-scrollable labelled table region.
 
-### Known limitations
+### Known limitations (no package)
 
 - `NgpListbox` (ng-primitives 0.110.2) calls `window.getComputedStyle` in `ngAfterContentInit`; Listbox
   logs `window is not defined` when server-rendered in a worker. The page still renders. Upstream.

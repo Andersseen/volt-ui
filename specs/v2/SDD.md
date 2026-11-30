@@ -1,6 +1,6 @@
 # SDD — Volt UI: integración y mantenimiento de código propio
 
-**Estado:** adoptado; planes 01–08 implementados (ver sus registros; 04–06 en `feat/consumer-lifecycle-reliability`, 08 en `feat/theme-authoring-accessible-design-systems`). **Base:** `1.0.1` / `35e6816`; vigente en `4526886`.
+**Estado:** adoptado; planes 01–09 implementados (ver sus registros; 04–06 en `feat/consumer-lifecycle-reliability`, 08 en `feat/theme-authoring-accessible-design-systems`, 09 en `feat/composition-cli-application-scaffolding`). **Base:** `1.0.1` / `35e6816`; vigente en `4526886`.
 **Motivación:** [auditoría](AUDIT.md). **Ejecución:** [seis planes](README.md).
 
 ## 1. Objetivo y usuarios
@@ -20,19 +20,22 @@ Historias que definen el alcance:
 3. «Cambio el aspecto del input y conservo labels, validación y foco».
 4. «Tengo una corrección upstream y puedo ver qué toca en mi copia modificada».
 5. «Monto ajustes, búsqueda o una tabla incluyendo carga, error y vacío».
+6. «Instalo una composición o una aplicación de inicio con un comando, sin perder mis componentes
+   personalizados, y la comparo después» (plan 09).
 
 ## 2. Decisiones de arquitectura
 
-| Decisión                                                | Alternativa descartada o aplazada                              | Motivo y condición para revisarla                                                                                                                                                        |
-| ------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D01. Mantener ng-primitives                             | Headless propio `@volt-ui/core`                                | Evita asumir foco, teclado, portales y accesibilidad de todo el catálogo. Revisar solo con bloqueos concretos que no puedan resolverse con contribución upstream o adaptación localizada |
-| D02. Mantener Tailwind v4 como único destino de estilos | Segunda distribución CSS                                       | Evita duplicar garantías de estilos/variantes. Revisar cuando haya demanda concreta de varios proyectos y una prueba acotada de paridad sin bifurcar componentes                         |
-| D03. Mantener copia de fuente como recorrido principal  | Convertir todo en dependencia cerrada                          | Es la identidad actual y permite adaptación local. Seguir comprobando imports npm ya soportados; no eliminarlos                                                                          |
-| D04. Metadatos compartidos y ejemplos compilables       | Más tablas y prompts mantenidos a mano                         | Evita deriva en selectores, estado y versiones. Usar scripts de build existentes, sin servicio ni framework de generación                                                                |
-| D05. Comparación de archivos de solo lectura            | Actualizador automático con merge de tres vías                 | Da utilidad de mantenimiento sin tomar decisiones sobre código del consumidor                                                                                                            |
-| D06. Tres recetas en la documentación                   | Motor de formularios, data grid o aplicación de ejemplo enorme | Resuelve tareas completas con estado local; la aplicación conserva datos, rutas y reglas de negocio                                                                                      |
-| D07. Mejorar HTML nativo caso a caso                    | Reescribir todos los selectores como directivas                | La compatibilidad v1 y la evidencia de uso pesan más que uniformidad estética de APIs                                                                                                    |
-| D08. Temas propios por nombre declarado (plan 08)       | Registro global o `string` libre en todos los tipos            | Un nombre marcado validado no comparte estado entre peticiones SSR ni deja pasar erratas; el CSS importado sigue siendo la única fuente visual                                           |
+| Decisión                                                            | Alternativa descartada o aplazada                              | Motivo y condición para revisarla                                                                                                                                                               |
+| ------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D01. Mantener ng-primitives                                         | Headless propio `@volt-ui/core`                                | Evita asumir foco, teclado, portales y accesibilidad de todo el catálogo. Revisar solo con bloqueos concretos que no puedan resolverse con contribución upstream o adaptación localizada        |
+| D02. Mantener Tailwind v4 como único destino de estilos             | Segunda distribución CSS                                       | Evita duplicar garantías de estilos/variantes. Revisar cuando haya demanda concreta de varios proyectos y una prueba acotada de paridad sin bifurcar componentes                                |
+| D03. Mantener copia de fuente como recorrido principal              | Convertir todo en dependencia cerrada                          | Es la identidad actual y permite adaptación local. Seguir comprobando imports npm ya soportados; no eliminarlos                                                                                 |
+| D04. Metadatos compartidos y ejemplos compilables                   | Más tablas y prompts mantenidos a mano                         | Evita deriva en selectores, estado y versiones. Usar scripts de build existentes, sin servicio ni framework de generación                                                                       |
+| D05. Comparación de archivos de solo lectura                        | Actualizador automático con merge de tres vías                 | Da utilidad de mantenimiento sin tomar decisiones sobre código del consumidor                                                                                                                   |
+| D06. Tres recetas en la documentación                               | Motor de formularios, data grid o aplicación de ejemplo enorme | Resuelve tareas completas con estado local; la aplicación conserva datos, rutas y reglas de negocio                                                                                             |
+| D07. Mejorar HTML nativo caso a caso                                | Reescribir todos los selectores como directivas                | La compatibilidad v1 y la evidencia de uso pesan más que uniformidad estética de APIs                                                                                                           |
+| D08. Temas propios por nombre declarado (plan 08)                   | Registro global o `string` libre en todos los tipos            | Un nombre marcado validado no comparte estado entre peticiones SSR ni deja pasar erratas; el CSS importado sigue siendo la única fuente visual                                                  |
+| D09. Registro de composiciones dentro del tarball del CLI (plan 09) | Registro remoto, descarga por URL o generador de aplicaciones  | Funciona sin red ni checkout, se verifica byte a byte frente a lo que muestran las páginas y no ejecuta código remoto; los starters son planos sobre composiciones existentes, no otro catálogo |
 
 D01 y D02 cambian la recomendación del roadmap anterior, no borran su historia. Adoptar
 este SDD implica corregir el roadmap en los tres idiomas mediante el plan 02. No empezar
@@ -164,17 +167,18 @@ reutilizar el catálogo actual cuando corresponda.
 
 ## 5. Métricas y salida
 
-| Resultado               | Criterio verificable                                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Integridad de copia     | Repetir init preserva bytes; multi-add con dependencia compartida pasa; conflicto no deja cambios parciales             |
-| Ejemplos fiables        | Todos los ejemplos oficiales declarados copiables compilan en su modo de consumo, sin alias `volt` ni imports faltantes |
-| Coherencia              | Un cambio de estado/selector se refleja en las salidas o falla el gate; cero discrepancias conocidas F05–F08            |
-| Instalación real        | Tarballs de esta revisión pasan build Angular y smoke fuera del monorepo; sin resolución accidental desde el workspace  |
-| Composición             | Casos prioritarios del plan 04 pasan en DOM/navegador y las limitaciones restantes están enumeradas                     |
-| Fidelidad publicada     | Lo que la web y el MCP anuncian como disponible funciona con npm `latest`; lo no publicado se avisa (`check:published`) |
-| Actualización revisable | `diff` no cambia ningún archivo y distingue procedencia conocida/desconocida; cambios locales permanecen intactos       |
-| Utilidad                | Tres recetas compilables con éxito, carga, vacío/error y recuperación, según la tarea                                   |
-| Coste                   | Sin paquetes publicados nuevos, sin ampliación del catálogo primitivo y sin segundo runtime de estilos                  |
+| Resultado               | Criterio verificable                                                                                                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Integridad de copia     | Repetir init preserva bytes; multi-add con dependencia compartida pasa; conflicto no deja cambios parciales                                                                                  |
+| Ejemplos fiables        | Todos los ejemplos oficiales declarados copiables compilan en su modo de consumo, sin alias `volt` ni imports faltantes                                                                      |
+| Coherencia              | Un cambio de estado/selector se refleja en las salidas o falla el gate; cero discrepancias conocidas F05–F08                                                                                 |
+| Instalación real        | Tarballs de esta revisión pasan build Angular y smoke fuera del monorepo; sin resolución accidental desde el workspace                                                                       |
+| Composición             | Casos prioritarios del plan 04 pasan en DOM/navegador y las limitaciones restantes están enumeradas                                                                                          |
+| Fidelidad publicada     | Lo que la web y el MCP anuncian como disponible funciona con npm `latest`; lo no publicado se avisa (`check:published`)                                                                      |
+| Actualización revisable | `diff` no cambia ningún archivo y distingue procedencia conocida/desconocida; cambios locales permanecen intactos                                                                            |
+| Utilidad                | Tres recetas compilables con éxito, carga, vacío/error y recuperación, según la tarea                                                                                                        |
+| Composición instalable  | Las 63 composiciones y 2 starters se instalan con el CLI empaquetado, sin red, en ambos modos, idénticas a la web, y compilan; los starters se prerenderizan e hidratan en Angular 21.2 y 22 |
+| Coste                   | Sin paquetes publicados nuevos, sin ampliación del catálogo primitivo y sin segundo runtime de estilos                                                                                       |
 
 Además, probar manualmente dos proyectos desechables independientes: completar un
 formulario desde cero y trasladar una corrección a una copia personalizada. Registrar
@@ -217,6 +221,7 @@ alterar versiones o publicar automáticamente al terminar una fase.
 | Mejorar wrappers rompe CSS del consumidor | Caracterización de clase/DOM primero; API aditiva o major explícito      |
 | El diff parece un actualizador completo   | Solo lectura y documentación del origen exacto; sin merges               |
 | Recetas se convierten en producto         | Tres casos, datos locales, sin servicios compartidos de negocio          |
+| Los starters se vuelven un framework      | Dos planos declarativos; el CLI nunca edita rutas, config ni estilos     |
 | Confundir aspiración y bug                | Usar IDs de AUDIT; reproducir H antes de atribuir un fallo               |
 
 Resuelto al ejecutar: nombre accesible y ARIA de Button (entrada de 1.x, ya presente) y

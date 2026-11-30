@@ -10,9 +10,18 @@
 
 const PACKAGE = '@voltui/components';
 
-/** `from 'volt'` → `from '@voltui/components'`, for static and dynamic imports alike. */
+/**
+ * `from 'volt'` → `from '@voltui/components'`, for static and dynamic imports alike.
+ *
+ * A starter (`src/app/starters/<folder>/`) imports the compositions it assembles from
+ * `../../<kind>/<folder>/…`, where they live in Volt UI Recipes. A consumer keeps every composition
+ * and starter side by side in one folder (`src/app/<folder>/`, `volt composition add`), so that
+ * prefix becomes `../<folder>/…`. Compositions themselves never import outside their folder.
+ */
 export function toConsumerSource(raw: string): string {
-  return raw.replace(/(from\s+|import\(\s*)(['"])volt\2/g, `$1$2${PACKAGE}$2`);
+  return raw
+    .replace(/(from\s+|import\(\s*)(['"])volt\2/g, `$1$2${PACKAGE}$2`)
+    .replace(/(from\s+|import\(\s*)(['"])\.\.\/\.\.\/(?:blocks|layouts|patterns)\//g, '$1$2../');
 }
 
 /**

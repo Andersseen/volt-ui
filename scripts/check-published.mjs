@@ -17,7 +17,7 @@
  *   4. commands   every CLI-copy install command the sites show (component examples, compositions) is
  *                 run with the published CLI in an empty directory.
  *   5. compile    with the project's own ngc and strict templates: every complete component usage
- *                 example and every Recipes composition, in package mode (the published
+ *                 example and every Recipes composition and starter, in package mode (the published
  *                 @voltui/components) and in CLI-copy mode (sources copied by the published CLI).
  *
  * A command or composition listed in packages/shared/lib/published-exceptions.ts must FAIL against
@@ -54,7 +54,11 @@ const { RELEASE_CAPABILITIES, compareVersions } = await load(
   'packages/shared/lib/release-capabilities.ts'
 );
 const { RELEASES } = await load('packages/shared/lib/release-availability.generated.ts');
-const { COMPOSITIONS } = await load('packages/shared/lib/compositions.generated.ts');
+const { COMPOSITIONS: CATALOG_COMPOSITIONS, STARTERS } = await load(
+  'packages/shared/lib/compositions.generated.ts'
+);
+// The starters' pages show source and install commands too: they are checked like compositions.
+const COMPOSITIONS = [...CATALOG_COMPOSITIONS, ...STARTERS];
 const { VOLT_NAMES } = await load('packages/shared/lib/volt-names.generated.ts');
 const { createDistribution } = await load('packages/shared/lib/distribution.ts');
 const { toConsumerSource } = await load('apps/recipes/src/app/lib/snippets/consumer-source.ts');

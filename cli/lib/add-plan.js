@@ -53,7 +53,12 @@ function collectComponents(requested, manifest, base) {
   return ordered;
 }
 
-function inspectTarget(targetPath, expected, force) {
+/**
+ * What happens to one planned file. A differing file is a conflict, replaced with --force, or —
+ * when `onDiffering` is 'preserve' (composition installs) — kept exactly as the consumer has it.
+ * `beforeSha256` lets applyPlan refuse to replace a file that changed after planning.
+ */
+function inspectTarget(targetPath, expected, force, onDiffering = 'conflict') {
   let stat;
   try {
     stat = fs.statSync(targetPath);
@@ -68,7 +73,11 @@ function inspectTarget(targetPath, expected, force) {
   }
   const existing = fs.readFileSync(targetPath, 'utf-8');
   if (sameContent(existing, expected)) return { action: 'reuse' };
-  return { action: force ? 'replace' : 'conflict' };
+  if (onDiffering === 'preserve') return { action: 'preserve' };
+  return {
+    action: force ? 'replace' : 'conflict',
+    beforeSha256: provenance.hashContent(existing),
+  };
 }
 
 /**
@@ -85,6 +94,7 @@ function planAdd({
   force = false,
   track = false,
   project: projectOption = null,
+  onDiffering = 'conflict',
 }) {
   const requested = unique(componentNames);
   if (requested.length === 0) {
@@ -203,7 +213,7 @@ function planAdd({
 
   const files = [...byTarget.values()].map(entry => ({
     ...entry,
-    ...inspectTarget(entry.targetPath, entry.content, force),
+    ...inspectTarget(entry.targetPath, entry.content, force, onDiffering),
   }));
 
   const barrelPath = path.join(targetDir, 'index.ts');
@@ -288,7 +298,8 @@ function planProvenance({ targetDir, files, base, manifest, track }) {
   }
   const versions = core.cliVersions(manifest);
   const entries = files
-    .filter(file => file.action !== 'conflict')
+    // A conflicting or preserved (locally edited) file never becomes a baseline.
+    .filter(file => file.action !== 'conflict' && file.action !== 'preserve')
     .map(file => ({
       relPath: path.relative(targetDir, file.targetPath).split(path.sep).join('/'),
       owners: file.owners,
@@ -344,6 +355,8 @@ function filesWithAction(plan, action) {
 
 module.exports = {
   PlanError,
+  inspectTarget,
+  sameContent,
   planAdd,
   assertNoConflicts,
   formatConflicts,

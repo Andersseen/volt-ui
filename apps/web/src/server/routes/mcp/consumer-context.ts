@@ -294,3 +294,132 @@ export function buildCliCommand(
     },
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Composition and starter commands
+// ---------------------------------------------------------------------------------------------
+
+export type CompositionAction = 'list' | 'info' | 'add' | 'diff';
+
+export interface CompositionCommandRequest {
+  /** `composition` (blocks, layouts, patterns) or `starter` (application starters). */
+  readonly target: 'composition' | 'starter';
+  readonly action: CompositionAction;
+  /** Catalog ids (`recipes/settings-form`) or, for starters, slugs (`admin`). */
+  readonly ids: readonly string[];
+  readonly mode?: 'package' | 'copy';
+  /** Composition root (`--path`), relative to the project. */
+  readonly path?: string;
+  /** Copied components folder (`--ui`), copy mode only. */
+  readonly ui?: string;
+  readonly track?: boolean;
+  readonly dryRun?: boolean;
+  readonly install?: boolean;
+  readonly force?: boolean;
+  readonly json?: boolean;
+  readonly cliVersion?: string;
+}
+
+function checkDir(label: string, value: string | undefined): string | null {
+  if (value === undefined) return null;
+  if (!value.trim()) return `${label} is empty`;
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f]/.test(value)) return `${label} contains a control character`;
+  if (value.startsWith('-')) return `${label} starts with "-" and would be read as an option`;
+  if (value.startsWith('/') || /^[a-zA-Z]:/.test(value)) {
+    return `${label} must be relative to the project`;
+  }
+  if (value.split(/[\\/]/).includes('..')) return `${label} must not contain ".." segments`;
+  return null;
+}
+
+/**
+ * Builds a `volt composition …` / `volt starter …` command from untrusted tool arguments. Never
+ * executes anything. Ids must be known (with suggestions otherwise); flag combinations are the ones
+ * the CLI accepts; both commands need @voltui/cli `cli.composition` / `cli.starter`, so with a
+ * `cliVersion` that lacks them the answer is an error with the manual fallback, never a command
+ * that cannot run.
+ */
+export function buildCompositionCommand(
+  request: CompositionCommandRequest,
+  known: { readonly compositions: readonly string[]; readonly starters: readonly string[] }
+): CliCommand | CliCommandError {
+  const { target, action, ids, mode, path, ui, track, dryRun, install, force, json, cliVersion } =
+    request;
+  if (cliVersion !== undefined && !isPlainVersion(cliVersion)) {
+    return { error: `cliVersion must be a plain version such as "1.4.0", not "${cliVersion}"` };
+  }
+  if (action === 'list' && ids.length) return { error: '"list" takes no ids' };
+  if (action !== 'list' && ids.length === 0) return { error: `"${action}" needs at least one id` };
+  const pool = target === 'starter' ? known.starters : known.compositions;
+  const unknown = ids.filter(id => !pool.includes(id));
+  if (unknown.length) {
+    return {
+      error: `Unknown ${target}${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}. Use find_compositions for valid ids.`,
+      suggestions: Object.fromEntries(unknown.map(id => [id, suggest(id, pool)])),
+    };
+  }
+  const addOnly = { track, dryRun, install, force };
+  for (const [flag, value] of Object.entries(addOnly)) {
+    if (value && action !== 'add') return { error: `${flag} applies only to "add"` };
+  }
+  if ((path || ui || mode) && (action === 'list' || action === 'info')) {
+    return { error: `"${action}" takes no path, ui or mode` };
+  }
+  if (ui && mode === 'package') return { error: 'ui applies only to mode "copy"' };
+  for (const [label, value] of [
+    ['path', path],
+    ['ui', ui],
+  ] as const) {
+    const problem = checkDir(label, value);
+    if (problem) return { error: problem };
+  }
+
+  const capabilityId = target === 'starter' ? 'cli.starter' : 'cli.composition';
+  const capability = RELEASE_CAPABILITIES.find(c => c.id === capabilityId)!;
+  const report = capabilityReport(capability, cliVersion ? { cli: cliVersion } : {});
+  const requires = [capabilityId];
+  const fallback =
+    'Manual fallback with any published @voltui/cli: open the composition page (find_compositions → url), copy its files into src/app/<folder>/ and, in CLI-copy mode, run `npx @voltui/cli add <components>` for the components it lists.';
+  if (cliVersion && report.installed === 'unavailable') {
+    return {
+      error: `@voltui/cli ${cliVersion} has no "volt ${target}" command (needs ${capability.since}). ${fallback}`,
+      missing: [report],
+    };
+  }
+  const argv = [
+    ...PREFIX,
+    target,
+    action,
+    ...ids,
+    ...(mode ? [`--mode=${mode}`] : []),
+    ...(path ? [`--path=${path}`] : []),
+    ...(ui ? [`--ui=${ui}`] : []),
+    ...(dryRun ? ['--dry-run'] : []),
+    ...(track ? ['--track'] : []),
+    ...(install ? ['--install'] : []),
+    ...(force ? ['--force'] : []),
+    ...(json ? ['--json'] : []),
+  ];
+  const notes: string[] = [];
+  if (action === 'add') {
+    notes.push(
+      'Run it with --dry-run first and read the plan. Without mode the CLI uses .volt-compositions.json, then the project (package.json / copied components), and otherwise stops and asks for --mode. Customised components are kept; --force replaces only composition files that differ.'
+    );
+  }
+  if (action === 'diff') {
+    notes.push(
+      'Read-only: exit 0 no differences, 1 differences, 2 error. Untracked compositions need mode (and ui for copy mode).'
+    );
+  }
+  const result = { command: argv.map(shellQuote).join(' '), argv, requires, notes };
+  if (cliVersion || report.published === 'available') return result;
+  return {
+    ...result,
+    notes: [...notes, fallback],
+    availability: {
+      status: report.published === 'unknown' ? 'unknown' : 'unreleased',
+      missing: [report],
+    },
+  };
+}

@@ -73,6 +73,27 @@ describe('toConsumerSource', () => {
     );
   });
 
+  it('points a starter at compositions placed beside it, and nothing else', () => {
+    const starter = [
+      `import { SettingsFormRecipe } from '../../patterns/settings-form/settings-form';`,
+      `import { NavbarMarketing } from "../../blocks/navbar-marketing/navbar-marketing";`,
+      `const page = () => import('../../layouts/settings/settings');`,
+      `import { DATA } from './admin.data';`,
+      `import { Other } from '../../../blocks/hero/hero';`,
+      `// see ../../blocks/hero for the original`,
+    ].join('\n');
+    expect(toConsumerSource(starter)).toBe(
+      [
+        `import { SettingsFormRecipe } from '../settings-form/settings-form';`,
+        `import { NavbarMarketing } from "../navbar-marketing/navbar-marketing";`,
+        `const page = () => import('../settings/settings');`,
+        `import { DATA } from './admin.data';`,
+        `import { Other } from '../../../blocks/hero/hero';`,
+        `// see ../../blocks/hero for the original`,
+      ].join('\n')
+    );
+  });
+
   it('lists packages beyond Angular', () => {
     expect(
       externalPackages(

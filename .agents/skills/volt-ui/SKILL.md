@@ -36,6 +36,7 @@ app keeps its own layout, icons, state and domain components.
 | open a dialog, drawer, popover, menu, tooltip or toast             | `volt-ui-overlays`            |
 | change colours, size, spacing or theme; override a component       | `volt-ui-styling`             |
 | install, update or copy components; unsure of the import or prefix | `volt-ui-distribution`        |
+| install a Recipes block, layout, pattern or application starter    | `volt-ui-distribution`        |
 
 Accessibility is part of every skill, not a separate step: Volt components carry the roles, keyboard
 and focus behaviour, so the way to keep it is to use them as documented.

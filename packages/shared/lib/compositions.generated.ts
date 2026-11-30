@@ -842,3 +842,74 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     atoms: ['VoltSeparator'],
   },
 ];
+
+export interface StarterManifestEntry {
+  /** Stable id, e.g. `starters/admin`. */
+  readonly id: string;
+  readonly kind: 'starters';
+  readonly slug: string;
+  readonly group: null;
+  readonly url: string;
+  /** Folder name under src/app/starters/ in Volt UI Recipes, and beside the compositions in a copy. */
+  readonly folder: string;
+  readonly files: readonly string[];
+  /** Catalog ids of the compositions the starter imports, read off its source. */
+  readonly compositions: readonly string[];
+  /** Components the starter's own files import (the compositions add theirs). */
+  readonly components: readonly string[];
+  readonly packages: readonly string[];
+}
+
+export const STARTERS: readonly StarterManifestEntry[] = [
+  {
+    id: 'starters/admin',
+    kind: 'starters',
+    slug: 'admin',
+    group: null,
+    url: 'https://recipes.voltui.dev/starters/admin',
+    folder: 'admin-starter',
+    files: [
+      'admin-starter.ts',
+      'admin-invoices.ts',
+      'admin-overview.ts',
+      'admin-settings.ts',
+      'admin-starter.data.ts',
+      'admin-starter.routes.ts',
+      'admin-starter.theme.ts',
+    ],
+    compositions: ['blocks/page-header', 'recipes/data-table', 'recipes/settings-form'],
+    components: [
+      'avatar',
+      'dropdown-menu',
+      'button',
+      'sidebar',
+      'alert',
+      'card',
+      'dialog',
+      'skeleton',
+      'theme',
+    ],
+    packages: ['lumen-icons'],
+  },
+  {
+    id: 'starters/website',
+    kind: 'starters',
+    slug: 'website',
+    group: null,
+    url: 'https://recipes.voltui.dev/starters/website',
+    folder: 'website-starter',
+    files: ['website-starter.ts', 'website-starter.routes.ts', 'website-starter.theme.ts'],
+    compositions: [
+      'blocks/contact-faq',
+      'blocks/cta-newsletter',
+      'blocks/feature-showcase',
+      'blocks/footer-columns',
+      'blocks/hero',
+      'blocks/logo-cloud',
+      'blocks/navbar-marketing',
+      'blocks/pricing',
+    ],
+    components: ['theme'],
+    packages: [],
+  },
+];

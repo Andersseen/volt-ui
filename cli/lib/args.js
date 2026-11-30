@@ -16,6 +16,12 @@ const FLAG_SPECS = {
   path: { value: true, hint: '--path=<dir>' },
   base: { value: true, hint: '--base=ng-primitives|quartz' },
   status: { value: true, hint: '--status=stable|beta|experimental' },
+  ui: { value: true, hint: '--ui=<dir>' },
+  mode: { value: true, hint: '--mode=package|copy' },
+  kind: { value: true, hint: '--kind=blocks|layouts|patterns|starters' },
+  group: { value: true, hint: '--group=<group>' },
+  search: { value: true, hint: '--search=<words>' },
+  component: { value: true, hint: '--component=<name>' },
   install: { value: false },
   track: { value: false },
   'dry-run': { value: false },
@@ -41,6 +47,44 @@ const COMMANDS = {
   list: {
     flags: ['status', 'base', 'json', 'help'],
     usage: 'volt list [--status=<status>] [--base=<base>] [--json]',
+  },
+  composition: {
+    flags: [
+      'path',
+      'ui',
+      'mode',
+      'kind',
+      'group',
+      'search',
+      'component',
+      'install',
+      'dry-run',
+      'force',
+      'track',
+      'json',
+      'help',
+    ],
+    usage:
+      'volt composition list|info|add|diff <id>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--dry-run] [--install] [--force] [--track] [--json]',
+  },
+  starter: {
+    flags: [
+      'path',
+      'ui',
+      'mode',
+      'kind',
+      'group',
+      'search',
+      'component',
+      'install',
+      'dry-run',
+      'force',
+      'track',
+      'json',
+      'help',
+    ],
+    usage:
+      'volt starter list|info|add|diff <name>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--dry-run] [--install] [--force] [--track] [--json]',
   },
   help: { flags: [], usage: 'volt help' },
 };
@@ -135,7 +179,7 @@ function parseArgs(argv) {
     const suggestion = closest(command, Object.keys(COMMANDS));
     throw new ArgsError(
       `Unknown command "${command}".${suggestion ? ` Did you mean "volt ${suggestion}"?` : ''}\n` +
-        'Commands: init, add, diff, list. Run "volt help" for usage.'
+        'Commands: init, add, diff, list, composition, starter. Run "volt help" for usage.'
     );
   }
 

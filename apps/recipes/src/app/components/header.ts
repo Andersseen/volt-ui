@@ -4,9 +4,11 @@ import type { SiteNavLink } from '@shared/components/site-nav';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { CATALOG_KINDS, KIND_TITLE_KEY, listingPath } from '../lib/catalog';
 import { docsUrl, GITHUB_URL } from '../lib/site';
+import { STARTERS_PATH } from '../lib/starters-metadata';
 
 /**
- * Recipes' links in the header both sites share: the three catalog sections and the guides, then
+ * Recipes' links in the header both sites share: the three catalog sections, the starters and the
+ * guides, then
  * the way back to the parent product as the highlighted call-out.
  */
 @Component({
@@ -36,6 +38,7 @@ export class Header {
         label: t(KIND_TITLE_KEY[kind]),
         path: path(listingPath(kind)),
       })),
+      { label: t('starters.title'), path: path(STARTERS_PATH) },
       { label: t('nav.docs'), path: path('/docs') },
       { label: t('nav.components'), href: docsUrl(locale(), '/docs/components'), highlight: true },
     ];

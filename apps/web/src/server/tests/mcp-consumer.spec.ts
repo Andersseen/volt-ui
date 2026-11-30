@@ -2,7 +2,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createMcpServer } from '../routes/mcp';
-import { buildCliCommand, shellQuote } from '../routes/mcp/consumer-context';
+import {
+  buildCliCommand,
+  buildCompositionCommand,
+  shellQuote,
+} from '../routes/mcp/consumer-context';
 import { COMPOSITIONS } from '../../../../../packages/shared/lib/compositions.generated';
 import { RELEASES } from '../../../../../packages/shared/lib/release-availability.generated';
 import {
@@ -225,5 +229,111 @@ describe('MCP version context and compositions', () => {
     expect((await call('find_compositions', { component: 'nope' })).isError).toBe(true);
     const none = await call('find_compositions', { intent: 'zzqx quantum' });
     expect(none.body.matches).toEqual([]);
+  });
+
+  it('find_compositions describes the CLI install with its capability and the manual fallback', async () => {
+    const { body } = await call('find_compositions', { intent: 'settings form with validation' });
+    const settings = body.find((c: { id: string }) => c.id === 'recipes/settings-form');
+    expect(settings.install.cli.commands.add).toBe(
+      'npx @voltui/cli composition add recipes/settings-form --mode=<package|copy>'
+    );
+    expect(settings.install.cli.capability.id).toBe('cli.composition');
+    expect(settings.install.cli.fallback.steps.join(' ')).toMatch(/npx @voltui\/cli add /);
+    // Existing fields stay where callers read them.
+    expect(settings.install.copy.commands[0]).toMatch(/^npx @voltui\/cli add /);
+  });
+
+  it('find_compositions returns application starters for an application intent', async () => {
+    const { body } = await call('find_compositions', { intent: 'admin application dashboard' });
+    const admin = body.find((c: { id: string }) => c.id === 'starters/admin');
+    expect(admin).toBeDefined();
+    expect(admin.compositions).toEqual(
+      expect.arrayContaining(['recipes/settings-form', 'recipes/data-table'])
+    );
+    expect(admin.install.cli.commands.add).toMatch(/^npx @voltui\/cli starter add admin/);
+    const only = await call('find_compositions', { kind: 'starters' });
+    expect(only.body.map((c: { id: string }) => c.id)).toEqual([
+      'starters/admin',
+      'starters/website',
+    ]);
+  });
+
+  it('generate_composition_command builds safe, validated, version-aware commands', async () => {
+    const add = await call('generate_composition_command', {
+      target: 'composition',
+      action: 'add',
+      ids: ['recipes/settings-form'],
+      mode: 'copy',
+      path: 'src/app/features',
+      ui: 'src/shared/ui',
+      dryRun: true,
+    });
+    expect(add.body.argv).toEqual([
+      'npx',
+      '@voltui/cli',
+      'composition',
+      'add',
+      'recipes/settings-form',
+      '--mode=copy',
+      '--path=src/app/features',
+      '--ui=src/shared/ui',
+      '--dry-run',
+    ]);
+    const starter = await call('generate_composition_command', {
+      target: 'starter',
+      action: 'add',
+      ids: ['admin'],
+      mode: 'package',
+      install: true,
+      cliVersion: '1.4.0',
+    });
+    expect(starter.body.command).toBe('npx @voltui/cli starter add admin --mode=package --install');
+    const old = await call('generate_composition_command', {
+      target: 'starter',
+      action: 'add',
+      ids: ['admin'],
+      cliVersion: '1.3.3',
+    });
+    expect(old.isError).toBe(true);
+    expect(old.body.error).toMatch(/Manual fallback/);
+  });
+
+  it('generate_composition_command rejects unknown ids, unsafe paths and bad combinations', () => {
+    const known = { compositions: COMPOSITIONS.map(c => c.id), starters: ['admin', 'website'] };
+    const bad = buildCompositionCommand(
+      { target: 'composition', action: 'add', ids: ['recipes/settings-from'] },
+      known
+    );
+    expect('error' in bad && bad.suggestions?.['recipes/settings-from']).toContain(
+      'recipes/settings-form'
+    );
+    for (const path of ['../outside', '/abs', '--force', 'a\nb', '']) {
+      expect(
+        'error' in
+          buildCompositionCommand(
+            { target: 'composition', action: 'add', ids: ['blocks/hero'], path },
+            known
+          )
+      ).toBe(true);
+    }
+    expect(
+      'error' in
+        buildCompositionCommand(
+          { target: 'composition', action: 'diff', ids: ['blocks/hero'], track: true },
+          known
+        )
+    ).toBe(true);
+    expect(
+      'error' in
+        buildCompositionCommand(
+          { target: 'composition', action: 'add', ids: ['blocks/hero'], mode: 'package', ui: 'ui' },
+          known
+        )
+    ).toBe(true);
+    const quoted = buildCompositionCommand(
+      { target: 'composition', action: 'add', ids: ['blocks/hero'], path: 'src/app/my pages' },
+      known
+    );
+    expect('command' in quoted && quoted.command).toContain(shellQuote('--path=src/app/my pages'));
   });
 });

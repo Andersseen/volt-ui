@@ -33,7 +33,8 @@ dark })` sets them at bootstrap; `applyVoltTheme` changes them at runtime.
   one; import it **after** `themes.css`, then `const acme = voltCustomColor('acme')` and pass `acme`
   wherever a colour goes (`provideVoltTheme`, `applyVoltTheme`, `[voltTheme]`, and `customColors` of
   `voltThemeInitScript`). Copy mode: `uiCustomColor` from `./ui/theme`. Never cast a raw string to
-  the colour type. `get_theme_info` → `customThemes` has the steps and whether npm has it yet.
+  the colour type. `get_theme_info` → `customThemes` has the steps and whether npm has it yet. An
+  application starter keeps its theme in `<starter>.theme.ts`: pass the custom name there.
 - `[voltTheme]="{ color, style, dark, density }"` themes one container and the overlays declared in it;
   `density` also goes on `provideVoltTheme`. Do not hand-write `--primary` on an element. It needs
   `@voltui/components` 1.4.1 or later: check `get_project_info` before using it in a project on npm.

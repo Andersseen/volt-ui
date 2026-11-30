@@ -512,8 +512,9 @@ Available MCP tools:
 - `get_usage_example` — import paths and snippets
 - `get_theme_info` — colors, styles, provider API
 - `get_project_info` — architecture, naming conventions, and which versions it describes vs what npm serves (pass the installed versions to learn what the project lacks)
-- `find_compositions` — Recipes blocks, layouts and workflow patterns, with install commands per mode and the logic the app owns
+- `find_compositions` — Recipes blocks, layouts, workflow patterns and application starters, with install commands per mode (`volt composition add` / `volt starter add`, plus the manual fallback) and the logic the app owns
 - `generate_cli_command` — produce `npx @voltui/cli ...` commands (`init`, `add`, `diff`, `list`), quoted, with `argv`; pass `cliVersion` for a command that version can run
+- `generate_composition_command` — produce `volt composition` / `volt starter` commands (`list`, `info`, `add`, `diff`), validated and version-aware
 
 Available MCP resources:
 
@@ -548,6 +549,15 @@ or CLI-copy mode (files in `src/app/<folder>/`, components from `../ui/<componen
 write `import { … } from '@voltui/components'` for an `AppDashboard`, `SettingsLayout` or
 `SettingsFormRecipe`. Recipes (settings form, async search, data table) show behaviour — validation,
 pending, failure, retry — using ordinary Angular signals around the atoms.
+
+With `@voltui/cli` 1.4.0 or later one command installs a composition with every file it ships and, in
+CLI-copy mode, the components it imports, offline: `npx @voltui/cli composition add <id> --mode=<package|copy>
+--dry-run` first, then without `--dry-run`. Two application starters assemble them into whole apps:
+`npx @voltui/cli starter add admin` (sidebar shell, overview, invoices table, settings) and
+`starter add website` (one-page product site). Customised components are kept, never replaced. The
+CLI never edits routes, `app.config.ts` or styles: add the starter's routes and theme provider yourself,
+then connect its `fake*` functions or data source to your services. `volt composition diff <id>` compares
+an installed composition with the CLI's reference, read-only. With an older CLI, copy the files by hand.
 
 Blocked-but-focusable actions use `aria-disabled="true"` (+ `aria-describedby` for the reason) on
 `uiButton`; Volt only dims it, so guard the handler yourself (`if (blocked()) return;`). Use `disabled`
