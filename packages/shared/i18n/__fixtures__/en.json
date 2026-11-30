@@ -75,7 +75,13 @@
       "title": "Install with the CLI",
       "id": "Stable id `{$id}`. One command writes every file below and, in CLI-copy mode, the components it imports; components you customised are kept as they are.",
       "destination": "Files go to `src/app/<folder>/` and copied components to `src/app/ui/`; choose others with `--path` and `--ui`. Add `--dry-run` to see every file first.",
-      "track": "Add `--track` to record what was installed; later, `{$diff}` shows what you or the reference changed without touching your files."
+      "track": "Add `--track` to record what was installed; later, `{$diff}` shows what you or the reference changed without touching your files.",
+      "backendLabel": "Headless backend",
+      "backendDefault": "ng-primitives (default)",
+      "backendQuartz": "Quartz (experimental)",
+      "selection": "Mode `{$mode}` · backend `{$backend}` · needs `@voltui/cli` `{$version}` or later.",
+      "quartz": "Quartz is experimental. In package mode the files import `@voltui/components/quartz` and need `@quartz-headless/core` and `@quartz-headless/primitives`; on Angular 22, npm needs `--legacy-peer-deps` until Quartz widens its peer ranges. Themes, Theme Studio exports and classes are the same with both backends.",
+      "quartzUnsupported": "Installs with ng-primitives only: Quartz has no implementation of `{$components}` yet."
     }
   },
   "language": {
@@ -1993,6 +1999,9 @@
       "name": "Product website",
       "tagline": "Navigation, hero, customer logos, features, pricing, FAQ, a closing sign-up and the footer — one page under one brand.",
       "owned": "Add `WEBSITE_STARTER_ROUTES` to your routes and edit the copy, links and brand in each block. What the pricing buttons and the newsletter form do is yours to connect: the starter sends nothing anywhere and includes no CMS, payments or analytics."
-    }
+    },
+    "backendsTitle": "Headless backends",
+    "backends": "Installs with ng-primitives (the default) or the experimental Quartz backend, in package or CLI-copy mode: add `--base=quartz` to the command. With Quartz, import every Volt symbol from `@voltui/components/quartz`, or keep the copied `ui` folder Quartz-only. The routes, the theme provider and Theme Studio exports stay the same.",
+    "backendsLimits": "Known Quartz differences: the dialog role and name sit on Quartz's panel around the content, tooltips and menus take fewer positioning options, and a popup is unpositioned for its first frame."
   }
 }

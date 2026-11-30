@@ -56,7 +56,11 @@ import { provideAdminStarterTheme } from './admin-starter/admin-starter.theme';
    @import 'tailwindcss';
    @import '@voltui/components/themes/all.css';
    (before @voltui/components 1.4.1: themes.css plus each themes/colors/*.css and themes/styles/*.css)
-   A Theme Studio export goes after these imports. */`,
+   A Theme Studio export goes after these imports. */
+
+/* Quartz (experimental): \`volt starter add admin --base=quartz\` installs the same files. The routes,
+   provideAdminStarterTheme() and the styles above do not change; package mode imports
+   @voltui/components/quartz and needs @quartz-headless/core and @quartz-headless/primitives. */`,
   website: `// app.routes.ts
 import { Routes } from '@angular/router';
 import { WEBSITE_STARTER_ROUTES } from './website-starter/website-starter.routes';
@@ -70,5 +74,9 @@ import { provideWebsiteStarterTheme } from './website-starter/website-starter.th
 /* styles.css — one fixed preset:
    @import 'tailwindcss';
    @import '@voltui/components/themes/presets/ember-soft.css';
-   A Theme Studio export goes after it. */`,
+   A Theme Studio export goes after it. */
+
+/* Quartz (experimental): \`volt starter add website --base=quartz\` installs the same files. The
+   routes, provideWebsiteStarterTheme() and the styles above do not change; package mode imports
+   @voltui/components/quartz and needs @quartz-headless/core and @quartz-headless/primitives. */`,
 };

@@ -235,7 +235,7 @@ describe('MCP version context and compositions', () => {
     const { body } = await call('find_compositions', { intent: 'settings form with validation' });
     const settings = body.find((c: { id: string }) => c.id === 'recipes/settings-form');
     expect(settings.install.cli.commands.add).toBe(
-      'npx @voltui/cli composition add recipes/settings-form --mode=<package|copy>'
+      'npx @voltui/cli composition add recipes/settings-form --mode=<package|copy> [--base=ng-primitives|quartz]'
     );
     expect(settings.install.cli.capability.id).toBe('cli.composition');
     expect(settings.install.cli.fallback.steps.join(' ')).toMatch(/npx @voltui\/cli add /);
@@ -296,6 +296,62 @@ describe('MCP version context and compositions', () => {
     });
     expect(old.isError).toBe(true);
     expect(old.body.error).toMatch(/Manual fallback/);
+  });
+
+  it('find_compositions says which backends each entry supports, and why not', async () => {
+    const quartz = await call('find_compositions', { backend: 'quartz', kind: 'starters' });
+    expect(quartz.body.map((c: { id: string }) => c.id)).toEqual([
+      'starters/admin',
+      'starters/website',
+    ]);
+    const admin = quartz.body[0];
+    expect(admin.backends.supported).toEqual(['ng-primitives', 'quartz']);
+    expect(admin.backends.quartz.packageImport).toBe('@voltui/components/quartz');
+    expect(admin.backends.quartz.components.id).toBe('components.quartz-application');
+    expect(admin.backends.componentFamilies).toEqual(
+      expect.arrayContaining(['dialog', 'dropdown-menu', 'sidebar', 'select', 'switch', 'table'])
+    );
+    const search = await call('find_compositions', { intent: 'async search', kind: 'patterns' });
+    const asyncSearch = search.body.find((c: { id: string }) => c.id === 'recipes/async-search');
+    expect(asyncSearch.backends.supported).toEqual(['ng-primitives']);
+    expect(asyncSearch.backends.unsupported.quartz[0].component).toBe('combobox');
+    expect(asyncSearch.backends.quartz.status).toBe('unsupported');
+    expect(asyncSearch.install.package.quartz).toBeUndefined();
+    const filtered = await call('find_compositions', {
+      backend: 'quartz',
+      kind: 'patterns',
+      limit: 20,
+    });
+    expect(filtered.body.map((c: { id: string }) => c.id)).not.toContain('recipes/async-search');
+  });
+
+  it('generate_composition_command never builds a Quartz install for an unsupported entry', async () => {
+    const ok = await call('generate_composition_command', {
+      target: 'starter',
+      action: 'add',
+      ids: ['website'],
+      mode: 'package',
+      base: 'quartz',
+    });
+    expect(ok.body.argv).toContain('--base=quartz');
+    expect(ok.body.requires).toEqual(['cli.starter', 'cli.composition-backends']);
+    const refused = await call('generate_composition_command', {
+      target: 'composition',
+      action: 'add',
+      ids: ['recipes/async-search'],
+      base: 'quartz',
+    });
+    expect(refused.isError).toBe(true);
+    expect(refused.body.error).toMatch(
+      /recipes\/async-search does not support the quartz backend \(combobox/
+    );
+    const info = await call('generate_composition_command', {
+      target: 'composition',
+      action: 'info',
+      ids: ['blocks/hero'],
+      base: 'quartz',
+    });
+    expect(info.isError).toBe(true);
   });
 
   it('generate_composition_command rejects unknown ids, unsafe paths and bad combinations', () => {

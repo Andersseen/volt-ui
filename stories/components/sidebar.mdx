@@ -27,11 +27,11 @@ npm install @voltui/components
 
 ```ts
 import {
+  VoltSidebarItem,
   VoltSidebar,
   VoltSidebarHeader,
   VoltSidebarContent,
   VoltSidebarGroup,
-  VoltSidebarItem,
   VoltSidebarFooter,
 } from '@voltui/components';
 ```
@@ -111,6 +111,12 @@ The Accessibility panel under each story runs axe-core against that story. It is
 
 ## API
 
+### VoltSidebarItem
+
+Selector: <code>{"volt-sidebar-item"}</code>
+
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"routerLink"}</code> {"(required)"}</td><td><code>{"string"}</code></td><td>—</td></tr><tr><td><code>{"queryParams"}</code></td><td><code>{"Record<string, string> | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"label"}</code> {"(required)"}</td><td><code>{"string"}</code></td><td>—</td></tr><tr><td><code>{"exact"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
+
 ### VoltSidebar
 
 Selector: <code>{"volt-sidebar"}</code>
@@ -134,12 +140,6 @@ Selector: <code>{"volt-sidebar-content"}</code>
 Selector: <code>{"volt-sidebar-group"}</code>
 
 <table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"label"}</code></td><td><code>{"string"}</code></td><td>—</td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
-
-### VoltSidebarItem
-
-Selector: <code>{"volt-sidebar-item"}</code>
-
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"routerLink"}</code> {"(required)"}</td><td><code>{"string"}</code></td><td>—</td></tr><tr><td><code>{"queryParams"}</code></td><td><code>{"Record<string, string> | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"label"}</code> {"(required)"}</td><td><code>{"string"}</code></td><td>—</td></tr><tr><td><code>{"exact"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
 
 ### VoltSidebarFooter
 

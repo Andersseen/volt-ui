@@ -308,6 +308,8 @@ export interface CompositionCommandRequest {
   /** Catalog ids (`recipes/settings-form`) or, for starters, slugs (`admin`). */
   readonly ids: readonly string[];
   readonly mode?: 'package' | 'copy';
+  /** Headless backend (`--base`); omitted = the project's recorded one, else ng-primitives. */
+  readonly base?: 'ng-primitives' | 'quartz';
   /** Composition root (`--path`), relative to the project. */
   readonly path?: string;
   /** Copied components folder (`--ui`), copy mode only. */
@@ -342,10 +344,33 @@ function checkDir(label: string, value: string | undefined): string | null {
  */
 export function buildCompositionCommand(
   request: CompositionCommandRequest,
-  known: { readonly compositions: readonly string[]; readonly starters: readonly string[] }
+  known: {
+    readonly compositions: readonly string[];
+    readonly starters: readonly string[];
+    /** Supported backends and blockers per id (composition id or starter slug). */
+    readonly backends?: Readonly<
+      Record<
+        string,
+        { readonly supported: readonly string[]; readonly blockers: readonly string[] }
+      >
+    >;
+  }
 ): CliCommand | CliCommandError {
-  const { target, action, ids, mode, path, ui, track, dryRun, install, force, json, cliVersion } =
-    request;
+  const {
+    target,
+    action,
+    ids,
+    mode,
+    base,
+    path,
+    ui,
+    track,
+    dryRun,
+    install,
+    force,
+    json,
+    cliVersion,
+  } = request;
   if (cliVersion !== undefined && !isPlainVersion(cliVersion)) {
     return { error: `cliVersion must be a plain version such as "1.4.0", not "${cliVersion}"` };
   }
@@ -367,6 +392,29 @@ export function buildCompositionCommand(
     return { error: `"${action}" takes no path, ui or mode` };
   }
   if (ui && mode === 'package') return { error: 'ui applies only to mode "copy"' };
+  if (base && action === 'info') return { error: '"info" takes no base: it lists every backend' };
+  if (base && base !== 'ng-primitives' && base !== 'quartz') {
+    return { error: 'base must be "ng-primitives" or "quartz"' };
+  }
+  if (base && action === 'add') {
+    // Never produce a Quartz install for an entry whose closure Quartz does not support.
+    const refused = ids
+      .map(id => ({ id, support: known.backends?.[id] }))
+      .filter(({ support }) => support && !support.supported.includes(base));
+    if (refused.length) {
+      return {
+        error: refused
+          .map(
+            ({ id, support }) =>
+              `${id} does not support the ${base} backend${support!.blockers.length ? ` (${support!.blockers.join('; ')})` : ''}`
+          )
+          .join('. '),
+        suggestions: Object.fromEntries(
+          refused.map(({ id }) => [id, ['install it with base "ng-primitives" (the default)']])
+        ),
+      };
+    }
+  }
   for (const [label, value] of [
     ['path', path],
     ['ui', ui],
@@ -378,7 +426,7 @@ export function buildCompositionCommand(
   const capabilityId = target === 'starter' ? 'cli.starter' : 'cli.composition';
   const capability = RELEASE_CAPABILITIES.find(c => c.id === capabilityId)!;
   const report = capabilityReport(capability, cliVersion ? { cli: cliVersion } : {});
-  const requires = [capabilityId];
+  const requires = [capabilityId, ...(base ? ['cli.composition-backends'] : [])];
   const fallback =
     'Manual fallback with any published @voltui/cli: open the composition page (find_compositions → url), copy its files into src/app/<folder>/ and, in CLI-copy mode, run `npx @voltui/cli add <components>` for the components it lists.';
   if (cliVersion && report.installed === 'unavailable') {
@@ -393,6 +441,7 @@ export function buildCompositionCommand(
     action,
     ...ids,
     ...(mode ? [`--mode=${mode}`] : []),
+    ...(base ? [`--base=${base}`] : []),
     ...(path ? [`--path=${path}`] : []),
     ...(ui ? [`--ui=${ui}`] : []),
     ...(dryRun ? ['--dry-run'] : []),
@@ -405,6 +454,11 @@ export function buildCompositionCommand(
   if (action === 'add') {
     notes.push(
       'Run it with --dry-run first and read the plan. Without mode the CLI uses .volt-compositions.json, then the project (package.json / copied components), and otherwise stops and asks for --mode. Customised components are kept; --force replaces only composition files that differ.'
+    );
+  }
+  if (base === 'quartz') {
+    notes.push(
+      'Quartz is experimental. Package mode imports @voltui/components/quartz and installs @quartz-headless/core and @quartz-headless/primitives (on Angular 22 npm needs --legacy-peer-deps: Quartz 0.16.0 declares ^21 peers). The CLI refuses a project or UI folder that already uses the other engine.'
     );
   }
   if (action === 'diff') {

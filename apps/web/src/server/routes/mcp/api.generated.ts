@@ -202,7 +202,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   autofill: {
@@ -283,7 +283,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   badge: {
@@ -322,7 +322,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   breadcrumbs: {
@@ -450,9 +450,9 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       },
     ],
     variants: [],
-    packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
+    packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   button: {
@@ -578,7 +578,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   card: {
@@ -675,7 +675,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   checkbox: {
@@ -1372,7 +1372,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   drawer: {
@@ -1701,7 +1701,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   'empty-state': {
@@ -1748,7 +1748,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   'file-upload': {
@@ -1920,7 +1920,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   input: {
@@ -2035,7 +2035,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   'input-otp': {
@@ -2363,7 +2363,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   'navigation-menu': {
@@ -2792,7 +2792,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   popover: {
@@ -3237,7 +3237,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   search: {
@@ -3277,7 +3277,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   select: {
@@ -3501,9 +3501,9 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       },
     ],
     variants: [],
-    packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
+    packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   skeleton: {
@@ -3552,7 +3552,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   slider: {
@@ -3662,7 +3662,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   switch: {
@@ -3854,9 +3854,9 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       },
     ],
     variants: [],
-    packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
+    packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   tabs: {
@@ -4105,7 +4105,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: [],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   toast: {
@@ -4558,7 +4558,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   sidebar: {
@@ -4572,14 +4572,46 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       'VoltSidebarService',
     ],
     selectors: [
+      'volt-sidebar-item',
       'volt-sidebar',
       'volt-sidebar-header',
       'volt-sidebar-content',
       'volt-sidebar-group',
-      'volt-sidebar-item',
       'volt-sidebar-footer',
     ],
     directives: [
+      {
+        className: 'VoltSidebarItem',
+        selector: 'volt-sidebar-item',
+        inputs: [
+          {
+            name: 'routerLink',
+            type: 'string',
+            required: true,
+          },
+          {
+            name: 'queryParams',
+            type: 'Record<string, string> | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'label',
+            type: 'string',
+            required: true,
+          },
+          {
+            name: 'exact',
+            type: 'boolean',
+            default: 'false',
+          },
+          {
+            name: 'class',
+            type: 'string',
+            default: "''",
+          },
+        ],
+        outputs: [],
+      },
       {
         className: 'VoltSidebar',
         selector: 'volt-sidebar',
@@ -4641,38 +4673,6 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
         outputs: [],
       },
       {
-        className: 'VoltSidebarItem',
-        selector: 'volt-sidebar-item',
-        inputs: [
-          {
-            name: 'routerLink',
-            type: 'string',
-            required: true,
-          },
-          {
-            name: 'queryParams',
-            type: 'Record<string, string> | undefined',
-            default: 'undefined',
-          },
-          {
-            name: 'label',
-            type: 'string',
-            required: true,
-          },
-          {
-            name: 'exact',
-            type: 'boolean',
-            default: 'false',
-          },
-          {
-            name: 'class',
-            type: 'string',
-            default: "''",
-          },
-        ],
-        outputs: [],
-      },
-      {
         className: 'VoltSidebarFooter',
         selector: 'volt-sidebar-footer',
         inputs: [
@@ -4688,7 +4688,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['tooltip'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
 };

@@ -9,6 +9,7 @@
  */
 import {
   COMPOSITIONS,
+  type CompositionBackend,
   type CompositionKind,
   type CompositionManifestEntry,
 } from '../../../../../../packages/shared/lib/compositions.generated';
@@ -27,28 +28,65 @@ import { capabilityReport } from './consumer-context';
 
 export { PATTERN_GUIDES } from '../../../../../../packages/shared/lib/composition-guides';
 
+const capability = (id: string) => RELEASE_CAPABILITIES.find(c => c.id === id)!;
+
+/**
+ * Which headless backends an entry is verified with, and what blocks the others. Generated from the
+ * complete closure (cli/lib/backend-support.js → compositions.generated.ts), never typed here.
+ */
+function backendSupport(entry: {
+  readonly backends: readonly CompositionBackend[];
+  readonly unsupported: Partial<Record<CompositionBackend, readonly object[]>>;
+  readonly componentClosure: readonly string[];
+}) {
+  const quartz = entry.backends.includes('quartz');
+  return {
+    default: 'ng-primitives' as const,
+    supported: entry.backends,
+    unsupported: entry.unsupported,
+    componentFamilies: entry.componentClosure,
+    quartz: quartz
+      ? {
+          status: 'experimental',
+          packageImport: '@voltui/components/quartz',
+          packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
+          components: capabilityReport(capability('components.quartz-application')),
+          cli: capabilityReport(capability('cli.composition-backends')),
+          angular:
+            'Quartz 0.16.0 declares @angular/* ^21 peers: Angular 22 installs need --legacy-peer-deps (npm) until Quartz widens them.',
+        }
+      : {
+          status: 'unsupported',
+          note: 'Do not recommend a Quartz installation for this entry: install it with the default ng-primitives backend.',
+        },
+  };
+}
+
 /** How the CLI installs a composition or starter, with the release capability it needs. */
 function cliInstall(
   target: 'composition' | 'starter',
   id: string,
   folder: string,
-  components: readonly string[]
+  components: readonly string[],
+  backends: readonly CompositionBackend[]
 ) {
   const capabilityId = target === 'starter' ? 'cli.starter' : 'cli.composition';
-  const capability = RELEASE_CAPABILITIES.find(c => c.id === capabilityId)!;
+  const cap = capability(capabilityId);
   const arg = target === 'starter' ? id.split('/')[1] : id;
+  const base = backends.length > 1 ? ` [--base=${backends.join('|')}]` : '';
   return {
     id,
-    capability: capabilityReport(capability),
+    capability: capabilityReport(cap),
     modes: ['package', 'copy'],
+    backends,
     commands: {
-      plan: `npx @voltui/cli ${target} add ${arg} --mode=<package|copy> --dry-run`,
-      add: `npx @voltui/cli ${target} add ${arg} --mode=<package|copy>`,
+      plan: `npx @voltui/cli ${target} add ${arg} --mode=<package|copy>${base} --dry-run`,
+      add: `npx @voltui/cli ${target} add ${arg} --mode=<package|copy>${base}`,
       diff: `npx @voltui/cli ${target} diff ${arg}`,
     },
     destination: `--path (default src/app) receives ${folder}/; --ui (default src/app/ui) holds the copied components`,
     fallback: {
-      when: `the installed @voltui/cli is older than ${capability.since} (no "volt ${target}" command)`,
+      when: `the installed @voltui/cli is older than ${cap.since} (no "volt ${target}" command)`,
       steps: [
         `copy the files shown on the page into src/app/${folder}/`,
         ...(components.length
@@ -89,10 +127,22 @@ export function describeComposition(entry: CompositionManifestEntry) {
     files: entry.files,
     source:
       'Copyable source on the page (url), shown in package and CLI-copy mode; it is not an npm export of @voltui/components. Fetch it from the page or copy it by hand: do not regenerate an equivalent UI.',
+    backends: backendSupport(entry),
     install: {
       package: {
         command: ['npm install @voltui/components', ...packages].join(' '),
         imports: '@voltui/components',
+        ...(entry.backends.includes('quartz')
+          ? {
+              quartz: {
+                command: [
+                  'npm install @voltui/components @quartz-headless/core @quartz-headless/primitives',
+                  ...packages,
+                ].join(' '),
+                imports: '@voltui/components/quartz',
+              },
+            }
+          : {}),
       },
       copy: {
         commands: [
@@ -101,7 +151,7 @@ export function describeComposition(entry: CompositionManifestEntry) {
         ],
         placement: `src/app/${entry.folder}/ (${entry.files.join(', ')}); components in src/app/ui/, imported as ../ui/<component>`,
       },
-      cli: cliInstall('composition', entry.id, entry.folder, entry.components),
+      cli: cliInstall('composition', entry.id, entry.folder, entry.components, entry.backends),
     },
     ...(guide
       ? {
@@ -166,7 +216,8 @@ export function describeStarter(entry: StarterManifestEntry) {
     components,
     packages: entry.packages,
     files: entry.files,
-    install: { cli: cliInstall('starter', entry.id, entry.folder, components) },
+    backends: backendSupport(entry),
+    install: { cli: cliInstall('starter', entry.id, entry.folder, components, entry.backends) },
     ...(guide
       ? {
           applicationOwned: {
@@ -186,6 +237,8 @@ export function findCompositions(
     intent?: string;
     kind?: CompositionKind | 'starters';
     component?: string;
+    /** Only entries verified with this headless backend. */
+    backend?: CompositionBackend;
     limit?: number;
   } = {}
 ) {
@@ -199,6 +252,7 @@ export function findCompositions(
         words.filter(w => parts.includes(w)).length
       : 1;
   const compositions = COMPOSITIONS.filter(entry => !opts.kind || entry.kind === opts.kind)
+    .filter(entry => !opts.backend || entry.backends.includes(opts.backend))
     .filter(entry => !opts.component || entry.components.includes(opts.component))
     .map(entry => {
       const slug = entry.id.split('/').pop() ?? entry.slug;
@@ -212,6 +266,7 @@ export function findCompositions(
       };
     });
   const starters = STARTERS.filter(() => !opts.kind || opts.kind === 'starters')
+    .filter(entry => !opts.backend || entry.backends.includes(opts.backend))
     .map(entry => ({ entry, described: describeStarter(entry) }))
     .filter(({ described }) => !opts.component || described.components.includes(opts.component))
     .map(({ entry, described }) => ({

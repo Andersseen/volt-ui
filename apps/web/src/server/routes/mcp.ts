@@ -811,10 +811,16 @@ export function createMcpServer(): McpServer {
           .string()
           .optional()
           .describe('Only compositions that use this component key (e.g. "table").'),
+        backend: z
+          .enum(['ng-primitives', 'quartz'])
+          .optional()
+          .describe(
+            'Only entries verified with this headless backend. Quartz is experimental; ng-primitives is the default and supports every entry.'
+          ),
         limit: z.number().int().min(1).max(20).optional(),
       },
     },
-    async ({ intent, kind, component, limit }) => {
+    async ({ intent, kind, component, backend, limit }) => {
       if (component && !componentKeys.includes(component)) {
         return {
           content: [
@@ -826,7 +832,7 @@ export function createMcpServer(): McpServer {
           isError: true,
         };
       }
-      const matches = findCompositions({ intent, kind, component, limit });
+      const matches = findCompositions({ intent, kind, component, backend, limit });
       return {
         content: [
           {
@@ -938,6 +944,12 @@ export function createMcpServer(): McpServer {
           .enum(['package', 'copy'])
           .optional()
           .describe('Distribution mode; the CLI asks for it when the project does not say.'),
+        base: z
+          .enum(['ng-primitives', 'quartz'])
+          .optional()
+          .describe(
+            'Headless backend (--base). "quartz" is experimental and only for entries whose find_compositions backends.supported lists it; refused otherwise.'
+          ),
         path: z
           .string()
           .optional()
@@ -970,6 +982,7 @@ export function createMcpServer(): McpServer {
       action,
       ids,
       mode,
+      base,
       path,
       ui,
       dryRun,
@@ -985,6 +998,7 @@ export function createMcpServer(): McpServer {
           action,
           ids: ids ?? [],
           mode,
+          base,
           path,
           ui,
           dryRun,
@@ -997,6 +1011,22 @@ export function createMcpServer(): McpServer {
         {
           compositions: COMPOSITIONS.map(c => c.id),
           starters: STARTERS.map(s => s.slug),
+          backends: Object.fromEntries(
+            [
+              ...COMPOSITIONS.map(c => [c.id, c] as const),
+              ...STARTERS.map(s => [s.slug, s] as const),
+            ].map(([key, e]) => [
+              key,
+              {
+                supported: e.backends,
+                blockers: Object.values(e.unsupported)
+                  .flat()
+                  .map(b =>
+                    b.component ? `${b.component}: ${b.reason}` : `${b.composition}: ${b.reason}`
+                  ),
+              },
+            ])
+          ),
         }
       );
       return {

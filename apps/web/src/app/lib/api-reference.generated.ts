@@ -1831,6 +1831,18 @@ export const TOOLTIP_API: ComponentApi = {
 export const SIDEBAR_API: ComponentApi = {
   directives: [
     {
+      className: 'VoltSidebarItem',
+      selector: 'volt-sidebar-item',
+      inputs: [
+        { name: 'routerLink', type: 'string', required: true },
+        { name: 'queryParams', type: 'Record<string, string> | undefined', default: 'undefined' },
+        { name: 'label', type: 'string', required: true },
+        { name: 'exact', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        { name: 'class', type: 'string', default: "''" },
+      ],
+      outputs: [],
+    },
+    {
       className: 'VoltSidebar',
       selector: 'volt-sidebar',
       inputs: [
@@ -1857,18 +1869,6 @@ export const SIDEBAR_API: ComponentApi = {
       selector: 'volt-sidebar-group',
       inputs: [
         { name: 'label', type: 'string' },
-        { name: 'class', type: 'string', default: "''" },
-      ],
-      outputs: [],
-    },
-    {
-      className: 'VoltSidebarItem',
-      selector: 'volt-sidebar-item',
-      inputs: [
-        { name: 'routerLink', type: 'string', required: true },
-        { name: 'queryParams', type: 'Record<string, string> | undefined', default: 'undefined' },
-        { name: 'label', type: 'string', required: true },
-        { name: 'exact', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
         { name: 'class', type: 'string', default: "''" },
       ],
       outputs: [],
