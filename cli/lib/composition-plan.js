@@ -242,7 +242,11 @@ function importsFromUi(source, uiImport) {
   return out;
 }
 
-/** Whether the local component folder still exports `name` (a declaration or an export list). */
+/**
+ * Whether the local component folder still exports `name`: declared with `export` in one of its
+ * files, or listed in an `export { … }` whose `from './x'` (followed, a few levels deep) declares it.
+ * A barrel that re-exports a name its module no longer exports does not count.
+ */
 function exportsName(ui, component, name) {
   const dir = path.join(ui, component);
   let files;
@@ -254,11 +258,25 @@ function exportsName(ui, component, name) {
   const declared = new RegExp(
     `\\bexport\\s+(?:declare\\s+)?(?:abstract\\s+)?(?:class|const|let|function|interface|type|enum)\\s+${name}\\b`
   );
-  const listed = new RegExp(`\\bexport\\s+(?:type\\s+)?\\{[^}]*\\b${name}\\b[^}]*\\}`);
-  return files.some(file => {
-    const text = fs.readFileSync(path.join(dir, file), 'utf-8');
-    return declared.test(text) || listed.test(text);
-  });
+  const lists = /\bexport\s+(?:type\s+)?\{([^}]*)\}\s*(?:from\s*['"]([^'"]+)['"])?/g;
+  const declares = (file, depth) => {
+    if (depth > 3) return false;
+    let text;
+    try {
+      text = fs.readFileSync(path.join(dir, file), 'utf-8');
+    } catch {
+      return false;
+    }
+    if (declared.test(text)) return true;
+    for (const m of text.matchAll(lists)) {
+      const names = m[1].split(',').map(part => part.replace(/^\s*type\s+/, '').split(/\s+as\s+/).pop().trim());
+      if (!names.includes(name)) continue;
+      if (!m[2]) return true; // `export { X }` of a local declaration
+      if (m[2].startsWith('./') && declares(`${m[2].slice(2)}.ts`, depth + 1)) return true;
+    }
+    return false;
+  };
+  return files.some(file => declares(file, 0));
 }
 
 /** `@voltui/components` range for package mode: the newest capability any requested entry needs. */
