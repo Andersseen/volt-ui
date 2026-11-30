@@ -50,7 +50,7 @@ and the MCP server are deployed, not versioned.
 - Skills (distribution, adoption, forms, styling, router) and `VOLT_UI_PROMPT.md` teach inspect → discover
   → install (or fall back) → keep customisations → connect app logic → validate.
 
-### Known limitations
+### Known limitations (no package)
 
 - Firefox still does not grow a Button whose label wraps to three or more lines (`min-height: fit-content`
   and every intrinsic keyword are ignored there; reproduced, no compatible CSS fix without changing how a
@@ -710,7 +710,7 @@ passes on Angular 22.2); Quartz `Select` lacks `container`, `scrollToOption` and
   written. `--install` installs only the packages the copied source imports.
 - The manifest gains an additive `backends` field; its existing shape is unchanged.
 
-### Known limitations
+### Known limitations (no package)
 
 - Quartz 0.16.0 declares `@angular/*` peers of `^21.0.0`: Angular 22 works (the full suite passes on 22.2.4) but npm
   needs `--legacy-peer-deps` until Quartz widens its ranges.
@@ -982,7 +982,7 @@ see [MIGRATION.md](./MIGRATION.md).
 - **Admin Dashboard layout:** named mobile-navigation trigger with `aria-expanded`, a single page
   heading with an actions area, real breadcrumbs, a keyboard-scrollable labelled table region.
 
-### Known limitations
+### Known limitations (no package)
 
 - `NgpListbox` (ng-primitives 0.110.2) calls `window.getComputedStyle` in `ngAfterContentInit`; Listbox
   logs `window is not defined` when server-rendered in a worker. The page still renders. Upstream.
