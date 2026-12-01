@@ -114,8 +114,14 @@ export class CompositionCliInstall {
 
   protected readonly capabilities = computed(() => [
     this.isStarter() ? 'cli.starter' : 'cli.composition',
-    ...(this.backend() === 'quartz' ? ['cli.composition-backends'] : []),
+    ...(this.backend() === 'quartz' ? ['cli.composition-backends', ...this.quartzCoverage()] : []),
   ]);
+  /** The later Quartz families (Progress, Slider, …) this entry's closure reaches, if any. */
+  private readonly quartzCoverage = computed(() => {
+    const coverage = RELEASE_CAPABILITIES.find(c => c.id === 'cli.composition-quartz-coverage');
+    const closure = this.entry()?.componentClosure ?? [];
+    return coverage?.components?.some(name => closure.includes(name)) ? [coverage.id] : [];
+  });
   /** The first @voltui/cli version that runs the command shown. */
   protected readonly cliVersion = computed(
     () =>

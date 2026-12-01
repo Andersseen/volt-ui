@@ -295,7 +295,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -369,7 +372,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -924,7 +930,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -1072,7 +1081,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -1113,7 +1125,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -1852,7 +1867,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -1889,7 +1907,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
@@ -2231,7 +2252,10 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },

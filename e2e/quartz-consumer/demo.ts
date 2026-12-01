@@ -35,11 +35,13 @@ import {
   VoltTabsList,
   VoltTabsTrigger,
 } from './backend';
+import { CoverageDemo } from './coverage';
 
 @Component({
   selector: 'app-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CoverageDemo,
     FormsModule,
     ReactiveFormsModule,
     JsonPipe,
@@ -360,6 +362,7 @@ import {
       <output id="value">{{ form.getRawValue() | json }}</output>
       <output id="touched">{{ form.touched }}</output>
       <output id="dirty">{{ form.dirty }}</output>
+      <app-coverage />
     </main>
   `,
 })

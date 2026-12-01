@@ -1,0 +1,137 @@
+import { expect, test } from '@playwright/test';
+import { BACKENDS, open } from './harness';
+
+/**
+ * Progress, Slider, Textarea (in a Form Field), Navigation Menu and Combobox — the families the
+ * last Recipes compositions needed — in a real browser, against the packed package and the CLI
+ * copies of both engines (`coverage.ts` in the fixture). The jsdom contract
+ * (`packages/volt/testing/coverage-contract.ts`) covers the same API; this proves layout-dependent
+ * behaviour (pointer geometry, overlays, focus) and prerendering + hydration.
+ */
+for (const [name, url] of BACKENDS) {
+  test.describe(`${name} consumer — coverage families`, () => {
+    test.skip(!url, `the URL for ${name} is not set`);
+
+    test('server HTML carries the five families and hydrates without errors', async ({
+      page,
+      request,
+    }) => {
+      const html = await (await request.get(url!)).text();
+      expect(html).toContain('role="progressbar"');
+      expect(html).toContain('role="slider"');
+      expect(html).toContain('role="combobox"');
+      expect(html).toContain('<textarea');
+      expect(html).toContain('role="navigation"');
+      const problems = await open(page, url!);
+      await expect(page.getByRole('progressbar', { name: 'Upload' })).toHaveAttribute(
+        'aria-valuenow',
+        '40'
+      );
+      expect(problems).toEqual([]);
+    });
+
+    test('progress: named, determinate and indeterminate, follows updates', async ({ page }) => {
+      const problems = await open(page, url!);
+      const upload = page.getByRole('progressbar', { name: 'Upload' });
+      await expect(upload).toHaveAttribute('aria-valuetext', '40%');
+      await page.getByRole('button', { name: 'Advance upload' }).click();
+      await expect(upload).toHaveAttribute('aria-valuenow', '90');
+      const width = await upload.evaluate(el => {
+        const indicator = el.querySelector('div > div') as HTMLElement;
+        return indicator.getBoundingClientRect().width / el.querySelector('div')!.clientWidth;
+      });
+      expect(width).toBeGreaterThan(0.85);
+      const syncing = page.getByRole('progressbar', { name: 'Syncing' });
+      await expect(syncing).not.toHaveAttribute('aria-valuenow');
+      await expect(syncing).toHaveAttribute('data-indeterminate', '');
+      expect(problems).toEqual([]);
+    });
+
+    test('slider: keyboard and pointer drive the Forms value', async ({ page }) => {
+      const problems = await open(page, url!);
+      const thumb = page.getByRole('slider', { name: 'Volume' });
+      const value = page.locator('#volume-value');
+      await expect(thumb).toHaveAttribute('aria-valuenow', '30');
+      await thumb.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(value).toHaveText('31');
+      await page.keyboard.press('End');
+      await expect(value).toHaveText('100');
+      await page.keyboard.press('Home');
+      await expect(value).toHaveText('0');
+      const track = page.locator('volt-slider').first();
+      const box = (await track.boundingBox())!;
+      await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
+      await expect.poll(async () => Number(await value.textContent())).toBeGreaterThanOrEqual(70);
+      expect(Number(await value.textContent())).toBeLessThanOrEqual(80);
+      expect(problems).toEqual([]);
+    });
+
+    test('textarea: labelled and described by its form field, typed into the control', async ({
+      page,
+    }) => {
+      const problems = await open(page, url!);
+      const textarea = page.getByRole('textbox', { name: 'Message' });
+      await expect(textarea).toHaveAttribute('placeholder', 'Write here');
+      const described = await textarea.evaluate(el =>
+        (el.getAttribute('aria-describedby') ?? '')
+          .split(/\s+/)
+          .map(id => document.getElementById(id)?.textContent?.trim())
+      );
+      expect(described).toContain('Plain text only.');
+      await textarea.fill('Hello Volt');
+      await expect(page.locator('#message-value')).toHaveText('Hello Volt');
+      expect(problems).toEqual([]);
+    });
+
+    test('navigation menu: disclosure opens, closes on Escape and returns focus', async ({
+      page,
+    }) => {
+      const problems = await open(page, url!);
+      const nav = page.getByRole('navigation', { name: 'Site' });
+      await expect(nav.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'page');
+      const product = nav.getByRole('button', { name: 'Product' });
+      await expect(product).toHaveAttribute('aria-expanded', 'false');
+      await product.click();
+      await expect(product).toHaveAttribute('aria-expanded', 'true');
+      const analytics = page.getByRole('link', { name: 'Analytics' });
+      await expect(analytics).toBeVisible();
+      const controls = await product.getAttribute('aria-controls');
+      expect(controls).toBeTruthy();
+      await expect(page.locator(`[id="${controls}"]`)).toContainText('Analytics');
+      await analytics.focus();
+      await page.keyboard.press('Escape');
+      await expect(analytics).toBeHidden();
+      await expect(product).toHaveAttribute('aria-expanded', 'false');
+      await expect(product).toBeFocused();
+      expect(problems).toEqual([]);
+    });
+
+    test('combobox: filters as the user types, selects with the keyboard, keeps queryChange to typing', async ({
+      page,
+    }) => {
+      const problems = await open(page, url!);
+      const input = page.getByRole('combobox', { name: 'Owner' });
+      await expect(input).toHaveValue('Bob');
+      await input.click();
+      await expect(page.getByRole('listbox')).toBeVisible();
+      await expect(input).toHaveAttribute('aria-expanded', 'true');
+      await input.fill('car');
+      await expect(page.getByRole('option')).toHaveCount(1);
+      await expect(page.locator('#owner-query')).toHaveText('car');
+      await expect(page.getByRole('status')).toHaveText('1 result available.');
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#owner-value')).toHaveText('Carol');
+      await expect(input).toHaveValue('Carol');
+      await expect(page.getByRole('listbox')).toBeHidden();
+      // The label written back after the selection is not a query.
+      await expect(page.locator('#owner-query')).toHaveText('car');
+      await input.click();
+      await input.fill('al');
+      await page.keyboard.press('Escape');
+      await expect(input).toHaveValue('Carol');
+      await expect(page.locator('#owner-value')).toHaveText('Carol');
+      expect(problems).toEqual([]);
+    });
+  });
+}

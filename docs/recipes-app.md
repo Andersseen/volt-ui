@@ -74,8 +74,11 @@ consumer lacks or a file the copy transform cannot handle. Every composition pag
 blocking component or nested composition), derived from the complete closure by
 `cli/lib/backend-support.js` — never declared on a page. The install panel offers the backend toggle
 (ng-primitives / Quartz, experimental) only for entries that support Quartz, adds `--base=quartz` to the
-command and the `cli.composition-backends` availability note; an unsupported entry shows which component
-keeps it ng-primitives-only and no Quartz command. Package-mode Quartz sources are the canonical
+command and the `cli.composition-backends` availability note (plus `cli.composition-quartz-coverage` when the
+closure reaches Progress, Slider, Textarea, Navigation Menu or Combobox); an unsupported entry shows which
+component keeps it ng-primitives-only and no Quartz command. Today every entry (63 compositions, 2 starters)
+supports Quartz, so no page shows a blocker; the branch stays for a future composition that reaches an
+ng-primitives-only family. Package-mode Quartz sources are the canonical
 `forBackend(toConsumerSource(raw), 'quartz')` (`@voltui/components/quartz`); copy-mode sources are the
 same for both backends (the copied `ui` folder holds the engine).
 

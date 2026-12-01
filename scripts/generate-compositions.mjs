@@ -535,17 +535,26 @@ const registryEntries = [...entries, ...starterEntries].map(e => {
     packages: e.packages,
     requires: { '@voltui/components': minimumComponents(e.id, sources) },
     // Package mode with Quartz imports @voltui/components/quartz, whose application families first
-    // ship with `components.quartz-application`.
+    // ship with `components.quartz-application`, and Progress, Slider, Textarea, Navigation Menu and
+    // Combobox with `components.quartz-composition-coverage`.
     ...(() => {
       const base = minimumComponents(e.id, sources);
-      const quartz = RELEASE_CAPABILITIES.find(c => c.id === 'components.quartz-application');
-      const version = compareVersions(quartz.since, base.version) > 0 ? quartz.since : base.version;
+      const closure = backendsOf(e, sources).closure;
+      const capability = id => RELEASE_CAPABILITIES.find(c => c.id === id);
+      const coverage = capability('components.quartz-composition-coverage');
+      const needed = [
+        capability('components.quartz-application'),
+        ...(coverage.components.some(name => closure.includes(name)) ? [coverage] : []),
+      ];
+      const version = needed
+        .map(c => c.since)
+        .reduce((a, b) => (compareVersions(a, b) >= 0 ? a : b), base.version);
       return {
         requiresByBackend: {
           quartz: {
             '@voltui/components': {
               version,
-              capabilities: [...new Set([...base.capabilities, quartz.id])].sort(),
+              capabilities: [...new Set([...base.capabilities, ...needed.map(c => c.id)])].sort(),
             },
           },
         },

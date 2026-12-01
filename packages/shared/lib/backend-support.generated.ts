@@ -266,8 +266,9 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       'The Quartz listbox names the type of its `mode` input; the default entry types the same input inline.',
   },
   'navigation-menu': {
+    addedExports: ['VoltQuartzNavigationMenuItem'],
     reason:
-      "cooldown is ng-primitives' delay before a trigger can reopen after closing; Quartz 0.16 has no equivalent (showDelay and hideDelay are carried over).",
+      "cooldown is ng-primitives' delay before a trigger can reopen after closing; Quartz 0.16 has no equivalent (showDelay and hideDelay are carried over). VoltQuartzNavigationMenuItem is the host directive of volt-navigation-menu-item: Quartz 0.16 declares the item value as a required input, which a host directive must expose; the subclass makes it optional so Volt's value stays optional, and Angular requires a host directive to be exported from the entry point.",
     omittedInputs: {
       'volt-navigation-menu-trigger': ['cooldown'],
     },

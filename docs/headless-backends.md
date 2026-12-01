@@ -6,13 +6,15 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 > **Availability.** `@voltui/components/quartz` and `volt add --base=quartz` first ship in `@voltui/components` /
 > `@voltui/cli` **1.4.0** (pending; npm still serves 1.3.3). The application families below and
 > `volt composition|starter … --base=quartz` are in the same pending versions (`components.quartz-application`,
-> `cli.composition-backends`). The whole backend is experimental; ng-primitives stays the recommended default.
+> `cli.composition-backends`), and so are Progress, Slider, Textarea, Navigation Menu and Combobox with the registry
+> that marks every composition for Quartz (`components.quartz-composition-coverage`, `cli.composition-quartz-coverage`).
+> The whole backend is experimental; ng-primitives stays the recommended default.
 
 |                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                   |
 | --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | Package import  | `@voltui/components`           | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
 | CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
-| Components      | every family                   | the families marked below: both application starters and 55 of the 63 compositions               |
+| Components      | every family                   | the families marked below: both application starters and all 63 compositions                     |
 | Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.16.0` (optional peers)                |
 | Angular         | 21.2+ and 22                   | 21.2+; 22 needs `--legacy-peer-deps`¹                                                            |
 | Quartz version  | n/a                            | `0.16.0` (the only published release)                                                            |
@@ -101,7 +103,10 @@ with its reason; a stale exception fails too).
 
 A composition or starter supports Quartz only when its **whole closure** does: its components, every nested
 composition and every name its files import from the entry point. `pnpm generate:compositions` derives it and records
-what blocks the rest (today: Progress, Slider, Textarea, Navigation Menu, Combobox).
+what blocks the rest. Today every Recipes composition (63 of 63) and both starters support Quartz. That is **not** every
+Volt component: the nine families marked "ng-primitives only" above (Autofill, Date Picker, Drawer, File Upload, Input
+OTP, Popover, Range Slider, Toast, Toolbar) have no Quartz implementation and no composition needs them; `volt add
+<one of them> --base=quartz` is refused before writing.
 
 ## Package mode
 
@@ -174,6 +179,28 @@ the same browser suite as the default ones.
 | Dropdown Menu                    | Quartz `MenuTriggerDirective` / `MenuDirective` / `MenuItemDirective`: `aria-haspopup`, `aria-expanded`, `aria-controls`, roving focus, typeahead, Escape / Tab / outside close, focus returns to the trigger. Enter / Space on an item fire a DOM `click`, so a consumer's `(click)` runs for every activation.                                                          |
 | Dialog                           | Quartz `DialogService`: the rest of the page is `inert`, focus is trapped and restored, the page does not scroll. Volt adds the `let-close` context, the overlay click, Escape with a live `dismissible`, the exit animation and the title / description ids.                                                                                                             |
 | Sidebar                          | The layout is shared; only `volt-sidebar-item` differs (it uses the Quartz tooltip while collapsed).                                                                                                                                                                                                                                                                      |
+
+## Composition-coverage families
+
+Added so the last eight compositions (`blocks/hero-split`, `blocks/hero-product`, `layouts/analytics`,
+`blocks/playground`, `blocks/contact`, `blocks/contact-map`, `layouts/top-nav`, `recipes/async-search`) install with
+Quartz. Each runs the shared contract (`packages/volt/testing/coverage-contract.ts`, both engines), the DOM differential
+(`quartz/backend-parity-coverage.spec.ts`) and Quartz-only checks (`quartz/coverage-quartz.spec.ts`).
+
+| Family          | Quartz implementation                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Progress        | Quartz `ProgressDirective` / `ProgressTrackDirective` / `ProgressIndicatorDirective`: `role="progressbar"`, clamped `aria-valuenow`, the indicator width; `null` (and, with Quartz, any non-finite value) is indeterminate. The projected label that names the bar and the `data-progressing` / `data-indeterminate` / `data-complete` hooks are Volt's.                                                   |
+| Slider          | Quartz `SliderDirective` and its thumb / track / range: step snapping without floating-point drift, pointer dragging, arrows (mirrored in RTL), Home / End, PageUp / PageDown, `aria-value*`. Volt keeps its `ControlValueAccessor` (silent writes, reset to the template value, touched on focus out), the `data-orientation` / `data-disabled` hooks and the inline geometry. The thumb stays a `<div>`. |
+| Textarea        | No Quartz primitive (a native `<textarea>` needs none): a native adapter on the Quartz entry's form-field registry, like Input — label, hint and error relationships, a consumer `aria-describedby` kept, Forms status as `data-*`.                                                                                                                                                                        |
+| Navigation Menu | Quartz `NavigationMenu*` directives: the APG **disclosure navigation** pattern. A trigger is a `<button>` with `aria-expanded` and, while open, `aria-controls` → a `region` labelled by it; hover opens after `showDelay`, leaving closes after `hideDelay`; Escape closes and returns focus. Links stay real anchors; the current-destination mark (`aria-current` of the `current` kind) is Volt's.     |
+| Combobox        | Quartz `ComboboxDirective` with its input, trigger, listbox and option directives: the popup, active-descendant navigation and option choice (single, multiple, `allowDeselect`, `compareWith`). Volt owns the value, `queryChange`, local or manual filtering and the one polite live region (loading, result count, empty); see below.                                                                   |
+
+**Combobox, what stays Volt's.** Quartz 0.16 drops a single selection as soon as the typed text stops matching its
+label; Volt keeps the value (and the Forms control) while the user searches and writes the label back when the list
+closes, as the default backend does. `queryChange` comes from the input event, so a label written back after a
+selection, a Forms write or a close is never a query. Quartz's own filter is not used: `filterMode="manual"` renders
+exactly what the application supplies. Quartz 0.16 exposes `aria-busy` but no announcement, so Volt's live region stays;
+no unreleased Quartz API is used.
 
 ## What is guaranteed to match
 
@@ -322,6 +349,19 @@ it opens in the browser, so they never reach the server HTML; they are unique wi
 - **Avatar**: the fallback honours `delay` (the ng-primitives fallback reads it before its inputs are set).
 - **Quartz Select, Switch, Checkbox inside `volt-form-field`**: only Input and Native Select register with the Quartz
   form field; name the others with `htmlFor` / `aria-label`, as the starters do.
+- **Navigation Menu, pattern**: ng-primitives models the bar as a menubar (`role="menubar"`, a `menu` panel, `aria-haspopup="menu"`, roving
+  `tabindex`, `menuitem` content items); Quartz implements the disclosure navigation pattern (no menubar roles, every top-level link and
+  trigger in the Tab order, the panel a `region` labelled by its trigger, arrow keys still move between top-level items). A disabled trigger is
+  natively `disabled` with Quartz; both write `aria-disabled` and `data-disabled` and never open it. `trigger [content]` takes a template
+  (not a component type), `wrap` is accepted and has no effect, and `cooldown` is not carried over (a template that sets it fails to compile).
+- **Combobox**: while the typed text differs from the selected label, Quartz does not mark the selected option (`data-selected`); the value
+  itself is kept. A single-select option's `aria-selected` follows the active option (APG), ng-primitives' follows the selection. A disabled
+  input also carries `aria-disabled`. `container`, `scrollToOption`, `allOptions` and the re-exported `NgpComboboxPortal` are not carried
+  over; `flip` is a boolean. The advanced parts (`volt-combobox-button`, `-dropdown`, `-option`, `input[voltComboboxInput]`) work inside
+  Quartz's `qzCombobox` instead of ng-primitives' `ngpCombobox`; the listbox id is Quartz's.
+- **Slider**: a disabled thumb also carries `aria-disabled="true"`; Quartz writes `touch-action: none` inline on the root (Volt's
+  `touch-none` class says the same). Decimal steps snap exactly with Quartz (ng-primitives can drift, e.g. `0.30000000000000004`).
+- **Progress**: Quartz repairs an empty or inverted range (`max <= min`) to `min..min+1`; ng-primitives writes the inputs as given.
 - Engine-owned attributes differ (`data-qz-*`, `--qz-*` custom properties, `ngp*`). They are not part of Volt's contract; do not style them.
 
 ## Resolved in the 1.4 contract verification

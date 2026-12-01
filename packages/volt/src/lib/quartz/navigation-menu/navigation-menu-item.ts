@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   contentChild,
+  Directive,
   ElementRef,
   forwardRef,
   inject,
@@ -16,6 +17,25 @@ import { VoltNavigationMenu } from './navigation-menu';
 import { VoltNavigationMenuLink } from './navigation-menu-link';
 import { VoltNavigationMenuTrigger } from './navigation-menu-trigger';
 
+/**
+ * Quartz 0.16 declares the item's value (`qzNavigationMenuItem`) as a required input, and Angular
+ * requires a host directive's required input to be exposed — which would make Volt's optional
+ * `value` mandatory. This subclass only relaxes that input (the item below always supplies a value);
+ * it is provided under Quartz's token, so the trigger and the menu find it as the item. Exported
+ * only because a host directive must be reachable from the entry point; not meant to be used directly.
+ */
+@Directive({
+  providers: [
+    {
+      provide: NavigationMenuItemDirective,
+      useExisting: forwardRef(() => VoltQuartzNavigationMenuItem),
+    },
+  ],
+})
+export class VoltQuartzNavigationMenuItem extends NavigationMenuItemDirective {
+  override readonly qzNavigationMenuItem = input('');
+}
+
 /*
  * Quartz-entry top-level item. `value` is optional, as in the default backend: an item without one
  * gets a generated value. Its focus target for arrow-key navigation is its trigger, or else its
@@ -24,7 +44,7 @@ import { VoltNavigationMenuTrigger } from './navigation-menu-trigger';
 @Component({
   selector: 'volt-navigation-menu-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NavigationMenuItemDirective],
+  hostDirectives: [VoltQuartzNavigationMenuItem],
   host: {
     '[class]': 'classes()',
     '[attr.data-active]': 'menu.quartz.isActive(quartz) ? "" : null',

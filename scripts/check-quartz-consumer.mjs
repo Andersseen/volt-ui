@@ -6,7 +6,8 @@
  *   1. build + `npm pack` the library (no workspace alias, no symlink);
  *   2. outside the repository, install that tarball with a given Angular version and the published
  *      Quartz packages (`@quartz-headless/{core,primitives}`, never a Git ref or workspace path);
- *   3. build apps from the same template — `./backend` re-exports Checkbox/Radio/Switch/Toggle/ToggleGroup/Tabs/Accordion/Listbox/Select from
+ *   3. build apps from the same template — `./backend` re-exports Checkbox/Radio/Switch/Toggle/ToggleGroup/Tabs/Accordion/Listbox/Select
+ *      and Progress/Slider/Textarea (in a Form Field)/Navigation Menu/Combobox from
  *      `@voltui/components` in one and from `@voltui/components/quartz` in the other — with strict
  *      AOT, strict templates, zoneless, prerendered (SSR) and hydrated;
  *   4. isolation: the default bundle must not contain Quartz and the Quartz bundle must not contain
@@ -173,11 +174,11 @@ if (result.status !== 0) {
 // 3. two apps from one template
 const template = join(ROOT, 'e2e/quartz-consumer');
 const BACKENDS = {
-  primitives: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator } from '@voltui/components';\n`,
-  quartz: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator } from '@voltui/components/quartz';\n`,
+  primitives: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox } from '@voltui/components';\n`,
+  quartz: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox } from '@voltui/components/quartz';\n`,
   // The CLI copies are renamed (`ui-*` / `Ui*`); the demo is run through the CLI's own transform.
-  'primitives-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator } from './ui';\n`,
-  'quartz-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator } from './ui';\n`,
+  'primitives-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox } from './ui';\n`,
+  'quartz-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox } from './ui';\n`,
 };
 const require = createRequire(import.meta.url);
 const { transformContent } = require(join(ROOT, 'cli/lib/core.js'));
@@ -186,8 +187,15 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
   const src = join(app, `src-${name}`);
   mkdirSync(src, { recursive: true });
   const copy = name.endsWith('-copy');
-  for (const file of ['demo.ts', 'main.ts', 'main.server.ts', 'index.html', 'styles.css']) {
-    if (copy && file === 'demo.ts') {
+  for (const file of [
+    'demo.ts',
+    'coverage.ts',
+    'main.ts',
+    'main.server.ts',
+    'index.html',
+    'styles.css',
+  ]) {
+    if (copy && (file === 'demo.ts' || file === 'coverage.ts')) {
       writeFileSync(join(src, file), transformContent(readFileSync(join(template, file), 'utf8')));
     } else {
       cpSync(join(template, file), join(src, file));
@@ -206,7 +214,7 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
       cwd: root,
     });
     run(
-      `volt add checkbox radio switch toggle toggle-group tabs accordion listbox select (${name})`,
+      `volt add checkbox radio switch toggle toggle-group tabs accordion listbox select progress slider textarea form-field navigation-menu combobox (${name})`,
       'node',
       [
         cli,
@@ -220,6 +228,12 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
         'accordion',
         'listbox',
         'select',
+        'progress',
+        'slider',
+        'textarea',
+        'form-field',
+        'navigation-menu',
+        'combobox',
         `--path=${join(src, 'ui')}`,
         ...base,
       ],
@@ -426,11 +440,13 @@ const MARKERS = {
     /@quartz-headless/,
     /data-qz-state/,
     /qzCheckbox|qzSwitch|qzToggle|qzRadio|qzToggleItem|qzTabs|qzTabPanel|qzAccordion|qzListbox|qzSelect/,
+    /qzProgress|qzSlider|qzNavigationMenu|qzCombobox/,
   ],
   primitives: [
     /ngpCheckbox|ngpSwitch|ngpToggle|ngpRadio|ngpToggleGroup|ngpTabset|ngpTabButton|ngpAccordion|ngpListbox|ngpSelect/,
     /ng-primitives/,
     /NgpCheckbox|NgpSwitch|NgpToggle|NgpRadio|NgpToggleGroup|NgpTabset|NgpAccordion|NgpListbox|NgpSelect/,
+    /ngpProgress|ngpSlider|ngpTextarea|ngpNavigationMenu|ngpCombobox|NgpProgress|NgpSlider|NgpTextarea|NgpNavigationMenu|NgpCombobox/,
     // `data-hover` / `data-press` are Volt's styling hooks now (injectVoltInteractions writes them for the
     // Quartz Button, links and menu items), so only ng-primitives' own interaction API marks the engine.
     /ngpInteractions|ngpFocusVisible|NgpInteractions/,

@@ -31,6 +31,17 @@ export { PATTERN_GUIDES } from '../../../../../../packages/shared/lib/compositio
 const capability = (id: string) => RELEASE_CAPABILITIES.find(c => c.id === id)!;
 
 /**
+ * The capability that ships Quartz support for an entry's closure: the later families (Progress,
+ * Slider, Textarea, Navigation Menu, Combobox) came after the application families.
+ */
+const quartzCapability = (closure: readonly string[], coverageId: string, fallbackId: string) => {
+  const coverage = capability(coverageId);
+  return coverage.components?.some(name => closure.includes(name))
+    ? coverage
+    : capability(fallbackId);
+};
+
+/**
  * Which headless backends an entry is verified with, and what blocks the others. Generated from the
  * complete closure (cli/lib/backend-support.js → compositions.generated.ts), never typed here.
  */
@@ -50,8 +61,20 @@ function backendSupport(entry: {
           status: 'experimental',
           packageImport: '@voltui/components/quartz',
           packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
-          components: capabilityReport(capability('components.quartz-application')),
-          cli: capabilityReport(capability('cli.composition-backends')),
+          components: capabilityReport(
+            quartzCapability(
+              entry.componentClosure,
+              'components.quartz-composition-coverage',
+              'components.quartz-application'
+            )
+          ),
+          cli: capabilityReport(
+            quartzCapability(
+              entry.componentClosure,
+              'cli.composition-quartz-coverage',
+              'cli.composition-backends'
+            )
+          ),
           angular:
             'Quartz 0.16.0 declares @angular/* ^21 peers: Angular 22 installs need --legacy-peer-deps (npm) until Quartz widens them.',
         }

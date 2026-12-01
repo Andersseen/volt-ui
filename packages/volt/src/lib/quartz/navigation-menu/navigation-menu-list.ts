@@ -1,19 +1,23 @@
 import {
+  type AfterViewChecked,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   inject,
   input,
 } from '@angular/core';
 import { NavigationMenuListDirective } from '@quartz-headless/primitives';
+import { injectAttributeWriter } from '../../quartz-attributes';
 import { cn } from '../../utils';
 import { VoltNavigationMenu } from './navigation-menu';
 
 /*
  * Quartz-entry list of top-level items. Arrow keys move between them (Quartz's roving focus,
  * mirrored in RTL); `wrap` is accepted for API parity and has no effect, as Quartz 0.16 always
- * stops at the first and last item.
+ * stops at the first and last item. Quartz writes `aria-orientation` on the list, which no role it
+ * has supports (the disclosure pattern has no menubar); Volt removes it. `data-orientation` stays.
  */
 @Component({
   selector: 'volt-navigation-menu-list',
@@ -25,8 +29,10 @@ import { VoltNavigationMenu } from './navigation-menu';
   },
   template: `<ng-content />`,
 })
-export class VoltNavigationMenuList {
+export class VoltNavigationMenuList implements AfterViewChecked {
   protected readonly menu = inject(VoltNavigationMenu);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly writeAttributes = injectAttributeWriter();
 
   readonly class = input<string>('');
 
@@ -38,4 +44,8 @@ export class VoltNavigationMenuList {
   );
 
   readonly wrap = input<boolean, unknown>(false, { transform: booleanAttribute });
+
+  ngAfterViewChecked(): void {
+    this.writeAttributes(this.host, { 'aria-orientation': null });
+  }
 }

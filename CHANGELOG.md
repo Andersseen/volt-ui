@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Quartz covers every Recipes composition (`@voltui/components` minor, `@voltui/cli` minor)
+
+`specs/v2/plans/11-quartz-composition-coverage.md`. Folded into the same pending versions (npm still serves
+1.3.3 / 1.3.3 / 0.6.0, rechecked 2026-12-01): `@voltui/components` 1.4.1, `@voltui/cli` 1.4.0. `@voltui/agent` source
+is unchanged by this work.
+
+- `@voltui/components/quartz` adds Quartz implementations of **Progress, Slider, Textarea, Navigation Menu and
+  Combobox** (Quartz Headless 0.16.0 `Progress*`, `Slider*`, `NavigationMenu*` and `Combobox*` directives; Textarea is
+  a native adapter on the Quartz form-field registry, as Input is). Same selectors, inputs, models, outputs, classes and
+  `data-*` hooks; Volt keeps its ControlValueAccessors, the Combobox value, `queryChange` and polite live region, and
+  the navigation link's current-destination mark. One contract runs against both engines
+  (`packages/volt/testing/coverage-contract.ts`) plus a DOM differential. Not carried over (recorded in
+  `contract-exceptions.json`): `NgpComboboxPortal`, Combobox `container` / `scrollToOption` / `allOptions`, Navigation
+  Menu trigger `cooldown`. The Quartz Navigation Menu follows the APG disclosure navigation pattern instead of
+  ng-primitives' menubar roles (`docs/headless-backends.md`, "Known differences").
+- Backend support is now 25 families with a Quartz implementation, 11 shared, 9 ng-primitives only (Autofill, Date
+  Picker, Drawer, File Upload, Input OTP, Popover, Range Slider, Toast, Toolbar — none used by the catalog).
+- The CLI's composition registry marks **all 63 compositions** and both starters as Quartz-capable (previously 55): the
+  eight unblocked are `blocks/hero-split`, `blocks/hero-product`, `layouts/analytics`, `blocks/playground`,
+  `blocks/contact`, `blocks/contact-map`, `layouts/top-nav` and `recipes/async-search`. Package-mode requirements name
+  the new `components.quartz-composition-coverage` capability where the closure needs it.
+- Recipes' install panel and the MCP server (`find_compositions`, `generate_composition_command`) report the same
+  generated compatibility, with the capabilities that ship it.
+- The default ng-primitives entry point is unchanged.
+
 Quartz backend for whole applications (`specs/v2/plans/10-quartz-composition-parity.md`). Folded into the versions
 already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0, rechecked 2026-11-30; nothing bumped or skipped):
 `@voltui/components` **minor** content in pending 1.4.1 (additive Quartz exports; the default entry's public API is

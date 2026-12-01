@@ -134,7 +134,10 @@ Incidente: el disco externo del repositorio se desconectó durante la sesión; e
   equivalente; sin `volt-tooltip-arrow`; el primer fotograma de un popup sin posicionar (comportamiento de Quartz 0.16).
 - **Form field:** Select, Switch y Checkbox de Quartz no se registran en el form field de Quartz (Input y Native Select
   sí); los starters los nombran con `htmlFor`.
-- **Bloqueadas con Quartz:** Progress, Slider, Textarea, Navigation Menu y Combobox, y las 6 composiciones que los usan.
+- **Bloqueadas con Quartz:** Progress, Slider, Textarea, Navigation Menu y Combobox, y las 8 composiciones que los usan
+  (corregido: la primera versión de este registro decía 6; el registro generado siempre listó 8 — `blocks/hero-split`,
+  `blocks/hero-product`, `layouts/analytics`, `blocks/playground`, `blocks/contact`, `blocks/contact-map`,
+  `layouts/top-nav`, `recipes/async-search`). Resuelto en el plan 11 (`11-quartz-composition-coverage.md`).
 - **Revisión manual** con lector de pantalla, teclado real y zoom: **pendiente**; las pruebas de Playwright no son una
   evaluación manual de tecnologías de apoyo.
 - Publicación bloqueada por Trusted Publishing (acción del propietario, `RELEASING.md`).
