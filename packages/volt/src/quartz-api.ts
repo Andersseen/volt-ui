@@ -31,6 +31,11 @@ export * from './lib/quartz/pagination';
 export * from './lib/quartz/search';
 export * from './lib/quartz/sidebar';
 export * from './lib/quartz/tooltip';
+export * from './lib/quartz/progress';
+export * from './lib/quartz/slider';
+export * from './lib/quartz/textarea';
+export * from './lib/quartz/navigation-menu';
+export * from './lib/quartz/combobox';
 
 // Engine-free families shared with the primary entry point (lib/components/, lib/layouts/)
 export * from './lib/components/alert';
