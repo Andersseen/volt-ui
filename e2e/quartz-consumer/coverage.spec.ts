@@ -36,11 +36,15 @@ for (const [name, url] of BACKENDS) {
       await expect(upload).toHaveAttribute('aria-valuetext', '40%');
       await page.getByRole('button', { name: 'Advance upload' }).click();
       await expect(upload).toHaveAttribute('aria-valuenow', '90');
-      const width = await upload.evaluate(el => {
-        const indicator = el.querySelector('div > div') as HTMLElement;
-        return indicator.getBoundingClientRect().width / el.querySelector('div')!.clientWidth;
-      });
-      expect(width).toBeGreaterThan(0.85);
+      // The indicator animates its width (300 ms): wait for it to settle.
+      await expect
+        .poll(() =>
+          upload.evaluate(el => {
+            const indicator = el.querySelector('div > div') as HTMLElement;
+            return indicator.getBoundingClientRect().width / el.querySelector('div')!.clientWidth;
+          })
+        )
+        .toBeGreaterThan(0.85);
       const syncing = page.getByRole('progressbar', { name: 'Syncing' });
       await expect(syncing).not.toHaveAttribute('aria-valuenow');
       await expect(syncing).toHaveAttribute('data-indeterminate', '');
@@ -59,7 +63,7 @@ for (const [name, url] of BACKENDS) {
       await expect(value).toHaveText('100');
       await page.keyboard.press('Home');
       await expect(value).toHaveText('0');
-      const track = page.locator('volt-slider').first();
+      const track = thumb.locator('..'); // the slider host (volt-slider / ui-slider)
       const box = (await track.boundingBox())!;
       await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
       await expect.poll(async () => Number(await value.textContent())).toBeGreaterThanOrEqual(70);
@@ -114,7 +118,10 @@ for (const [name, url] of BACKENDS) {
       const input = page.getByRole('combobox', { name: 'Owner' });
       await expect(input).toHaveValue('Bob');
       await input.click();
-      await expect(page.getByRole('listbox')).toBeVisible();
+      const popup = page
+        .locator('[role=listbox]')
+        .filter({ has: page.getByRole('option', { name: 'Alice' }) });
+      await expect(popup).toBeVisible();
       await expect(input).toHaveAttribute('aria-expanded', 'true');
       await input.fill('car');
       await expect(page.getByRole('option')).toHaveCount(1);
@@ -123,7 +130,7 @@ for (const [name, url] of BACKENDS) {
       await page.keyboard.press('Enter');
       await expect(page.locator('#owner-value')).toHaveText('Carol');
       await expect(input).toHaveValue('Carol');
-      await expect(page.getByRole('listbox')).toBeHidden();
+      await expect(popup).toBeHidden();
       // The label written back after the selection is not a query.
       await expect(page.locator('#owner-query')).toHaveText('car');
       await input.click();

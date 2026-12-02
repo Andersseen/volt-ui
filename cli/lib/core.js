@@ -195,7 +195,7 @@ async function loadManifest() {
 // same input: `.volt-ui.json` records it next to each baseline hash, so `volt diff` can say that a
 // difference may come from the transform rather than from the component source.
 // cli/tests/provenance.spec.js pins the output of a sample so a change without a bump fails.
-const TRANSFORM_VERSION = 1;
+const TRANSFORM_VERSION = 2;
 
 /** The version of the running @voltui/cli and of the registry (component source) it ships. */
 function cliVersions(manifest) {
@@ -218,6 +218,23 @@ function transformContent(content) {
   // Element tags inside inline templates (`<volt-toast>`, `</volt-toast>`) must follow the
   // renamed selectors, or a component that renders another Volt component matches nothing.
   content = content.replace(/<(\/?)volt-/g, '<$1ui-');
+
+  // Projection slots (`<ng-content select="volt-progress-label" />`) name those same elements
+  // (and attribute selectors such as `[voltThing]`); class selectors are left alone.
+  content = content.replace(
+    /(<ng-content\b[^>]*\bselect=)(['"])([^'"]*)\2/g,
+    (_m, head, q, sel) => {
+      const renamed = sel
+        .split(',')
+        .map(part =>
+          part.trim().startsWith('.')
+            ? part
+            : part.replace(/volt-/g, 'ui-').replace(/\bvolt([A-Z]\w*)/g, 'ui$1')
+        )
+        .join(',');
+      return `${head}${q}${renamed}${q}`;
+    }
+  );
 
   // Replace all VoltXxx identifiers with UiXxx
   content = content.replace(/\bVolt([A-Z]\w*)/g, 'Ui$1');

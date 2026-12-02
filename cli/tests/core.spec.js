@@ -8,6 +8,16 @@ const core = require('../lib/core.js');
 
 describe('CLI Core', () => {
   describe('transformContent', () => {
+    it('renames the element selectors of ng-content projection slots', () => {
+      // Without this a copied volt-progress dropped its projected ui-progress-label (the bar
+      // lost its accessible name and pointed aria-labelledby at an element never rendered).
+      const output = core.transformContent(
+        '<ng-content select="volt-progress-label" /><ng-content select="volt-a, [voltB], .volt-c" />'
+      );
+      expect(output).toContain('<ng-content select="ui-progress-label" />');
+      expect(output).toContain('<ng-content select="ui-a, [uiB], .volt-c" />');
+    });
+
     it('should replace volt- selectors with ui-', () => {
       const input = `selector: 'volt-button'`;
       const output = core.transformContent(input);
