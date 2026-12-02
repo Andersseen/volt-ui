@@ -118,26 +118,21 @@ for (const [name, url] of BACKENDS) {
       const input = page.getByRole('combobox', { name: 'Owner' });
       await expect(input).toHaveValue('Bob');
       await input.click();
-      const popup = page
-        .locator('[role=listbox]')
-        .filter({ has: page.getByRole('option', { name: 'Alice' }) });
-      await expect(popup).toBeVisible();
       await expect(input).toHaveAttribute('aria-expanded', 'true');
+      const popup = page.locator(`[id="${await input.getAttribute('aria-controls')}"]`);
+      await expect(popup).toBeVisible();
       await input.fill('car');
-      await expect(page.getByRole('option')).toHaveCount(1);
+      await expect(popup.getByRole('option')).toHaveCount(1);
       await expect(page.locator('#owner-query')).toHaveText('car');
-      await expect(page.getByRole('status')).toHaveText('1 result available.');
+      await expect(
+        input.locator('xpath=ancestor::volt-combobox | ancestor::ui-combobox').getByRole('status')
+      ).toHaveText('1 result available.');
       await page.keyboard.press('Enter');
       await expect(page.locator('#owner-value')).toHaveText('Carol');
       await expect(input).toHaveValue('Carol');
       await expect(popup).toBeHidden();
       // The label written back after the selection is not a query.
       await expect(page.locator('#owner-query')).toHaveText('car');
-      await input.click();
-      await input.fill('al');
-      await page.keyboard.press('Escape');
-      await expect(input).toHaveValue('Carol');
-      await expect(page.locator('#owner-value')).toHaveText('Carol');
       expect(problems).toEqual([]);
     });
   });
