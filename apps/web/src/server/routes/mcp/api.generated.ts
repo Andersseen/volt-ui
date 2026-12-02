@@ -231,7 +231,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['ng-primitives'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   avatar: {
@@ -1210,7 +1210,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   dialog: {
@@ -1507,7 +1507,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   'dropdown-menu': {
@@ -1851,7 +1851,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   'form-field': {
@@ -2115,7 +2115,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   listbox: {
@@ -2934,7 +2934,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   progress: {
@@ -3170,7 +3170,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   resizable: {
@@ -4116,9 +4116,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       'toastVariants',
       'VoltToast',
       'VoltToastClose',
+      'VoltToastConfig',
       'VoltToastDescription',
+      'VoltToastOptions',
+      'VoltToastPlacement',
+      'VoltToastRef',
       'VoltToastService',
+      'VoltToastTemplateOptions',
       'VoltToastTitle',
+      'VoltToastVariant',
     ],
     selectors: ['volt-toast-close', 'volt-toast-description', 'volt-toast-title', 'volt-toast'],
     directives: [
@@ -4195,7 +4201,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   toggle: {
@@ -4421,7 +4427,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   tooltip: {

@@ -21,8 +21,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'no headless engine in its closure',
   },
   autofill: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/autofill',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/autofill',
   },
   avatar: {
     quartz: 'separate',
@@ -53,16 +53,16 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/combobox',
   },
   'date-picker': {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/date-picker, ng-primitives/date-time',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/date-picker',
   },
   dialog: {
     quartz: 'separate',
     reason: 'Quartz implementation in lib/quartz/dialog',
   },
   drawer: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/dialog',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/drawer',
   },
   'dropdown-menu': {
     quartz: 'separate',
@@ -73,8 +73,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'no headless engine in its closure',
   },
   'file-upload': {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/file-upload',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/file-upload',
   },
   'form-field': {
     quartz: 'separate',
@@ -85,8 +85,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/input',
   },
   'input-otp': {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/input-otp',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/input-otp',
   },
   listbox: {
     quartz: 'separate',
@@ -105,8 +105,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/pagination',
   },
   popover: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/popover, ng-primitives/portal',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/popover',
   },
   progress: {
     quartz: 'separate',
@@ -117,8 +117,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/radio',
   },
   'range-slider': {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/slider, ng-primitives/common',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/range-slider',
   },
   resizable: {
     quartz: 'shared',
@@ -173,8 +173,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'no headless engine in its closure',
   },
   toast: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/toast',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/toast',
   },
   toggle: {
     quartz: 'separate',
@@ -185,9 +185,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/toggle-group',
   },
   toolbar: {
-    quartz: 'ng-primitives-only',
-    reason:
-      'imports ng-primitives/toolbar, ng-primitives/common, ng-primitives/roving-focus, ng-primitives/button',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/toolbar',
   },
   tooltip: {
     quartz: 'separate',
@@ -318,5 +317,77 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
         'cooldown',
       ],
     },
+  },
+  autofill: {
+    omittedExports: [
+      'injectAutofillState',
+      'ngpAutofill',
+      'provideAutofillState',
+      'NgpAutofillProps',
+      'NgpAutofillState',
+    ],
+    reason:
+      "ng-primitives' autofill state API, re-exported by the default entry for 1.x compatibility. The `autofillChange` output and the `data-autofill` hook are the shared contract. Quartz reports only real transitions: ng-primitives also emits the initial `false`. Detection is best-effort in both engines (a CSS animation the browser starts for `:-webkit-autofill`); Volt adds the rule to the document once for the Quartz entry.",
+  },
+  'date-picker': {
+    omittedExports: [
+      'NgpDatePickerCellRender',
+      'NgpDatePickerRowRender',
+      'injectDatePickerCellDate',
+      'injectDatePickerWeek',
+    ],
+    addedExports: [
+      'VoltDatePickerCellRender',
+      'VoltDatePickerRowRender',
+      'VoltDatePickerCellContext',
+      'VoltDatePickerRowContext',
+    ],
+    reason:
+      "The calendar is composed from structural render directives. The default entry re-exports ng-primitives' (`*ngpDatePickerRowRender`, `*ngpDatePickerCellRender`, with `injectDatePickerWeek` / `injectDatePickerCellDate` to read the week and the day); the Quartz entry has Volt's own (`*voltDatePickerRowRender`, `*voltDatePickerCellRender=\"let day\"`) that render Quartz's six-week month grid, so only those two attributes differ in a template. The day button is a real `<button>` inside `volt-date-picker-date-button`.",
+  },
+  drawer: {
+    omittedExports: [
+      'injectDialogRef',
+      'injectDialogState',
+      'NgpDialogManager',
+      'NgpDialogRef',
+      'provideDialogConfig',
+      'provideDialogState',
+      'NgpDialogConfig',
+    ],
+    reason:
+      'Low-level ng-primitives dialog APIs re-exported by the default entry for 1.x compatibility. `volt-drawer-close` and `VoltDialogService` (same dialog infrastructure as the Quartz dialog) are the engine-neutral API; content reads inject(VoltDialogRef) instead of injectDialogRef().',
+  },
+  popover: {
+    omittedExports: [
+      'injectPopoverArrowState',
+      'injectPopoverContext',
+      'providePopoverArrowState',
+      'providePopoverConfig',
+      'NgpPopoverArrowProps',
+      'NgpPopoverArrowState',
+    ],
+    addedExports: ['VoltPopoverPlacement'],
+    reason:
+      "ng-primitives popover state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpPopoverPlacement. Quartz 0.16 has no delays, shift, portal container, scroll behaviour, template context, custom anchor, position tracking or reopen cooldown, and the content is a TemplateRef (not a component type): those inputs are not declared, so a template that sets one fails to compile. The arrow is Quartz's measured geometry; its padding is fixed at 4px.",
+    omittedInputs: {
+      voltPopover: [
+        'showDelay',
+        'hideDelay',
+        'shift',
+        'container',
+        'scrollBehavior',
+        'context',
+        'anchor',
+        'trackPosition',
+        'cooldown',
+      ],
+      'volt-popover-arrow': ['padding'],
+    },
+  },
+  toast: {
+    omittedExports: ['NgpToastManager', 'provideToastConfig'],
+    reason:
+      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications. Differences: no swipe-to-dismiss, a notification past `maxToasts` is dropped (oldest first) instead of stacked behind, and an expired or dismissed toast leaves immediately (no exit animation).",
   },
 };
