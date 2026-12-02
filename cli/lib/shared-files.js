@@ -14,6 +14,7 @@ const SHARED_LIB_FILES = [
   'quartz-ids.ts',
   'quartz-attributes.ts',
   'interactions.ts',
+  'volt-styles.ts',
 ];
 
 module.exports = { SHARED_LIB_FILES };
