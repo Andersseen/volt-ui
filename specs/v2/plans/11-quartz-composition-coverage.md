@@ -106,7 +106,7 @@ defecto no cambia.
 
 ## Verificación
 
-(Ver «Registro de ejecución».)
+Resumen en «Registro de ejecución».
 
 ## Límites y pendientes
 
@@ -119,3 +119,38 @@ defecto no cambia.
 - Publicación bloqueada por Trusted Publishing (acción del propietario, `RELEASING.md`).
 
 ## Registro de ejecución
+
+Local, macOS (Darwin 27.2), Playwright 1.65 (2026-12-01/02):
+
+- `lint` 0 errores; `format:check`: 9 avisos en ficheros que esta rama no toca (heredados de `e35bf26`).
+- `typecheck`, `typecheck:recipes`, `typecheck:storybook`, `check:generated`, `check:ai-docs`, `check:docs-completeness`,
+  `check:contrast`, `check:dogfood`, `docs:content:check`, `check:storybook`, `check:examples`, `check:copied-source`
+  (63 × 2 modos): pasan. `build`, `build:recipes`, `build:storybook`, `test:storybook`, `check:seo`,
+  `check:ssr:recipes`, `test:e2e:recipes:ci`, `check:published`, `release:readiness` («nothing blocks»): pasan.
+- `test:coverage`: 213 ficheros, 2643 pruebas en verde. Contrato de las cinco familias en ambos motores, diferencial de
+  DOM (7 casos) y pruebas solo de Quartz (RTL, flechas entre enlaces y disparadores, `value`/`valueChange`, no finitos).
+  CLI: 260.
+- `check:consumer` (4d incluida): 63/63 composiciones con Quartz compiladas con `strictTemplates` en paquete y copia,
+  idénticas a la fuente canónica, ambos starters con Quartz prerenderizados e hidratados; el rechazo previo a escritura se
+  prueba con una familia fuera del catálogo (`autofill`) porque ninguna composición queda sin soporte.
+- `check-quartz-consumer` **21.2.0** (instalación estricta) y **22.3.2** (`--legacy-peer-deps`; el hueco de peers de
+  Quartz 0.16.0 se detecta y se imprime): 446 pruebas en Chromium, Firefox y WebKit, aislamiento correcto, delta de
+  bundle Quartz − ng-primitives −32 kB gzip (paquete) y −35 kB (copia).
+- `check:angular-compat` 21 y 22: pasan. `pack:lib` 363,5 kB (47 ficheros), `pack:cli` 369,6 kB (428), `pack:agent` 28,0 kB.
+- `test:e2e:contracts`: 557 pasan; fallan solo `empty state › content, not a notification` en **WebKit local** (foco por
+  Tab; componente que esta rama no toca; no reproducido en la base, **sin verificar** si es preexistente) y la prueba
+  de «hover-then-dismiss» de Navigation Menu, marcada como defecto upstream de ng-primitives.
+
+Hallazgos durante la ejecución, con prueba previa:
+
+- **CLI, modo copia**: `<ng-content select="volt-progress-label">` no se renombraba, así que un Progress copiado perdía su
+  etiqueta proyectada (barra sin nombre) en ambos motores. `transformContent` ahora renombra los `select` de proyección;
+  `TRANSFORM_VERSION` 1 → 2.
+- Quartz exige exponer la entrada requerida del ítem de navegación (ver decisión 6); AOT y el modo copia lo destaparon
+  (la subclase usa `forwardRef`).
+- **ng-primitives (sin cambiar)**: el `menubar` de su Navigation Menu contiene enlaces, no `menuitem` (axe
+  `aria-required-children`); el fixture lo excluye y está documentado. En navegador, Escape no restaura la etiqueta del
+  Combobox tras teclear (sí al salir con Tab).
+
+No verificado / pendiente: revisión manual con lector de pantalla, teclado real y zoom; Actions de GitHub (el PR se
+abre tras este registro); la publicación (Trusted Publishing, acción del propietario).

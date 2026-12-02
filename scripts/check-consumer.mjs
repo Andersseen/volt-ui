@@ -1221,7 +1221,7 @@ report.quartz = {
   quartz: resolution(qapp, '@quartz-headless/primitives')?.version ?? null,
   compositions: quartzIds.length,
   starters: quartzStarterApps.map(([name]) => name),
-  refused: unsupported.id,
+  refused: outside,
 };
 
 // ---- 5. isolation ------------------------------------------------------------------------------
