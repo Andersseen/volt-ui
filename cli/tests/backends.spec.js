@@ -15,6 +15,7 @@ import { join, resolve } from 'node:path';
 const core = require('../lib/core.js');
 const { classifyBackends, QUARTZ_SUPPORTED } = require('../lib/backend-support.js');
 const { SHARED_LIB_FILES } = require('../lib/shared-files.js');
+const { syntheticUnsupportedCli } = require('./helpers/unsupported-cli.js');
 const CLI = resolve(__dirname, '../bin/volt');
 // The families with a Quartz implementation (own or shared engine-free source), read from the
 // canonical classification rather than typed here a second time.
@@ -27,7 +28,11 @@ const QUARTZ_LIST = QUARTZ.join(', ');
 
 /** Runs the real binary in a throwaway project root, as a consumer would. */
 function volt(cwd, ...args) {
-  const result = spawnSync('node', [CLI, ...args], { cwd, encoding: 'utf-8' });
+  return voltWith(CLI, cwd, ...args);
+}
+
+function voltWith(cli, cwd, ...args) {
+  const result = spawnSync('node', [cli, ...args], { cwd, encoding: 'utf-8' });
   return { status: result.status, out: `${result.stdout}${result.stderr}` };
 }
 
@@ -73,8 +78,12 @@ describe('headless bases', () => {
       );
       expect(manifest.components.button.backends.quartz.source).toBe('own');
       expect(manifest.components.card.backends.quartz.source).toBe('shared');
-      expect(manifest.components.toast.backends).toBeUndefined();
-      expect(manifest.components.toast.backendSupport.quartz).toBe('ng-primitives-only');
+      // Plan 12: every family has a Quartz implementation or is engine-free.
+      expect(manifest.components.toast.backends.quartz.source).toBe('own');
+      expect(manifest.components.toast.backendSupport.quartz).toBe('separate');
+      expect(Object.values(manifest.components).every(c => c.backends && c.backends.quartz)).toBe(
+        true
+      );
       expect(manifest.components.combobox.backends.quartz.source).toBe('own');
     });
 
@@ -381,13 +390,28 @@ describe('headless bases', () => {
     });
 
     it('rejects an unsupported component, explains, and writes nothing — even in a mixed request', () => {
-      const result = volt(project, 'add', 'checkbox', 'toast', ui(), '--base=quartz');
-      expect(result.status).toBe(1);
-      expect(result.out).toContain('does not support: toast');
-      expect(result.out).toContain(QUARTZ_LIST);
-      expect(result.out).toContain('without --base');
-      expect(existsSync(ui())).toBe(false);
-      expect(existsSync(join(project, 'volt.json'))).toBe(false);
+      // A registry in which Toast has no Quartz version (none does any more; see the helper).
+      const synthetic = syntheticUnsupportedCli();
+      try {
+        const result = voltWith(
+          synthetic.cli,
+          project,
+          'add',
+          'checkbox',
+          'toast',
+          ui(),
+          '--base=quartz'
+        );
+        expect(result.status).toBe(1);
+        expect(result.out).toContain('does not support: toast');
+        expect(result.out).toContain('without --base');
+        expect(existsSync(ui())).toBe(false);
+        expect(existsSync(join(project, 'volt.json'))).toBe(false);
+      } finally {
+        rmSync(synthetic.root, { recursive: true, force: true });
+      }
+      // …and the real registry accepts it.
+      expect(volt(project, 'add', 'checkbox', 'toast', ui(), '--base=quartz').status).toBe(0);
     });
 
     it('rejects a flag that contradicts volt.json', () => {
@@ -400,9 +424,14 @@ describe('headless bases', () => {
 
     it('a quartz-configured project rejects components Quartz does not have', () => {
       volt(project, 'init', ui(), '--base=quartz');
-      const result = volt(project, 'add', 'drawer', ui());
-      expect(result.status).toBe(1);
-      expect(result.out).toContain('does not support: drawer');
+      const synthetic = syntheticUnsupportedCli('drawer');
+      try {
+        const result = voltWith(synthetic.cli, project, 'add', 'drawer', ui());
+        expect(result.status).toBe(1);
+        expect(result.out).toContain('does not support: drawer');
+      } finally {
+        rmSync(synthetic.root, { recursive: true, force: true });
+      }
       // An engine-free family is supported by both bases.
       expect(volt(project, 'add', 'card', ui()).status).toBe(0);
     });
@@ -439,7 +468,8 @@ describe('headless bases', () => {
 
     it('every component reports its bases', () => {
       const all = JSON.parse(volt(project, 'list', '--json').out);
-      expect(all.find(c => c.name === 'toast').bases).toEqual(['ng-primitives']);
+      expect(all.find(c => c.name === 'toast').bases).toEqual(['ng-primitives', 'quartz']);
+      expect(all.every(c => c.bases.includes('quartz'))).toBe(true);
       expect(all.find(c => c.name === 'combobox').bases).toEqual(['ng-primitives', 'quartz']);
       expect(all.find(c => c.name === 'button').bases).toEqual(['ng-primitives', 'quartz']);
       expect(all.find(c => c.name === 'checkbox').bases).toEqual(['ng-primitives', 'quartz']);

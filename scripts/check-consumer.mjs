@@ -1049,18 +1049,30 @@ assert(
   quartzEntries.length === COMPOSITIONS.length && COMPOSITIONS.length === 63,
   `every composition supports Quartz (${quartzEntries.length} of ${COMPOSITIONS.length})`
 );
-// No composition is unsupported any more; the refusal before any write is proven on a family
-// outside the catalog that has no Quartz implementation (the composition path shares the check,
-// unit-tested in cli/tests/composition.spec.js).
-const outside = Object.entries(json(join(ROOT, 'apps/web/public/manifest.json')).components).find(
-  ([, c]) => c.backendSupport?.quartz === 'ng-primitives-only'
-)[0];
-let quartzTree = tree(qapp);
-r = qvolt(['add', outside, '--base=quartz', '--path=q-refused'], 1);
+// No composition and (since Plan 12) no component family is unsupported: every family has a Quartz
+// implementation or is engine-free. The refusal before any write is unit-tested with a synthetic
+// registry (cli/tests/backends.spec.js, helpers/unsupported-cli.js); here the real CLI must accept
+// the nine families Plan 12 added, in a Quartz project.
+const manifestComponents = json(join(ROOT, 'apps/web/public/manifest.json')).components;
 assert(
-  r.out.includes(`does not support: ${outside}`) &&
-    JSON.stringify(tree(qapp)) === JSON.stringify(quartzTree),
-  `a family Quartz does not implement (${outside}) is refused, named, before any write`
+  Object.values(manifestComponents).every(c => c.backends?.quartz),
+  `every component family (${Object.keys(manifestComponents).length}) has a Quartz version or is engine-free`
+);
+const PLAN12 = [
+  'autofill',
+  'date-picker',
+  'drawer',
+  'file-upload',
+  'input-otp',
+  'popover',
+  'range-slider',
+  'toast',
+  'toolbar',
+];
+r = qvolt(['add', ...PLAN12, '--base=quartz', '--path=q-plan12', '--dry-run']);
+assert(
+  !r.out.includes('does not support') && /@quartz-headless\/primitives/.test(r.out),
+  `the nine families Plan 12 added are accepted with --base=quartz (${PLAN12.join(', ')})`
 );
 for (const mode of ['package', 'copy']) {
   qvolt([
@@ -1221,7 +1233,7 @@ report.quartz = {
   quartz: resolution(qapp, '@quartz-headless/primitives')?.version ?? null,
   compositions: quartzIds.length,
   starters: quartzStarterApps.map(([name]) => name),
-  refused: outside,
+  acceptedFamilies: PLAN12,
 };
 
 // ---- 5. isolation ------------------------------------------------------------------------------

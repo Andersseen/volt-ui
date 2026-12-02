@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
 const core = require('../lib/core.js');
+const { syntheticUnsupportedCli } = require('./helpers/unsupported-cli.js');
 const { planAdd, PlanError } = require('../lib/add-plan.js');
 const { applyPlan, ApplyError } = require('../lib/apply-plan.js');
 const { INITIAL_BARREL } = require('../lib/barrel.js');
@@ -354,7 +355,18 @@ describe('CLI integrity', () => {
     it('an unsupported component in a mixed request writes nothing', () => {
       volt(project, 'add', 'button', ui);
       const before = snapshot(project);
-      const result = volt(project, 'add', 'checkbox', 'toast', join(project, 'q'), '--base=quartz');
+      // No family lacks Quartz any more, so use a registry in which Toast does (see the helper).
+      const synthetic = syntheticUnsupportedCli();
+      let result;
+      try {
+        result = spawnSync(
+          'node',
+          [synthetic.cli, 'add', 'checkbox', 'toast', join(project, 'q'), '--base=quartz'],
+          { cwd: project, encoding: 'utf-8' }
+        );
+      } finally {
+        rmSync(synthetic.root, { recursive: true, force: true });
+      }
       expect(result.status).toBe(1);
       expect(snapshot(project)).toEqual(before);
     });
