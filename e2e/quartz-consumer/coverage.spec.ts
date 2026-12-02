@@ -104,6 +104,9 @@ for (const [name, url] of BACKENDS) {
       expect(controls).toBeTruthy();
       await expect(page.locator(`[id="${controls}"]`)).toContainText('Analytics');
       await analytics.focus();
+      // The pointer is still over the trigger: ng-primitives reopens a hovered trigger after Escape
+      // (the upstream defect catalog.spec.ts records), so a keyboard user's case moves it away.
+      await page.mouse.move(0, 0);
       await page.keyboard.press('Escape');
       await expect(analytics).toBeHidden();
       await expect(product).toHaveAttribute('aria-expanded', 'false');
