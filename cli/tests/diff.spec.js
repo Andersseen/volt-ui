@@ -650,7 +650,7 @@ describe('provenance schema helpers', () => {
     // If this fails because transformContent changed on purpose, bump TRANSFORM_VERSION in
     // cli/lib/core.js and update both values here.
     expect({ version: core.TRANSFORM_VERSION, hash }).toEqual({
-      version: 1,
+      version: 2,
       hash: 'eb52f3ca48d87d127b6b7436b01be033961e70c85fe46649bf58e3e55c4e15d1',
     });
   });

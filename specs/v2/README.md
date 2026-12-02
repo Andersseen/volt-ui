@@ -8,7 +8,8 @@
 sistemas de diseño accesibles) se ejecutó en `feat/theme-authoring-accessible-design-systems` (2026-11-27) y
 completó la parte automatizable de la fase C del plan 04. El plan 09 (CLI de composiciones y aplicaciones de inicio) se
 ejecutó en `feat/composition-cli-application-scaffolding` (2026-11-30). El plan 10 (Quartz para composiciones y
-starters) se ejecutó en `feat/quartz-composition-starter-support` (2026-11-30). Pendiente de publicar: ver «Publicación».
+starters) se ejecutó en `feat/quartz-composition-starter-support` (2026-11-30). El plan 11 (Quartz para las 63
+composiciones) se ejecutó en `feat/quartz-composition-coverage` (2026-12-01). Pendiente de publicar: ver «Publicación».
 
 La siguiente etapa debería hacer que Volt sea fácil de instalar, componer, adaptar y
 mantener en una aplicación real. El catálogo ya es suficientemente amplio para demostrar
@@ -21,20 +22,21 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 
 ## Documentos y orden de lectura
 
-| Documento                                                                | Para qué sirve                                                       |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| [AUDIT.md](AUDIT.md)                                                     | Valoración, evolución, fallos reproducidos y límites de la revisión  |
-| [SDD.md](SDD.md)                                                         | Diseño propuesto, decisiones, límites y criterios de salida          |
-| [01-cli-integrity.md](plans/01-cli-integrity.md)                         | Evitar pérdida de código y operaciones parciales al copiar           |
-| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                   | Hacer coincidir código, ejemplos, CLI, web y contexto para IA        |
-| [03-consumer-contract.md](plans/03-consumer-contract.md)                 | Probar paquetes e instalación fuera del monorepo                     |
-| [04-component-contracts.md](plans/04-component-contracts.md)             | Mejorar composición, HTML nativo, accesibilidad y personalización    |
-| [05-safe-diff.md](plans/05-safe-diff.md)                                 | Comparar versiones sin sobrescribir las modificaciones locales       |
-| [06-recipes.md](plans/06-recipes.md)                                     | Resolver tres tareas reales con componentes existentes               |
-| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                 | Releases trazables, Recipes en ambos modos, docs y MCP por versión   |
-| [08-theme-authoring.md](plans/08-theme-authoring.md)                     | Temas propios, Theme Studio 2.0, contraste, composición adaptable    |
-| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)     | Instalar composiciones y starters con el CLI, sin red, y compararlos |
-| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md) | Instalar ambos starters y sus composiciones con el backend Quartz    |
+| Documento                                                                    | Para qué sirve                                                                         |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [AUDIT.md](AUDIT.md)                                                         | Valoración, evolución, fallos reproducidos y límites de la revisión                    |
+| [SDD.md](SDD.md)                                                             | Diseño propuesto, decisiones, límites y criterios de salida                            |
+| [01-cli-integrity.md](plans/01-cli-integrity.md)                             | Evitar pérdida de código y operaciones parciales al copiar                             |
+| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                       | Hacer coincidir código, ejemplos, CLI, web y contexto para IA                          |
+| [03-consumer-contract.md](plans/03-consumer-contract.md)                     | Probar paquetes e instalación fuera del monorepo                                       |
+| [04-component-contracts.md](plans/04-component-contracts.md)                 | Mejorar composición, HTML nativo, accesibilidad y personalización                      |
+| [05-safe-diff.md](plans/05-safe-diff.md)                                     | Comparar versiones sin sobrescribir las modificaciones locales                         |
+| [06-recipes.md](plans/06-recipes.md)                                         | Resolver tres tareas reales con componentes existentes                                 |
+| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                     | Releases trazables, Recipes en ambos modos, docs y MCP por versión                     |
+| [08-theme-authoring.md](plans/08-theme-authoring.md)                         | Temas propios, Theme Studio 2.0, contraste, composición adaptable                      |
+| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)         | Instalar composiciones y starters con el CLI, sin red, y compararlos                   |
+| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)     | Instalar ambos starters y sus composiciones con el backend Quartz                      |
+| [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md) | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox |
 
 ## Hoja de ruta
 
@@ -50,6 +52,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 8     | Un tema diseñado en Theme Studio funciona igual en la app         | P1        | M               | 1–7                  | Hecho: plan 08 (AT manual pendiente)           |
 | 9     | Una pantalla completa se instala con un comando y se mantiene     | P1        | M               | 1–8                  | Hecho: plan 09 (AT manual pendiente)           |
 | 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta   | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)           |
+| 11    | Todas las composiciones de Recipes se instalan con Quartz         | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)           |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar

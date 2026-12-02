@@ -28,7 +28,7 @@
  *             starter file refused and diffed; built, prerendered (every route) and hydrated
  *   4d. quartz  a separate consumer with the published Quartz packages (strict install, else
  *             --legacy-peer-deps, reported): `volt composition add --base=quartz` for every composition
- *             the registry derives for Quartz, in both modes, equal to the canonical Quartz source,
+ *             the registry derives for Quartz (all 63), in both modes, equal to the canonical Quartz source,
  *             compiled strictly; an unsupported one refused before any write; both starters with
  *             --base=quartz in both modes, prerendered and hydrated with the Theme Studio palette, no
  *             ng-primitives in their bundles and no Quartz counter id in their server HTML, then the
@@ -1045,16 +1045,22 @@ assert(
   starterClosure.every(id => quartzIds.includes(id)) && starterClosure.length === 11,
   'all 11 compositions of the two starters support Quartz'
 );
-const unsupported = COMPOSITIONS.find(c => !c.backends.includes('quartz'));
-let quartzTree = tree(qapp);
-r = qvolt(
-  ['composition', 'add', unsupported.id, '--mode=copy', '--base=quartz', '--path=q-refused'],
-  1
-);
 assert(
-  r.out.includes(`${unsupported.id} does not support the quartz backend`) &&
+  quartzEntries.length === COMPOSITIONS.length && COMPOSITIONS.length === 63,
+  `every composition supports Quartz (${quartzEntries.length} of ${COMPOSITIONS.length})`
+);
+// No composition is unsupported any more; the refusal before any write is proven on a family
+// outside the catalog that has no Quartz implementation (the composition path shares the check,
+// unit-tested in cli/tests/composition.spec.js).
+const outside = Object.entries(json(join(ROOT, 'apps/web/public/manifest.json')).components).find(
+  ([, c]) => c.backendSupport?.quartz === 'ng-primitives-only'
+)[0];
+let quartzTree = tree(qapp);
+r = qvolt(['add', outside, '--base=quartz', '--path=q-refused'], 1);
+assert(
+  r.out.includes(`does not support: ${outside}`) &&
     JSON.stringify(tree(qapp)) === JSON.stringify(quartzTree),
-  `an unsupported composition (${unsupported.id}) is refused with its blocking component, before any write`
+  `a family Quartz does not implement (${outside}) is refused, named, before any write`
 );
 for (const mode of ['package', 'copy']) {
   qvolt([
@@ -1215,7 +1221,7 @@ report.quartz = {
   quartz: resolution(qapp, '@quartz-headless/primitives')?.version ?? null,
   compositions: quartzIds.length,
   starters: quartzStarterApps.map(([name]) => name),
-  refused: unsupported.id,
+  refused: outside,
 };
 
 // ---- 5. isolation ------------------------------------------------------------------------------

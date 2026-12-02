@@ -1,0 +1,60 @@
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { ComboboxOptionDirective } from '@quartz-headless/primitives';
+import { cn } from '../../utils';
+
+/*
+ * Quartz-entry option: `role="option"` in the combobox's listbox, registered with Quartz's
+ * active-descendant navigation. Volt writes the `data-selected` / `data-active` / `data-disabled`
+ * hooks the default backend's classes key on. `index` is accepted for API parity (the
+ * ng-primitives backend uses it for virtual scrolling); Quartz orders options by DOM position.
+ */
+@Component({
+  selector: 'volt-combobox-option',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComboboxOptionDirective],
+  host: {
+    '[class]': 'classes()',
+  },
+  template: `
+    <div
+      [qzComboboxOption]="value()"
+      [qzComboboxOptionDisabled]="disabled()"
+      tabindex="-1"
+      [attr.data-selected]="option().selected() ? '' : null"
+      [attr.data-active]="option().active() ? '' : null"
+      [attr.data-disabled]="disabled() ? '' : null"
+      class="relative flex w-full cursor-pointer select-none items-center rounded-sm px-inset-xs py-item-y text-sm text-surface-foreground outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+    >
+      <ng-content />
+    </div>
+  `,
+})
+export class VoltComboboxOption {
+  readonly class = input<string>('');
+
+  protected readonly classes = computed(() => cn('contents', this.class()));
+
+  readonly value = input.required<unknown>();
+  readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly index = input<number | undefined>();
+  /** Emits when the option becomes the active (highlighted) one. */
+  readonly activated = output<void>();
+
+  protected readonly option = viewChild.required(ComboboxOptionDirective);
+
+  constructor() {
+    effect(() => {
+      if (this.option().active()) untracked(() => this.activated.emit());
+    });
+  }
+}

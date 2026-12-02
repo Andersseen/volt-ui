@@ -295,20 +295,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "progress",
-            "reason": "imports ng-primitives/progress"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["badge", "button", "card", "progress"]
     },
     {
@@ -377,20 +372,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "progress",
-            "reason": "imports ng-primitives/progress"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["badge", "button", "card", "progress", "switch", "toggle-group"]
     },
     {
@@ -940,20 +930,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "slider",
-            "reason": "imports ng-primitives/slider, ng-primitives/common"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["button", "card", "select", "slider", "toggle-group"]
     },
     {
@@ -1096,20 +1081,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "textarea",
-            "reason": "imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["button", "input", "select", "textarea"]
     },
     {
@@ -1145,20 +1125,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "textarea",
-            "reason": "imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["alert", "badge", "button", "card", "form-field", "input", "textarea"]
     },
     {
@@ -1892,20 +1867,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "navigation-menu",
-            "reason": "imports ng-primitives/navigation-menu, ng-primitives/portal"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["avatar", "button", "card", "dropdown-menu", "navigation-menu"]
     },
     {
@@ -1937,20 +1907,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "progress",
-            "reason": "imports ng-primitives/progress"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["button", "card", "progress", "select", "tabs"]
     },
     {
@@ -2287,20 +2252,15 @@
         "quartz": {
           "@voltui/components": {
             "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "capabilities": [
+              "components.quartz-application",
+              "components.quartz-composition-coverage"
+            ]
           }
         }
       },
       "modes": ["package", "copy"],
-      "backends": ["ng-primitives"],
-      "unsupported": {
-        "quartz": [
-          {
-            "component": "combobox",
-            "reason": "imports ng-primitives/combobox, ng-primitives/portal"
-          }
-        ]
-      },
+      "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["alert", "button", "combobox", "form-field"],
       "applicationOwned": {
         "state": [

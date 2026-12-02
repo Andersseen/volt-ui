@@ -18,9 +18,13 @@ describe('backend support (the canonical classification)', () => {
     // their own Quartz implementation
     for (const name of ['button', 'dialog', 'dropdown-menu', 'sidebar', 'select', 'form-field'])
       expect(status(name)).toBe('separate');
+    // the families the last Recipes compositions needed
+    for (const name of ['progress', 'slider', 'textarea', 'navigation-menu', 'combobox'])
+      expect(status(name)).toBe('separate');
     // still ng-primitives only, with the import that keeps it there
-    expect(status('combobox')).toBe('ng-primitives-only');
-    expect(families.combobox.reason).toMatch(/ng-primitives\/combobox/);
+    expect(status('toast')).toBe('ng-primitives-only');
+    expect(families.toast.reason).toMatch(/ng-primitives\/toast/);
+    expect(Object.values(families).filter(f => f.status === 'ng-primitives-only')).toHaveLength(9);
     // a Quartz family lists the shared default files it reuses and the families it reaches
     expect(families.sidebar.quartz.files).toContain('layouts/sidebar/sidebar.ts');
     expect(families.sidebar.quartz.dependencies).toContain('tooltip');
@@ -33,10 +37,10 @@ describe('backend support (the canonical classification)', () => {
       supported: true,
       unsupported: [],
     });
-    const blocked = supportFor(families, ['button', 'combobox', 'progress'], 'quartz');
+    const blocked = supportFor(families, ['button', 'toast', 'date-picker'], 'quartz');
     expect(blocked.supported).toBe(false);
-    expect(blocked.unsupported.map(u => u.component)).toEqual(['combobox', 'progress']);
-    expect(supportFor(families, ['combobox'], 'ng-primitives').supported).toBe(true);
+    expect(blocked.unsupported.map(u => u.component)).toEqual(['toast', 'date-picker']);
+    expect(supportFor(families, ['toast'], 'ng-primitives').supported).toBe(true);
   });
 
   it('finds bindings of inputs a Quartz implementation does not carry over', () => {

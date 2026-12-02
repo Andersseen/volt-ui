@@ -313,16 +313,24 @@ describe('MCP version context and compositions', () => {
     );
     const search = await call('find_compositions', { intent: 'async search', kind: 'patterns' });
     const asyncSearch = search.body.find((c: { id: string }) => c.id === 'recipes/async-search');
-    expect(asyncSearch.backends.supported).toEqual(['ng-primitives']);
-    expect(asyncSearch.backends.unsupported.quartz[0].component).toBe('combobox');
-    expect(asyncSearch.backends.quartz.status).toBe('unsupported');
-    expect(asyncSearch.install.package.quartz).toBeUndefined();
+    // Combobox gained a Quartz implementation after the application families: the report names
+    // the capabilities that ship it, so an agent can tell whether the consumer's npm version has it.
+    expect(asyncSearch.backends.supported).toEqual(['ng-primitives', 'quartz']);
+    expect(asyncSearch.backends.unsupported).toEqual({});
+    expect(asyncSearch.backends.quartz.status).toBe('experimental');
+    expect(asyncSearch.backends.quartz.components.id).toBe(
+      'components.quartz-composition-coverage'
+    );
+    expect(asyncSearch.backends.quartz.cli.id).toBe('cli.composition-quartz-coverage');
+    expect(asyncSearch.install.package.quartz).toBeDefined();
     const filtered = await call('find_compositions', {
       backend: 'quartz',
       kind: 'patterns',
       limit: 20,
     });
-    expect(filtered.body.map((c: { id: string }) => c.id)).not.toContain('recipes/async-search');
+    expect(filtered.body.map((c: { id: string }) => c.id)).toContain('recipes/async-search');
+    // The MCP reports the generated registry: every catalog entry now supports Quartz.
+    expect(COMPOSITIONS.every(c => c.backends.includes('quartz'))).toBe(true);
   });
 
   it('generate_composition_command never builds a Quartz install for an unsupported entry', async () => {
@@ -335,15 +343,29 @@ describe('MCP version context and compositions', () => {
     });
     expect(ok.body.argv).toContain('--base=quartz');
     expect(ok.body.requires).toEqual(['cli.starter', 'cli.composition-backends']);
-    const refused = await call('generate_composition_command', {
+    const unblocked = await call('generate_composition_command', {
       target: 'composition',
       action: 'add',
       ids: ['recipes/async-search'],
       base: 'quartz',
     });
-    expect(refused.isError).toBe(true);
-    expect(refused.body.error).toMatch(
-      /recipes\/async-search does not support the quartz backend \(combobox/
+    expect(unblocked.body.argv).toContain('--base=quartz');
+    // The refusal, on an entry marked unsupported the way the generator marks one.
+    const refused = buildCompositionCommand(
+      { target: 'composition', action: 'add', ids: ['recipes/async-search'], base: 'quartz' },
+      {
+        compositions: COMPOSITIONS.map(c => c.id),
+        starters: ['admin', 'website'],
+        backends: {
+          'recipes/async-search': {
+            supported: ['ng-primitives'],
+            blockers: ['toast: imports ng-primitives/toast'],
+          },
+        },
+      }
+    );
+    expect('error' in refused && refused.error).toMatch(
+      /recipes\/async-search does not support the quartz backend \(toast/
     );
     const info = await call('generate_composition_command', {
       target: 'composition',

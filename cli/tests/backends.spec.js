@@ -73,8 +73,9 @@ describe('headless bases', () => {
       );
       expect(manifest.components.button.backends.quartz.source).toBe('own');
       expect(manifest.components.card.backends.quartz.source).toBe('shared');
-      expect(manifest.components.combobox.backends).toBeUndefined();
-      expect(manifest.components.combobox.backendSupport.quartz).toBe('ng-primitives-only');
+      expect(manifest.components.toast.backends).toBeUndefined();
+      expect(manifest.components.toast.backendSupport.quartz).toBe('ng-primitives-only');
+      expect(manifest.components.combobox.backends.quartz.source).toBe('own');
     });
 
     it('lists the shared Toggle variants so a copy is self-contained', () => {
@@ -380,9 +381,9 @@ describe('headless bases', () => {
     });
 
     it('rejects an unsupported component, explains, and writes nothing — even in a mixed request', () => {
-      const result = volt(project, 'add', 'checkbox', 'combobox', ui(), '--base=quartz');
+      const result = volt(project, 'add', 'checkbox', 'toast', ui(), '--base=quartz');
       expect(result.status).toBe(1);
-      expect(result.out).toContain('does not support: combobox');
+      expect(result.out).toContain('does not support: toast');
       expect(result.out).toContain(QUARTZ_LIST);
       expect(result.out).toContain('without --base');
       expect(existsSync(ui())).toBe(false);
@@ -438,7 +439,8 @@ describe('headless bases', () => {
 
     it('every component reports its bases', () => {
       const all = JSON.parse(volt(project, 'list', '--json').out);
-      expect(all.find(c => c.name === 'combobox').bases).toEqual(['ng-primitives']);
+      expect(all.find(c => c.name === 'toast').bases).toEqual(['ng-primitives']);
+      expect(all.find(c => c.name === 'combobox').bases).toEqual(['ng-primitives', 'quartz']);
       expect(all.find(c => c.name === 'button').bases).toEqual(['ng-primitives', 'quartz']);
       expect(all.find(c => c.name === 'checkbox').bases).toEqual(['ng-primitives', 'quartz']);
     });

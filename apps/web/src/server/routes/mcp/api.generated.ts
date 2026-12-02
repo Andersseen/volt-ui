@@ -974,7 +974,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   'date-picker': {
@@ -2607,7 +2607,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   pagination: {
@@ -3006,7 +3006,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: false,
   },
   radio: {
@@ -3618,7 +3618,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     variants: [],
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   spinner: {
@@ -4066,7 +4066,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     ],
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
-    backends: ['ng-primitives'],
+    backends: ['ng-primitives', 'quartz'],
     formControl: true,
   },
   theme: {

@@ -178,54 +178,66 @@ describe('composition registry', () => {
     expect(info.unsupportedBackends).toEqual({});
   });
 
-  it('filters by backend and explains why a composition does not support one', () => {
+  it('filters by backend: every composition and starter supports Quartz', () => {
     const quartz = JSON.parse(volt(app, ['composition', 'list', '--base=quartz', '--json']).stdout);
     const all = JSON.parse(volt(app, ['composition', 'list', '--json']).stdout);
     expect(quartz.items.every(i => i.backends.includes('quartz'))).toBe(true);
-    expect(quartz.count).toBeLessThan(all.count);
+    expect(quartz.count).toBe(all.count);
+    expect(all.items.filter(i => i.kind !== 'starters')).toHaveLength(63);
+    expect(all.count).toBe(65); // and the two starters
+    // The eight compositions Progress, Slider, Textarea, Navigation Menu and Combobox used to block.
     for (const id of [
-      'blocks/page-header',
+      'blocks/hero-split',
+      'blocks/hero-product',
+      'layouts/analytics',
+      'blocks/playground',
+      'blocks/contact',
+      'blocks/contact-map',
+      'layouts/top-nav',
+      'recipes/async-search',
       'recipes/data-table',
       'recipes/settings-form',
-      'blocks/contact-faq',
-      'blocks/cta-newsletter',
-      'blocks/feature-showcase',
-      'blocks/footer-columns',
-      'blocks/hero',
-      'blocks/logo-cloud',
-      'blocks/navbar-marketing',
-      'blocks/pricing',
     ]) {
       expect(quartz.items.map(i => i.id)).toContain(id);
     }
-    const blocked = JSON.parse(
+    const info = JSON.parse(
       volt(app, ['composition', 'info', 'recipes/async-search', '--json']).stdout
     );
-    expect(blocked.backends).toEqual(['ng-primitives']);
-    expect(blocked.unsupportedBackends.quartz).toEqual([
-      { component: 'combobox', reason: expect.stringContaining('ng-primitives') },
-    ]);
-    expect(volt(app, ['composition', 'info', 'recipes/async-search']).out).toMatch(
-      /Not with quartz:\n\s+- combobox/
-    );
+    expect(info.backends).toEqual(['ng-primitives', 'quartz']);
+    expect(info.unsupportedBackends).toEqual({});
     expect(volt(app, ['composition', 'list', '--base=solid']).status).toBe(1);
   });
 });
 
 describe('composition backends', () => {
   it('refuses an unsupported backend before writing, naming the component', () => {
+    // Every real composition supports Quartz today; the refusal is proven on a registry entry
+    // marked the way the generator marks one whose closure reaches an ng-primitives-only family.
+    const entry = registry.loadRegistry().byId.get('recipes/async-search');
+    const saved = { backends: entry.backends, unsupported: entry.unsupported };
+    entry.backends = ['ng-primitives'];
+    entry.unsupported = {
+      quartz: [{ component: 'toast', reason: 'imports ng-primitives/toast' }],
+    };
     const before = snapshot(app);
-    const r = volt(app, [
-      'composition',
-      'add',
-      'blocks/hero',
-      'recipes/async-search',
-      '--mode=copy',
-      '--base=quartz',
-    ]);
-    expect(r.status).toBe(1);
-    expect(r.out).toContain('recipes/async-search does not support the quartz backend: combobox');
-    expect(r.out).toContain('Nothing was written');
+    try {
+      expect(() =>
+        planComposition({
+          ids: ['blocks/hero', 'recipes/async-search'],
+          root: join(app, 'src/app'),
+          ui: join(app, 'src/app/ui'),
+          mode: 'copy',
+          manifest,
+          project: resolveProject({ cwd: app }),
+          backend: 'quartz',
+          cwd: app,
+        })
+      ).toThrow(
+        /recipes\/async-search does not support the quartz backend: toast \(imports ng-primitives\/toast\)[\s\S]*Nothing was written/
+      );
+    } finally {
+      Object.assign(entry, saved);
+    }
     expect(snapshot(app)).toEqual(before);
   });
 

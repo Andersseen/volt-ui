@@ -116,6 +116,21 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: { kind: 'cli-help', includes: 'volt composition add <id>... --base=quartz' },
   },
   {
+    id: 'cli.composition-quartz-coverage',
+    label: 'volt composition --base=quartz',
+    components: ['progress', 'slider', 'textarea', 'navigation-menu', 'combobox'],
+    package: '@voltui/cli',
+    since: '1.4.0',
+    summary:
+      'The registry the CLI ships marks every Recipes composition (63 of 63) and both starters as supported with `--base=quartz`, including the Progress, Slider, Textarea, Navigation Menu and Combobox ones.',
+    probe: {
+      kind: 'package-file',
+      file: 'registry/compositions/registry.json',
+      pattern:
+        '"id": "recipes/async-search",(?:(?!"id": ")[\\s\\S])*"backends": \\["ng-primitives", "quartz"\\]',
+    },
+  },
+  {
     id: 'components.theme-scope',
     label: 'voltTheme',
     package: '@voltui/components',
@@ -290,6 +305,20 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       kind: 'package-file',
       file: 'types/voltui-components-quartz.d.ts',
       includes: 'VoltDialogService',
+    },
+  },
+  {
+    id: 'components.quartz-composition-coverage',
+    label: '@voltui/components/quartz',
+    components: ['progress', 'slider', 'textarea', 'navigation-menu', 'combobox'],
+    package: '@voltui/components',
+    since: '1.4.1',
+    summary:
+      'Quartz implementations of Progress, Slider, Textarea, Navigation Menu and Combobox in `@voltui/components/quartz`, so every Recipes composition and both application starters support the Quartz backend.',
+    probe: {
+      kind: 'package-file',
+      file: 'types/voltui-components-quartz.d.ts',
+      pattern: 'declare class VoltCombobox\\b[\\s\\S]*declare class VoltNavigationMenu\\b',
     },
   },
   {

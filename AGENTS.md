@@ -153,8 +153,9 @@ These apply to everything under `apps/web/src/app/` (the official site), not to 
 
 Volt's behaviour contract is its own; the headless engine is an implementation detail. The default is
 ng-primitives (`@voltui/components`). `@voltui/components/quartz` is an **opt-in, experimental** secondary
-entry point on Quartz Headless (`@quartz-headless/*`, optional peers) that covers both application starters: Quartz
-implementations in `lib/quartz/<name>/` plus every engine-free family re-exported from the same source. Which family works
+entry point on Quartz Headless (`@quartz-headless/*`, optional peers) that covers both application starters and every
+Recipes composition (63/63): Quartz implementations in `lib/quartz/<name>/` plus every engine-free family re-exported from
+the same source. It is not every Volt component — nine families stay ng-primitives only (none used by the catalog). Which family works
 with which engine is **derived**, never typed: `cli/lib/backend-support.js` classifies each family from what its code
 imports (shared / separate / ng-primitives-only) and fails `pnpm manifest`, `pnpm generate:compositions` and
 `pnpm generate:backend-support` when an entry point and the classification disagree; deliberate export differences live in
@@ -167,7 +168,7 @@ does (`volt composition|starter add --base=quartz`).
   Keep the Volt `ControlValueAccessor` wrapper — do not add `@quartz-headless/primitives/forms` (two CVAs).
 - A component may import only one implementation of a selector. The primary entry must never import Quartz and the Quartz
   entry must never import ng-primitives; `node scripts/check-quartz-consumer.mjs <angular>` proves it on the packed tarball.
-- Contract: `packages/volt/testing/{headless,group,disclosure,selection,application}-contract.ts` run against both engines
+- Contract: `packages/volt/testing/{headless,group,disclosure,selection,application,coverage}-contract.ts` run against both engines
   (`lib/quartz/ngp-and-quartz*.spec.ts`); `backend-parity*.spec.ts` compare attributes, classes and the public API. A new
   Quartz component needs a row in both.
 - CLI: `volt init|add|composition|starter --base=ng-primitives|quartz`, recorded in `volt.json` / `.volt-compositions.json`;

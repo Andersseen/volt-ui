@@ -49,8 +49,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/checkbox',
   },
   combobox: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/combobox, ng-primitives/portal',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/combobox',
   },
   'date-picker': {
     quartz: 'ng-primitives-only',
@@ -97,8 +97,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/meter',
   },
   'navigation-menu': {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/navigation-menu, ng-primitives/portal',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/navigation-menu',
   },
   pagination: {
     quartz: 'separate',
@@ -109,8 +109,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'imports ng-primitives/popover, ng-primitives/portal',
   },
   progress: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/progress',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/progress',
   },
   radio: {
     quartz: 'separate',
@@ -145,8 +145,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'no headless engine in its closure',
   },
   slider: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/slider, ng-primitives/common',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/slider',
   },
   spinner: {
     quartz: 'shared',
@@ -165,8 +165,8 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
     reason: 'Quartz implementation in lib/quartz/tabs',
   },
   textarea: {
-    quartz: 'ng-primitives-only',
-    reason: 'imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field',
+    quartz: 'separate',
+    reason: 'Quartz implementation in lib/quartz/textarea',
   },
   theme: {
     quartz: 'shared',
@@ -207,6 +207,14 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     }
   >
 > = {
+  combobox: {
+    omittedExports: ['NgpComboboxPortal'],
+    reason:
+      "NgpComboboxPortal is ng-primitives' portal directive, re-exported by the default entry for advanced compositions; Quartz renders the popup through its own overlay. container, scrollToOption and allOptions configure ng-primitives' portal and virtual-scroll support, which Quartz 0.16 has no equivalent for (its popup is always portalled to the body and options are ordered by DOM position).",
+    omittedInputs: {
+      'volt-combobox': ['container', 'scrollToOption', 'allOptions'],
+    },
+  },
   dialog: {
     omittedExports: [
       'injectDialogRef',
@@ -256,6 +264,14 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     addedExports: ['VoltListboxMode'],
     reason:
       'The Quartz listbox names the type of its `mode` input; the default entry types the same input inline.',
+  },
+  'navigation-menu': {
+    addedExports: ['VoltQuartzNavigationMenuItem'],
+    reason:
+      "cooldown is ng-primitives' delay before a trigger can reopen after closing; Quartz 0.16 has no equivalent (showDelay and hideDelay are carried over). VoltQuartzNavigationMenuItem is the host directive of volt-navigation-menu-item: Quartz 0.16 declares the item value as a required input, which a host directive must expose; the subclass makes it optional so Volt's value stays optional, and Angular requires a host directive to be exported from the entry point.",
+    omittedInputs: {
+      'volt-navigation-menu-trigger': ['cooldown'],
+    },
   },
   search: {
     omittedExports: ['injectSearchState', 'provideSearchState'],

@@ -325,12 +325,14 @@ copy mode copies the Quartz components into the UI folder. Without `--base` the 
 `.volt-compositions.json` records for those ids, else `volt.json`'s base (copy mode), else
 `ng-primitives`. A composition supports Quartz only when its whole closure does (its components, nested
 compositions and imported names; `cli/lib/backend-support.js`); `composition list --base=quartz` filters
-by it and `composition info` lists the backends and what blocks the others. An unsupported combination
-is refused **before anything is written**, naming the blocking component:
+by it and `composition info` lists the backends and what blocks the others. Every composition in
+today's registry (63 of 63) and both starters support Quartz. Should a future composition reach a family
+Quartz does not implement, the combination is refused **before anything is written**, naming the
+blocking component, for example:
 
 ```text
-❌ recipes/async-search does not support the quartz backend: combobox (imports ng-primitives/combobox, …).
-   55 compositions and 2 starters support quartz: volt composition list --base=quartz. Nothing was written.
+❌ blocks/notifications does not support the quartz backend: toast (imports ng-primitives/toast).
+   63 compositions and 2 starters support quartz: volt composition list --base=quartz. Nothing was written.
 ```
 
 Engines are never mixed: a UI folder that holds the other engine's copies, or a `volt.json` recording the

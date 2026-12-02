@@ -7,7 +7,7 @@ import { evidenceOutputDir, evidenceReporters, evidenceUse } from './e2e/utils/e
  */
 export default defineConfig({
   testDir: './e2e/quartz-consumer',
-  testMatch: /(browser|forms-state|a11y-paint)\.spec\.ts/,
+  testMatch: /(browser|forms-state|a11y-paint|coverage)\.spec\.ts/,
   outputDir: evidenceOutputDir(`quartz-consumer-${process.env['EVIDENCE_LABEL'] ?? 'local'}`),
   fullyParallel: true,
   retries: 0,

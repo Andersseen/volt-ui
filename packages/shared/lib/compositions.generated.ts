@@ -156,15 +156,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'card', 'progress'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltCard', 'VoltProgress'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'progress',
-          reason: 'imports ng-primitives/progress',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['badge', 'button', 'card', 'progress'],
   },
   {
@@ -193,15 +186,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['badge', 'button', 'card', 'progress', 'switch', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltBadge', 'VoltButton', 'VoltCard', 'VoltProgress', 'VoltSwitch', 'VoltToggleGroup'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'progress',
-          reason: 'imports ng-primitives/progress',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['badge', 'button', 'card', 'progress', 'switch', 'toggle-group'],
   },
   {
@@ -425,15 +411,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'select', 'slider', 'toggle-group'],
     packages: ['lumen-icons'],
     atoms: ['VoltSelect', 'VoltToggleGroup', 'VoltSlider', 'VoltCard', 'VoltButton'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'slider',
-          reason: 'imports ng-primitives/slider, ng-primitives/common',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['button', 'card', 'select', 'slider', 'toggle-group'],
   },
   {
@@ -492,15 +471,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'input', 'select', 'textarea'],
     packages: ['lumen-icons'],
     atoms: ['VoltInput', 'VoltTextarea', 'VoltSelect', 'VoltButton'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'textarea',
-          reason: 'imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['button', 'input', 'select', 'textarea'],
   },
   {
@@ -522,15 +494,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
       'VoltAlert',
       'VoltBadge',
     ],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'textarea',
-          reason: 'imports ng-primitives/textarea, ng-primitives/utils, ng-primitives/form-field',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['alert', 'badge', 'button', 'card', 'form-field', 'input', 'textarea'],
   },
   {
@@ -866,15 +831,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['avatar', 'button', 'card', 'dropdown-menu', 'navigation-menu'],
     packages: ['lumen-icons'],
     atoms: ['VoltNavigationMenu', 'VoltAvatar', 'VoltCard', 'VoltButton'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'navigation-menu',
-          reason: 'imports ng-primitives/navigation-menu, ng-primitives/portal',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['avatar', 'button', 'card', 'dropdown-menu', 'navigation-menu'],
   },
   {
@@ -888,15 +846,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['button', 'card', 'progress', 'select', 'tabs'],
     packages: [],
     atoms: ['VoltCard', 'VoltSelect', 'VoltTabs', 'VoltProgress'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'progress',
-          reason: 'imports ng-primitives/progress',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['button', 'card', 'progress', 'select', 'tabs'],
   },
   {
@@ -1037,15 +988,8 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['alert', 'combobox', 'form-field', 'button'],
     packages: [],
     atoms: ['VoltCombobox', 'VoltFormField', 'VoltAlert', 'VoltButton'],
-    backends: ['ng-primitives'],
-    unsupported: {
-      quartz: [
-        {
-          component: 'combobox',
-          reason: 'imports ng-primitives/combobox, ng-primitives/portal',
-        },
-      ],
-    },
+    backends: ['ng-primitives', 'quartz'],
+    unsupported: {},
     componentClosure: ['alert', 'button', 'combobox', 'form-field'],
   },
   {

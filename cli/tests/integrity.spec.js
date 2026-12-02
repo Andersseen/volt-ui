@@ -354,14 +354,7 @@ describe('CLI integrity', () => {
     it('an unsupported component in a mixed request writes nothing', () => {
       volt(project, 'add', 'button', ui);
       const before = snapshot(project);
-      const result = volt(
-        project,
-        'add',
-        'checkbox',
-        'combobox',
-        join(project, 'q'),
-        '--base=quartz'
-      );
+      const result = volt(project, 'add', 'checkbox', 'toast', join(project, 'q'), '--base=quartz');
       expect(result.status).toBe(1);
       expect(snapshot(project)).toEqual(before);
     });

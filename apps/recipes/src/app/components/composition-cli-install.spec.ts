@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { COMPOSITIONS } from '@shared/lib/compositions.generated';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { CompositionCliInstall } from './composition-cli-install';
 
@@ -42,13 +43,38 @@ describe('CompositionCliInstall', () => {
     expect(screen.getAllByText('@voltui/components/quartz').length).toBeGreaterThan(0);
   });
 
+  it.each(['recipes/async-search', 'layouts/top-nav', 'blocks/contact'])(
+    'offers Quartz for %s, which the later Quartz families unblocked',
+    async id => {
+      const { fixture } = await render(CompositionCliInstall, { inputs: { id } });
+      await userEvent.click(screen.getByRole('radio', { name: 'Quartz (experimental)' }));
+      await fixture.whenStable();
+      expect(
+        screen.getByText(`npx @voltui/cli composition add ${id} --mode=package --base=quartz`)
+      ).toBeInTheDocument();
+    }
+  );
+
   it('never offers Quartz for an unsupported entry and names what blocks it', async () => {
-    await render(CompositionCliInstall, { inputs: { id: 'recipes/async-search' } });
-    expect(screen.queryByRole('radio', { name: 'Quartz (experimental)' })).toBeNull();
-    expect(screen.getByText('combobox')).toBeInTheDocument();
-    expect(
-      screen.getByText('npx @voltui/cli composition add recipes/async-search --mode=package')
-    ).toBeInTheDocument();
+    // Every catalog entry supports Quartz today: mark one the way the generator marks an entry
+    // whose closure reaches an ng-primitives-only family.
+    const entry = COMPOSITIONS.find(c => c.id === 'recipes/async-search') as unknown as {
+      backends: readonly string[];
+      unsupported: object;
+    };
+    const saved = { backends: entry.backends, unsupported: entry.unsupported };
+    entry.backends = ['ng-primitives'];
+    entry.unsupported = { quartz: [{ component: 'toast', reason: 'imports ng-primitives/toast' }] };
+    try {
+      await render(CompositionCliInstall, { inputs: { id: 'recipes/async-search' } });
+      expect(screen.queryByRole('radio', { name: 'Quartz (experimental)' })).toBeNull();
+      expect(screen.getByText('toast')).toBeInTheDocument();
+      expect(
+        screen.getByText('npx @voltui/cli composition add recipes/async-search --mode=package')
+      ).toBeInTheDocument();
+    } finally {
+      Object.assign(entry, saved);
+    }
   });
 
   it('is copyable and names the capability it needs', async () => {
