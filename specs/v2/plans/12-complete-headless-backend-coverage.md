@@ -70,7 +70,26 @@ los adaptadores de Forms de Quartz (Volt conserva su `ControlValueAccessor`) y n
   446 pruebas de navegador en Chromium, Firefox y WebKit; sin fugas entre motores. Bundle de la app del arnés:
   Quartz 283,6 kB gzip frente a 315,3 kB de ng-primitives (paquete), 285,0 frente a 318,4 kB (copia).
 
+## Clasificación de los problemas conocidos del plan 11
+
+Reproducidos contra el SHA de entrada `5ce2d26` en un `git worktree` aparte (`build:lib` + el mismo spec):
+
+| Problema                                                                                                  | Resultado en `5ce2d26`                                                                                                                              | Clasificación                                        |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `empty state › content, not a notification` en WebKit local (`e2e/contracts/polish.spec.ts:387`)          | Falla igual                                                                                                                                         | **Heredado** (el componente no se toca en este plan) |
+| Navigation Menu «hover-then-dismiss» (`catalog.spec.ts:224`)                                              | Marcado como defecto upstream de ng-primitives; pasa o falla entre ejecuciones (falló una vez en `check:angular-compat 22` y pasó en la repetición) | **Heredado**, intermitente                           |
+| `quartz combobox › remote results › selects from supplied results with the keyboard` en la suite completa | Falló una vez bajo carga; 3/3 en solitario en la rama y 3/3 en `5ce2d26`                                                                            | **Intermitente**, no introducido por este plan       |
+
+Introducidos y corregidos por este plan: contraste de los días de otro mes del Date Picker; `volt-styles.ts` ausente de `SHARED_LIB_FILES`.
+
+## Verificación local (2026-12-02)
+
+`lint`, `typecheck`, `build`, `build:recipes`: verdes. `test:run`: 2750 pasan (1 intermitente, arriba). `test:e2e:contracts`: 557 pasan,
+1 fallo heredado. `check:angular-compat` 21 y 22: verdes. `check:consumer` y `check-quartz-consumer` (21.2.0 y 22.3.2): verdes, 446 pruebas
+de navegador. `check:ssr` y `check:seo` dependen del catálogo remoto de Glossa, que devolvió HTTP 500 desde esta máquina: se verifican en CI.
+Paquetes: components 418,8 kB (47 ficheros), CLI 390,3 kB (475), agente 14 ficheros.
+
 ## Preguntas abiertas
 
-- Los problemas de calidad conocidos del plan 11 deben reproducirse contra `5ce2d26` antes de llamarlos heredados: pendiente de registrar aquí.
+- Revisión manual con lector de pantalla, teclado real y zoom de las nueve familias: pendiente.
 - Traducciones Glossa: los servidores `glossa` y `volt-ui` MCP fallan con `DEPTH_ZERO_SELF_SIGNED_CERT` en esta sesión; ninguna familia nueva añade copy del sitio todavía.
