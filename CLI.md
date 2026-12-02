@@ -326,8 +326,9 @@ copy mode copies the Quartz components into the UI folder. Without `--base` the 
 `ng-primitives`. A composition supports Quartz only when its whole closure does (its components, nested
 compositions and imported names; `cli/lib/backend-support.js`); `composition list --base=quartz` filters
 by it and `composition info` lists the backends and what blocks the others. Every composition in
-today's registry (63 of 63) and both starters support Quartz. Should a future composition reach a family
-Quartz does not implement, the combination is refused **before anything is written**, naming the
+today's registry (63 of 63) and both starters support Quartz, and since Plan 12 so does every component family (45
+of 45: `volt add <family> --base=quartz` is accepted for all of them). Should a future composition reach a family
+Quartz does not implement (the message below is illustrative, `toast` now has a Quartz version), the combination is refused **before anything is written**, naming the
 blocking component, for example:
 
 ```text

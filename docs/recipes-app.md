@@ -77,8 +77,8 @@ blocking component or nested composition), derived from the complete closure by
 command and the `cli.composition-backends` availability note (plus `cli.composition-quartz-coverage` when the
 closure reaches Progress, Slider, Textarea, Navigation Menu or Combobox); an unsupported entry shows which
 component keeps it ng-primitives-only and no Quartz command. Today every entry (63 compositions, 2 starters)
-supports Quartz, so no page shows a blocker; the branch stays for a future composition that reaches an
-ng-primitives-only family. Package-mode Quartz sources are the canonical
+supports Quartz, so no page shows a blocker; the branch stays for a future composition that reaches a
+family without a Quartz implementation. Package-mode Quartz sources are the canonical
 `forBackend(toConsumerSource(raw), 'quartz')` (`@voltui/components/quartz`); copy-mode sources are the
 same for both backends (the copied `ui` folder holds the engine).
 
