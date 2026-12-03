@@ -170,7 +170,12 @@ import type { Placement } from '@floating-ui/dom';
 import { NgpSelect, NgpSelectPortal, provideSelectState } from 'ng-primitives/select';
 import type { NgpFlipInput } from 'ng-primitives/portal';
 import { injectFormControlState } from '../../form-control-state';
-import { forwardAttributesFromHost, forwardClassFromHost } from '../../host-forwarding';
+import {
+  forwardAttributesFromHost,
+  forwardClassFromHost,
+  forwardDescribedBy,
+} from '../../host-forwarding';
+import { injectFormFieldState } from 'ng-primitives/form-field';
 import { cn } from '../../utils';
 
 const HOST_CLASSES = 'block w-full';
@@ -253,6 +258,13 @@ export class VoltSelect implements ControlValueAccessor {
   readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** Classes for the trigger button, merged over the defaults with `cn()`. */
   readonly class = input<string>('');
+  /**
+   * Ids of elements that describe the control, applied to the native element. Inside a
+   * `volt-form-field` they are added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly value = model<unknown>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -289,6 +301,12 @@ export class VoltSelect implements ControlValueAccessor {
   constructor() {
     forwardClassFromHost(HOST_CLASSES);
     forwardAttributesFromHost('aria-label');
+    const formField = injectFormFieldState({ optional: true });
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.triggerElement().nativeElement,
+      () => formField()
+    );
   }
 
   private readonly trigger = viewChild.required(NgpSelect);

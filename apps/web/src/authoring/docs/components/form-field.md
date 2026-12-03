@@ -27,6 +27,10 @@ Change the inputs and interact with the preview: the events panel shows what the
 - Without Angular Forms — a field validated with signals, `<volt-input [state]="invalid() ? 'error' : 'default'" />` — there is no validator to read, so a rendered `<volt-error>` describes the control for as long as it is in the DOM. Render it under the same `@if` as the error state.
 - `aria-invalid="true"` is set on the control (not on a wrapper) once it is invalid and touched, so the error is not conveyed by color alone.
 - **Error announcement:** `<volt-error>` is an alert, announced when it is inserted. Render it once the field has been left or the form submitted (`@if (control.touched && control.invalid)`), as in the example, rather than on every keystroke. For validation that should wait until the reader leaves the field, use Angular's `updateOn: 'blur'`.
+- **Checkbox, Switch and Select** wire themselves the same way, on both headless backends: no `htmlFor` or `aria-label` is needed, and their `id`, hints, errors, `aria-invalid` and Forms status (`data-*`) follow the control. A label click focuses a checkbox or switch and toggles it once; it focuses a select without opening it.
+- A consumer `aria-describedby` on `<volt-checkbox>`, `<volt-switch>` or `<volt-select>` is added to the field's descriptions, not replacing them. Outside a form field it is written on the control in the browser, after render.
+- A required checkbox or switch needs `Validators.requiredTrue`: `required` alone accepts `false`.
+- Generated ids are numbered per application, so server and browser agree during hydration.
 - One control per form field. Works with `volt-input`, `volt-textarea`, `volt-select` and native controls with `ngpInput`.
 
 ## API Reference

@@ -139,11 +139,14 @@ import {
   input,
   model,
   signal,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpCheckbox } from 'ng-primitives/checkbox';
 import { injectFormControlState } from '../../form-control-state';
-import { forwardAttributesFromHost } from '../../host-forwarding';
+import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
+import { injectFormFieldState } from 'ng-primitives/form-field';
 import { injectVoltId } from '../../volt-ids';
 
 @Component({
@@ -159,6 +162,7 @@ import { injectVoltId } from '../../volt-ids';
   ],
   template: `
     <button
+      #control
       ngpCheckbox
       type="button"
       [id]="id()"
@@ -214,11 +218,19 @@ export class VoltCheckbox implements ControlValueAccessor {
   /** Same as `ariaLabel`, for the attribute spelling consumers write naturally. */
   // eslint-disable-next-line @angular-eslint/no-input-rename -- mirrors VoltSwitch: `ariaLabel` owns the camelCase name
   readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /**
+   * Ids of elements that describe the control, applied to the native element. Inside a
+   * `volt-form-field` they are added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly checked = model(false);
   readonly indeterminate = model(false);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
 
+  private readonly control = viewChild.required<ElementRef<HTMLElement>>('control');
   private readonly controlDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
 
@@ -228,6 +240,12 @@ export class VoltCheckbox implements ControlValueAccessor {
   constructor() {
     // Both belong to the native button; a copy on the host would duplicate them.
     forwardAttributesFromHost('id', 'aria-label');
+    const formField = injectFormFieldState({ optional: true });
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.control().nativeElement,
+      () => formField()
+    );
   }
 
   protected onCheckedChange(value: boolean): void {
