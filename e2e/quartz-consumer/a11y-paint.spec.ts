@@ -18,9 +18,13 @@ interface AxeViolation {
   nodes: { target: string[] }[];
 }
 
-async function axe(page: Page, state: string) {
+/* The Form Field section is scanned by its own test, which Firefox cannot run (see below). */
+const FORM_FIELDS = '[aria-label="Form fields"]';
+
+async function axe(page: Page, state: string, only?: string) {
   await page.addScriptTag({ path: AXE });
-  const result = await page.evaluate(async () => {
+  const context = only ? { include: [[only]] } : { exclude: [['[role="menubar"]'], [FORM_FIELDS]] };
+  const result = await page.evaluate(async scope => {
     const w = window as unknown as {
       axe: {
         run: (
@@ -33,13 +37,10 @@ async function axe(page: Page, state: string) {
     // The ng-primitives navigation menu is a `menubar` whose children are links, not menu items
     // (axe: aria-required-children). That is the default backend's existing markup, recorded in
     // docs/headless-backends.md ("Known differences"); the Quartz one has no such role.
-    return w.axe.run(
-      { exclude: [['[role="menubar"]']] },
-      {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      }
-    );
-  });
+    return w.axe.run(scope, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    });
+  }, context);
   await test.info().attach(`axe — ${state}`, {
     body: JSON.stringify(
       {
@@ -107,6 +108,28 @@ for (const [name, url] of BACKENDS) {
       found.push(...(await axe(page, 'multi-select open')));
       await page.keyboard.press('Escape');
 
+      expect(found).toEqual([]);
+    });
+
+    test('axe: the form fields, untouched and invalid', async ({ page, browserName }) => {
+      // Playwright's Firefox 159 crashes the tab inside axe's accessible-name computation for a
+      // `role="checkbox"` button named through `aria-labelledby` by a `<label>` (both engines; the
+      // `button-name` rule alone reproduces it). Names, descriptions and states are asserted in
+      // Firefox by forms-state.spec.ts.
+      test.skip(browserName === 'firefox', 'axe crashes the Firefox tab on this section');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page, url!);
+      await stable(page);
+      const found = await axe(page, 'form fields', FORM_FIELDS);
+      const section = page.locator(FORM_FIELDS);
+      for (const name of ['FF check', 'FF switch']) {
+        await section.getByRole(name === 'FF check' ? 'checkbox' : 'switch', { name }).focus();
+        await page.keyboard.press('Tab');
+      }
+      await section.getByRole('combobox', { name: 'FF select' }).focus();
+      await page.keyboard.press('Tab');
+      await expect(section.getByRole('alert')).toHaveCount(3);
+      found.push(...(await axe(page, 'form fields invalid', FORM_FIELDS)));
       expect(found).toEqual([]);
     });
 

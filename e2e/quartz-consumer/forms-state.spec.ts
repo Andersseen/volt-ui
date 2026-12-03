@@ -268,6 +268,130 @@ for (const [name, url] of BACKENDS) {
       await expect(value).toHaveText('false|x|x');
     });
 
+    test('form fields: server HTML is wired and hydration keeps the same ids', async ({
+      page,
+      request,
+    }) => {
+      const html = await (await request.get(url!)).text();
+      const problems = await open(page, url!);
+      const server = await page.evaluate(source => {
+        const doc = new DOMParser().parseFromString(source, 'text/html');
+        const section = doc.querySelector('[aria-label="Form fields"]')!;
+        const ids = [...doc.querySelectorAll('[id]')].map(e => e.id);
+        const dangling = [
+          ...section.querySelectorAll('[aria-labelledby], [aria-describedby], [for]'),
+        ]
+          .flatMap(e =>
+            ['aria-labelledby', 'aria-describedby', 'for'].flatMap(a =>
+              (e.getAttribute(a) ?? '').split(/\s+/).filter(Boolean)
+            )
+          )
+          .filter(id => !doc.getElementById(id));
+        return {
+          duplicates: ids.length - new Set(ids).size,
+          dangling,
+          targets: [...section.querySelectorAll('label')].map(l => l.getAttribute('for')),
+        };
+      }, html);
+      expect(server.duplicates).toBe(0);
+      expect(server.dangling).toEqual([]);
+      expect(server.targets).toHaveLength(6);
+      const labels = page.getByRole('region', { name: 'Form fields' }).locator('label');
+      await expect
+        .poll(() => labels.evaluateAll(els => els.map(e => e.getAttribute('for'))))
+        .toEqual(server.targets);
+      const ids = await page.locator('[id]').evaluateAll(els => els.map(e => e.id));
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(problems).toEqual([]);
+    });
+
+    test('form fields: label clicks, descriptions, validation, keyboard and disabled', async ({
+      page,
+    }) => {
+      const problems = await open(page, url!);
+      const ff = page.getByRole('region', { name: 'Form fields' });
+      const check = ff.getByRole('checkbox', { name: 'FF check' });
+      const sw = ff.getByRole('switch', { name: 'FF switch' });
+      const select = ff.getByRole('combobox', { name: 'FF select' });
+      const emissions = page.locator('#ff-changes');
+      for (const [control, hint] of [
+        [check, 'FF check hint.'],
+        [sw, 'FF switch hint.'],
+        [select, 'FF select hint.'],
+      ] as const) {
+        // The order of the ids is not part of the contract; both texts are.
+        await expect(control).toHaveAccessibleDescription(new RegExp(hint));
+        await expect(control).toHaveAccessibleDescription(/FF outside note\./);
+        await expect(control).not.toHaveAttribute('aria-invalid', 'true');
+        await expect(control).toHaveAttribute('data-invalid', '');
+      }
+      await expect(ff.getByRole('checkbox', { name: 'FF lone' })).toHaveAccessibleDescription(
+        'FF outside note.'
+      );
+
+      // A label click focuses; it toggles the two toggles exactly once and never opens the select.
+      await ff.getByText('FF select', { exact: true }).click();
+      await expect(select).toBeFocused();
+      await expect(select).toHaveAttribute('aria-expanded', 'false');
+      await expect(emissions).toHaveText('0');
+      // A required select shows nothing while the reader is still choosing.
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('option', { name: 'FF option x' })).toBeVisible();
+      await expect(ff.getByText('FF select error.')).toHaveCount(0);
+      await page.keyboard.press('Escape');
+      await expect(select).toBeFocused();
+      await ff.getByText('FF check', { exact: true }).click();
+      await expect(check).toBeFocused();
+      await expect(check).toHaveAttribute('aria-checked', 'true');
+      await expect(emissions).toHaveText('1');
+      await ff.getByText('FF switch', { exact: true }).click();
+      await expect(sw).toBeFocused();
+      await expect(sw).toHaveAttribute('aria-checked', 'true');
+      await expect(emissions).toHaveText('2');
+
+      // Keyboard: Space clears, leaving shows the error and describes the control with it.
+      await check.focus();
+      await page.keyboard.press('Space');
+      await expect(check).toHaveAttribute('aria-checked', 'false');
+      await page.keyboard.press('Tab');
+      await expect(check).toHaveAttribute('aria-invalid', 'true');
+      await expect(check).toHaveAccessibleDescription(/FF check error\./);
+      await check.focus();
+      await page.keyboard.press('Space');
+      await expect(check).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(check).not.toHaveAccessibleDescription(/FF check error/);
+      await expect(check).toHaveAccessibleDescription(/FF check hint/);
+      await expect(check).toHaveAccessibleDescription(/FF outside note/);
+
+      await select.focus();
+      await page.keyboard.press('Tab');
+      await expect(select).toHaveAttribute('aria-invalid', 'true');
+      await expect(select).toHaveAccessibleDescription(/FF select error\./);
+      await select.click();
+      await page.getByRole('option', { name: 'FF option y' }).click();
+      await expect(select).toBeFocused();
+      await expect(select).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(select).not.toHaveAccessibleDescription(/FF select error/);
+      await expect(select).toHaveAccessibleDescription(/FF select hint/);
+      await expect(select).toHaveAccessibleDescription(/FF outside note/);
+
+      // Template-driven, inside a field.
+      await ff.getByText('FF model', { exact: true }).click();
+      await expect(page.locator('#ff-model')).toHaveText('true');
+
+      await ff.getByRole('button', { name: 'FF lock' }).click();
+      for (const control of [check, sw, select]) {
+        await expect(control).toBeDisabled();
+        await expect(control).toHaveAttribute('data-disabled', '');
+      }
+      const before = await emissions.textContent();
+      // Forced: Playwright will not click a disabled control's label, which is the point here.
+      await ff.getByText('FF check', { exact: true }).click({ force: true });
+      await ff.getByText('FF switch', { exact: true }).click({ force: true });
+      await expect(emissions).toHaveText(before!);
+      expect(problems).toEqual([]);
+    });
+
     test('repeated interaction cycles stay consistent and log nothing', async ({ page }) => {
       const problems = await open(page, url!);
       const p = prog(page);

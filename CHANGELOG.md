@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Quartz Checkbox, Switch and Select join the Form Field (`@voltui/components` minor)
+
+`specs/v2/plans/13-quartz-form-field-integration.md`. Folded into the pending `@voltui/components` 1.4.1; the pending
+`@voltui/cli` 1.4.0 carries the same sources (no CLI source change); `@voltui/agent` is unchanged. Nothing published.
+
+- Quartz `volt-checkbox`, `volt-switch` and `volt-select` register with `volt-form-field`: label `for` /
+  `aria-labelledby`, label click, hints and errors, `aria-invalid` and the Forms status `data-*` hooks. `htmlFor` /
+  `aria-label` are no longer needed inside a field.
+- Additive on both backends: `aria-describedby` on `volt-checkbox`, `volt-switch` and `volt-select`, merged with the
+  field's descriptions.
+- Fixed (both backends): `volt-switch` numbered its ids with a module-level counter, so server renders drifted between
+  requests and from the browser. Fixed (default backend): `volt-textarea` had the same defect. Generated ids are now
+  `volt-switch-N` / `volt-textarea-N` counted per application (the default textarea started at `-0` before).
+
 ### Quartz covers every component family (`@voltui/components` minor, `@voltui/cli` minor)
 
 `specs/v2/plans/12-complete-headless-backend-coverage.md`. Folded into the same pending versions (`@voltui/components`

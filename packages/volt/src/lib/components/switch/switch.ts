@@ -7,14 +7,16 @@ import {
   input,
   model,
   signal,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpSwitch, NgpSwitchThumb } from 'ng-primitives/switch';
 import { injectFormControlState } from '../../form-control-state';
-import { forwardAttributesFromHost } from '../../host-forwarding';
+import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
+import { injectFormFieldState } from 'ng-primitives/form-field';
+import { injectVoltId } from '../../volt-ids';
 import { cn } from '../../utils';
-
-let nextSwitchId = 0;
 
 @Component({
   selector: 'volt-switch',
@@ -32,6 +34,7 @@ let nextSwitchId = 0;
   ],
   template: `
     <button
+      #control
       ngpSwitch
       type="button"
       [id]="id()"
@@ -57,14 +60,22 @@ export class VoltSwitch implements ControlValueAccessor {
 
   protected readonly formControlState = injectFormControlState();
 
-  readonly id = input(`volt-switch-${++nextSwitchId}`);
+  readonly id = input(injectVoltId('volt-switch'));
   readonly ariaLabel = input('');
   /** Same as `ariaLabel`, for the attribute spelling consumers write naturally. */
   // eslint-disable-next-line @angular-eslint/no-input-rename -- `ariaLabel` (1.0) already owns the camelCase name
   readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /**
+   * Ids of elements that describe the control, applied to the native element. Inside a
+   * `volt-form-field` they are added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly checked = model(false);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
+  private readonly control = viewChild.required<ElementRef<HTMLElement>>('control');
   private readonly controlDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
 
@@ -74,6 +85,12 @@ export class VoltSwitch implements ControlValueAccessor {
   constructor() {
     // Both belong to the native switch button, not the host.
     forwardAttributesFromHost('id', 'aria-label');
+    const formField = injectFormFieldState({ optional: true });
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.control().nativeElement,
+      () => formField()
+    );
   }
 
   protected onCheckedChange(value: boolean): void {

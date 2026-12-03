@@ -38,6 +38,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)                   | Instalar ambos starters y sus composiciones con el backend Quartz                                                        |
 | [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md)               | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox                                   |
 | [12-complete-headless-backend-coverage.md](plans/12-complete-headless-backend-coverage.md) | Las 45 familias con Quartz: Autofill, Range Slider, Input OTP, File Upload, Drawer, Popover, Toast, Toolbar, Date Picker |
+| [13-quartz-form-field-integration.md](plans/13-quartz-form-field-integration.md)           | Checkbox, Switch y Select de Quartz integrados en Form Field                                                             |
 
 ## Hoja de ruta
 
@@ -54,6 +55,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 9     | Una pantalla completa se instala con un comando y se mantiene     | P1        | M               | 1–8                  | Hecho: plan 09 (AT manual pendiente)           |
 | 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta   | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)           |
 | 11    | Todas las composiciones de Recipes se instalan con Quartz         | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)           |
+| 13    | Con Quartz, Form Field conecta Checkbox, Switch y Select          | P2        | S–M             | 11                   | Hecho: plan 13 (AT manual pendiente)           |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar

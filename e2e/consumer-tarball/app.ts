@@ -1,6 +1,12 @@
 import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import {
   applyVoltTheme,
   VoltBadge,
@@ -16,6 +22,10 @@ import {
   VoltInput,
   VoltLabel,
   VoltNativeButton,
+  VoltSelect,
+  VoltSelectContent,
+  VoltSelectItem,
+  VoltSwitch,
 } from '@voltui/components';
 
 /**
@@ -29,6 +39,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     JsonPipe,
+    FormsModule,
     ReactiveFormsModule,
     VoltBadge,
     VoltCheckbox,
@@ -43,6 +54,10 @@ import {
     VoltInput,
     VoltLabel,
     VoltNativeButton,
+    VoltSelect,
+    VoltSelectContent,
+    VoltSelectItem,
+    VoltSwitch,
   ],
   template: `
     <main class="mx-auto flex max-w-xl flex-col gap-6 p-6">
@@ -74,6 +89,38 @@ import {
         }
       </form>
 
+      <section aria-label="Preferences" class="flex flex-col gap-4" [formGroup]="preferences">
+        <p id="preferences-note">Changes apply at once.</p>
+        <volt-form-field>
+          <volt-label>Marketing mail</volt-label>
+          <volt-checkbox formControlName="marketing" aria-describedby="preferences-note" />
+          <volt-hint>At most one a month.</volt-hint>
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>Digest</volt-label>
+          <volt-switch formControlName="digest" />
+          <volt-hint>Sent on Mondays.</volt-hint>
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>Plan</volt-label>
+          <volt-select formControlName="plan" required placeholder="Pick a plan">
+            <volt-select-content>
+              <volt-select-item value="free">Free plan</volt-select-item>
+              <volt-select-item value="team">Team plan</volt-select-item>
+            </volt-select-content>
+          </volt-select>
+          @if (preferences.controls.plan.touched && preferences.controls.plan.invalid) {
+            <volt-error>Choose a plan.</volt-error>
+          }
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>Beta features</volt-label>
+          <volt-switch [(ngModel)]="beta" [ngModelOptions]="{ standalone: true }" />
+        </volt-form-field>
+        <output id="preferences-value">{{ preferences.getRawValue() | json }}</output>
+        <output id="beta">{{ beta() }}</output>
+      </section>
+
       <button voltButton variant="outline" type="button" id="open-dialog" [voltDialog]="dialogTpl">
         Delete project
       </button>
@@ -99,6 +146,12 @@ import {
 })
 export class App {
   readonly submitted = signal(false);
+  readonly beta = signal(false);
+  readonly preferences = new FormGroup({
+    marketing: new FormControl(false, { nonNullable: true }),
+    digest: new FormControl(false, { nonNullable: true }),
+    plan: new FormControl<string | null>(null, Validators.required),
+  });
   readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,

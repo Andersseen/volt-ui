@@ -157,6 +157,12 @@ dependencias explícitas y una nota corta sobre dónde conectar el servicio del 
 No añadir otra galería ni otra taxonomía pública: enlazar desde guías/componentes y
 reutilizar el catálogo actual cuando corresponda.
 
+**Decisión (plan 13, 2026-12-03): Volt es dueño del contrato de Form Field.** Los controles Quartz se registran en el
+registro propio (`injectVoltFormControl`), no en las directivas de formulario de Quartz, cuyas content queries no ven
+la `<label>` y los `<span>` que renderizan `volt-label`, `volt-hint` y `volt-error`. El elemento registrado es siempre
+el que recibe el foco. Los ids generados son por aplicación (`injectVoltId`), nunca contadores de módulo en los
+controles de formulario. Radio Group, Slider, Range Slider y Combobox de Quartz quedan fuera de este plan.
+
 ## 4. Límites que mantienen pequeño el proyecto
 
 - Cero nuevos paquetes publicados para esta ruta. No headless propio, DSL de formularios,

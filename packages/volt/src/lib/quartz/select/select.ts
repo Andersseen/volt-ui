@@ -12,12 +12,18 @@ import {
   TemplateRef,
   untracked,
   viewChild,
+  ElementRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { SelectDirective, SelectTriggerDirective } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
-import { forwardAttributesFromHost, forwardClassFromHost } from '../../host-forwarding';
+import {
+  forwardAttributesFromHost,
+  forwardClassFromHost,
+  forwardDescribedBy,
+} from '../../host-forwarding';
+import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
 import { overrideQuartzInput, VoltQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 
@@ -63,16 +69,25 @@ const HOST_CLASSES = 'block w-full';
   template: `
     <!-- eslint-disable @angular-eslint/template/role-has-required-aria -- qzSelectTrigger binds aria-expanded and aria-controls -->
     <button
+      #control
       qzSelectTrigger
       role="combobox"
       [attr.id]="triggerId"
       [disabled]="isDisabled()"
       [attr.aria-label]="ariaLabel() || ariaLabelAttribute() || null"
       [attr.aria-required]="required() ? 'true' : null"
+      [attr.aria-labelledby]="formControl.labelledBy()"
+      [attr.aria-describedby]="formControl.describedBy()"
+      [attr.data-invalid]="statusHooks()['data-invalid']"
+      [attr.data-valid]="statusHooks()['data-valid']"
+      [attr.data-touched]="statusHooks()['data-touched']"
+      [attr.data-pristine]="statusHooks()['data-pristine']"
+      [attr.data-dirty]="statusHooks()['data-dirty']"
+      [attr.data-pending]="statusHooks()['data-pending']"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       [attr.data-open]="select.isOpen() ? '' : null"
       [attr.data-multiple]="multiple() ? '' : null"
-      [attr.data-disabled]="isDisabled() ? '' : null"
+      [attr.data-disabled]="isDisabled() ? '' : statusHooks()['data-disabled']"
       [attr.data-placeholder]="isEmpty() ? '' : null"
       [class]="triggerClasses()"
     >
@@ -118,6 +133,13 @@ export class VoltSelect implements ControlValueAccessor {
   readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** Classes for the trigger button, merged over the defaults with `cn()`. */
   readonly class = input<string>('');
+  /**
+   * Ids of elements that describe the control, applied to the native element. Inside a
+   * `volt-form-field` they are added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly value = model<unknown>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -132,6 +154,11 @@ export class VoltSelect implements ControlValueAccessor {
   readonly displayWith = input<(value: unknown) => string>(value => String(value));
 
   private readonly popup = viewChild.required<TemplateRef<unknown>>('popup');
+
+  private readonly control = viewChild.required<ElementRef<HTMLElement>>('control');
+  /** Registration with the surrounding `volt-form-field`: labels, descriptions, Forms status. */
+  protected readonly formControl = injectVoltFormControl(() => this.triggerId);
+  protected readonly statusHooks = computed(() => statusAttributes(this.formControl.status()));
 
   private readonly controlDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
@@ -154,6 +181,11 @@ export class VoltSelect implements ControlValueAccessor {
   constructor() {
     forwardClassFromHost(HOST_CLASSES);
     forwardAttributesFromHost('aria-label');
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.control().nativeElement,
+      () => this.formControl.field
+    );
 
     overrideQuartzInput(
       this.select,

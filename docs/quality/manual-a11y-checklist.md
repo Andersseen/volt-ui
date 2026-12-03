@@ -2,7 +2,8 @@
 
 **Status: NOT TESTED with assistive technology.** No screen-reader session has been run for the 1.4
 verification or for plan 08 (2026-11-27): no VoiceOver, NVDA or TalkBack session was available to the
-agent that implemented it, and simulated output is not evidence. Rows 1–18 stay open. Automated
+agent that implemented it, and simulated output is not evidence. Plan 13 (2026-12-03) added rows 19–21;
+no session was run for them either. Rows 1–21 stay open. Automated
 evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is in
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
 
@@ -31,6 +32,16 @@ versions, backend, and PASS / FAIL with a sentence per failure.
 | 12  | Form field  | Leave "Workspace" empty and blur                                            | "invalid entry" + the error text is read as the description                                                                                                       |
 
 Anything that fails here is a defect against the Volt contract, whatever the axe result.
+
+## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
+
+Both backends, in the consumer fixture's "Form fields" region.
+
+| #   | Component         | Steps                                                                                 | Expected announcement / behaviour                                                                                                                     |
+| --- | ----------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 19  | Checkbox in field | Tab to "FF check", Space twice, Tab away; return; click its label                     | Name "FF check", required, hint and outside note read as description; after leaving unchecked, "invalid" and the error once; label click toggles once |
+| 20  | Switch in field   | Tab to "FF switch", Space twice, Tab away; return; click its label                    | Name "FF switch", on/off per press; hint, note and error read as description; label click toggles once                                                |
+| 21  | Select in field   | Click the "FF select" label; Enter, Escape; Tab away; return and choose "FF option y" | Label click announces a collapsed combobox "FF select" without opening; no error while choosing; error read after leaving, gone after a choice        |
 
 ## Plan 08 additions (Theme Studio and composition)
 
