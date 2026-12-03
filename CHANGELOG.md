@@ -86,7 +86,7 @@ deployed, not versioned.
   Volt's `injectVoltInteractions`). `VoltSidebarItem` moved to its own file (same export).
 - Bundle isolation holds: no Quartz production bundle contains ng-primitives (checked on the packed starters).
 
-### One canonical backend classification (all generated consumers)
+### One canonical backend classification (`@voltui/cli`, minor; Recipes, MCP and docs deployed)
 
 - `cli/lib/backend-support.js` classifies each family from what its code imports, transitively: shared, Quartz
   implementation, unpublished, or ng-primitives only. The CLI manifest (`backends`, `backendSupport`), the composition
@@ -116,7 +116,7 @@ deployed, not versioned.
   and capabilities) and filters by `backend`; `generate_composition_command` takes `base` and refuses a Quartz install
   for an unsupported entry. The distribution skill and `VOLT_UI_PROMPT.md` teach the same rule.
 
-### Known limitations
+### Known limitations (no package)
 
 - Quartz stays experimental. Quartz 0.16.0 declares `@angular/*` ^21 peers: Angular 22 installs need
   `--legacy-peer-deps`. The Quartz Select, Switch and Checkbox do not register with the Quartz form field (Input and
@@ -124,7 +124,7 @@ deployed, not versioned.
 
 ---
 
-### Earlier in this release: composition CLI and application starters
+### Earlier in this release: composition CLI and application starters (`@voltui/cli`, minor; `@voltui/agent`, patch)
 
 Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`). Per package,
 folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing bumped or

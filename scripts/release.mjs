@@ -20,7 +20,7 @@
  *   DRY_RUN=1    read-only: reads the registry and GitHub, publishes and creates nothing
  *                (also `--dry-run`)
  */
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync, execSync, spawn } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
@@ -74,12 +74,47 @@ const realPublisher = {
     console.log(`  $ ${pkg.publish}`);
     // OIDC: npm picks the identity up from the job; provenance is requested explicitly so it can
     // never be silently dropped.
-    execSync(pkg.publish, {
-      stdio: 'inherit',
-      env: { ...process.env, NPM_CONFIG_PROVENANCE: 'true' },
-    });
+    return runTee(pkg.publish, { ...process.env, NPM_CONFIG_PROVENANCE: 'true' });
   },
 };
+
+/** Runs a shell command, showing its output and keeping it: the release reads what npm said. */
+export function runTee(command, env = process.env) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, { shell: true, env, stdio: ['inherit', 'pipe', 'pipe'] });
+    let output = '';
+    for (const [from, to] of [
+      [child.stdout, process.stdout],
+      [child.stderr, process.stderr],
+    ]) {
+      from.on('data', chunk => {
+        output += chunk;
+        to.write(chunk);
+      });
+    }
+    child.on('error', reject);
+    child.on('close', code => {
+      if (code === 0) resolve({ output });
+      else
+        reject(Object.assign(new Error(`Command failed (exit ${code}): ${command}`), { output }));
+    });
+  });
+}
+
+/** `npm view <pkg>@<version>`: true once npm serves it. Anything but "not there" is an error. */
+async function npmHasVersion(name, version) {
+  try {
+    const out = execFileSync('npm', ['view', `${name}@${version}`, 'version', '--prefer-online'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 30_000,
+    });
+    return out.trim() === version;
+  } catch (error) {
+    if (/E404/.test(String(error.stderr))) return false;
+    throw new Error(`npm view ${name}@${version}: ${String(error.stderr || error.message).trim()}`);
+  }
+}
 
 const realGithub = {
   async releaseExists(tag) {
@@ -143,6 +178,7 @@ export async function main(argv = process.argv, env = process.env) {
     registry: {
       fetchPackument: name => fetchPackument(name),
       fetchVersionEvidence: (name, version) => fetchVersionEvidence(name, version),
+      hasVersion: npmHasVersion,
     },
     publisher: realPublisher,
     github: realGithub,

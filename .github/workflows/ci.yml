@@ -345,9 +345,18 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
+    # Not for deploys: deploy-recipes builds again, from Glossa.
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
+
+      - name: Serve the catalog fixtures
+        run: |
+          nohup node scripts/serve-i18n-fixtures.mjs --port 8790 > i18n-fixtures.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://127.0.0.1:8790/i18n/volt-ui/en.json
 
       - name: Build Recipes
         run: pnpm build:recipes
@@ -444,6 +453,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
+    # Not for deploys: deploy-recipes builds again, from Glossa.
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     strategy:
       fail-fast: false
       matrix:
@@ -460,6 +473,11 @@ jobs:
 
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
+
+      - name: Serve the catalog fixtures
+        run: |
+          nohup node scripts/serve-i18n-fixtures.mjs --port 8790 > i18n-fixtures.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://127.0.0.1:8790/i18n/volt-ui/en.json
 
       - name: Server-render the Recipes routes in the Cloudflare worker
         run: pnpm check:ssr:recipes --shard ${{ matrix.shard }}/4
