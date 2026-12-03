@@ -5,6 +5,8 @@ const path = require('path');
 const CLI_ROOT = __dirname;
 const REPO_ROOT = path.resolve(CLI_ROOT, '..');
 const REGISTRY_ROOT = path.join(CLI_ROOT, 'registry');
+/** Copied from the repository root for the tarball only (ignored by git), removed by --clean. */
+const LICENSE_COPY = path.join(CLI_ROOT, 'LICENSE');
 
 function copyRegistry() {
   const manifestPath = path.join(REPO_ROOT, 'apps/web/public/manifest.json');
@@ -23,6 +25,7 @@ function copyRegistry() {
 
   fs.rmSync(REGISTRY_ROOT, { recursive: true, force: true });
   fs.mkdirSync(REGISTRY_ROOT, { recursive: true });
+  fs.copyFileSync(path.join(REPO_ROOT, 'LICENSE'), LICENSE_COPY);
   fs.copyFileSync(manifestPath, path.join(REGISTRY_ROOT, 'manifest.json'));
   fs.cpSync(sourceRoot, targetSourceRoot, {
     recursive: true,
@@ -123,6 +126,7 @@ async function copyCompositions() {
 }
 
 function cleanRegistry() {
+  fs.rmSync(LICENSE_COPY, { force: true });
   fs.rmSync(REGISTRY_ROOT, { recursive: true, force: true });
 }
 

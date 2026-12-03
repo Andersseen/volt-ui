@@ -17,7 +17,8 @@
   "files": [
     "bin/",
     "lib/",
-    "registry/"
+    "registry/",
+    "LICENSE"
   ],
   "scripts": {
     "pack:registry": "node prepare-package.js && npm pack --dry-run && node prepare-package.js --clean",

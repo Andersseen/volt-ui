@@ -127,6 +127,9 @@ jobs:
       - name: Check MCP installer package
         run: pnpm pack:agent
 
+      - name: Tarballs carry the LICENSE
+        run: pnpm check:licenses
+
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
 

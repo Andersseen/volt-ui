@@ -57,6 +57,7 @@
     "pack:lib": "pnpm build:lib && cd dist/volt && npm --cache ../../.npm-cache pack --dry-run",
     "pack:cli": "cd cli && node prepare-package.js && npm --cache ../.npm-cache pack --dry-run && node prepare-package.js --clean",
     "pack:agent": "cd cli/agent && npm --cache ../../.npm-cache pack --dry-run",
+    "check:licenses": "node scripts/check-package-licenses.mjs",
     "publish:lib": "ng build volt && cd dist/volt && npm publish --access public",
     "publish:cli": "cd cli && node prepare-package.js && npm --cache ../.npm-cache publish --access public && node prepare-package.js --clean",
     "publish:agent": "cd cli/agent && npm publish --access public",
