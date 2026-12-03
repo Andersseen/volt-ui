@@ -96,7 +96,10 @@ for (const [name, url] of BACKENDS) {
       await expect(nav.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'page');
       const product = nav.getByRole('button', { name: 'Product' });
       await expect(product).toHaveAttribute('aria-expanded', 'false');
-      await product.click();
+      // Keyboard only: a pointer that has to be moved off the trigger starts the Quartz hover-out
+      // timer (hideDelay), which closes the panel without restoring focus if it beats Escape.
+      await product.focus();
+      await page.keyboard.press('Enter');
       await expect(product).toHaveAttribute('aria-expanded', 'true');
       const analytics = page.getByRole('link', { name: 'Analytics' });
       await expect(analytics).toBeVisible();
@@ -104,9 +107,6 @@ for (const [name, url] of BACKENDS) {
       expect(controls).toBeTruthy();
       await expect(page.locator(`[id="${controls}"]`)).toContainText('Analytics');
       await analytics.focus();
-      // The pointer is still over the trigger: ng-primitives reopens a hovered trigger after Escape
-      // (the upstream defect catalog.spec.ts records), so a keyboard user's case moves it away.
-      await page.mouse.move(0, 0);
       await page.keyboard.press('Escape');
       await expect(analytics).toBeHidden();
       await expect(product).toHaveAttribute('aria-expanded', 'false');
