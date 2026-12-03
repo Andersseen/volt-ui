@@ -1,54 +1,54 @@
 {
   "21.2": {
-    "measured": "2026-11-25",
+    "measured": "2026-12-03",
     "angular": "21.2.0",
     "components": "1.4.1",
     "sizes": {
       "minimal": {
         "js": {
-          "raw": 174818,
-          "gzip": 55778
+          "raw": 176212,
+          "gzip": 56111
         },
         "css": {
-          "raw": 61697,
-          "gzip": 10620
+          "raw": 62388,
+          "gzip": 10783
         }
       },
       "composition": {
         "js": {
-          "raw": 430616,
-          "gzip": 129284
+          "raw": 484488,
+          "gzip": 143652
         },
         "css": {
-          "raw": 61897,
-          "gzip": 10657
+          "raw": 62588,
+          "gzip": 10819
         }
       }
     }
   },
   "22.3": {
-    "measured": "2026-11-25",
-    "angular": "22.3.0",
+    "measured": "2026-12-03",
+    "angular": "22.3.2",
     "components": "1.4.1",
     "sizes": {
       "minimal": {
         "js": {
-          "raw": 175733,
-          "gzip": 56068
+          "raw": 177933,
+          "gzip": 56630
         },
         "css": {
-          "raw": 61697,
-          "gzip": 10620
+          "raw": 62388,
+          "gzip": 10783
         }
       },
       "composition": {
         "js": {
-          "raw": 472796,
-          "gzip": 143549
+          "raw": 527322,
+          "gzip": 157900
         },
         "css": {
-          "raw": 61897,
-          "gzip": 10657
+          "raw": 62588,
+          "gzip": 10819
         }
       }
     }

@@ -15,6 +15,12 @@ import {
   VoltAccordionItem,
   VoltAccordionTrigger,
   VoltCheckbox,
+  VoltError,
+  VoltFormField,
+  VoltHint,
+  VoltInput,
+  VoltLabel,
+  VoltTextarea,
   VoltListbox,
   VoltListboxHeader,
   VoltListboxOption,
@@ -48,6 +54,12 @@ import { RemainingDemo } from './remaining';
     ReactiveFormsModule,
     JsonPipe,
     VoltCheckbox,
+    VoltError,
+    VoltFormField,
+    VoltHint,
+    VoltInput,
+    VoltLabel,
+    VoltTextarea,
     VoltSwitch,
     VoltToggle,
     VoltRadioGroup,
@@ -332,6 +344,67 @@ import { RemainingDemo } from './remaining';
         <output id="td-value">{{ tdCheck() }}|{{ tdRadio() }}|{{ tdSelect() }}</output>
       </section>
 
+      <!--
+        Volt's own Form Field around Checkbox, Switch and Select (forms-state.spec.ts). No \`for\`,
+        no \`aria-label\`: the field wires them. Names start with "FF ".
+      -->
+      <section aria-label="Form fields" class="flex flex-col gap-3" [formGroup]="fields">
+        <p id="ff-outside">FF outside note.</p>
+        <volt-form-field>
+          <volt-label>FF check</volt-label>
+          <volt-checkbox formControlName="check" aria-describedby="ff-outside" required />
+          <volt-hint>FF check hint.</volt-hint>
+          @if (fields.controls.check.touched && fields.controls.check.invalid) {
+            <volt-error>FF check error.</volt-error>
+          }
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>FF switch</volt-label>
+          <volt-switch formControlName="sw" aria-describedby="ff-outside" />
+          <volt-hint>FF switch hint.</volt-hint>
+          @if (fields.controls.sw.touched && fields.controls.sw.invalid) {
+            <volt-error>FF switch error.</volt-error>
+          }
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>FF select</volt-label>
+          <volt-select
+            formControlName="sel"
+            aria-describedby="ff-outside"
+            placeholder="FF pick"
+            required
+          >
+            <volt-select-content>
+              <volt-select-item value="x">FF option x</volt-select-item>
+              <volt-select-item value="y">FF option y</volt-select-item>
+            </volt-select-content>
+          </volt-select>
+          <volt-hint>FF select hint.</volt-hint>
+          @if (fields.controls.sel.touched && fields.controls.sel.invalid) {
+            <volt-error>FF select error.</volt-error>
+          }
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>FF input</volt-label>
+          <volt-input formControlName="text" />
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>FF textarea</volt-label>
+          <volt-textarea formControlName="text" />
+        </volt-form-field>
+        <volt-form-field>
+          <volt-label>FF model</volt-label>
+          <volt-switch [(ngModel)]="ffModel" [ngModelOptions]="{ standalone: true }" />
+        </volt-form-field>
+        <volt-checkbox ariaLabel="FF lone" aria-describedby="ff-outside" />
+        <button type="button" (click)="fields.disabled ? fields.enable() : fields.disable()">
+          FF lock
+        </button>
+        <output id="ff-value">{{ fields.getRawValue() | json }}</output>
+        <output id="ff-changes">{{ ffChanges() }}</output>
+        <output id="ff-model">{{ ffModel() }}</output>
+      </section>
+
       <section aria-label="Nested composites" class="flex flex-col gap-3">
         <volt-tabs value="g-photos">
           <volt-tabs-list aria-label="Gallery">
@@ -392,11 +465,20 @@ export class Demo {
   readonly progChanges = signal(0);
   readonly progTab = signal<string | undefined>('x');
   readonly progOpen = signal<string | string[] | null>(null);
+  readonly fields = new FormGroup({
+    check: new FormControl(false, { nonNullable: true, validators: Validators.requiredTrue }),
+    sw: new FormControl(false, { nonNullable: true, validators: Validators.requiredTrue }),
+    sel: new FormControl<string | null>(null, Validators.required),
+    text: new FormControl('', { nonNullable: true }),
+  });
+  readonly ffChanges = signal(0);
+  readonly ffModel = signal(false);
   readonly tdCheck = signal(false);
   readonly tdRadio = signal<string | null>(null);
   readonly tdSelect = signal<string | undefined>(undefined);
 
   constructor() {
+    this.fields.valueChanges.subscribe(() => this.ffChanges.update(n => n + 1));
     this.prog.valueChanges.subscribe(() => this.progChanges.update(n => n + 1));
   }
 

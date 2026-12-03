@@ -106,6 +106,46 @@ for (const { name, url } of APPS) {
       expect(problems).toEqual([]);
     });
 
+    test('checkbox, switch and select are wired by their form field', async ({ page }) => {
+      const problems = await open(page, url);
+      const marketing = page.getByRole('checkbox', { name: 'Marketing mail' });
+      const digest = page.getByRole('switch', { name: 'Digest' });
+      const plan = page.getByRole('combobox', { name: 'Plan' });
+      const value = page.locator('#preferences-value');
+      await expect(marketing).toHaveAccessibleDescription(/At most one a month/);
+      await expect(marketing).toHaveAccessibleDescription(/Changes apply at once/);
+      await expect(digest).toHaveAccessibleDescription('Sent on Mondays.');
+
+      await page.getByText('Plan', { exact: true }).click();
+      await expect(plan).toBeFocused();
+      await expect(plan).toHaveAttribute('aria-expanded', 'false');
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('option', { name: 'Free plan' })).toBeVisible();
+      await expect(page.getByText('Choose a plan.')).toHaveCount(0);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Tab');
+      await expect(plan).toHaveAttribute('aria-invalid', 'true');
+      await expect(plan).toHaveAccessibleDescription('Choose a plan.');
+      await plan.click();
+      await page.getByRole('option', { name: 'Team plan' }).click();
+      await expect(plan).toBeFocused();
+      await expect(plan).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(plan).not.toHaveAttribute('aria-describedby');
+
+      await page.getByText('Marketing mail', { exact: true }).click();
+      await expect(marketing).toBeFocused();
+      await page.getByText('Digest', { exact: true }).click();
+      await expect(digest).toBeFocused();
+      await expect(value).toContainText('"marketing": true');
+      await expect(value).toContainText('"digest": true');
+      await expect(value).toContainText('"plan": "team"');
+      await page.keyboard.press('Space');
+      await expect(value).toContainText('"digest": false');
+      await page.getByText('Beta features', { exact: true }).click();
+      await expect(page.locator('#beta')).toHaveText('true');
+      expect(problems).toEqual([]);
+    });
+
     test('the dialog opens from the keyboard, traps focus, closes on Escape and returns focus', async ({
       page,
     }) => {
