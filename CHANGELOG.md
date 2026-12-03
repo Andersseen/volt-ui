@@ -7,10 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+`specs/v2/plans/14-consumer-integrity-release-fidelity.md`. Not published; no manifest bumped.
+
+### Package and CLI copy no longer share ids (`@voltui/cli`, minor)
+
+- Copied components generate `ui-*` ids (`ui-input-1`); the package keeps `volt-*`. An application using both rendered
+  `volt-input-1` twice, so a label could focus the other distribution's control. One canonical rule
+  (`copyIdPrefixes` in `packages/shared/lib/distribution.ts`) is used by the CLI and the websites.
+  `TRANSFORM_VERSION` is 3, so `volt diff` reports that a difference may come from the transform. Re-copy
+  (or edit the prefix) to get it in existing copies; explicit ids are untouched.
+- The CLI tarball ships `LICENSE`.
+
+### Form Field and id fixes (`@voltui/components`, minor)
+
+- Quartz `volt-radio-group`, `volt-slider`, `volt-range-slider` and `volt-combobox` register with `volt-form-field`.
+- Both backends: the field now names the element that is the control. Slider and Range Slider thumbs carry the
+  label and descriptions (before, ng-primitives named a non-focusable host); range thumbs are
+  "<label> <ariaLabelLow>" (`Minimum` / `Maximum` by default inside a field).
+- Both backends: a label click focuses a radio without selecting it, and focuses a Combobox input without opening
+  its list.
+- Additive on both backends: `aria-describedby` on `volt-radio-group`, `volt-slider`, `volt-range-slider` and
+  `volt-combobox`.
+- Fixed: module-level or realm-scoped id counters in Combobox (input, button, dropdown), Radio Item label, Table
+  Caption and the Quartz dialog service drifted between server requests. Generated ids are now counted per
+  application (`volt-table-caption-1` where it started at `-0`; a new `volt-slider-thumb-1`).
+- The package ships `LICENSE`.
+
+### Release integrity (repository only, no package)
+
+- The Release workflow also rebuilds the sites when the deployed MCP's published versions differ from npm, not only
+  when that run published (`scripts/check-site-freshness.mjs`).
+- `pnpm check:licenses` packs the three packages and inspects their `LICENSE`.
+
+### Known limitations (no package)
+
+- Quartz 0.16.0 (latest on 2026-12-03) declares `@angular/*` `^21.0.0`: Angular 22 still needs `--legacy-peer-deps`.
+- ng-primitives numbers its own parts (`ngp-*` ids) with a realm-scoped counter that cannot be replaced, so those
+  ids differ between server requests on the default backend.
+
+## [1.4.1] - 2026-12-03
+
+Published to npm on 2026-12-03 together with `@voltui/cli` 1.4.0 and `@voltui/agent` 0.6.1. It also carries the
+content first prepared as 1.4.0 and 1.4.1 on 2026-11-02 and 2026-11-16, which had not reached npm then.
+
 ### Quartz Checkbox, Switch and Select join the Form Field (`@voltui/components` minor)
 
-`specs/v2/plans/13-quartz-form-field-integration.md`. Folded into the pending `@voltui/components` 1.4.1; the pending
-`@voltui/cli` 1.4.0 carries the same sources (no CLI source change); `@voltui/agent` is unchanged. Nothing published.
+`specs/v2/plans/13-quartz-form-field-integration.md`. Released in `@voltui/components` 1.4.1; `@voltui/cli` 1.4.0 carries
+the same sources (no CLI source change); `@voltui/agent` was unchanged.
 
 - Quartz `volt-checkbox`, `volt-switch` and `volt-select` register with `volt-form-field`: label `for` /
   `aria-labelledby`, label click, hints and errors, `aria-invalid` and the Forms status `data-*` hooks. `htmlFor` /
@@ -23,8 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Quartz covers every component family (`@voltui/components` minor, `@voltui/cli` minor)
 
-`specs/v2/plans/12-complete-headless-backend-coverage.md`. Folded into the same pending versions (`@voltui/components`
-1.4.1, `@voltui/cli` 1.4.0); `@voltui/agent` source is unchanged.
+`specs/v2/plans/12-complete-headless-backend-coverage.md`. Released in `@voltui/components` 1.4.1 and
+`@voltui/cli` 1.4.0; `@voltui/agent` source was unchanged.
 
 - `@voltui/components/quartz` adds Quartz implementations of **Toolbar, Autofill, Range Slider, Input OTP, File Upload /
   Dropzone, Drawer, Popover, Toast and Date Picker / Date Range Picker**, on Quartz 0.16.0 only. Backend support is now
@@ -40,9 +83,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Quartz covers every Recipes composition (`@voltui/components` minor, `@voltui/cli` minor)
 
-`specs/v2/plans/11-quartz-composition-coverage.md`. Folded into the same pending versions (npm still serves
-1.3.3 / 1.3.3 / 0.6.0, rechecked 2026-12-01): `@voltui/components` 1.4.1, `@voltui/cli` 1.4.0. `@voltui/agent` source
-is unchanged by this work.
+`specs/v2/plans/11-quartz-composition-coverage.md`. Released in `@voltui/components` 1.4.1 and
+`@voltui/cli` 1.4.0; `@voltui/agent` source was unchanged by this work.
 
 - `@voltui/components/quartz` adds Quartz implementations of **Progress, Slider, Textarea, Navigation Menu and
   Combobox** (Quartz Headless 0.16.0 `Progress*`, `Slider*`, `NavigationMenu*` and `Combobox*` directives; Textarea is
@@ -63,11 +105,10 @@ is unchanged by this work.
   generated compatibility, with the capabilities that ship it.
 - The default ng-primitives entry point is unchanged.
 
-Quartz backend for whole applications (`specs/v2/plans/10-quartz-composition-parity.md`). Folded into the versions
-already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0, rechecked 2026-11-30; nothing bumped or skipped):
-`@voltui/components` **minor** content in pending 1.4.1 (additive Quartz exports; the default entry's public API is
-unchanged), `@voltui/cli` **minor** content in pending 1.4.0 (additive `--base` for compositions and starters),
-`@voltui/agent` **patch** content in pending 0.6.1 (the distribution skill). Recipes, the docs and the MCP server are
+Quartz backend for whole applications (`specs/v2/plans/10-quartz-composition-parity.md`). Released as
+`@voltui/components` **minor** content in 1.4.1 (additive Quartz exports; the default entry's public API is
+unchanged), `@voltui/cli` **minor** content in 1.4.0 (additive `--base` for compositions and starters) and
+`@voltui/agent` **patch** content in 0.6.1 (the distribution skill). Recipes, the docs and the MCP server are
 deployed, not versioned.
 
 ### Quartz covers both application starters (`@voltui/components`, minor)
@@ -126,11 +167,9 @@ deployed, not versioned.
 
 ### Earlier in this release: composition CLI and application starters (`@voltui/cli`, minor; `@voltui/agent`, patch)
 
-Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`). Per package,
-folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing bumped or
-skipped): `@voltui/cli` **minor** content in pending 1.4.0 (new commands, additive); `@voltui/components`
-no source change; `@voltui/agent` **patch** content in pending 0.6.1 (skills). Recipes, the docs roadmap
-and the MCP server are deployed, not versioned.
+Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`): `@voltui/cli`
+**minor** content in 1.4.0 (new commands, additive); `@voltui/components` no source change; `@voltui/agent`
+**patch** content in 0.6.1 (skills). Recipes, the docs roadmap and the MCP server are deployed, not versioned.
 
 ### Compositions from the CLI (`@voltui/cli`, minor)
 
@@ -180,10 +219,9 @@ and the MCP server are deployed, not versioned.
 ---
 
 Theme authoring and accessible design systems (`specs/v2/plans/08-theme-authoring.md`). Per package, all
-folded into the versions already pending (npm still serves 1.3.3 / 1.3.3 / 0.6.0; nothing is bumped or
-skipped): `@voltui/components` **minor** content in pending 1.4.1 (additive theme API, two additive inputs,
+released as: `@voltui/components` **minor** content in 1.4.1 (additive theme API, two additive inputs,
 two accessibility fixes); `@voltui/cli` no CLI source change — its packed registry carries the component
-changes, pending 1.4.0; `@voltui/agent` **patch** content in pending 0.6.1 (styling skill). Theme Studio,
+changes, 1.4.0; `@voltui/agent` **patch** content in 0.6.1 (styling skill). Theme Studio,
 the guides and the MCP server are deployed, not versioned.
 
 ### Custom themes (`@voltui/components`, minor)
@@ -251,7 +289,7 @@ the guides and the MCP server are deployed, not versioned.
   motion.
 
 Consumer adoption and release fidelity (`specs/v2/plans/07-consumer-adoption.md`). Per package:
-`@voltui/components` and `@voltui/cli` have **no source change** in this initiative (their pending 1.4.1 and
+`@voltui/components` and `@voltui/cli` have **no source change** in this initiative (their 1.4.1 and
 1.4.0 are unchanged); `@voltui/agent` **patch** (0.6.0 → 0.6.1: skill content and installer text). Everything
 else is the websites, the MCP server (deployed, not versioned) or repository tooling.
 
@@ -526,8 +564,6 @@ next major) and a decorative, segmented progress indicator (a new atom, to be de
   documentation shell again: the full sidebar, outline and pager instead of a sidebar listing only the
   Markdown pages. The Agent Skills page lists the skills again (it read "0 skills").
 
-## [1.4.1] - 2026-11-16 (not published to npm)
-
 Patch release of `@voltui/components`. Backward compatible: no selector, input or output is removed or
 renamed. It also carries the forms contract hardening and the Doqs documentation work listed below, which
 were merged after 1.4.0 was cut.
@@ -770,6 +806,8 @@ otherwise they need 1.4.1.
   parity suites for the dual-backend consumers (`e2e/quartz-consumer/`).
 
 ## [1.4.0] - 2026-11-02 (not published to npm)
+
+`@voltui/components` 1.4.0 never reached npm. `@voltui/cli` 1.4.0 was published on 2026-12-03 (see [1.4.1]).
 
 > Never published to npm: the release job was refused by npm (see 1.4.1 and "Release tooling" above). Its
 > changes ship in 1.4.1.
