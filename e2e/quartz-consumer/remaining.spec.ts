@@ -52,6 +52,11 @@ for (const [name, url] of BACKENDS) {
       await trigger.click();
       await expect(page.getByText('Popover body')).toBeVisible();
       await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      // The panel is `position: fixed` and is placed after it appears: until then it can cover the
+      // corner, and the "outside" click would land inside it.
+      await expect
+        .poll(async () => (await page.getByText('Popover body').boundingBox())?.y ?? 0)
+        .toBeGreaterThan(2);
       await page.mouse.click(2, 2);
       await expect(page.getByText('Popover body')).toBeHidden();
     });
