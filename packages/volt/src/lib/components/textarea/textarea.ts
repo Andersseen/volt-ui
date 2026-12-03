@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpTextarea } from 'ng-primitives/textarea';
-import { uniqueId } from 'ng-primitives/utils';
 import { VoltAriaInvalid } from '../../aria-invalid';
 import { injectFormControlState } from '../../form-control-state';
 import { injectFormFieldState } from 'ng-primitives/form-field';
@@ -23,6 +22,7 @@ import {
   forwardDescribedBy,
 } from '../../host-forwarding';
 import { textareaVariants, type TextareaVariants } from './variants';
+import { injectVoltId } from '../../volt-ids';
 import { cn } from '../../utils';
 
 /**
@@ -92,7 +92,7 @@ export class VoltTextarea implements ControlValueAccessor {
   readonly class = input<string>('');
 
   /** A generated id keeps `<volt-label>` / FormField associations working without one. */
-  private readonly generatedId = uniqueId('volt-textarea');
+  private readonly generatedId = injectVoltId('volt-textarea');
   protected readonly controlId = computed(() => this.id() || this.generatedId);
 
   private readonly controlDisabled = signal(false);

@@ -702,6 +702,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             default: 'undefined',
           },
           {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
+          },
+          {
             name: 'checked',
             type: 'boolean',
             default: 'false',
@@ -3408,6 +3413,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             default: "''",
           },
           {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
+          },
+          {
             name: 'value',
             type: 'unknown',
             default: 'undefined',
@@ -3680,8 +3690,8 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'id',
-            type: 'string',
-            default: '`volt-switch-${++nextSwitchId}`',
+            type: 'unknown',
+            default: "injectVoltId('volt-switch')",
           },
           {
             name: 'ariaLabel',
@@ -3691,6 +3701,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'aria-label',
             type: 'string | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
             default: 'undefined',
           },
           {
