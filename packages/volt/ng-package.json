@@ -6,6 +6,11 @@
   },
   "assets": [
     {
+      "glob": "LICENSE",
+      "input": ".",
+      "output": "."
+    },
+    {
       "glob": "themes.css",
       "input": "src",
       "output": "."

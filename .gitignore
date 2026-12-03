@@ -75,3 +75,4 @@ Thumbs.db
 
 # Packed CLI registry (prepare-package.js)
 cli/registry/
+cli/LICENSE

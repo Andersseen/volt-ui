@@ -15,6 +15,9 @@ const SHARED_LIB_FILES = [
   'quartz-attributes.ts',
   'interactions.ts',
   'volt-styles.ts',
+  'label-click.ts',
+  'radio-group-focus.ts',
+  'ngp-thumb-field.ts',
 ];
 
 module.exports = { SHARED_LIB_FILES };

@@ -775,8 +775,8 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'id',
-            type: 'string',
-            default: '`volt-combobox-button-${++nextComboboxButtonId}`',
+            type: 'unknown',
+            default: "injectVoltId('volt-combobox-button')",
           },
         ],
         outputs: [],
@@ -792,8 +792,8 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'id',
-            type: 'string',
-            default: '`volt-combobox-dropdown-${++nextComboboxDropdownId}`',
+            type: 'unknown',
+            default: "injectVoltId('volt-combobox-dropdown')",
           },
         ],
         outputs: [],
@@ -856,12 +856,17 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'id',
-            type: 'string',
-            default: '`volt-combobox-${++nextComboboxId}`',
+            type: 'unknown',
+            default: "injectVoltId('volt-combobox')",
           },
           {
             name: 'label',
             type: 'string',
+          },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
           },
           {
             name: 'value',
@@ -3052,6 +3057,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             type: '(a: string | null, b: string | null) => boolean',
             default: 'Object.is',
           },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
+          },
         ],
         outputs: [
           {
@@ -3158,6 +3168,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'ariaLabelHigh',
             type: 'string',
+          },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
           },
         ],
         outputs: [
@@ -3616,6 +3631,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             name: 'ariaLabel',
             type: 'string',
           },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
+          },
         ],
         outputs: [
           {
@@ -3780,7 +3800,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'id',
             type: 'string',
-            default: "uniqueId('volt-table-caption')",
+            default: "injectVoltId('volt-table-caption')",
           },
         ],
         outputs: [],

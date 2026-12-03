@@ -351,9 +351,7 @@ it opens in the browser, so they never reach the server HTML; they are unique wi
 - **Pagination**: a page beyond `pageCount` is clamped by Quartz for its own controls (the Volt model keeps the value and
   never emits); when a boundary control disables itself, focus moves to the current page (ng-primitives loses it).
 - **Avatar**: the fallback honours `delay` (the ng-primitives fallback reads it before its inputs are set).
-- **Form Field, controls not yet registered with the Quartz field**: Radio Group, Slider, Range Slider and Combobox are
-  named and described by `volt-form-field` with ng-primitives only; with Quartz name them with `aria-label` /
-  `aria-labelledby`. Listbox, Toggle, Toggle Group and Input OTP are wired by neither backend. See "Form Field" below.
+- **Form Field**: Listbox, Toggle, Toggle Group and Input OTP are wired by neither backend. See "Form Field" below.
 - **Navigation Menu, pattern**: ng-primitives models the bar as a menubar (`role="menubar"`, a `menu` panel, `aria-haspopup="menu"`, roving
   `tabindex`, `menuitem` content items); Quartz implements the disclosure navigation pattern (no menubar roles, every top-level link and
   trigger in the Tab order, the panel a `region` labelled by its trigger, arrow keys still move between top-level items). A disabled trigger is
@@ -402,21 +400,31 @@ difference in `lib/quartz/contract-exceptions.json`, then run `pnpm manifest`, `
 
 ## Form Field
 
-Both backends give `volt-input`, `volt-textarea`, `volt-native-select`, `volt-checkbox`, `volt-switch` and `volt-select`
-the same contract inside `volt-form-field` (`packages/volt/testing/form-field-controls-contract.ts` runs it against both
-for Checkbox, Switch and Select):
+Both backends give `volt-input`, `volt-textarea`, `volt-native-select`, `volt-checkbox`, `volt-switch`,
+`volt-select`, `volt-radio-group`, `volt-slider`, `volt-range-slider` and `volt-combobox` the same contract inside
+`volt-form-field` (`packages/volt/testing/form-field-controls-contract.ts` and `form-field-composite-contract.ts` run it
+against both):
 
-- **Label**: the focusable element (the `<button>`, not the host) is the label's `for` target and lists every label in
-  `aria-labelledby`. A consumer `aria-label` stays on the control; the visible label takes precedence, as ARIA defines.
+- **Label**: the element that is the control is the label's `for` target and lists every label in `aria-labelledby`:
+  the button, the input, the `radiogroup`, or the slider thumb. A Range Slider thumb is named
+  "<label> <ariaLabelLow|ariaLabelHigh>" (`Minimum` / `Maximum` when none is given) and the label targets the low one.
+  A consumer `aria-label` stays on the control; the visible label takes precedence, as ARIA defines.
 - **Label click**: focuses the control. A checkbox or switch toggles exactly once (a mixed checkbox resolves to
-  checked); a select does not open; a disabled control ignores it.
-- **Descriptions**: hints, errors while a validator fails, and a consumer `aria-describedby`, merged. Removing any of
-  them removes its id. The order of the ids is not part of the contract.
-- **Forms status**: `data-invalid|valid|touched|pristine|dirty|pending|disabled` on the control; `aria-invalid` once
-  invalid and touched. Opening a select does not touch it.
-- **Outside a form field**: a consumer `aria-describedby` reaches the control in the browser, after render (not in the
-  server HTML).
-- **SSR**: `volt-switch` and (default backend) `volt-textarea` ids are numbered per application, as the others already
-  were. `ng-primitives`' own `ngp-*` ids still come from an upstream module-level counter.
+  checked). Nothing else changes: a select or combobox does not open, a radio is not selected, a slider keeps its value.
+  A disabled control ignores it.
+- **Descriptions**: hints, errors while a validator fails, and a consumer `aria-describedby`, merged (on both thumbs of
+  a Range Slider). Removing any of them removes its id. The order of the ids is not part of the contract.
+- **Forms status**: `data-invalid|valid|touched|pristine|dirty|pending|disabled`; `aria-invalid` once invalid and
+  touched. Opening a select or combobox does not touch it.
+- **Outside a form field**: names are unchanged; a consumer `aria-describedby` reaches the control in the browser, after
+  render (not always in the server HTML).
+- **SSR**: every id Volt generates is numbered per application. `ng-primitives`' own `ngp-*` ids (default backend) still
+  come from an upstream realm-scoped counter and differ between server requests.
 
-Automated evidence only. Screen-reader rows 19-21 of `docs/quality/manual-a11y-checklist.md` are NOT TESTED.
+## Package and CLI copy in one application
+
+The package generates `volt-*` ids and a CLI copy `ui-*` ids, so using both never renders an id twice. Ids you write
+yourself are untouched. `pnpm check:quartz-consumer` builds such an application for each backend from the packed
+tarballs (`e2e/quartz-consumer/mixed.spec.ts`).
+
+Automated evidence only. Screen-reader rows 19-27 of `docs/quality/manual-a11y-checklist.md` are NOT TESTED.

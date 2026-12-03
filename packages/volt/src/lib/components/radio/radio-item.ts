@@ -9,10 +9,10 @@ import {
   viewChild,
   type ElementRef,
 } from '@angular/core';
-import { uniqueId } from 'ng-primitives/utils';
 import { injectRadioGroupState, NgpRadioItem, NgpRadioIndicator } from 'ng-primitives/radio';
 import { forwardAttributesFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
+import { injectVoltId } from '../../volt-ids';
 
 @Component({
   selector: 'volt-radio-item',
@@ -51,7 +51,7 @@ export class VoltRadioItem {
   protected readonly classes = computed(() => cn('flex items-center gap-2', this.class()));
 
   private readonly radioGroupState = injectRadioGroupState<string>();
-  protected readonly labelId = uniqueId('volt-radio-label');
+  protected readonly labelId = injectVoltId('volt-radio-label');
 
   private readonly inlineLabel = viewChild<ElementRef<HTMLElement>>('inlineLabel');
   /**

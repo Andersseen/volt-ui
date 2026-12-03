@@ -43,6 +43,22 @@ Both backends, in the consumer fixture's "Form fields" region.
 | 20  | Switch in field   | Tab to "FF switch", Space twice, Tab away; return; click its label                    | Name "FF switch", on/off per press; hint, note and error read as description; label click toggles once                                                |
 | 21  | Select in field   | Click the "FF select" label; Enter, Escape; Tab away; return and choose "FF option y" | Label click announces a collapsed combobox "FF select" without opening; no error while choosing; error read after leaving, gone after a choice        |
 
+## Plan 14 additions (Form Field with Radio Group, Slider, Range Slider, Combobox) — NOT TESTED
+
+Both backends, with VoiceOver, NVDA and (where available) TalkBack. Build the fixture with
+`pnpm check:quartz-consumer 22 --keep` and serve `dist/primitives-mixed` and `dist/quartz-mixed`
+(`node scripts/serve-static.mjs <dir>/browser <port>`); its "Package" region has each control in a field. Automated
+support: `packages/volt/testing/form-field-composite-contract.ts` and `e2e/quartz-consumer/mixed.spec.ts`.
+
+| #   | Component            | Steps                                                                    | Expected announcement / behaviour                                                                                 |
+| --- | -------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| 22  | Radio group in field | Click the "size" label; arrows; Tab away                                 | Group "Package size" announced, focus on a radio without selecting it; arrows select; position "1 of 2"           |
+| 23  | Slider in field      | Click the "volume" label; arrows, Home, End                              | "Package volume, slider, 0"; the label click does not change the value; each step announces the value             |
+| 24  | Range slider         | Click the "price" label; Tab to the other thumb; arrows                  | "Package price Minimum" / "Maximum" are distinct; each thumb reads the description; thumbs never cross            |
+| 25  | Combobox in field    | Click the "fruit" label; type; arrows; Enter; Escape; Tab away           | Label click announces a collapsed combobox without opening; result count announced once; focus stays on the input |
+| 26  | Field errors         | With a failing validator, leave each of 22–25                            | "invalid" and the error text read as the description, once; gone after a valid choice                             |
+| 27  | Dialog focus         | Open the "Package" dialog from the keyboard, Escape, then the "Copy" one | Title and description read; focus returns to the button that opened each                                          |
+
 ## Plan 08 additions (Theme Studio and composition)
 
 | #   | Scenario                   | Steps                                                                                                               | Expected announcement / behaviour                                                                                                  |

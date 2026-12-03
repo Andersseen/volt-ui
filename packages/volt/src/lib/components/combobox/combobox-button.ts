@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
 import { NgpComboboxButton } from 'ng-primitives/combobox';
 import { cn } from '../../utils';
-
-let nextComboboxButtonId = 0;
+import { injectVoltId } from '../../volt-ids';
 
 @Component({
   selector: 'volt-combobox-button',
@@ -27,5 +26,5 @@ export class VoltComboboxButton {
 
   protected readonly classes = computed(() => cn('contents', this.class()));
 
-  readonly id = input(`volt-combobox-button-${++nextComboboxButtonId}`);
+  readonly id = input(injectVoltId('volt-combobox-button'));
 }

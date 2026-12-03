@@ -8,11 +8,11 @@ publishes the changed package(s) and creates a matching GitHub Release.
 [`.github/workflows/release.yml`](.github/workflows/release.yml) starts when the **CI** workflow completes on
 `main` (or on manual dispatch) and has three jobs with three trust levels:
 
-| Job            | Permissions                          | What it does                                                                                                 |
-| -------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `authorize`    | `contents: read`, `actions: read`    | [`scripts/release-guard.mjs`](scripts/release-guard.mjs): may this run publish at all?                       |
-| `release`      | `contents: write`, `id-token: write` | Builds the validated commit, then runs [`scripts/release.mjs`](scripts/release.mjs). The only job with OIDC. |
-| `refresh-site` | `actions: write`                     | Only if something was published: re-runs the main pipeline so voltui.dev reads the new npm `latest`.         |
+| Job            | Permissions                          | What it does                                                                                                   |
+| -------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `authorize`    | `contents: read`, `actions: read`    | [`scripts/release-guard.mjs`](scripts/release-guard.mjs): may this run publish at all?                         |
+| `release`      | `contents: write`, `id-token: write` | Builds the validated commit, then runs [`scripts/release.mjs`](scripts/release.mjs). The only job with OIDC.   |
+| `refresh-site` | `contents: read`, `actions: write`   | Re-runs the main pipeline if something was published or the deployed MCP's published versions differ from npm. |
 
 **The guard** (`scripts/lib/release-guard.mjs`, tested) allows a publish only when CI ran in _this_ repository, on
 `main`, from a push/dispatch/schedule (never a pull request), concluded `success`, and its commit is still the **tip of
@@ -120,7 +120,9 @@ installs the real npm `latest` of the three packages in an isolated project and 
 
 Order of events for a release: merge → CI deploys the sites (still showing the previous `latest`) → Release publishes and
 verifies npm → `refresh-site` re-runs CI on `main`, which rebuilds and redeploys the sites reading the new `latest`.
-No version bump is needed to refresh the website, and the refresh run publishes nothing, so there is no loop.
+No version bump is needed to refresh the website. A Release run that publishes nothing (a reconciliation) still
+rebuilds when `scripts/check-site-freshness.mjs` finds the deployed MCP behind npm `latest`; a run started by a
+dispatched rebuild never dispatches another for staleness, so there is no loop.
 Production deploys are serialised (`concurrency: deploy-production`).
 
 ## Cutting a release

@@ -25,6 +25,9 @@ import { injectFormControlState } from '../../form-control-state';
 import { injectAttributeWriter } from '../../quartz-attributes';
 import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
+import { injectVoltId } from '../../volt-ids';
 
 const THUMB_CLASSES =
   'absolute block size-thumb -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-pill border-2 border-primary bg-background shadow-sm ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring focus-visible:ring-offset-(length:--ring-offset-width) aria-invalid:border-error data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[orientation=horizontal]:top-1/2 data-[orientation=vertical]:left-1/2 data-[press]:cursor-grabbing';
@@ -56,6 +59,12 @@ const THUMB_CLASSES =
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-disabled]': 'disabledHook()',
     '[attr.disabled]': 'null',
+    '[attr.data-invalid]': "statusHooks()['data-invalid']",
+    '[attr.data-valid]': "statusHooks()['data-valid']",
+    '[attr.data-touched]': "statusHooks()['data-touched']",
+    '[attr.data-pristine]': "statusHooks()['data-pristine']",
+    '[attr.data-dirty]': "statusHooks()['data-dirty']",
+    '[attr.data-pending]': "statusHooks()['data-pending']",
     '(focusout)': 'onTouched()',
   },
   imports: [RangeSliderTrackDirective, RangeSliderRangeDirective, RangeSliderThumbDirective],
@@ -80,7 +89,10 @@ const THUMB_CLASSES =
     <div
       #thumb
       qzRangeSliderThumb="low"
-      [attr.aria-label]="ariaLabelLow()"
+      [attr.id]="lowId"
+      [attr.aria-label]="ariaLabelLow() || (thumbField.labelledBy() ? 'Minimum' : null)"
+      [attr.aria-labelledby]="thumbName(lowId)"
+      [attr.aria-describedby]="describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       [attr.data-orientation]="orientation()"
       [attr.data-disabled]="disabledHook()"
@@ -92,7 +104,10 @@ const THUMB_CLASSES =
     <div
       #thumb
       qzRangeSliderThumb="high"
-      [attr.aria-label]="ariaLabelHigh()"
+      [attr.id]="highId"
+      [attr.aria-label]="ariaLabelHigh() || (thumbField.labelledBy() ? 'Maximum' : null)"
+      [attr.aria-labelledby]="thumbName(highId)"
+      [attr.aria-describedby]="describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       [attr.data-orientation]="orientation()"
       [attr.data-disabled]="disabledHook()"
@@ -130,6 +145,13 @@ export class VoltRangeSlider implements ControlValueAccessor, AfterViewChecked {
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   readonly ariaLabelLow = input<string>();
   readonly ariaLabelHigh = input<string>();
+  /**
+   * Ids of elements that describe the control, applied to the thumbs. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly lowChange = output<number>();
   readonly highChange = output<number>();
 
@@ -139,11 +161,30 @@ export class VoltRangeSlider implements ControlValueAccessor, AfterViewChecked {
   private readonly thumbs = viewChildren<ElementRef<HTMLElement>>('thumb');
   private readonly writeAttributes = injectAttributeWriter();
 
+  protected readonly lowId = injectVoltId('volt-range-slider-low');
+  protected readonly highId = injectVoltId('volt-range-slider-high');
+  protected readonly thumbField = injectVoltFormControl(() => this.lowId);
+  protected readonly statusHooks = computed(() => statusAttributes(this.thumbField.status()));
+  protected readonly describedBy = computed(() =>
+    this.thumbField.field ? this.thumbField.describedBy() : this.ariaDescribedby() || null
+  );
+
+  /** In a field, a thumb is named by the field's label followed by its own name. */
+  protected thumbName(thumbId: string): string | null {
+    const labels = this.thumbField.labelledBy();
+    return labels ? `${labels} ${thumbId}` : null;
+  }
+
   private writtenByForm = false;
   private onChange: (value: [number, number]) => void = () => {};
   protected onTouched: () => void = () => {};
 
   constructor() {
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => undefined,
+      () => this.thumbField.field
+    );
     overrideQuartzInput(this.quartz, 'min', this.min);
     overrideQuartzInput(this.quartz, 'max', this.max);
     overrideQuartzInput(this.quartz, 'step', this.step);

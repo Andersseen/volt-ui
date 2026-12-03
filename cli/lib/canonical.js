@@ -112,6 +112,7 @@ function loadCanonical() {
   cached = {
     createDistribution: distributionModule.createDistribution,
     copyName: distributionModule.copyName,
+    copyIdPrefixes: distributionModule.copyIdPrefixes,
     PACKAGE_NAME: distributionModule.PACKAGE_NAME,
     toConsumerSource: consumer.toConsumerSource,
     forBackend: consumer.forBackend,

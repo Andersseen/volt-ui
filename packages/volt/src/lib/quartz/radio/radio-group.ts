@@ -17,6 +17,9 @@ import { RadioGroupDirective } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
 import { cn } from '../../utils';
 import { VoltQuartzIds } from '../../quartz-ids';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { focusRadioFromGroup } from '../../radio-group-focus';
+import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
 
 /*
  * Quartz Headless backend for `volt-radio-group`; same public contract as the ng-primitives one.
@@ -42,6 +45,18 @@ import { VoltQuartzIds } from '../../quartz-ids';
     '[class.flex-col]': 'orientation() === "vertical"',
     '[class.flex-row]': 'orientation() === "horizontal"',
     '(focusout)': 'onFocusOut($event)',
+    '[attr.tabindex]': 'formControl.field ? -1 : null',
+    '(focus)': 'focusRadio($event)',
+    '[attr.aria-labelledby]': 'formControl.labelledBy()',
+    // The field's descriptions (rendered on the server too); null outside a field, where
+    // `forwardDescribedBy` writes the consumer's own after this binding has settled.
+    '[attr.aria-describedby]': 'formControl.describedBy()',
+    '[attr.data-invalid]': "statusHooks()['data-invalid']",
+    '[attr.data-valid]': "statusHooks()['data-valid']",
+    '[attr.data-touched]': "statusHooks()['data-touched']",
+    '[attr.data-pristine]': "statusHooks()['data-pristine']",
+    '[attr.data-dirty]': "statusHooks()['data-dirty']",
+    '[attr.data-pending]': "statusHooks()['data-pending']",
   },
   hostDirectives: [
     {
@@ -68,6 +83,17 @@ export class VoltRadioGroup implements ControlValueAccessor {
   readonly value = model<string | null>(null);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly compareWith = input<(a: string | null, b: string | null) => boolean>(Object.is);
+  /**
+   * Ids of elements that describe the control, applied to the group. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
+
+  protected readonly formControl = injectVoltFormControl(() => this.id() || this.generatedId);
+  protected readonly statusHooks = computed(() => statusAttributes(this.formControl.status()));
+  protected readonly focusRadio = focusRadioFromGroup;
 
   private readonly controlDisabled = signal(false);
   readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
@@ -81,6 +107,11 @@ export class VoltRadioGroup implements ControlValueAccessor {
   }
 
   constructor() {
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.host.nativeElement,
+      () => this.formControl.field
+    );
     effect(() => {
       const next = this.value();
       untracked(() => {

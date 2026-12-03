@@ -50,6 +50,30 @@ export function describeFormFieldSsrContract(
       </volt-form-field>
       <volt-switch aria-label="Second" />
       <volt-switch id="own-switch" aria-label="Third" />
+      <volt-form-field>
+        <volt-label>Size</volt-label>
+        <volt-radio-group [formControl]="plan">
+          <volt-radio-item value="s">Small</volt-radio-item>
+          <volt-radio-item value="l">Large</volt-radio-item>
+        </volt-radio-group>
+        <volt-hint>One size.</volt-hint>
+      </volt-form-field>
+      <volt-form-field>
+        <volt-label>Volume</volt-label>
+        <volt-slider />
+        <volt-hint>Loudness.</volt-hint>
+      </volt-form-field>
+      <volt-form-field>
+        <volt-label>Price</volt-label>
+        <volt-range-slider />
+        <volt-hint>Euros.</volt-hint>
+      </volt-form-field>
+      <volt-form-field>
+        <volt-label>Fruit</volt-label>
+        <volt-combobox [items]="['Apple']" />
+        <volt-hint>Pick one.</volt-hint>
+      </volt-form-field>
+      <volt-table><volt-table-caption>Totals</volt-table-caption></volt-table>
     `,
   })
   class Root {
@@ -77,6 +101,16 @@ export function describeFormFieldSsrContract(
       for (const html of overlapping) expect(voltIds(html)).toEqual(voltIds(first));
     });
 
+    it('renders the same ids whatever the process rendered before', async () => {
+      // ng-primitives numbers its own parts (`ngp-label-N`) with a realm-scoped counter that
+      // cannot be replaced; those are upstream's and are the one thing left out.
+      const allIds = (html: string) =>
+        [...parse(html).querySelectorAll('[id]')].map(e => e.id).filter(id => !/^ngp-/.test(id));
+      const first = allIds(await render());
+      await render();
+      expect(allIds(await render())).toEqual(first);
+    });
+
     it('wires every field in the server response, with unique ids and no dangling reference', async () => {
       const doc = parse(await render());
       const ids = [...doc.querySelectorAll('[id]')].map(element => element.id);
@@ -94,12 +128,12 @@ export function describeFormFieldSsrContract(
       }
 
       const fields = [...doc.querySelectorAll('volt-form-field')];
-      expect(fields).toHaveLength(5);
+      expect(fields).toHaveLength(9);
       for (const field of fields) {
-        const control = field.querySelector('input, textarea, button')!;
         const label = field.querySelector('label')!;
-        expect(refs(control, 'aria-labelledby')).toEqual([label.id]);
-        expect(label.getAttribute('for')).toBe(control.id);
+        const control = doc.getElementById(label.getAttribute('for')!)!;
+        expect(control, label.textContent!).not.toBeNull();
+        expect(refs(control, 'aria-labelledby')[0]).toBe(label.id);
         const described = [...field.querySelectorAll('volt-hint > *, volt-error > *')];
         expect(refs(control, 'aria-describedby')).toEqual(described.map(element => element.id));
       }

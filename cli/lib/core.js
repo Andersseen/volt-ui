@@ -195,7 +195,7 @@ async function loadManifest() {
 // same input: `.volt-ui.json` records it next to each baseline hash, so `volt diff` can say that a
 // difference may come from the transform rather than from the component source.
 // cli/tests/provenance.spec.js pins the output of a sample so a change without a bump fails.
-const TRANSFORM_VERSION = 2;
+const TRANSFORM_VERSION = 3;
 
 /** The version of the running @voltui/cli and of the registry (component source) it ships. */
 function cliVersions(manifest) {
@@ -262,7 +262,9 @@ function transformContent(content) {
     content = content.replace(importPattern, `from '../${baseName}'`);
   }
 
-  return content;
+  // Generated element ids get the copy's own namespace (`ui-input-1`): the canonical rule, shared
+  // with the websites, so a project mixing the package and a copy never renders an id twice.
+  return require('./canonical').loadCanonical().copyIdPrefixes(content);
 }
 
 // ---------------------------------------------------------------------------

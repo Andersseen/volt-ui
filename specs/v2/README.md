@@ -22,23 +22,24 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 
 ## Documentos y orden de lectura
 
-| Documento                                                                                  | Para qué sirve                                                                                                           |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| [AUDIT.md](AUDIT.md)                                                                       | Valoración, evolución, fallos reproducidos y límites de la revisión                                                      |
-| [SDD.md](SDD.md)                                                                           | Diseño propuesto, decisiones, límites y criterios de salida                                                              |
-| [01-cli-integrity.md](plans/01-cli-integrity.md)                                           | Evitar pérdida de código y operaciones parciales al copiar                                                               |
-| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                                     | Hacer coincidir código, ejemplos, CLI, web y contexto para IA                                                            |
-| [03-consumer-contract.md](plans/03-consumer-contract.md)                                   | Probar paquetes e instalación fuera del monorepo                                                                         |
-| [04-component-contracts.md](plans/04-component-contracts.md)                               | Mejorar composición, HTML nativo, accesibilidad y personalización                                                        |
-| [05-safe-diff.md](plans/05-safe-diff.md)                                                   | Comparar versiones sin sobrescribir las modificaciones locales                                                           |
-| [06-recipes.md](plans/06-recipes.md)                                                       | Resolver tres tareas reales con componentes existentes                                                                   |
-| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                                   | Releases trazables, Recipes en ambos modos, docs y MCP por versión                                                       |
-| [08-theme-authoring.md](plans/08-theme-authoring.md)                                       | Temas propios, Theme Studio 2.0, contraste, composición adaptable                                                        |
-| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)                       | Instalar composiciones y starters con el CLI, sin red, y compararlos                                                     |
-| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)                   | Instalar ambos starters y sus composiciones con el backend Quartz                                                        |
-| [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md)               | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox                                   |
-| [12-complete-headless-backend-coverage.md](plans/12-complete-headless-backend-coverage.md) | Las 45 familias con Quartz: Autofill, Range Slider, Input OTP, File Upload, Drawer, Popover, Toast, Toolbar, Date Picker |
-| [13-quartz-form-field-integration.md](plans/13-quartz-form-field-integration.md)           | Checkbox, Switch y Select de Quartz integrados en Form Field                                                             |
+| Documento                                                                                    | Para qué sirve                                                                                                           |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [AUDIT.md](AUDIT.md)                                                                         | Valoración, evolución, fallos reproducidos y límites de la revisión                                                      |
+| [SDD.md](SDD.md)                                                                             | Diseño propuesto, decisiones, límites y criterios de salida                                                              |
+| [01-cli-integrity.md](plans/01-cli-integrity.md)                                             | Evitar pérdida de código y operaciones parciales al copiar                                                               |
+| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                                       | Hacer coincidir código, ejemplos, CLI, web y contexto para IA                                                            |
+| [03-consumer-contract.md](plans/03-consumer-contract.md)                                     | Probar paquetes e instalación fuera del monorepo                                                                         |
+| [04-component-contracts.md](plans/04-component-contracts.md)                                 | Mejorar composición, HTML nativo, accesibilidad y personalización                                                        |
+| [05-safe-diff.md](plans/05-safe-diff.md)                                                     | Comparar versiones sin sobrescribir las modificaciones locales                                                           |
+| [06-recipes.md](plans/06-recipes.md)                                                         | Resolver tres tareas reales con componentes existentes                                                                   |
+| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                                     | Releases trazables, Recipes en ambos modos, docs y MCP por versión                                                       |
+| [08-theme-authoring.md](plans/08-theme-authoring.md)                                         | Temas propios, Theme Studio 2.0, contraste, composición adaptable                                                        |
+| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)                         | Instalar composiciones y starters con el CLI, sin red, y compararlos                                                     |
+| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)                     | Instalar ambos starters y sus composiciones con el backend Quartz                                                        |
+| [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md)                 | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox                                   |
+| [12-complete-headless-backend-coverage.md](plans/12-complete-headless-backend-coverage.md)   | Las 45 familias con Quartz: Autofill, Range Slider, Input OTP, File Upload, Drawer, Popover, Toast, Toolbar, Date Picker |
+| [13-quartz-form-field-integration.md](plans/13-quartz-form-field-integration.md)             | Checkbox, Switch y Select de Quartz integrados en Form Field                                                             |
+| [14-consumer-integrity-release-fidelity.md](plans/14-consumer-integrity-release-fidelity.md) | IDs de paquete y copia aislados, resto de Form Field, LICENSE y frescura de la web                                       |
 
 ## Hoja de ruta
 
@@ -56,6 +57,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta   | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)           |
 | 11    | Todas las composiciones de Recipes se instalan con Quartz         | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)           |
 | 13    | Con Quartz, Form Field conecta Checkbox, Switch y Select          | P2        | S–M             | 11                   | Hecho: plan 13 (AT manual pendiente)           |
+| 14    | Paquete y copia conviven; lo publicado y lo anunciado coinciden   | P1        | M               | 13                   | Hecho: plan 14 (AT manual pendiente)           |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar
@@ -82,10 +84,9 @@ por máquina; ver `CLAUDE.md`). Todos los comandos citados en los planes existen
 
 ## Publicación
 
-Ningún PR de esta iniciativa publica. Estado real (`pnpm release:readiness`, 2026-11-27): `@voltui/components` 1.4.1 y
-`@voltui/cli` 1.4.0 pendientes (npm `latest` 1.3.3), `@voltui/agent` 0.6.1 pendiente (npm 0.6.0; sale después del
-CLI). Los planes 08, 09 y 10 se pliegan en esas mismas versiones pendientes (npm revisado de nuevo el 2026-11-30). La publicación está bloqueada por la configuración de Trusted Publishing en npm (acción del propietario,
-`RELEASING.md`). Clasificación por paquete en `CHANGELOG.md` `[Unreleased]`.
+Ningún PR de esta iniciativa publica. Estado verificado el 2026-12-03: npm sirve `@voltui/components` 1.4.1,
+`@voltui/cli` 1.4.0 y `@voltui/agent` 0.6.1, con sus GitHub Releases. El plan 14 queda en `[Unreleased]` (components
+minor, CLI minor, agente sin cambios); subir versiones es el paso de release del propietario (`RELEASING.md`).
 
 ## Relación con los planes anteriores
 

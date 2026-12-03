@@ -352,7 +352,7 @@ export const COMBOBOX_API: ComponentApi = {
       selector: 'volt-combobox-button',
       inputs: [
         { name: 'class', type: 'string', default: "''" },
-        { name: 'id', type: 'string', default: '`volt-combobox-button-${++nextComboboxButtonId}`' },
+        { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox-button')" },
       ],
       outputs: [],
     },
@@ -361,11 +361,7 @@ export const COMBOBOX_API: ComponentApi = {
       selector: 'volt-combobox-dropdown',
       inputs: [
         { name: 'class', type: 'string', default: "''" },
-        {
-          name: 'id',
-          type: 'string',
-          default: '`volt-combobox-dropdown-${++nextComboboxDropdownId}`',
-        },
+        { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox-dropdown')" },
       ],
       outputs: [],
     },
@@ -394,8 +390,9 @@ export const COMBOBOX_API: ComponentApi = {
       selector: 'volt-combobox',
       inputs: [
         { name: 'class', type: 'string', default: "''" },
-        { name: 'id', type: 'string', default: '`volt-combobox-${++nextComboboxId}`' },
+        { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox')" },
         { name: 'label', type: 'string' },
+        { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
         { name: 'value', type: 'unknown' },
         { name: 'multiple', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
         { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
@@ -1241,6 +1238,7 @@ export const RADIO_API: ComponentApi = {
           type: '(a: string | null, b: string | null) => boolean',
           default: 'Object.is',
         },
+        { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
       ],
       outputs: [{ name: 'valueChange', type: 'string | null' }],
     },
@@ -1277,6 +1275,7 @@ export const RANGE_SLIDER_API: ComponentApi = {
         { name: 'orientation', type: 'NgpOrientation', default: "'horizontal'" },
         { name: 'ariaLabelLow', type: 'string' },
         { name: 'ariaLabelHigh', type: 'string' },
+        { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
       ],
       outputs: [
         { name: 'lowChange', type: 'number' },
@@ -1461,6 +1460,7 @@ export const SLIDER_API: ComponentApi = {
         { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
         { name: 'orientation', type: 'NgpOrientation', default: "'horizontal'" },
         { name: 'ariaLabel', type: 'string' },
+        { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
       ],
       outputs: [{ name: 'valueChange', type: 'number' }],
     },
@@ -1517,7 +1517,7 @@ export const TABLE_API: ComponentApi = {
       selector: 'volt-table-caption',
       inputs: [
         { name: 'class', type: 'string', default: "''" },
-        { name: 'id', type: 'string', default: "uniqueId('volt-table-caption')" },
+        { name: 'id', type: 'string', default: "injectVoltId('volt-table-caption')" },
       ],
       outputs: [],
     },

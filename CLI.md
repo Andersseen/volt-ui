@@ -238,6 +238,18 @@ copied it, or `null`), `local.sha256`, `reference.sha256`, `stats`, `notes` and 
 It reads only those files and `.volt-ui.json`, and refuses (exit 2) a file or record whose real path
 — symbolic links included — leaves the target directory.
 
+#### Generated ids in copied components
+
+Copied components generate `ui-*` ids (`ui-input-1`); `@voltui/components` generates `volt-*`. A project can use both
+without duplicate ids. Copies made by an earlier CLI keep `volt-*`: copy them again (`volt diff` shows the change) if the
+same application also uses the package. Ids you pass yourself, CSS custom properties and theme names are not rewritten.
+
+#### Licence of copied code
+
+Volt UI's source is MIT licensed and the CLI tarball carries that `LICENSE`. Copy-and-own code stays under it: keep the
+notice with substantial copies. It does not cover the dependencies you install (Angular, ng-primitives, Quartz Headless,
+Tailwind and the rest), which have their own licences.
+
 #### Provenance record (`.volt-ui.json`)
 
 Optional. `volt add --track` creates it in the target directory; once it exists, later `volt add`

@@ -12,8 +12,8 @@ name: Release
 #   authorize     read-only. Decides whether this run may publish at all (scripts/lib/release-guard.mjs).
 #   release       the only job with `id-token: write`. Builds the exact validated commit and runs
 #                 scripts/release.mjs, which verifies npm before it creates any GitHub Release.
-#   refresh-site  only after something was actually published: re-runs the main pipeline so the
-#                 website reads the new npm dist-tag. No version bump is needed for that.
+#   refresh-site  re-runs the main pipeline when something was published or the deployed site no
+#                 longer says what npm serves. No version bump is needed for that.
 #
 # The release script is idempotent: a version npm already has is never republished, only
 # reconciled with its GitHub tag and Release.
@@ -136,19 +136,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_SHA: ${{ needs.authorize.outputs.sha }}
 
-  # A publication changes what the website must say ("latest on npm"), not what the source says, so
-  # the site is rebuilt from the same commit instead of requiring a no-op version bump. The refresh
-  # is a CI run on main; it triggers this workflow again, finds nothing to publish, and stops: no loop.
+  # What the website must say ("latest on npm") changes with the registry, not with the source, so
+  # the site is rebuilt from the same commit instead of requiring a no-op version bump. It is rebuilt
+  # when this run published, or when the deployed site no longer says what npm serves (a run that
+  # only reconciled an already-published version publishes nothing). The refresh is a CI run on
+  # main; the Release run it triggers never dispatches another one for staleness: no loop.
   refresh-site:
     name: Refresh the website's published version
-    needs: release
+    needs: [authorize, release]
     # always(): a publication whose GitHub Release then failed is still on npm, so the site must follow.
-    if: always() && needs.release.outputs.published == 'true'
+    if: always() && needs.authorize.outputs.authorized == 'true' && (needs.release.result == 'success' || needs.release.outputs.published == 'true')
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       actions: write
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Compare the deployed site with npm
+        id: freshness
+        run: node scripts/check-site-freshness.mjs
+        env:
+          PUBLISHED: ${{ needs.release.outputs.published }}
+          TRIGGERING_EVENT: ${{ github.event.workflow_run.event }}
+
       - name: Re-run the main pipeline (rebuilds and redeploys the sites)
+        if: steps.freshness.outputs.refresh == 'true'
         run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
         env:
           GH_TOKEN: ${{ github.token }}

@@ -28,11 +28,11 @@ export function injectVoltId(prefix: string): string {
 const realmCounts = new Map<string, number>();
 
 /**
- * `prefix-0`, `prefix-1`, … counted per prefix for the lifetime of the JavaScript realm. It is the
- * exact algorithm of `uniqueId` from `ng-primitives/utils`, which `volt-table-caption` used for its
- * default id; owning it keeps that id unchanged while the table stays free of any headless engine
- * (it is shared by the ng-primitives and Quartz entry points). New code should prefer
- * `injectVoltId`, whose count is scoped to the application.
+ * `prefix-0`, `prefix-1`, … counted per prefix for the lifetime of the JavaScript realm.
+ *
+ * @deprecated No component uses it: a realm-scoped count drifts between server requests. It stays
+ * only so a component copied by an earlier CLI still compiles next to an updated copy of this file.
+ * Use `injectVoltId`, whose count is scoped to the application.
  */
 export function uniqueId(prefix: string): string {
   const count = realmCounts.get(prefix) ?? 0;
