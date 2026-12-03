@@ -2,12 +2,14 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   computed,
   contentChild,
   effect,
   ElementRef,
   forwardRef,
+  inject,
   input,
   model,
   output,
@@ -27,6 +29,10 @@ import { cn } from '../../utils';
 import { VoltThemeInherit } from '../../components/theme/theme-scope';
 import { injectVoltId } from '../../volt-ids';
 import { VoltComboboxOption } from './combobox-option';
+import { injectFormControlState } from '../../form-control-state';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { onLabelClick } from '../../label-click';
+import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -100,7 +106,7 @@ type VoltComboboxPlacement =
       [flip]="flip()"
       [offset]="0"
       [matchAnchorWidth]="false"
-      [openOnFocus]="true"
+      [openOnFocus]="openOnFocus()"
       [loading]="loading()"
       (selected)="onSelected($event)"
       (valuesChangeCommitted)="onValues($event)"
@@ -121,6 +127,15 @@ type VoltComboboxPlacement =
         [id]="id()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
+        [attr.aria-labelledby]="formControl.labelledBy()"
+        [attr.aria-describedby]="formControl.describedBy()"
+        [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
+        [attr.data-invalid]="statusHooks()['data-invalid']"
+        [attr.data-valid]="statusHooks()['data-valid']"
+        [attr.data-touched]="statusHooks()['data-touched']"
+        [attr.data-pristine]="statusHooks()['data-pristine']"
+        [attr.data-dirty]="statusHooks()['data-dirty']"
+        [attr.data-pending]="statusHooks()['data-pending']"
         [attr.data-open]="open() ? '' : null"
         [attr.data-disabled]="isDisabled() ? '' : null"
         (input)="onFilterChange($event)"
@@ -229,6 +244,13 @@ export class VoltCombobox implements ControlValueAccessor {
 
   readonly id = input(injectVoltId('volt-combobox'));
   readonly label = input<string>();
+  /**
+   * Ids of elements that describe the control, applied to the input. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly value = model<unknown>();
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -305,10 +327,30 @@ export class VoltCombobox implements ControlValueAccessor {
     return count ? this.resultsText()(count) : this.emptyText();
   });
 
+  protected readonly openOnFocus = signal(true);
+  protected readonly formControlState = injectFormControlState();
+  protected readonly formControl = injectVoltFormControl(() => this.id());
+  protected readonly statusHooks = computed(() => statusAttributes(this.formControl.status()));
+  private readonly changeDetector = inject(ChangeDetectorRef);
+
   private onChange: (value: unknown) => void = () => {};
   protected onTouched: () => void = () => {};
 
   constructor() {
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.inputRef().nativeElement,
+      () => this.formControl.field
+    );
+    // A click on the field's label focuses the input; it must not open the list.
+    onLabelClick(
+      () => this.id(),
+      () => {
+        this.openOnFocus.set(false);
+        this.changeDetector.detectChanges();
+        setTimeout(() => this.openOnFocus.set(true));
+      }
+    );
     effect(() => {
       const value = this.value();
       untracked(() => this.showValue(value));

@@ -1,3 +1,8 @@
+import { VoltRadioGroup, VoltRadioItem } from '../radio';
+import { VoltSlider } from '../slider';
+import { VoltRangeSlider } from '../range-slider';
+import { VoltCombobox } from '../combobox';
+import { VoltTable, VoltTableCaption } from '../table';
 import { VoltCheckbox } from '../checkbox';
 import { VoltInput } from '../input';
 import { VoltSelect, VoltSelectContent, VoltSelectItem } from '../select';
@@ -18,4 +23,11 @@ describeFormFieldSsrContract('ng-primitives', [
   VoltSelectItem,
   VoltSwitch,
   VoltTextarea,
+  VoltRadioGroup,
+  VoltRadioItem,
+  VoltSlider,
+  VoltRangeSlider,
+  VoltCombobox,
+  VoltTable,
+  VoltTableCaption,
 ]);

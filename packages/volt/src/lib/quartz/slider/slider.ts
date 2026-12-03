@@ -27,6 +27,8 @@ import { injectAttributeWriter } from '../../quartz-attributes';
 import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
 
 /*
  * Quartz Headless backend for `volt-slider`: same public contract as the ng-primitives one. Quartz's
@@ -54,6 +56,12 @@ import { injectVoltId } from '../../volt-ids';
     '[attr.data-disabled]': 'disabledHook()',
     // \`disabled\` is an input, not a host attribute (the ng-primitives backend clears it too).
     '[attr.disabled]': 'null',
+    '[attr.data-invalid]': "statusHooks()['data-invalid']",
+    '[attr.data-valid]': "statusHooks()['data-valid']",
+    '[attr.data-touched]': "statusHooks()['data-touched']",
+    '[attr.data-pristine]': "statusHooks()['data-pristine']",
+    '[attr.data-dirty]': "statusHooks()['data-dirty']",
+    '[attr.data-pending]': "statusHooks()['data-pending']",
     '(focusout)': 'onTouched()',
   },
   imports: [SliderTrackDirective, SliderRangeDirective, SliderThumbDirective],
@@ -77,7 +85,10 @@ import { injectVoltId } from '../../volt-ids';
     <div
       #thumb
       qzSliderThumb
+      [attr.id]="thumbId"
       [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="thumbField.labelledBy()"
+      [attr.aria-describedby]="describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       [attr.data-orientation]="orientation()"
       [attr.data-disabled]="disabledHook()"
@@ -113,6 +124,13 @@ export class VoltSlider implements ControlValueAccessor, AfterViewChecked {
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   readonly ariaLabel = input<string>();
+  /**
+   * Ids of elements that describe the control, applied to the thumb. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly valueChange = output<number>();
 
   private readonly generatedId = injectVoltId('volt-slider');
@@ -126,11 +144,23 @@ export class VoltSlider implements ControlValueAccessor, AfterViewChecked {
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
   private readonly writeAttributes = injectAttributeWriter();
 
+  protected readonly thumbId = injectVoltId('volt-slider-thumb');
+  protected readonly thumbField = injectVoltFormControl(() => this.thumbId);
+  protected readonly statusHooks = computed(() => statusAttributes(this.thumbField.status()));
+  protected readonly describedBy = computed(() =>
+    this.thumbField.field ? this.thumbField.describedBy() : this.ariaDescribedby() || null
+  );
+
   private writtenByForm = false;
   private onChange: (value: number) => void = () => {};
   protected onTouched: () => void = () => {};
 
   constructor() {
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => undefined,
+      () => this.thumbField.field
+    );
     overrideQuartzInput(this.quartz, 'value', this.current);
     overrideQuartzInput(this.quartz, 'min', this.min);
     overrideQuartzInput(this.quartz, 'max', this.max);

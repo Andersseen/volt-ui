@@ -10,6 +10,13 @@ import {
   VoltSelectItem,
   VoltSwitch,
   VoltTextarea,
+  VoltRadioGroup,
+  VoltRadioItem,
+  VoltSlider,
+  VoltRangeSlider,
+  VoltCombobox,
+  VoltTable,
+  VoltTableCaption,
 } from '../../quartz-api';
 import { describeFormFieldSsrContract } from '../../../testing/form-field-ssr-contract';
 
@@ -25,4 +32,11 @@ describeFormFieldSsrContract('quartz', [
   VoltSelectItem,
   VoltSwitch,
   VoltTextarea,
+  VoltRadioGroup,
+  VoltRadioItem,
+  VoltSlider,
+  VoltRangeSlider,
+  VoltCombobox,
+  VoltTable,
+  VoltTableCaption,
 ]);

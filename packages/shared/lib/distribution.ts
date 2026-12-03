@@ -47,6 +47,23 @@ export function copyName(name: string): string {
     .replace(/^volt(?=[A-Z])/, 'ui');
 }
 
+/**
+ * The calls the library generates element ids with, followed by their `volt-` prefix literal:
+ * `injectVoltId('volt-input')`, `ids.next('volt-dialog')`, `uniqueId('volt-…')` and the Quartz
+ * wrappers' `.generate('volt-tabs-panel')`. Anchored on the call, so CSS custom properties, theme
+ * names, storage keys, URLs, prose and ids a consumer wrote are never touched.
+ */
+const GENERATED_ID_RE = /((?:\b(?:injectVoltId|uniqueId|ids\.next)|\.generate)\s*\(\s*['"`])volt-/g;
+
+/**
+ * Moves the ids a copied component generates into the copy's own `ui-*` namespace. The package and a
+ * copy count their ids in separate injectables, so with one shared prefix an application using both
+ * renders `volt-input-1` twice.
+ */
+export function copyIdPrefixes(source: string): string {
+  return source.replace(GENERATED_ID_RE, '$1ui-');
+}
+
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const alternation = (names: readonly string[]) =>
   [...names]
@@ -148,7 +165,7 @@ export function createDistribution(names: VoltNames): Distribution {
         `line ${line}: only named imports and re-exports of @voltui/components can be turned into CLI-copy imports (no namespace, default, side-effect or dynamic import, no deep path)`
       );
     }
-    return out.replace(tokenRe, name => copyName(name));
+    return copyIdPrefixes(out).replace(tokenRe, name => copyName(name));
   }
 
   return {

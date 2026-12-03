@@ -18,6 +18,9 @@ import { injectFormControlState } from '../../form-control-state';
 import { mirrorValue } from '../../mirror-value';
 import { ownRovingFocusGroup, provideOwnRovingFocusGroup } from '../../roving-focus';
 import { cn } from '../../utils';
+import { injectFormFieldState } from 'ng-primitives/form-field';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { focusRadioFromGroup } from '../../radio-group-focus';
 
 @Component({
   selector: 'volt-radio-group',
@@ -40,6 +43,8 @@ import { cn } from '../../utils';
     '[class.flex-col]': 'orientation() === "vertical"',
     '[class.flex-row]': 'orientation() === "horizontal"',
     '(focusout)': 'onFocusOut($event)',
+    '[attr.tabindex]': 'formField() ? -1 : null',
+    '(focus)': 'focusRadio($event)',
   },
   hostDirectives: [
     {
@@ -69,6 +74,16 @@ export class VoltRadioGroup implements ControlValueAccessor {
   readonly value = model<string | null>(null);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly compareWith = input<(a: string | null, b: string | null) => boolean>(Object.is);
+  /**
+   * Ids of elements that describe the control, applied to the group. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
+
+  protected readonly formField = injectFormFieldState({ optional: true });
+  protected readonly focusRadio = focusRadioFromGroup;
 
   private readonly controlDisabled = signal(false);
   readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
@@ -82,6 +97,11 @@ export class VoltRadioGroup implements ControlValueAccessor {
   }
 
   constructor() {
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.host.nativeElement,
+      () => this.formField()
+    );
     // `wrap` stays on, as the primitive sets it: arrow keys cycle through a radio group.
     ownRovingFocusGroup(
       {

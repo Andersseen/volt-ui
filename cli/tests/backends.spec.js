@@ -176,10 +176,18 @@ describe('headless bases', () => {
       expect(copied).toEqual(
         [
           'form-control-state.ts',
+          // The radio group registers with the Quartz form field, so that family comes along.
+          'form-field/form-field-error.ts',
+          'form-field/form-field-hint.ts',
+          'form-field/form-field-label.ts',
+          'form-field/form-field-state.ts',
+          'form-field/form-field.ts',
+          'form-field/index.ts',
           'host-forwarding.ts',
           'index.ts',
           'quartz-attributes.ts',
           'quartz-ids.ts',
+          'radio-group-focus.ts',
           'radio/index.ts',
           'radio/radio-group.ts',
           'radio/radio-item.ts',
@@ -188,6 +196,7 @@ describe('headless bases', () => {
           'toggle-group/toggle-group.ts',
           'toggle-group/variants.ts',
           'utils.ts',
+          'volt-ids.ts',
         ].sort()
       );
       const all = copied.map(f => readFileSync(join(ui(), f), 'utf-8')).join('\n');

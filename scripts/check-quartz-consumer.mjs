@@ -15,7 +15,9 @@
  *   5. the same two engines through the CLI copy-and-own path — the `volt` binary installed from the
  *      packed @voltui/cli tarball (`volt add … --path=… [--base=quartz]`, one project root each) —
  *      compiled with the same strictness and held to the same isolation rule;
- *   6. serve all four and run `e2e/quartz-consumer/browser.spec.ts` (Forms, keyboard, focus-visible,
+ *   6. one app per engine that imports the package AND a CLI copy of the same components
+ *      (`mixed/demo.ts`): ids, label targets and hydration across the two namespaces;
+ *   7. serve all six and run `e2e/quartz-consumer/browser.spec.ts` (Forms, keyboard, focus-visible,
  *      hydration, computed paint parity) in Chromium, Firefox and WebKit.
  *
  *   node scripts/check-quartz-consumer.mjs 21            latest Angular 21.x
@@ -327,6 +329,42 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
     },
   };
 }
+// Package and copy in one application: `mixed/demo.ts` imports both, one app per engine.
+const MIXED = ['primitives-mixed', 'quartz-mixed'];
+for (const name of MIXED) {
+  const quartz = name.startsWith('quartz');
+  const src = join(app, `src-${name}`);
+  mkdirSync(src, { recursive: true });
+  for (const file of ['main.ts', 'main.server.ts', 'index.html', 'styles.css']) {
+    cpSync(join(template, file), join(src, file));
+  }
+  const demo = readFileSync(join(template, 'mixed/demo.ts'), 'utf8');
+  writeFileSync(
+    join(src, 'demo.ts'),
+    quartz ? demo.replace("'@voltui/components'", "'@voltui/components/quartz'") : demo
+  );
+  writeFileSync(join(src, 'package.json'), '{"name":"mixed","private":true}');
+  const cli = join(app, 'node_modules/@voltui/cli/bin/volt');
+  const base = quartz ? ['--base=quartz'] : [];
+  run(`volt init (${name})`, 'node', [cli, 'init', `--path=${join(src, 'ui')}`, ...base], {
+    cwd: src,
+  });
+  const added =
+    'form-field input textarea checkbox switch select radio combobox slider range-slider dialog';
+  run(
+    `volt add ${added} (${name})`,
+    'node',
+    [cli, 'add', ...added.split(' '), `--path=${join(src, 'ui')}`, ...base],
+    { cwd: src }
+  );
+  writeFileSync(join(src, 'routes.txt'), '/\n');
+  const reference = name.replace('-mixed', '-copy');
+  const tsconfig = JSON.parse(readFileSync(join(app, `tsconfig.${reference}.json`), 'utf8'));
+  tsconfig.files = [`src-${name}/main.ts`, `src-${name}/main.server.ts`];
+  writeFileSync(join(app, `tsconfig.${name}.json`), JSON.stringify(tsconfig, null, 2));
+  projects[name] = JSON.parse(JSON.stringify(projects[reference]).replaceAll(reference, name));
+}
+const APPS = [...Object.keys(BACKENDS), ...MIXED];
 // Negative compilation: the public API must be strict. Each engine gets an app whose template
 // breaks the Volt contract (a string where `value` is a string[]; a number for a radio value; a
 // radio item without its required value); the build has to FAIL, naming the problem.
@@ -432,7 +470,7 @@ for (const name of Object.keys(NEGATIVE)) {
   }
   console.log('  ✔ rejected, as it must be');
 }
-for (const name of Object.keys(BACKENDS)) {
+for (const name of APPS) {
   run(
     `strict AOT production build + prerender: ${name}`,
     join(app, 'node_modules/.bin/ng'),
@@ -558,7 +596,7 @@ if (leaks.length) fail(`engine isolation broken:\n  - ${leaks.join('\n  - ')}`);
 console.log('  ✔ isolation: no bundle contains the other headless engine (package and CLI copy)');
 
 // 5. serve both and run the browser contract
-const servers = Object.keys(BACKENDS).map((name, i) =>
+const servers = APPS.map((name, i) =>
   spawn(
     'node',
     [join(ROOT, 'scripts/serve-static.mjs'), join(app, 'dist', name, 'browser'), String(PORT + i)],
@@ -570,7 +608,7 @@ const servers = Object.keys(BACKENDS).map((name, i) =>
 const stop = () => servers.forEach(s => s.kill());
 process.on('exit', stop);
 // Wait until every server answers instead of sleeping a fixed time.
-for (let i = 0; i < Object.keys(BACKENDS).length; i++) {
+for (let i = 0; i < APPS.length; i++) {
   const deadline = Date.now() + 15_000;
   for (;;) {
     try {
@@ -601,6 +639,8 @@ const playwright = spawnSync(
       E2E_QUARTZ_URL: `http://127.0.0.1:${PORT + 1}/`,
       E2E_PRIMITIVES_COPY_URL: `http://127.0.0.1:${PORT + 2}/`,
       E2E_QUARTZ_COPY_URL: `http://127.0.0.1:${PORT + 3}/`,
+      E2E_PRIMITIVES_MIXED_URL: `http://127.0.0.1:${PORT + 4}/`,
+      E2E_QUARTZ_MIXED_URL: `http://127.0.0.1:${PORT + 5}/`,
     },
   }
 );

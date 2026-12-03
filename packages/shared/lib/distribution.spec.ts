@@ -1,3 +1,4 @@
+import { copyIdPrefixes } from './distribution';
 import { describe, expect, it } from 'vitest';
 import { copyName, createDistribution } from './distribution';
 import { VOLT_NAMES } from './volt-names.generated';
@@ -126,5 +127,33 @@ describe('package → CLI-copy transform', () => {
         'const template = `<ui-alert variant="destructive"><button uiButton>Ok</button></ui-alert>`;'
       );
     });
+  });
+});
+
+describe('copyIdPrefixes', () => {
+  it('moves every generated id prefix into the copy namespace', () => {
+    expect(
+      copyIdPrefixes(
+        [
+          "injectVoltId('volt-input')",
+          "this.ids.next('volt-dialog')",
+          "inject(UiQuartzIds).generate(\n  'volt-tabs-panel'\n)",
+          "uniqueId('volt-x')",
+        ].join(';')
+      )
+    ).not.toContain("'volt-");
+  });
+
+  it('touches nothing else that says volt-', () => {
+    const source = [
+      'var(--volt-control-border-width)',
+      "storageKey = 'volt-theme'",
+      "theme = 'volt'",
+      "href = 'https://example.com/volt-ui'",
+      'id="volt-own"',
+      "events.next('volt-event')",
+      "addVoltStyle('volt-autofill-detection', css)",
+    ].join('\n');
+    expect(copyIdPrefixes(source)).toBe(source);
   });
 });

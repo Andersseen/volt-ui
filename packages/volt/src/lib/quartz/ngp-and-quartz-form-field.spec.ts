@@ -1,3 +1,15 @@
+import { VoltCombobox as NgpCombobox } from '../components/combobox';
+import {
+  VoltRadioGroup as NgpRadioGroup,
+  VoltRadioItem as NgpRadioItem,
+} from '../components/radio';
+import { VoltRangeSlider as NgpRangeSlider } from '../components/range-slider';
+import { VoltSlider as NgpSlider } from '../components/slider';
+import { VoltCombobox as QuartzCombobox } from './combobox';
+import { VoltRadioGroup as QuartzRadioGroup, VoltRadioItem as QuartzRadioItem } from './radio';
+import { VoltRangeSlider as QuartzRangeSlider } from './range-slider';
+import { VoltSlider as QuartzSlider } from './slider';
+import { describeFormFieldCompositeContract } from '../../../testing/form-field-composite-contract';
 import { VoltCheckbox as NgpCheckbox } from '../components/checkbox';
 import {
   VoltError as NgpError,
@@ -39,4 +51,28 @@ describeFormFieldControlsContract('quartz', {
   select: VoltSelect,
   selectContent: VoltSelectContent,
   selectItem: VoltSelectItem,
+});
+
+describeFormFieldCompositeContract('ng-primitives', {
+  field: NgpFormField,
+  label: NgpLabel,
+  hint: NgpHint,
+  error: NgpError,
+  radioGroup: NgpRadioGroup,
+  radioItem: NgpRadioItem,
+  slider: NgpSlider,
+  rangeSlider: NgpRangeSlider,
+  combobox: NgpCombobox,
+});
+
+describeFormFieldCompositeContract('quartz', {
+  field: VoltFormField,
+  label: VoltLabel,
+  hint: VoltHint,
+  error: VoltError,
+  radioGroup: QuartzRadioGroup,
+  radioItem: QuartzRadioItem,
+  slider: QuartzSlider,
+  rangeSlider: QuartzRangeSlider,
+  combobox: QuartzCombobox,
 });

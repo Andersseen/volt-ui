@@ -24,6 +24,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
 const core = require('../lib/core.js');
+const { buildCanonical } = require('../lib/canonical.js');
 const provenance = require('../lib/provenance.js');
 const { unifiedDiff } = require('../lib/unified-diff.js');
 const { classify } = require('../lib/diff.js');
@@ -69,6 +70,12 @@ function buildCli(dir, mutate = () => {}) {
   mutate(lib, manifest, pkg);
   writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2));
   writeFileSync(join(dir, 'registry/manifest.json'), JSON.stringify(manifest, null, 2));
+  // The canonical transforms the copy rules load, as prepare-package.js writes them.
+  const canonical = join(dir, 'registry/canonical');
+  mkdirSync(canonical, { recursive: true });
+  for (const [name, code] of Object.entries(buildCanonical())) {
+    writeFileSync(join(canonical, `${name}.js`), code);
+  }
   return join(dir, 'bin/volt');
 }
 
@@ -644,14 +651,14 @@ describe('provenance schema helpers', () => {
       "import { VoltTooltip } from '../../components/tooltip';",
       "import { x } from 'volt';",
       "@Component({ selector: 'volt-thing, [voltThing]', template: '<volt-icon></volt-icon>' })",
-      'export class VoltThing { voltThingValue = 1; }',
+      "export class VoltThing { voltThingValue = 1; id = injectVoltId('volt-thing'); }",
     ].join('\n');
     const hash = createHash('sha256').update(core.transformContent(sample)).digest('hex');
     // If this fails because transformContent changed on purpose, bump TRANSFORM_VERSION in
     // cli/lib/core.js and update both values here.
     expect({ version: core.TRANSFORM_VERSION, hash }).toEqual({
-      version: 2,
-      hash: 'eb52f3ca48d87d127b6b7436b01be033961e70c85fe46649bf58e3e55c4e15d1',
+      version: 3,
+      hash: 'fe7db224676dbe112c16a41cda6fbdc36fece2d04cb68b23a6571e4a5e4b99ff',
     });
   });
 });

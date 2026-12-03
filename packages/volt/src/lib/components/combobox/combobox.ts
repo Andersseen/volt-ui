@@ -27,9 +27,11 @@ import {
 import type { NgpFlipInput } from 'ng-primitives/portal';
 import { VoltComboboxOption } from './combobox-option';
 import { cn } from '../../utils';
+import { injectVoltId } from '../../volt-ids';
 import { VoltThemeInherit } from '../theme/theme-scope';
-
-let nextComboboxId = 0;
+import { injectFormFieldState } from 'ng-primitives/form-field';
+import { forwardDescribedBy } from '../../host-forwarding';
+import { onLabelClick } from '../../label-click';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -174,8 +176,15 @@ export class VoltCombobox implements ControlValueAccessor {
 
   protected readonly classes = computed(() => cn('block w-full', this.class()));
 
-  readonly id = input(`volt-combobox-${++nextComboboxId}`);
+  readonly id = input(injectVoltId('volt-combobox'));
   readonly label = input<string>();
+  /**
+   * Ids of elements that describe the control, applied to the input. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly value = model<unknown>();
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -262,10 +271,26 @@ export class VoltCombobox implements ControlValueAccessor {
     return count ? this.resultsText()(count) : this.emptyText();
   });
   private readonly controlDisabled = signal(false);
+  private focusFromLabel = false;
   private onChange: (value: unknown) => void = () => {};
   protected onTouched: () => void = () => {};
 
   constructor() {
+    const formField = injectFormFieldState({ optional: true });
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.inputRef()?.nativeElement,
+      () => formField()
+    );
+    // A click on the field's label focuses the input; it must not open the list.
+    onLabelClick(
+      () => this.id(),
+      () => {
+        this.focusFromLabel = true;
+        setTimeout(() => (this.focusFromLabel = false));
+      }
+    );
+
     effect(() => {
       const value = this.value();
       const label = this.getValueLabel(value);
@@ -278,6 +303,7 @@ export class VoltCombobox implements ControlValueAccessor {
   }
 
   protected onInputFocus(combobox: NgpCombobox): void {
+    if (this.focusFromLabel) return;
     void combobox.openDropdown();
   }
 

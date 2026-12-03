@@ -34,7 +34,10 @@ for (const [name, url] of BACKENDS) {
     test('drawer: opens as a named dialog, Escape closes and focus returns', async ({ page }) => {
       const problems = await open(page, url!);
       const trigger = page.getByRole('button', { name: 'Open drawer' });
-      await trigger.click();
+      // From the keyboard: WebKit does not focus a button on a mouse click, so a click would leave
+      // nothing for focus to return to.
+      await trigger.focus();
+      await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog', { name: 'Filters' });
       await expect(dialog).toBeVisible();
       await page.keyboard.press('Escape');
@@ -61,7 +64,8 @@ for (const [name, url] of BACKENDS) {
 
     test('input otp: typing fills the slots and writes the form value', async ({ page }) => {
       await open(page, url!);
-      await page.getByRole('textbox', { name: 'Code' }).first().click();
+      // The input keeps its own default name: `aria-label` on `volt-input-otp` stays on the host.
+      await page.getByRole('textbox', { name: 'One-time password' }).first().focus();
       await page.keyboard.type('1234');
       await expect(page.locator('#otp-value')).toHaveText('1234');
     });

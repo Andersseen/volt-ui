@@ -21,6 +21,7 @@ import {
 } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { DialogService, DrawerService, type DialogRef } from '@quartz-headless/primitives';
+import { VoltIdSource } from '../../volt-ids';
 
 export type VoltDialogRole = 'dialog' | 'alertdialog';
 
@@ -168,8 +169,6 @@ const EMPTY_ENTRY: FrameEntry = {
   injector: Injector.NULL,
 };
 
-let nextDialogId = 0;
-
 /**
  * Opens dialogs without a trigger element — from a keyboard shortcut, a table row action or
  * application state (Quartz entry; same contract as the ng-primitives one). Content is the markup a
@@ -192,6 +191,7 @@ let nextDialogId = 0;
  */
 @Injectable({ providedIn: 'root' })
 export class VoltDialogService {
+  private readonly ids = inject(VoltIdSource);
   private readonly quartz = inject(DialogService);
   private readonly drawers = inject(DrawerService);
   private readonly appRef = inject(ApplicationRef);
@@ -222,7 +222,7 @@ export class VoltDialogService {
     options: VoltDialogOptions<T> = {},
     surface: 'dialog' | 'drawer' = 'dialog'
   ): VoltDialogRef<R> {
-    const id = options.id ?? `volt-dialog-${++nextDialogId}`;
+    const id = options.id ?? this.ids.next('volt-dialog');
     const exiting = signal(false);
     let quartzRef: DialogRef | null = null;
     let content$: HTMLElement | null = null;

@@ -25,6 +25,8 @@ import {
 import type { NgpOrientation } from 'ng-primitives/common';
 import { injectFormControlState } from '../../form-control-state';
 import { cn } from '../../utils';
+import { injectNgpThumbField } from '../../ngp-thumb-field';
+import { injectVoltId } from '../../volt-ids';
 
 @Component({
   selector: 'volt-range-slider',
@@ -66,13 +68,19 @@ import { cn } from '../../utils';
     </div>
     <div
       ngpRangeSliderThumb
-      [attr.aria-label]="ariaLabelLow()"
+      [attr.id]="lowId"
+      [attr.aria-label]="ariaLabelLow() || (thumbField.labelledBy() ? 'Minimum' : null)"
+      [attr.aria-labelledby]="thumbName(lowId)"
+      [attr.aria-describedby]="thumbField.describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       class="absolute block size-thumb -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-pill border-2 border-primary bg-background shadow-sm ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring focus-visible:ring-offset-(length:--ring-offset-width) aria-invalid:border-error data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[orientation=horizontal]:top-1/2 data-[orientation=vertical]:left-1/2 data-[press]:cursor-grabbing"
     ></div>
     <div
       ngpRangeSliderThumb
-      [attr.aria-label]="ariaLabelHigh()"
+      [attr.id]="highId"
+      [attr.aria-label]="ariaLabelHigh() || (thumbField.labelledBy() ? 'Maximum' : null)"
+      [attr.aria-labelledby]="thumbName(highId)"
+      [attr.aria-describedby]="thumbField.describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       class="absolute block size-thumb -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-pill border-2 border-primary bg-background shadow-sm ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring focus-visible:ring-offset-(length:--ring-offset-width) aria-invalid:border-error data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[orientation=horizontal]:top-1/2 data-[orientation=vertical]:left-1/2 data-[press]:cursor-grabbing"
     ></div>
@@ -104,11 +112,28 @@ export class VoltRangeSlider implements ControlValueAccessor {
   readonly orientation = input<NgpOrientation>('horizontal');
   readonly ariaLabelLow = input<string>();
   readonly ariaLabelHigh = input<string>();
+  /**
+   * Ids of elements that describe the control, applied to the thumbs. Inside a `volt-form-field` they are
+   * added to the hint and error descriptions, not replacing them.
+   */
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
   readonly lowChange = output<number>();
   readonly highChange = output<number>();
 
   private readonly controlDisabled = signal(false);
   private readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
+
+  protected readonly lowId = injectVoltId('volt-range-slider-low');
+  protected readonly highId = injectVoltId('volt-range-slider-high');
+  protected readonly thumbField = injectNgpThumbField(this.lowId, () => this.ariaDescribedby());
+
+  /** In a field, a thumb is named by the field's label followed by its own name. */
+  protected thumbName(thumbId: string): string | null {
+    const labels = this.thumbField.labelledBy();
+    return labels ? `${labels} ${thumbId}` : null;
+  }
 
   private writtenByForm = false;
   private onChange: (value: [number, number]) => void = () => {};
