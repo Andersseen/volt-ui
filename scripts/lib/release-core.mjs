@@ -389,11 +389,30 @@ export function resolveReleaseTarget({
   return { target: commits[0], evidence: named.map(([source]) => source) };
 }
 
+/** What npm says when it has accepted a tarball that the registry does not serve yet. */
+export const PROCESSING = /being processed/i;
+
+/** How long a version npm is still processing is waited for. */
+export const PROCESSING_TIMEOUT_MS = 10 * 60_000;
+
+/** Waits between those checks: 5s, 10s, 20s, 40s, then every minute, adding up to the timeout. */
+export function processingDelays(timeout = PROCESSING_TIMEOUT_MS) {
+  const delays = [];
+  for (let next = 5_000, total = 0; total < timeout; next = Math.min(next * 2, 60_000)) {
+    const delay = Math.min(next, timeout - total);
+    delays.push(delay);
+    total += delay;
+  }
+  return delays;
+}
+
 /**
  * Runs the release. Never throws for expected failures: everything lands in the returned report.
  *
  * deps:
- *   packages, readManifest(file), registry.fetchPackument(name), publisher.publish(pkg),
+ *   packages, readManifest(file), registry.fetchPackument(name),
+ *   publisher.publish(pkg) (may resolve `{ output }` or reject with `error.output`: what npm printed),
+ *   registry.hasVersion?(name, version) (`npm view`; polled while npm is still processing),
  *   publisher.preflight?(pkg) (throws when publishing cannot succeed; nothing is published then),
  *   registry.fetchVersionEvidence?(name, version) (npm gitHead / provenance / integrity),
  *   github.releaseExists(tag) / github.createRelease({tag,title,pkg,version,target}) /
@@ -490,33 +509,44 @@ export async function runRelease(deps) {
       }
 
       let publishError = null;
+      let output = '';
       try {
-        await publisher.publish(pkg, version);
+        output = (await publisher.publish(pkg, version))?.output ?? '';
       } catch (error) {
+        output = error.output ?? '';
         publishError = error;
       }
 
       // The publish command's exit code is not the verdict: ask the registry.
       let verified = false;
       let verifyError = null;
-      for (let attempt = 1; attempt <= verifyAttempts && !verified; attempt++) {
+      // npm that says it is still processing the upload gets minutes, not seconds.
+      const processing = PROCESSING.test(`${output}\n${publishError?.message ?? ''}`);
+      const delays = processing
+        ? processingDelays()
+        : Array.from({ length: verifyAttempts - 1 }, (_, i) => 2000 * (i + 1));
+      if (processing) log(`  npm is still processing ${version}: waiting up to 10 minutes`);
+      for (let attempt = 0; attempt <= delays.length && !verified; attempt++) {
+        if (attempt > 0) await sleep(delays[attempt - 1]);
         try {
-          const after = await registry.fetchPackument(pkg.name);
-          verified = after.versions.includes(version);
+          verified =
+            processing && registry.hasVersion
+              ? await registry.hasVersion(pkg.name, version)
+              : (await registry.fetchPackument(pkg.name)).versions.includes(version);
           verifyError = null;
         } catch (error) {
           verifyError = error;
         }
-        if (!verified && attempt < verifyAttempts) await sleep(2000 * attempt);
       }
 
       if (!verified) {
+        const waited = processing ? ' (npm was still processing it after 10 minutes)' : '';
         const why = publishError
           ? `publish failed: ${publishError.message}`
           : verifyError
             ? `could not verify the publication: ${verifyError.message}`
             : 'publish reported success but the version is not on the registry';
-        Object.assign(entry, { status: 'publish-failed', detail: why });
+        Object.assign(entry, { status: 'publish-failed', detail: `${why}${waited}` });
         halted = pkg.name;
         continue;
       }

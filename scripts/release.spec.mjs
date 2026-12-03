@@ -472,6 +472,46 @@ describe('runRelease', () => {
   });
 });
 
+describe('a publication npm is still processing', () => {
+  const PROCESSING_NOTICE = 'npm notice Your package is being processed';
+  const slow = ({ readyAfter, publishImpl = async () => ({ output: PROCESSING_NOTICE }) }) => {
+    const t = setup({ publishImpl });
+    let checks = 0;
+    t.registry.hasVersion = vi.fn(async () => ++checks > readyAfter);
+    const waits = [];
+    const run = () => t.run({ sleep: async ms => void waits.push(ms) });
+    return { ...t, run, waits };
+  };
+
+  it('keeps asking npm with backoff and releases once the version appears', async () => {
+    const t = slow({ readyAfter: 6 });
+    const report = await t.run();
+    expect(report.results[0].status).toBe('published');
+    expect(t.registry.hasVersion).toHaveBeenCalledWith('@voltui/components', '1.4.0');
+    expect(t.waits).toEqual([5_000, 10_000, 20_000, 40_000, 60_000, 60_000]);
+    expect(t.github.createRelease).toHaveBeenCalledOnce();
+  });
+
+  it('marks publish-failed only after ten minutes of waiting', async () => {
+    const t = slow({ readyAfter: Infinity });
+    const report = await t.run();
+    expect(report.results[0].status).toBe('publish-failed');
+    expect(report.results[0].detail).toMatch(/still processing/);
+    expect(t.waits.reduce((a, b) => a + b, 0)).toBe(10 * 60_000);
+    expect(t.github.createRelease).not.toHaveBeenCalled();
+  });
+
+  it('recognises the notice in the output of a publish command that failed', async () => {
+    const t = slow({
+      readyAfter: 1,
+      publishImpl: async () => {
+        throw Object.assign(new Error('exit 1'), { output: PROCESSING_NOTICE });
+      },
+    });
+    expect((await t.run()).results[0].status).toBe('published');
+  });
+});
+
 describe('independent packages', () => {
   const packages = [
     PKG,
