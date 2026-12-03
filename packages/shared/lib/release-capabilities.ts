@@ -259,7 +259,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: {
       kind: 'package-file',
       file: 'types/voltui-components.d.ts',
-      pattern: 'readonly rows: [\\w.]*InputSignalWithTransform<number, unknown>',
+      pattern: 'readonly rows: [^;]*InputSignalWithTransform<number, unknown>',
     },
   },
   {
@@ -318,7 +318,8 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: {
       kind: 'package-file',
       file: 'types/voltui-components-quartz.d.ts',
-      pattern: 'declare class VoltCombobox\\b[\\s\\S]*declare class VoltNavigationMenu\\b',
+      pattern:
+        '^(?=[\\s\\S]*declare class VoltCombobox\\b)(?=[\\s\\S]*declare class VoltNavigationMenu\\b)',
     },
   },
   {
