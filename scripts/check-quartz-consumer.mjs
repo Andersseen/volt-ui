@@ -174,11 +174,15 @@ if (result.status !== 0) {
 // 3. two apps from one template
 const template = join(ROOT, 'e2e/quartz-consumer');
 const BACKENDS = {
-  primitives: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox } from '@voltui/components';\n`,
-  quartz: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox } from '@voltui/components/quartz';\n`,
+  primitives:
+    `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox, VoltAutofill, VoltDatePicker, VoltDatePickerCell, VoltDatePickerDateButton, VoltDatePickerGrid, VoltDatePickerLabel, VoltDatePickerNextMonth, VoltDatePickerPreviousMonth, VoltDrawer, VoltDrawerClose, VoltDrawerContent, VoltDrawerDescription, VoltDrawerOverlay, VoltDrawerTitle, VoltFileDropzone, VoltFileUpload, VoltInputOtp, VoltPopoverContent, VoltPopoverTrigger, VoltRangeSlider, VoltToastService, VoltToolbar, VoltToolbarButton } from '@voltui/components';\n` +
+    `export { NgpDatePickerRowRender as VoltDatePickerRowRender, NgpDatePickerCellRender as VoltDatePickerCellRender } from 'ng-primitives/date-picker';\n`,
+  quartz: `export { VoltCheckbox, VoltRadioGroup, VoltRadioItem, VoltSwitch, VoltToggle, VoltToggleGroup, VoltToggleGroupItem, VoltAccordion, VoltAccordionContent, VoltAccordionItem, VoltAccordionTrigger, VoltTabs, VoltTabsContent, VoltTabsList, VoltTabsTrigger, VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection, VoltSelect, VoltSelectContent, VoltSelectItem, VoltSelectLabel, VoltSelectSeparator, VoltProgress, VoltProgressLabel, VoltProgressValue, VoltSlider, VoltTextarea, VoltFormField, VoltLabel, VoltHint, VoltNavigationMenu, VoltNavigationMenuList, VoltNavigationMenuItem, VoltNavigationMenuTrigger, VoltNavigationMenuContent, VoltNavigationMenuContentItem, VoltNavigationMenuLink, VoltCombobox, VoltAutofill, VoltDatePicker, VoltDatePickerCell, VoltDatePickerDateButton, VoltDatePickerGrid, VoltDatePickerLabel, VoltDatePickerNextMonth, VoltDatePickerPreviousMonth, VoltDrawer, VoltDrawerClose, VoltDrawerContent, VoltDrawerDescription, VoltDrawerOverlay, VoltDrawerTitle, VoltFileDropzone, VoltFileUpload, VoltInputOtp, VoltPopoverContent, VoltPopoverTrigger, VoltRangeSlider, VoltToastService, VoltToolbar, VoltToolbarButton, VoltDatePickerRowRender, VoltDatePickerCellRender } from '@voltui/components/quartz';\n`,
   // The CLI copies are renamed (`ui-*` / `Ui*`); the demo is run through the CLI's own transform.
-  'primitives-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox } from './ui';\n`,
-  'quartz-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox } from './ui';\n`,
+  'primitives-copy':
+    `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox, UiAutofill, UiDatePicker, UiDatePickerCell, UiDatePickerDateButton, UiDatePickerGrid, UiDatePickerLabel, UiDatePickerNextMonth, UiDatePickerPreviousMonth, UiDrawer, UiDrawerClose, UiDrawerContent, UiDrawerDescription, UiDrawerOverlay, UiDrawerTitle, UiFileDropzone, UiFileUpload, UiInputOtp, UiPopoverContent, UiPopoverTrigger, UiRangeSlider, UiToastService, UiToolbar, UiToolbarButton } from './ui';\n` +
+    `export { NgpDatePickerRowRender as UiDatePickerRowRender, NgpDatePickerCellRender as UiDatePickerCellRender } from 'ng-primitives/date-picker';\n`,
+  'quartz-copy': `export { UiCheckbox, UiRadioGroup, UiRadioItem, UiSwitch, UiToggle, UiToggleGroup, UiToggleGroupItem, UiAccordion, UiAccordionContent, UiAccordionItem, UiAccordionTrigger, UiTabs, UiTabsContent, UiTabsList, UiTabsTrigger, UiListbox, UiListboxHeader, UiListboxOption, UiListboxSection, UiSelect, UiSelectContent, UiSelectItem, UiSelectLabel, UiSelectSeparator, UiProgress, UiProgressLabel, UiProgressValue, UiSlider, UiTextarea, UiFormField, UiLabel, UiHint, UiNavigationMenu, UiNavigationMenuList, UiNavigationMenuItem, UiNavigationMenuTrigger, UiNavigationMenuContent, UiNavigationMenuContentItem, UiNavigationMenuLink, UiCombobox, UiAutofill, UiDatePicker, UiDatePickerCell, UiDatePickerDateButton, UiDatePickerGrid, UiDatePickerLabel, UiDatePickerNextMonth, UiDatePickerPreviousMonth, UiDrawer, UiDrawerClose, UiDrawerContent, UiDrawerDescription, UiDrawerOverlay, UiDrawerTitle, UiFileDropzone, UiFileUpload, UiInputOtp, UiPopoverContent, UiPopoverTrigger, UiRangeSlider, UiToastService, UiToolbar, UiToolbarButton, UiDatePickerRowRender, UiDatePickerCellRender } from './ui';\n`,
 };
 const require = createRequire(import.meta.url);
 const { transformContent } = require(join(ROOT, 'cli/lib/core.js'));
@@ -190,13 +194,26 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
   for (const file of [
     'demo.ts',
     'coverage.ts',
+    'remaining.ts',
     'main.ts',
     'main.server.ts',
     'index.html',
     'styles.css',
   ]) {
-    if (copy && (file === 'demo.ts' || file === 'coverage.ts')) {
-      writeFileSync(join(src, file), transformContent(readFileSync(join(template, file), 'utf8')));
+    let text = null;
+    if (copy && (file === 'demo.ts' || file === 'coverage.ts' || file === 'remaining.ts')) {
+      text = transformContent(readFileSync(join(template, file), 'utf8'));
+    } else if (file === 'remaining.ts') {
+      text = readFileSync(join(template, file), 'utf8');
+    }
+    if (text !== null) {
+      // The one template difference between the engines: the structural directives that render the
+      // calendar's weeks and days (`*ngpDatePickerRowRender` vs Volt's own).
+      if (name.startsWith('primitives')) {
+        text = text.replace(/\*(volt|ui)DatePickerRowRender/g, '*ngpDatePickerRowRender');
+        text = text.replace(/\*(volt|ui)DatePickerCellRender/g, '*ngpDatePickerCellRender');
+      }
+      writeFileSync(join(src, file), text);
     } else {
       cpSync(join(template, file), join(src, file));
     }
@@ -214,7 +231,7 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
       cwd: root,
     });
     run(
-      `volt add checkbox radio switch toggle toggle-group tabs accordion listbox select progress slider textarea form-field navigation-menu combobox (${name})`,
+      `volt add checkbox radio switch toggle toggle-group tabs accordion listbox select progress slider textarea form-field navigation-menu combobox autofill range-slider input-otp file-upload drawer popover toast toolbar date-picker (${name})`,
       'node',
       [
         cli,
@@ -234,6 +251,15 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
         'form-field',
         'navigation-menu',
         'combobox',
+        'autofill',
+        'range-slider',
+        'input-otp',
+        'file-upload',
+        'drawer',
+        'popover',
+        'toast',
+        'toolbar',
+        'date-picker',
         `--path=${join(src, 'ui')}`,
         ...base,
       ],
@@ -441,12 +467,14 @@ const MARKERS = {
     /data-qz-state/,
     /qzCheckbox|qzSwitch|qzToggle|qzRadio|qzToggleItem|qzTabs|qzTabPanel|qzAccordion|qzListbox|qzSelect/,
     /qzProgress|qzSlider|qzNavigationMenu|qzCombobox/,
+    /qzAutofill|qzRangeSlider|qzInputOtp|qzFileUpload|qzCalendar|qzToolbar|qzPopover|qzDrawer|qzToast/,
   ],
   primitives: [
     /ngpCheckbox|ngpSwitch|ngpToggle|ngpRadio|ngpToggleGroup|ngpTabset|ngpTabButton|ngpAccordion|ngpListbox|ngpSelect/,
     /ng-primitives/,
     /NgpCheckbox|NgpSwitch|NgpToggle|NgpRadio|NgpToggleGroup|NgpTabset|NgpAccordion|NgpListbox|NgpSelect/,
     /ngpProgress|ngpSlider|ngpTextarea|ngpNavigationMenu|ngpCombobox|NgpProgress|NgpSlider|NgpTextarea|NgpNavigationMenu|NgpCombobox/,
+    /ngpAutofill|ngpRangeSlider|ngpInputOtp|ngpFileUpload|ngpDatePicker|ngpToolbar|ngpPopover|ngpDialog|ngpToast|NgpDatePicker|NgpToast|NgpToolbar/,
     // `data-hover` / `data-press` are Volt's styling hooks now (injectVoltInteractions writes them for the
     // Quartz Button, links and menu items), so only ng-primitives' own interaction API marks the engine.
     /ngpInteractions|ngpFocusVisible|NgpInteractions/,

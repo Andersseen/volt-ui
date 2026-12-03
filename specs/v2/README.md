@@ -22,21 +22,22 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 
 ## Documentos y orden de lectura
 
-| Documento                                                                    | Para qué sirve                                                                         |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [AUDIT.md](AUDIT.md)                                                         | Valoración, evolución, fallos reproducidos y límites de la revisión                    |
-| [SDD.md](SDD.md)                                                             | Diseño propuesto, decisiones, límites y criterios de salida                            |
-| [01-cli-integrity.md](plans/01-cli-integrity.md)                             | Evitar pérdida de código y operaciones parciales al copiar                             |
-| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                       | Hacer coincidir código, ejemplos, CLI, web y contexto para IA                          |
-| [03-consumer-contract.md](plans/03-consumer-contract.md)                     | Probar paquetes e instalación fuera del monorepo                                       |
-| [04-component-contracts.md](plans/04-component-contracts.md)                 | Mejorar composición, HTML nativo, accesibilidad y personalización                      |
-| [05-safe-diff.md](plans/05-safe-diff.md)                                     | Comparar versiones sin sobrescribir las modificaciones locales                         |
-| [06-recipes.md](plans/06-recipes.md)                                         | Resolver tres tareas reales con componentes existentes                                 |
-| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                     | Releases trazables, Recipes en ambos modos, docs y MCP por versión                     |
-| [08-theme-authoring.md](plans/08-theme-authoring.md)                         | Temas propios, Theme Studio 2.0, contraste, composición adaptable                      |
-| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)         | Instalar composiciones y starters con el CLI, sin red, y compararlos                   |
-| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)     | Instalar ambos starters y sus composiciones con el backend Quartz                      |
-| [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md) | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox |
+| Documento                                                                                  | Para qué sirve                                                                                                           |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| [AUDIT.md](AUDIT.md)                                                                       | Valoración, evolución, fallos reproducidos y límites de la revisión                                                      |
+| [SDD.md](SDD.md)                                                                           | Diseño propuesto, decisiones, límites y criterios de salida                                                              |
+| [01-cli-integrity.md](plans/01-cli-integrity.md)                                           | Evitar pérdida de código y operaciones parciales al copiar                                                               |
+| [02-trustworthy-docs.md](plans/02-trustworthy-docs.md)                                     | Hacer coincidir código, ejemplos, CLI, web y contexto para IA                                                            |
+| [03-consumer-contract.md](plans/03-consumer-contract.md)                                   | Probar paquetes e instalación fuera del monorepo                                                                         |
+| [04-component-contracts.md](plans/04-component-contracts.md)                               | Mejorar composición, HTML nativo, accesibilidad y personalización                                                        |
+| [05-safe-diff.md](plans/05-safe-diff.md)                                                   | Comparar versiones sin sobrescribir las modificaciones locales                                                           |
+| [06-recipes.md](plans/06-recipes.md)                                                       | Resolver tres tareas reales con componentes existentes                                                                   |
+| [07-consumer-adoption.md](plans/07-consumer-adoption.md)                                   | Releases trazables, Recipes en ambos modos, docs y MCP por versión                                                       |
+| [08-theme-authoring.md](plans/08-theme-authoring.md)                                       | Temas propios, Theme Studio 2.0, contraste, composición adaptable                                                        |
+| [09-composition-scaffolding.md](plans/09-composition-scaffolding.md)                       | Instalar composiciones y starters con el CLI, sin red, y compararlos                                                     |
+| [10-quartz-composition-parity.md](plans/10-quartz-composition-parity.md)                   | Instalar ambos starters y sus composiciones con el backend Quartz                                                        |
+| [11-quartz-composition-coverage.md](plans/11-quartz-composition-coverage.md)               | Las 63 composiciones con Quartz: Progress, Slider, Textarea, Navigation Menu, Combobox                                   |
+| [12-complete-headless-backend-coverage.md](plans/12-complete-headless-backend-coverage.md) | Las 45 familias con Quartz: Autofill, Range Slider, Input OTP, File Upload, Drawer, Popover, Toast, Toolbar, Date Picker |
 
 ## Hoja de ruta
 

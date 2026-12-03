@@ -322,6 +322,30 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     },
   },
   {
+    id: 'components.quartz-complete-coverage',
+    label: '@voltui/components/quartz',
+    components: [
+      'autofill',
+      'date-picker',
+      'drawer',
+      'file-upload',
+      'input-otp',
+      'popover',
+      'range-slider',
+      'toast',
+      'toolbar',
+    ],
+    package: '@voltui/components',
+    since: '1.4.1',
+    summary:
+      'Quartz implementations of Autofill, Date Picker, Drawer, File Upload, Input OTP, Popover, Range Slider, Toast and Toolbar in `@voltui/components/quartz`, so every Volt family has a Quartz or engine-free version.',
+    probe: {
+      kind: 'package-file',
+      file: 'types/voltui-components-quartz.d.ts',
+      pattern: 'declare class VoltToolbar\\b[\\s\\S]*declare class VoltDateRangePicker\\b',
+    },
+  },
+  {
     id: 'components.input-describedby',
     label: 'aria-describedby',
     components: ['input', 'textarea'],

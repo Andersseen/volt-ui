@@ -22,7 +22,10 @@ import { NgpNativeDateAdapter, provideDateAdapter } from 'ng-primitives/date-tim
 import { cn } from '../../utils';
 import { sameDay } from './same-day';
 
-export type VoltDatePickerFirstDayOfWeek = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+import type { VoltDatePickerFirstDayOfWeek as FirstDayOfWeek } from './first-day-of-week';
+
+/** 1 = Monday … 7 = Sunday. Declared in an engine-free file so the Quartz entry can share it. */
+export type VoltDatePickerFirstDayOfWeek = FirstDayOfWeek;
 
 @Component({
   selector: 'volt-date-picker',

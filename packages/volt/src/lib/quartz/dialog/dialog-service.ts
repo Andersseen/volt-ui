@@ -20,7 +20,7 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
-import { DialogService, type DialogRef } from '@quartz-headless/primitives';
+import { DialogService, DrawerService, type DialogRef } from '@quartz-headless/primitives';
 
 export type VoltDialogRole = 'dialog' | 'alertdialog';
 
@@ -193,6 +193,7 @@ let nextDialogId = 0;
 @Injectable({ providedIn: 'root' })
 export class VoltDialogService {
   private readonly quartz = inject(DialogService);
+  private readonly drawers = inject(DrawerService);
   private readonly appRef = inject(ApplicationRef);
   private readonly environment = inject(EnvironmentInjector);
   private readonly document = inject(DOCUMENT);
@@ -212,9 +213,14 @@ export class VoltDialogService {
     });
   }
 
+  /**
+   * @param surface `'drawer'` opens the same dialog through Quartz's `DrawerService` (the panel
+   * carries `data-qz-drawer`); only `VoltDrawer` passes it. Internal: not part of the contract.
+   */
   open<R = unknown, T = unknown>(
     content: TemplateRef<VoltDialogContext<R>> | Type<unknown>,
-    options: VoltDialogOptions<T> = {}
+    options: VoltDialogOptions<T> = {},
+    surface: 'dialog' | 'drawer' = 'dialog'
   ): VoltDialogRef<R> {
     const id = options.id ?? `volt-dialog-${++nextDialogId}`;
     const exiting = signal(false);
@@ -268,7 +274,7 @@ export class VoltDialogService {
       injector,
     });
 
-    quartzRef = this.quartz.open(frame.frame(), vcr, {
+    const config = {
       backdrop: false,
       closeOnBackdropClick: false,
       closeOnEscape: false,
@@ -281,7 +287,13 @@ export class VoltDialogService {
       // rendered and hit-testable where the dialog is. Clicks outside the content land on the overlay.
       width: '100%',
       height: '100%',
-    });
+    };
+    // The side is the content's (`voltDrawerContent side`), and the content positions itself with
+    // `position: fixed`; `voltDrawerContent` writes the physical side on the panel once rendered.
+    quartzRef =
+      surface === 'drawer'
+        ? this.drawers.open(frame.frame(), vcr, { ...config, side: 'inline-end', presence: false })
+        : this.quartz.open(frame.frame(), vcr, config);
     // The panel's descendants exist now (Quartz renders synchronously); the content is the
     // `voltDialogContent` element, whose exit animation `close()` waits for.
     content$ =

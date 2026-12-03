@@ -155,7 +155,7 @@ Volt's behaviour contract is its own; the headless engine is an implementation d
 ng-primitives (`@voltui/components`). `@voltui/components/quartz` is an **opt-in, experimental** secondary
 entry point on Quartz Headless (`@quartz-headless/*`, optional peers) that covers both application starters and every
 Recipes composition (63/63): Quartz implementations in `lib/quartz/<name>/` plus every engine-free family re-exported from
-the same source. It is not every Volt component — nine families stay ng-primitives only (none used by the catalog). Which family works
+the same source. It now covers every Volt family (45 of 45: 34 Quartz implementations, 11 engine-free), so none stays ng-primitives only. Which family works
 with which engine is **derived**, never typed: `cli/lib/backend-support.js` classifies each family from what its code
 imports (shared / separate / ng-primitives-only) and fails `pnpm manifest`, `pnpm generate:compositions` and
 `pnpm generate:backend-support` when an entry point and the classification disagree; deliberate export differences live in

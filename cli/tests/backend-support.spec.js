@@ -21,10 +21,21 @@ describe('backend support (the canonical classification)', () => {
     // the families the last Recipes compositions needed
     for (const name of ['progress', 'slider', 'textarea', 'navigation-menu', 'combobox'])
       expect(status(name)).toBe('separate');
-    // still ng-primitives only, with the import that keeps it there
-    expect(status('toast')).toBe('ng-primitives-only');
-    expect(families.toast.reason).toMatch(/ng-primitives\/toast/);
-    expect(Object.values(families).filter(f => f.status === 'ng-primitives-only')).toHaveLength(9);
+    // Plan 12: the last nine families (Autofill, Date Picker, Drawer, File Upload, Input OTP, Popover,
+    // Range Slider, Toast, Toolbar) have their own Quartz implementation; none is ng-primitives only.
+    for (const name of [
+      'autofill',
+      'date-picker',
+      'drawer',
+      'file-upload',
+      'input-otp',
+      'popover',
+      'range-slider',
+      'toast',
+      'toolbar',
+    ])
+      expect(status(name)).toBe('separate');
+    expect(Object.values(families).filter(f => f.status === 'ng-primitives-only')).toHaveLength(0);
     // a Quartz family lists the shared default files it reuses and the families it reaches
     expect(families.sidebar.quartz.files).toContain('layouts/sidebar/sidebar.ts');
     expect(families.sidebar.quartz.dependencies).toContain('tooltip');
@@ -37,10 +48,17 @@ describe('backend support (the canonical classification)', () => {
       supported: true,
       unsupported: [],
     });
-    const blocked = supportFor(families, ['button', 'toast', 'date-picker'], 'quartz');
+    expect(supportFor(families, ['button', 'toast', 'date-picker'], 'quartz').supported).toBe(true);
+    // No real family blocks Quartz any more, so the blocking path is exercised with a synthetic one.
+    const withBlocker = {
+      ...families,
+      toast: { ...families.toast, status: 'ng-primitives-only' },
+      'date-picker': { ...families['date-picker'], status: 'ng-primitives-only' },
+    };
+    const blocked = supportFor(withBlocker, ['button', 'toast', 'date-picker'], 'quartz');
     expect(blocked.supported).toBe(false);
     expect(blocked.unsupported.map(u => u.component)).toEqual(['toast', 'date-picker']);
-    expect(supportFor(families, ['toast'], 'ng-primitives').supported).toBe(true);
+    expect(supportFor(withBlocker, ['toast'], 'ng-primitives').supported).toBe(true);
   });
 
   it('finds bindings of inputs a Quartz implementation does not carry over', () => {

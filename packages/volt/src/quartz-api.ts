@@ -36,6 +36,15 @@ export * from './lib/quartz/slider';
 export * from './lib/quartz/textarea';
 export * from './lib/quartz/navigation-menu';
 export * from './lib/quartz/combobox';
+export * from './lib/quartz/toolbar';
+export * from './lib/quartz/autofill';
+export * from './lib/quartz/range-slider';
+export * from './lib/quartz/input-otp';
+export * from './lib/quartz/file-upload';
+export * from './lib/quartz/drawer';
+export * from './lib/quartz/popover';
+export * from './lib/quartz/toast';
+export * from './lib/quartz/date-picker';
 
 // Engine-free families shared with the primary entry point (lib/components/, lib/layouts/)
 export * from './lib/components/alert';

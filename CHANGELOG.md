@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Quartz covers every component family (`@voltui/components` minor, `@voltui/cli` minor)
+
+`specs/v2/plans/12-complete-headless-backend-coverage.md`. Folded into the same pending versions (`@voltui/components`
+1.4.1, `@voltui/cli` 1.4.0); `@voltui/agent` source is unchanged.
+
+- `@voltui/components/quartz` adds Quartz implementations of **Toolbar, Autofill, Range Slider, Input OTP, File Upload /
+  Dropzone, Drawer, Popover, Toast and Date Picker / Date Range Picker**, on Quartz 0.16.0 only. Backend support is now
+  45 families: 34 with a Quartz implementation, 11 shared, **0 ng-primitives only**. Same selectors, inputs, outputs and
+  Tailwind classes as the default; the Volt `ControlValueAccessor`s are kept (no Quartz Forms adapters).
+- Differences are recorded in `contract-exceptions.json`: Toast has no swipe, drops the oldest toast past `maxToasts` and
+  has no exit animation; Autofill emits no initial `false`; the Date Picker uses `*voltDatePickerRowRender` /
+  `*voltDatePickerCellRender` and emits dates at 12:00; the Popover arrow size is fixed.
+- Engine-free pieces shared by both entries: toast types and the Date Picker `firstDayOfWeek` type are extracted, with
+  the default entry re-exporting them unchanged.
+- Shared contracts run against both engines: controls (62 tests), overlays (24) and dates / file upload (22).
+  `check:quartz-consumer` and `e2e/quartz-consumer` now cover the nine families in package and CLI-copy modes.
+
 ### Quartz covers every Recipes composition (`@voltui/components` minor, `@voltui/cli` minor)
 
 `specs/v2/plans/11-quartz-composition-coverage.md`. Folded into the same pending versions (npm still serves
