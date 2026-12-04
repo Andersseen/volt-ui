@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Product quality and adoption (`specs/v2/plans/16-product-quality-intelligent-adoption.md`)
+
+Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/agent` 0.7.0. No manifest bumped.
+
+- MCP (deployed, no package): deterministic, explainable ranking with confidence; `backend` on component, example and
+  command tools; empty answers for capabilities Volt lacks. See the plan for the benchmark and its limits.
+- `@voltui/agent` (minor): the component catalog is a reference file the selection skill reads only when needed.
+- Docs: corrected Quartz coverage and copy-mode CSS requirement; examples are compiled in CI.
+- Recipes: invented figures and quotes are labelled; header and install rows fit narrow screens.
+
 ### Upgrade diagnostics (`@voltui/cli`, minor)
 
 - A refused `volt add` names the files you have not edited since an earlier CLI copied them (tracked projects) and the

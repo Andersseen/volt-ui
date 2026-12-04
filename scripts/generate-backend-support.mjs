@@ -119,7 +119,13 @@ for (const [folder, sentence] of Object.entries(COVERAGE)) {
     process.exit(1);
   }
   const block = `<!-- backend-coverage:start -->\n\n${sentence}\n\n<!-- backend-coverage:end -->`;
-  outputs.push([file, await format(file, text.replace(COVERAGE_BLOCK, () => block))]);
+  outputs.push([
+    file,
+    await format(
+      file,
+      text.replace(COVERAGE_BLOCK, () => block)
+    ),
+  ]);
 }
 
 if (CHECK) {

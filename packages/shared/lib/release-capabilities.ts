@@ -394,8 +394,9 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       '`aria-label`, `aria-labelledby`, `aria-describedby`, `id` and the invalid state reach the one real input of Input OTP.',
     probe: {
       kind: 'package-file',
-      file: 'types/voltui-components.d.ts',
-      includes: 'ariaLabelAttribute',
+      file: 'fesm2022/voltui-components.mjs',
+      // Only Input OTP moves these three from its host; `ariaLabelAttribute` exists in other components.
+      includes: "forwardAttributesFromHost('id', 'aria-label', 'aria-labelledby')",
     },
   },
   {

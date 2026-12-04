@@ -67,7 +67,10 @@ const angularCompilerOptions = {
   strictInjectionParameters: true,
   strictInputAccessModifiers: true,
   strictTemplates: true,
-  extendedDiagnostics: { defaultCategory: 'error', checks: { unusedStandaloneImports: 'suppress' } },
+  extendedDiagnostics: {
+    defaultCategory: 'error',
+    checks: { unusedStandaloneImports: 'suppress' },
+  },
 };
 
 let failed = false;
