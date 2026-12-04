@@ -342,9 +342,23 @@ test.describe('npm consumer — 1.1 regressions from real apps', () => {
     await expect(toast).toBeHidden();
   });
 
+  test('dialogs: Tab keeps focus inside a modal form', async ({ page, browserName }) => {
+    // Upstream (ng-primitives focus trap): it wraps only at the last tabbable element in DOM order
+    // and ignores a focusout with no relatedTarget. With the macOS default, WebKit's Tab skips
+    // buttons, so from the input focus lands on <body>; the next Tab brings it back.
+    test.fail(browserName === 'webkit' && process.platform === 'darwin');
+    await page.getByTestId('controlled-dialog-trigger').click();
+    const form = page.getByRole('dialog', { name: 'Rename workspace' });
+    await expect.poll(() => form.evaluate(el => el.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press('Tab');
+    expect(await form.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  });
+
   test('dialogs: controlled form modal and confirm dialog without a trigger', async ({ page }) => {
     const trigger = page.getByTestId('controlled-dialog-trigger');
-    await trigger.click();
+    // Opened from the keyboard: WebKit does not focus a clicked button, so a click leaves the
+    // dialog no opener to return focus to.
+    await trigger.press('Enter');
     const form = page.getByRole('dialog', { name: 'Rename workspace' });
     await expect(form).toBeVisible();
     await expect(form).toHaveAccessibleDescription('The new name is visible to your team.');
@@ -352,8 +366,6 @@ test.describe('npm consumer — 1.1 regressions from real apps', () => {
 
     // Focus is trapped inside and Escape syncs the controlled state back to false.
     await expect.poll(() => form.evaluate(el => el.contains(document.activeElement))).toBe(true);
-    await page.keyboard.press('Tab');
-    expect(await form.evaluate(el => el.contains(document.activeElement))).toBe(true);
     await page.keyboard.press('Escape');
     await expect(form).toBeHidden();
     await expect(page.getByTestId('controlled-open')).toHaveText('false');
@@ -366,7 +378,7 @@ test.describe('npm consumer — 1.1 regressions from real apps', () => {
     await expect(page.getByTestId('dialog-result')).toHaveText('Globex');
 
     const confirmTrigger = page.getByTestId('confirm-trigger');
-    await confirmTrigger.click();
+    await confirmTrigger.press('Enter');
     const confirm = page.getByRole('alertdialog', { name: 'Delete workspace?' });
     await expect(confirm).toBeVisible();
     await page.getByTestId('confirm-accept').click();

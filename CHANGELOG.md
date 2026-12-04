@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Closing a toast or drawer from the keyboard (`@voltui/components`, patch; `@voltui/cli`: copied source)
+
+- Fixed (both backends): Enter on `volt-toast-close` closed the toast, focus returned to the button that had opened it,
+  and the same Enter activated that button, so a new toast appeared (reproduced in Firefox and Chromium). The close
+  controls of Toast and Drawer now cancel the key's default action.
+
 ### Combobox and Input OTP fixes (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
 
 - Fixed (Quartz `volt-combobox`): an arrow pressed before Quartz's deferred "highlight the first option" ran was

@@ -10,7 +10,8 @@ import { cn } from '../../utils';
     role: 'button',
     tabindex: '0',
     '(click)': 'close()',
-    '(keydown.enter)': 'close()',
+    // Cancel the default action: closing moves focus to the opener, which Enter would activate.
+    '(keydown.enter)': 'close(); $event.preventDefault()',
     '(keydown.space)': 'close(); $event.preventDefault()',
   },
   template: `

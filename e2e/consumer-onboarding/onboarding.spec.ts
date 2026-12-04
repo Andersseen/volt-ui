@@ -46,7 +46,8 @@ for (const { name, url, customised, compositions } of APPS) {
 
       const city = form.getByRole('combobox', { name: 'City' });
       await city.fill('lis');
-      await expect(page.getByRole('option')).toHaveCount(1);
+      // Within the listbox: the compositions on the page have native <option>s of their own.
+      await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(1);
       await page.getByRole('option', { name: 'Lisbon' }).click();
       await expect(city).toHaveValue('Lisbon');
 
