@@ -8,12 +8,9 @@ name: Volt UI — Contract Evidence
 #
 # It never publishes, deploys or merges, holds no secrets and asks for read access only.
 #
-# Triggers:
-# - workflow_dispatch: Actions → "Volt UI — Contract Evidence" → Run workflow, on any branch. Only
-#   available once this file is on the default branch (GitHub registers workflows from there).
-# - pull_request: runs on the PR's own head commit when it touches the library, the fixtures or the
-#   scripts these suites use — the PR path that works before the file reaches main.
-
+# Triggers: workflow_dispatch only (Actions → "Volt UI — Contract Evidence" → Run workflow, on any
+# branch). It used to run on pull requests too, where it repeated the contract, Quartz-consumer and
+# Angular-compatibility jobs CI already requires for the same commit.
 on:
   workflow_dispatch:
     inputs:
@@ -21,27 +18,6 @@ on:
         description: 'Angular versions for the dual-backend job (JSON array)'
         default: '["21.2.0", "22"]'
         required: false
-  pull_request:
-    branches: [main]
-    paths:
-      - 'packages/volt/**'
-      - 'cli/**'
-      - 'e2e/contracts/**'
-      - 'e2e/consumer/src/contracts/**'
-      - 'e2e/consumer/contracts.html'
-      - 'e2e/consumer/src/themes/**'
-      - 'e2e/consumer/themes.html'
-      - 'e2e/quartz-consumer/**'
-      - 'e2e/utils/evidence.ts'
-      - 'playwright.contracts.config.ts'
-      - 'playwright.quartz-consumer.config.ts'
-      - 'scripts/check-quartz-consumer.mjs'
-      - 'scripts/check-angular-compat.mjs'
-      - 'scripts/contract-evidence-summary.mjs'
-      - 'scripts/serve-static.mjs'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/contract-evidence.yml'
 
 permissions:
   contents: read

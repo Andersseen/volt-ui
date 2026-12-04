@@ -140,6 +140,15 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     },
   },
   {
+    id: 'cli.theme',
+    label: 'volt theme',
+    package: '@voltui/cli',
+    since: '1.5.0',
+    summary:
+      '`volt theme list|info|add|diff`: the theme CSS as files you own, so a copy-only application needs no `@voltui/components`.',
+    probe: { kind: 'cli-help', includes: 'volt theme add' },
+  },
+  {
     id: 'components.theme-scope',
     label: 'voltTheme',
     package: '@voltui/components',

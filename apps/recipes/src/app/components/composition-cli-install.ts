@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { AvailabilityNote } from '@shared/components/availability-note';
 import { CopyButton } from '@shared/components/copy-button';
 import { Prose } from '@shared/components/prose';
@@ -9,6 +16,7 @@ import {
   STARTERS,
 } from '@shared/lib/compositions.generated';
 import { RELEASE_CAPABILITIES } from '@shared/lib/release-capabilities';
+import { BackendStore, isBackend } from '@shared/services/backend-choice';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
 
@@ -106,11 +114,19 @@ export class CompositionCliInstall {
       .join(', ')
   );
 
-  private readonly chosen = signal<CompositionBackend>('ng-primitives');
-  /** The selected backend; never Quartz for an entry that does not support it. */
+  private readonly store = inject(BackendStore);
+  /** The visitor's backend; never Quartz for an entry that does not support it. */
   protected readonly backend = computed<CompositionBackend>(() =>
-    this.supportsQuartz() ? this.chosen() : 'ng-primitives'
+    this.supportsQuartz() ? this.store.backend() : 'ng-primitives'
   );
+
+  constructor() {
+    const mode = inject(DistributionModeStore);
+    afterNextRender(() => {
+      this.store.restore();
+      mode.restore();
+    });
+  }
 
   protected readonly capabilities = computed(() => [
     this.isStarter() ? 'cli.starter' : 'cli.composition',
@@ -145,6 +161,6 @@ export class CompositionCliInstall {
 
   protected onBackendChange(value: string[]): void {
     const next = value[0];
-    if (next === 'ng-primitives' || next === 'quartz') this.chosen.set(next);
+    if (isBackend(next)) this.store.set(next);
   }
 }

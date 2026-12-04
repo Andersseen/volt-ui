@@ -21,6 +21,7 @@ import { DocsMobileNav } from './docs/docs-mobile-nav';
 import { DocsNavList, type DocsSidebarGroup, type DocsSidebarLink } from './docs/docs-nav-list';
 import { DocsPager, type PagerLink } from './docs/docs-pager';
 import { DocsRecipeLinks } from './docs/docs-recipe-links';
+import { ImplementationPicker } from '@shared/components/implementation-picker';
 import { workflowRecipesFor } from '@shared/lib/workflow-recipes';
 import { recipesUrl } from '../lib/recipes-site';
 import { DocsToc } from './docs/docs-toc';
@@ -50,7 +51,15 @@ function outlineLevels(headings: readonly HTMLElement[]): readonly HTMLElement[]
 @Component({
   selector: 'app-docs-page-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocsBreadcrumbs, DocsMobileNav, DocsNavList, DocsPager, DocsRecipeLinks, DocsToc],
+  imports: [
+    DocsBreadcrumbs,
+    DocsMobileNav,
+    DocsNavList,
+    DocsPager,
+    DocsRecipeLinks,
+    DocsToc,
+    ImplementationPicker,
+  ],
   template: `
     <div class="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
       <div
@@ -83,6 +92,9 @@ function outlineLevels(headings: readonly HTMLElement[]): readonly HTMLElement[]
               [sectionPath]="sectionPath()"
               [page]="pageLabel()"
             />
+            @if (componentSlug()) {
+              <app-implementation-picker class="mb-6" />
+            }
             <!-- Headings land below the 4rem sticky header and inside the TOC spy line (120px). -->
             <article #content class="docs-content [&_:is(h2,h3)]:scroll-mt-24">
               <ng-content />
@@ -136,9 +148,12 @@ export class DocsPageShell {
     const link = this.links()[this.index()];
     return link ? this.label(link) : undefined;
   });
+  protected readonly componentSlug = computed(
+    () => /\/docs\/components\/([a-z0-9-]+)\/?(?:[?#]|$)/.exec(this.url())?.[1]
+  );
   /** On a component page, the workflow recipes built with that component. */
   protected readonly recipeLinks = computed(() => {
-    const slug = /\/docs\/components\/([a-z0-9-]+)\/?(?:[?#]|$)/.exec(this.url())?.[1];
+    const slug = this.componentSlug();
     if (!slug) return [];
     const locale = this.translations.locale();
     return workflowRecipesFor(slug).map(recipe => ({

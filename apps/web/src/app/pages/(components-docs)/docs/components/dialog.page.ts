@@ -23,15 +23,16 @@ import {
 } from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
-import { DIALOG_SNIPPET } from '../../../../lib/snippets/index';
 import { DIALOG_USAGE } from '../../../../lib/snippets/usage';
 import { DIALOG_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-dialog-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltDialog,
     VoltDialogOverlay,
     VoltDialogContent,
@@ -56,7 +57,6 @@ export default class DialogDemo {
 
   readonly dialogApi = DIALOG_API;
   readonly dialogUsage = DIALOG_USAGE;
-  readonly dialogCode = DIALOG_SNIPPET;
 
   private readonly dialog = inject(VoltDialogService);
   private readonly confirmTpl =

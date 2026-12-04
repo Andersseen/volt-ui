@@ -55,12 +55,4 @@ Or import it from the package:
 npm install @voltui/components
 ```
 
-## Source
-
-Copy this code to your project. The component uses `ng-primitives/select`.
-
-::source{file="packages/volt/src/lib/components/select/select.ts" title="select.ts"}
-
-::source{file="packages/volt/src/lib/components/select/select-content.ts" title="select-content.ts"}
-
-::source{file="packages/volt/src/lib/components/select/select-item.ts" title="select-item.ts"}
+::demo[source-select]

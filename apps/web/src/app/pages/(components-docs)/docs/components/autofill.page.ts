@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
-import { AUTOFILL_SNIPPET } from '../../../../lib/snippets/index';
 import { AUTOFILL_USAGE } from '../../../../lib/snippets/usage';
 import { AUTOFILL_API } from '../../../../lib/api-reference.generated';
 import { VoltAutofill } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-autofill-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodePanel, VoltAutofill, ApiReference],
+  imports: [ComponentSourceViewer, CodePanel, VoltAutofill, ApiReference],
   template: `
     <div class="space-y-8">
       <div>
@@ -43,11 +43,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="autofillApi" />
       </div>
 
-      <app-code-panel
-        [title]="t('ui.codePanel.directiveSource')"
-        [code]="sourceCode"
-        cliCommand="npx @voltui/cli add autofill"
-      />
+      <app-component-source name="autofill" />
     </div>
   `,
 })
@@ -58,6 +54,5 @@ export default class AutofillPage {
 
   readonly autofillApi = AUTOFILL_API;
   readonly autofilled = signal(false);
-  readonly sourceCode = AUTOFILL_SNIPPET;
   readonly usageCode = AUTOFILL_USAGE;
 }

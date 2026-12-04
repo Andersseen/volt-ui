@@ -6,11 +6,12 @@ import { TEXTAREA_SNIPPET } from '../../../../lib/snippets/index';
 import { TEXTAREA_USAGE } from '../../../../lib/snippets/usage';
 import { TEXTAREA_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-textarea-demo',
   standalone: true,
-  imports: [VoltTextarea, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltTextarea, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -37,11 +38,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="textareaApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add textarea"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/textarea' })"
-      />
+      <app-component-source name="textarea" />
     </div>
   `,
 })

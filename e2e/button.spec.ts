@@ -34,8 +34,17 @@ test.describe('Button Demo Page', () => {
     await expect(disabledButton).toBeDisabled();
   });
 
-  test('should render CLI command', async ({ page }) => {
-    await expect(page.getByText('npx @voltui/cli add button')).toBeVisible();
+  test('should render the install command of the selected distribution and backend', async ({
+    page,
+  }) => {
+    const command = page.getByTestId('install-command');
+    await expect(command).toHaveText('pnpm add @voltui/components');
+    await page.getByRole('radio', { name: 'CLI copy' }).first().click();
+    await expect(command).toHaveText('npx @voltui/cli add button');
+    await page.getByRole('radio', { name: 'Quartz (experimental)' }).click();
+    await expect(command).toHaveText('npx @voltui/cli add button --base=quartz');
+    await page.reload();
+    await expect(command).toHaveText('npx @voltui/cli add button --base=quartz');
   });
 });
 

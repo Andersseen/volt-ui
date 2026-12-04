@@ -27,7 +27,8 @@ Only then consider copying the component (copy mode) and editing it.
 - Colour presets: `volt`, `ember`, `sage`, `dusk`, `glacier`. Style presets: `sharp`, `soft`,
   `brutal`, `ghost`, `retro`. Dark mode is a class on `<html>`. `provideVoltTheme({ color, style,
 dark })` sets them at bootstrap; `applyVoltTheme` changes them at runtime.
-- Import the theme CSS once: `@import '@voltui/components/themes.css';` after Tailwind.
+- Import the theme CSS once after Tailwind: `@import '@voltui/components/themes.css';`, or the local
+  files `volt theme add` wrote (see `volt-ui-distribution`).
 - A custom palette sets the palette tokens (`--primary`, `--surface`, …) and a custom style the
   `--volt-*` shape tokens, not the Tailwind utilities. Theme Studio (voltui.dev/create-theme) exports
   one; import it **after** `themes.css`, then `const acme = voltCustomColor('acme')` and pass `acme`

@@ -186,7 +186,7 @@ test.describe('Site navigation', () => {
       expect(headings[index].level).toBeLessThanOrEqual(headings[index - 1].level + 1);
     }
 
-    const sourceEditor = page.locator('app-code-panel vertex-editor-lite').last();
+    const sourceEditor = page.locator('app-component-source vertex-editor-lite');
     await expect
       .poll(() =>
         sourceEditor.evaluate(editor =>

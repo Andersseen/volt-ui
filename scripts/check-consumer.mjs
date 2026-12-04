@@ -1605,6 +1605,125 @@ for (const { url } of starterUrls.slice(-quartzStarterApps.length)) {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
 }
+// ---- 4e. copy-only: component source and theme are the consumer's; no @voltui/components ------------
+step('copy-only starters: local components and local theme, @voltui/components not installed');
+report.copyOnly = {};
+for (const [i, base] of ['ng-primitives', 'quartz'].entries()) {
+  const dir = join(work, `copy-only-${base}`);
+  const name = `only-${base}`;
+  const src = join(dir, `src-${name}`);
+  const source = base === 'quartz' ? qapp : app;
+  const { dependencies, devDependencies } = json(join(source, 'package.json'));
+  delete dependencies['@voltui/components'];
+  write(join(dir, 'package.json'), {
+    name: `volt-copy-only-${base}`,
+    private: true,
+    type: 'module',
+    dependencies,
+    devDependencies: { ...devDependencies, '@voltui/cli': `file:${tarballs.cli.file}` },
+  });
+  const legacy = base === 'quartz' && quartzInstall.includes('legacy');
+  exec(
+    'npx',
+    [
+      '--yes',
+      'npm@11',
+      'install',
+      '--no-audit',
+      '--no-fund',
+      ...(legacy ? ['--legacy-peer-deps'] : []),
+    ],
+    { cwd: dir }
+  );
+  const volt = join(dir, 'node_modules/.bin/volt');
+  // With a legacy Quartz install, `--install` stops at npm's strict peer resolution (Quartz declares
+  // Angular ^21). Run the command the CLI prints instead, with the override visible.
+  const added = exec(
+    volt,
+    [
+      'starter',
+      'add',
+      'admin',
+      'website',
+      '--mode=copy',
+      `--base=${base}`,
+      `--path=src-${name}`,
+      `--ui=src-${name}/ui`,
+      ...(legacy ? [] : ['--install']),
+    ],
+    { cwd: dir }
+  ).out;
+  if (legacy) {
+    const printed = /npm install ([^\n]+)/.exec(added)?.[1].trim().split(/\s+/);
+    assert(printed, `${name}: the CLI prints the packages the copied source needs`);
+    exec(
+      'npx',
+      ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund', '--legacy-peer-deps', ...printed],
+      { cwd: dir }
+    );
+  }
+  exec(volt, ['theme', 'add', 'all', `--path=src-${name}/volt`, '--track'], { cwd: dir });
+  exec(volt, ['theme', 'diff', 'all', `--path=src-${name}/volt`], { cwd: dir });
+  for (const file of ['app.ts', 'main.ts', 'main.server.ts']) {
+    write(
+      join(src, file),
+      distribution.toCopyMode(readFileSync(join(STARTERS_FIXTURE, file), 'utf8'))
+    );
+  }
+  for (const file of ['acme.css', 'index.html'])
+    write(join(src, file), readFileSync(join(STARTERS_FIXTURE, file), 'utf8'));
+  const styles = readFileSync(join(STARTERS_FIXTURE, 'styles.css'), 'utf8').replace(
+    '@voltui/components/themes/all.css',
+    './volt/all.css'
+  );
+  assert(styles.includes('./volt/all.css'), `${name}: the stylesheet loads the local theme`);
+  write(join(src, 'styles.css'), styles);
+  write(join(dir, '.postcssrc.json'), { plugins: { '@tailwindcss/postcss': {} } });
+  write(join(dir, 'angular.json'), {
+    version: 1,
+    cli: { analytics: false },
+    projects: { [name]: project(name, true, dir) },
+  });
+  const listed = exec('npm', ['ls', '@voltui/components', '--all', '--json'], {
+    cwd: dir,
+    expectStatus: null,
+  }).out;
+  assert(
+    !existsSync(join(dir, 'node_modules/@voltui/components')) &&
+      !listed.includes('"@voltui/components"'),
+    `${name}: @voltui/components is nowhere in the dependency tree`
+  );
+  exec(join(dir, 'node_modules/.bin/ng'), ['build', name], { cwd: dir });
+  const browser = join(dir, `dist/${name}/browser`);
+  const css = readFileSync(join(browser, 'styles.css'), 'utf8');
+  for (const needle of ['.bg-primary', '.text-muted-foreground', '.h-control-md', 'acme']) {
+    assert(css.includes(needle), `${name}: the production CSS keeps ${needle}`);
+  }
+  const html = readFileSync(join(browser, 'admin/index.html'), 'utf8');
+  assert(
+    html.includes('ngh=') && html.includes('data-color="acme"'),
+    `${name}: /admin prerendered with hydration annotations and the Theme Studio palette`
+  );
+  const port = PORT + 10 + i;
+  servers.push(
+    spawn('node', [join(ROOT, 'scripts/serve-static.mjs'), browser, String(port)], {
+      stdio: 'ignore',
+    })
+  );
+  const url = `http://127.0.0.1:${port}/`;
+  for (const deadline = Date.now() + 15_000; ;) {
+    try {
+      if ((await fetch(url)).ok) break;
+    } catch {
+      /* not listening yet */
+    }
+    if (Date.now() > deadline) fail(`${url} did not start`);
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  starterUrls.push({ name: `starters, copy-only ${base}`, url, mode: 'copy' });
+  report.copyOnly[base] = { components: 'absent', cssBytes: css.length };
+}
+
 const startersRun = spawnSync(
   'pnpm',
   [

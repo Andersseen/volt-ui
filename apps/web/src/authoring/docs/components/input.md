@@ -48,8 +48,4 @@ Or import it from the package:
 npm install @voltui/components
 ```
 
-## Source
-
-Copy this code to your project. The component uses `ng-primitives/input`.
-
-::source{file="packages/volt/src/lib/components/input/input.ts" title="input.ts"}
+::demo[source-input]

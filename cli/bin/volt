@@ -24,6 +24,7 @@ const { resolveProject, ProjectError, describeProject } = require('../lib/projec
 const { DiffError, diffComponents, formatReport } = require('../lib/diff');
 const { ProvenanceError } = require('../lib/provenance');
 const { runCompositionCommand } = require('../lib/composition-cli');
+const { runThemeCommand } = require('../lib/theme-cli');
 const {
   installBlockers,
   describeEntry,
@@ -361,6 +362,14 @@ Usage:
   volt list --base=quartz                    List components that have a Quartz implementation
   volt list --json                           Print component metadata as JSON
 
+Theme files you own (no @voltui/components needed for the styles):
+  volt theme list                            Presets (<color>-<style>), "all" and "tokens"
+  volt theme info <theme>                    The files a theme consists of
+  volt theme add <theme>... [--path=<dir>]   Copy them (default: src/styles/volt)
+  volt theme add all --track                 Every palette and style, recording what was copied
+  volt theme diff <theme>... [--json]        Compare your files with this CLI's source (read-only)
+  --dry-run and --force work as in "volt add". Your stylesheet is never edited.
+
 Compositions (Recipes blocks, layouts, patterns) and application starters:
   volt composition list [--kind=<kind>] [--search=<words>] [--component=<name>] [--base=<base>] [--json]
   volt composition info <id>...              Purpose, files, components, packages, modes
@@ -487,7 +496,7 @@ async function main() {
       const words = argv.filter(arg => !arg.startsWith('-'));
       if (
         words[0] === 'diff' ||
-        (['composition', 'starter'].includes(words[0]) && words[1] === 'diff')
+        (['theme', 'composition', 'starter'].includes(words[0]) && words[1] === 'diff')
       ) {
         try {
           diffFail(err.message, { json: argv.includes('--json'), code: 'INVALID_ARGUMENTS' });
@@ -511,6 +520,16 @@ async function main() {
 
   if (command === 'diff') {
     await runDiff(positionals, flags);
+    return;
+  }
+
+  if (command === 'theme') {
+    process.exitCode = runThemeCommand(positionals, flags, {
+      cwd: process.cwd(),
+      manifest: await loadManifest(),
+      out: line => console.log(line),
+      err: line => console.error(line),
+    });
     return;
   }
 

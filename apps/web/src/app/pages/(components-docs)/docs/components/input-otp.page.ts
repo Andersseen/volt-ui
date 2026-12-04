@@ -6,11 +6,12 @@ import { INPUT_OTP_SNIPPET } from '../../../../lib/snippets/index';
 import { INPUT_OTP_USAGE } from '../../../../lib/snippets/usage';
 import { INPUT_OTP_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-input-otp-demo',
   standalone: true,
-  imports: [VoltInputOtp, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltInputOtp, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -37,11 +38,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="inputOtpApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add input-otp"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/input-otp' })"
-      />
+      <app-component-source name="input-otp" />
     </div>
   `,
 })

@@ -16,7 +16,6 @@ import {
 import { CodePanel } from '@shared/components/code-panel';
 import { Prose } from '@shared/components/prose';
 import { ApiReference } from '../../../../components/api-reference';
-import { NAVIGATION_MENU_SNIPPET } from '../../../../lib/snippets/index';
 import { NAVIGATION_MENU_USAGE } from '../../../../lib/snippets/usage';
 import { NAVIGATION_MENU_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
@@ -27,11 +26,13 @@ import {
   NAV_VARIANTS,
   usageFor,
 } from './navigation-menu.demo';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-navigation-menu-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     RouterLink,
     RouterLinkActive,
     VoltNavigationMenu,
@@ -73,7 +74,6 @@ export default class NavigationMenuDemo {
   );
 
   readonly navigationMenuApi = NAVIGATION_MENU_API;
-  readonly navigationMenuCode = NAVIGATION_MENU_SNIPPET;
   protected readonly navigationMenuUsage = computed(() =>
     usageFor(NAVIGATION_MENU_USAGE, this.variant(), this.layout())
   );

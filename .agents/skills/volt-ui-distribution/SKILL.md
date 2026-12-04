@@ -66,8 +66,8 @@ for a component name; it is the only form a CLI older than 1.4.0 understands —
 `package.json`, also from a subfolder; in a workspace root it asks which app (`--path`). Unknown
 flags and extra arguments are errors — read the message, do not retry blindly.
 
-**Copies carry no CSS**: the tokens ship only in `@voltui/components`, so install it for its
-stylesheet and add the two `@import` lines above.
+**Theme CSS for copies:** `npx @voltui/cli theme add <color>-<style>` (or `all`), from CLI 1.5.0 if
+published; older CLIs need `@voltui/components` for its stylesheet. One theme entry point only.
 
 The CLI copies source from the library, applies the `volt-` → `ui-` transform, and you own the
 result: edit it freely. A later `add` reuses untouched files and refuses to overwrite edited ones
@@ -132,7 +132,7 @@ replace `@import 'tailwindcss'` with `theme.css` + `utilities.css` (that drops p
 - Page sections, app shells, workflows and whole apps: `find_compositions` first; install with `volt composition add <id> --dry-run` / `volt starter add <name>` when the CLI has it (else its manual fallback), keep customised components, then connect your data, routes and theme yourself.
 - Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`. Backend: ng-primitives by default; `--base=quartz` (experimental, `@voltui/components/quartz`) only where `find_compositions` `backends.supported` lists it; never mix engines.
 - Before updating an edited copy: `npx @voltui/cli@<version> diff <name>` (read-only, local → that CLI's source); apply hunks by hand, never `--force` over edits.
-- CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then `@import '@voltui/components/themes.css'`.
+- CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then one theme: `@voltui/components/themes.css`, or in copy mode the files `volt theme add` wrote (CLI 1.5.0+).
 - Pass the project's mode (`package` | `copy`) to the MCP tools to get matching selectors and imports.
 
 <!-- volt:digest:end -->

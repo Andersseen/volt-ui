@@ -11,6 +11,7 @@ import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts'
 import { CATALOG } from '../recipes/src/app/lib/catalog.ts';
 import { legacyRouteRules } from '../../packages/shared/legacy-redirects.ts';
 import { doqPaths } from './src/doq.paths.ts';
+import { componentSourcePlugin } from './vite-component-source.ts';
 import {
   freshRouteTablePlugin,
   noMarkdownDepsPlugin,
@@ -40,6 +41,7 @@ export default defineConfig(() => ({
     include: ['@analogjs/content > front-matter'],
   },
   plugins: [
+    componentSourcePlugin(),
     freshRouteTablePlugin(),
     noMarkdownDepsPlugin(),
     serverModeChunksPlugin(),

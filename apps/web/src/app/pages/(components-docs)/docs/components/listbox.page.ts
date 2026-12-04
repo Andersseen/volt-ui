@@ -6,11 +6,13 @@ import { LISTBOX_SNIPPET } from '../../../../lib/snippets/index';
 import { LISTBOX_USAGE } from '../../../../lib/snippets/usage';
 import { LISTBOX_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-listbox-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltListbox,
     VoltListboxHeader,
     VoltListboxOption,
@@ -50,11 +52,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="listboxApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add listbox"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/listbox' })"
-      />
+      <app-component-source name="listbox" />
     </div>
   `,
 })

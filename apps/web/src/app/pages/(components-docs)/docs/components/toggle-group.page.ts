@@ -6,11 +6,12 @@ import { TOGGLE_GROUP_SNIPPET } from '../../../../lib/snippets/index';
 import { TOGGLE_GROUP_USAGE } from '../../../../lib/snippets/usage';
 import { TOGGLE_GROUP_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-toggle-group-demo',
   standalone: true,
-  imports: [VoltToggleGroup, VoltToggleGroupItem, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltToggleGroup, VoltToggleGroupItem, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -40,11 +41,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="toggleGroupApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add toggle-group"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/toggle-group' })"
-      />
+      <app-component-source name="toggle-group" />
     </div>
   `,
 })

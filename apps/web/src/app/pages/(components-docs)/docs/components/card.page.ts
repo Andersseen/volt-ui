@@ -14,14 +14,15 @@ import {
 import { ApiReference } from '../../../../components/api-reference';
 import { CodePanel } from '@shared/components/code-panel';
 import { CARD_API } from '../../../../lib/api-reference.generated';
-import { CARD_SNIPPET } from '../../../../lib/snippets/index';
 import { CARD_USAGE } from '../../../../lib/snippets/usage';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-card-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltCard,
     VoltCardHeader,
     VoltCardTitle,
@@ -44,6 +45,5 @@ export default class CardDemo {
   protected readonly t = this.translations.t;
 
   readonly cardApi = CARD_API;
-  readonly cardCode = CARD_SNIPPET;
   readonly cardUsage = CARD_USAGE;
 }

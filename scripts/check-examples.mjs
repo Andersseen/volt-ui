@@ -33,6 +33,9 @@
  * @voltui/components, and an example for every component the MCP server serves.
  *
  *   node scripts/check-examples.mjs                  compile both modes against dist/volt (build:lib first)
+ *   quartz     what the component pages show with the Quartz backend, package and CLI copy: every
+ *              usage example, compiled with the same strictness against that backend.
+ *
  *   node scripts/check-examples.mjs --emit <dir>     only write the example sources (for the isolated
  *                                                    consumer harness, scripts/check-consumer.mjs)
  *   --mode=package | --mode=copy                     one mode only
@@ -60,6 +63,7 @@ const { RELEASE_CAPABILITIES } = await load('packages/shared/lib/release-capabil
 const { FRAGMENT_HOSTS, ILLUSTRATIVE } = await load('scripts/lib/guide-hosts.mjs');
 const { parseArgs } = createRequire(import.meta.url)('../cli/lib/args.js');
 const distribution = createDistribution(VOLT_NAMES);
+const { copySourceFor, packageSourceFor } = await load('packages/shared/lib/backend-source.ts');
 
 const ALLOWED_PACKAGES = [/^@angular\//, /^@voltui\/components$/, /^rxjs(\/|$)/];
 const problems = [];
@@ -417,6 +421,62 @@ for (const mode of MODES) {
     console.log(`✔ every ${mode}-mode example compiles`);
   } catch {
     console.error(`✖ ${mode}-mode examples do not compile (sources in ${join(OUT, mode)})`);
+    failed = true;
+  }
+}
+const usageExamples = complete.filter(example => !example.name.startsWith('GUIDE '));
+for (const mode of MODES) {
+  const dir = join(OUT, 'quartz', mode);
+  mkdirSync(join(dir, 'examples'), { recursive: true });
+  // Keeps the CLI's volt.json inside this throwaway folder.
+  writeFileSync(join(dir, 'package.json'), '{}');
+  for (const { file, source } of usageExamples) {
+    const code =
+      mode === 'package'
+        ? packageSourceFor(source, 'quartz')
+        : copySourceFor(distribution.sourceFor(source, 'copy', '../ui'), 'quartz');
+    writeFileSync(join(dir, 'examples', file), code);
+  }
+  if (mode === 'copy') {
+    execFileSync(
+      'node',
+      [
+        join(ROOT, 'cli/bin/volt'),
+        'add',
+        ...Object.keys(COMPONENT_API),
+        '--base=quartz',
+        `--path=${join(dir, 'ui')}`,
+      ],
+      { cwd: dir, stdio: ['ignore', 'ignore', 'inherit'] }
+    );
+  }
+  const tsconfig = join(dir, 'tsconfig.json');
+  writeFileSync(
+    tsconfig,
+    JSON.stringify({
+      compilerOptions: {
+        ...compilerOptions,
+        ...(mode === 'package'
+          ? {
+              paths: { '@voltui/components/quartz': [join(LIB, 'types/voltui-components-quartz')] },
+            }
+          : {}),
+      },
+      angularCompilerOptions,
+      include: ['**/*.ts'],
+    })
+  );
+  console.log(
+    `\n▶ quartz backend, ${mode} mode: ${usageExamples.length} usage examples (strict templates)`
+  );
+  try {
+    execFileSync(join(ROOT, 'node_modules/.bin/ngc'), ['-p', tsconfig], {
+      cwd: ROOT,
+      stdio: 'inherit',
+    });
+    console.log(`✔ every ${mode}-mode usage example compiles with Quartz`);
+  } catch {
+    console.error(`✖ Quartz ${mode}-mode examples do not compile (sources in ${dir})`);
     failed = true;
   }
 }

@@ -30,10 +30,5 @@
     <app-api-reference [data]="switchApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="switchCode"
-    cliCommand="npx @voltui/cli add switch"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/switch' })"
-  />
+  <app-component-source name="switch" />
 </div>
