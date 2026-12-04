@@ -44,6 +44,16 @@ import {
   type ConsumerVersions,
 } from './mcp/consumer-context';
 import { findCompositions } from './mcp/compositions';
+import { createRanker } from './mcp/ranking';
+import {
+  quartzApi,
+  quartzNotes,
+  toQuartzCopyNames,
+  toQuartzText,
+  usesMissingApi,
+  type Backend,
+} from './mcp/backend';
+import { COMPONENT_CUES, NOT_PROVIDED } from './mcp/intent-vocabulary';
 import { COMPOSITIONS, STARTERS } from '../../../../../packages/shared/lib/compositions.generated';
 
 // ---------------------------------------------------------------------------
@@ -408,9 +418,13 @@ export type DistributionMode = 'package' | 'copy';
  */
 export function forMode<T>(value: T, mode: DistributionMode | undefined): T {
   if (mode === 'package') return value;
+  return mapStrings(value, text => distribution.toCopyMode(text));
+}
+
+function mapStrings<T>(value: T, map: (text: string) => string): T {
   const walk = (v: unknown): unknown =>
     typeof v === 'string'
-      ? distribution.toCopyMode(v)
+      ? map(v)
       : Array.isArray(v)
         ? v.map(walk)
         : v && typeof v === 'object'
@@ -429,84 +443,168 @@ function templateClasses(comp: ComponentMeta): string[] {
   return comp.directives.map(d => d.className);
 }
 
-function getUsageExample(key: string, mode?: DistributionMode) {
-  const comp = getComponent(key);
-  if (!comp) return undefined;
-  const classes = templateClasses(comp);
-  const names = classes.length ? classes : comp.imports;
-  const imports = {
-    npm: `import { ${names.join(', ')} } from '@voltui/components';`,
-    cli: `import { ${names.map(n => n.replace(/^Volt(?=[A-Z])/, 'Ui').replace(/^volt(?=[A-Z])/, 'ui')).join(', ')} } from './ui/${key}';`,
-  };
-  const source = USAGE_SOURCES[key];
+const backendInput = {
+  backend: z
+    .enum(['ng-primitives', 'quartz'])
+    .optional()
+    .describe(
+      'The project\'s headless backend (volt.json "base", or an import from @voltui/components/quartz). "quartz" is experimental; omit for the ng-primitives default.'
+    ),
+};
+
+/** What a Quartz answer needs besides the facts: the differences, and whether the install has it. */
+function quartzContext(key: string, componentsVersion?: string) {
+  const entry = capabilityById('components.quartz');
+  const tooOld =
+    isPlainVersion(componentsVersion) &&
+    capabilityReport(entry, { components: componentsVersion }).installed === 'unavailable';
   return {
-    component: key,
-    mode: mode ?? 'both',
-    imports:
-      mode === 'package' ? { npm: imports.npm } : mode === 'copy' ? { cli: imports.cli } : imports,
-    // Template fragments, compiled inside a documented host (scripts/check-examples.mjs).
-    examples: forMode(comp.examples, mode === 'package' ? 'package' : 'copy'),
-    ...(comp.code ? { code: forMode(comp.code, mode === 'package' ? 'package' : 'copy') } : {}),
-    // The complete standalone component shown on voltui.dev, compiled in both modes.
-    ...(source
-      ? mode === 'package'
-        ? { source }
-        : mode === 'copy'
-          ? { source: distribution.toCopyMode(source), cli: distribution.cliAddCommand(source) }
-          : {
-              source: { package: source, copy: distribution.toCopyMode(source) },
-              cli: distribution.cliAddCommand(source),
-            }
+    ...quartzNotes(key, COMPONENT_API[key]),
+    ...(tooOld
+      ? {
+          upgradeRequired: `@voltui/components ${componentsVersion} has no @voltui/components/quartz entry: upgrade to ${entry.since} or later, or use the default backend.`,
+        }
       : {}),
   };
 }
 
-const STOP_WORDS = new Set([
-  'the',
-  'and',
-  'for',
-  'with',
-  'that',
-  'this',
-  'from',
-  'into',
-  'when',
-  'what',
-  'need',
-  'want',
-  'user',
-  'users',
-  'should',
-  'would',
-  'can',
-  'how',
-  'use',
-  'using',
-  'make',
-  'build',
-  'show',
-]);
+/** The component's facts as the Quartz backend has them. */
+function forQuartz(key: string, comp: ComponentMeta): ComponentMeta {
+  const api = quartzApi(key, { imports: comp.imports, directives: comp.directives });
+  const selectors = api.directives.map(d => d.selector).filter((s): s is string => !!s);
+  const keep = (text: string) => !usesMissingApi(key, text);
+  const mainInputs = new Set(api.directives.flatMap(d => d.inputs.map(i => i.name)));
+  return {
+    ...comp,
+    dependencies: COMPONENT_API[key].quartz?.packages ?? comp.dependencies,
+    packages: COMPONENT_API[key].quartz?.packages ?? comp.packages,
+    imports: api.imports,
+    directives: api.directives,
+    selectors,
+    subComponents: comp.subComponents.filter(s => selectors.includes(s)),
+    inputs: comp.inputs.filter(i => mainInputs.has(i.name)),
+    examples: comp.examples.filter(keep).map(e => toQuartzText(key, e)),
+    ...(comp.code
+      ? {
+          code: comp.code
+            .filter(c => keep(c.source))
+            .map(c => ({ ...c, source: toQuartzText(key, c.source) })),
+        }
+      : {}),
+  };
+}
 
-/** Candidates for an intent, best first. A plain keyword score over the generated responsibilities. */
-export function findComponents(intent: string, opts: { category?: string; limit?: number } = {}) {
-  const words = [...new Set(intent.toLowerCase().match(/[a-z][a-z-]{2,}/g) ?? [])].filter(
-    w => !STOP_WORDS.has(w)
-  );
-  const hits = (text: string) => words.filter(w => text.includes(w)).length;
-  return Object.entries(RESPONSIBILITIES)
+function getUsageExample(
+  key: string,
+  mode?: DistributionMode,
+  backend?: Backend,
+  componentsVersion?: string
+) {
+  const found = getComponent(key);
+  if (!found) return undefined;
+  const quartz = backend === 'quartz';
+  const comp = quartz ? forQuartz(key, found) : found;
+  const classes = templateClasses(comp);
+  const names = classes.length ? classes : comp.imports;
+  const entry = quartz ? '@voltui/components/quartz' : '@voltui/components';
+  const imports = {
+    npm: `import { ${names.join(', ')} } from '${entry}';`,
+    cli: `import { ${names.map(n => n.replace(/^Volt(?=[A-Z])/, 'Ui').replace(/^volt(?=[A-Z])/, 'ui')).join(', ')} } from './ui/${key}';`,
+  };
+  const usage = USAGE_SOURCES[key];
+  // A complete example that relies on something Quartz lacks is withheld, never served half-true.
+  const withheld = quartz && !!usage && usesMissingApi(key, usage);
+  const source = withheld ? undefined : usage;
+  const asPackage = (text: string) => (quartz ? toQuartzText(key, text) : text);
+  const asCopy = (text: string) => {
+    const copied = distribution.toCopyMode(text);
+    return quartz ? toQuartzCopyNames(key, toQuartzText(key, copied)) : copied;
+  };
+  const inMode = <T>(value: T): T =>
+    mode === 'package' ? value : mapStrings(value, text => asCopy(text));
+  const addCommand = (text: string) => {
+    const command = distribution.cliAddCommand(text);
+    return command && quartz ? `${command} --base=quartz` : command;
+  };
+  return {
+    component: key,
+    mode: mode ?? 'both',
+    backend: backend ?? 'ng-primitives',
+    imports:
+      mode === 'package' ? { npm: imports.npm } : mode === 'copy' ? { cli: imports.cli } : imports,
+    // Template fragments, compiled inside a documented host (scripts/check-examples.mjs).
+    examples: inMode(comp.examples),
+    ...(comp.code ? { code: inMode(comp.code) } : {}),
+    // The complete standalone component shown on voltui.dev, compiled in both modes.
+    ...(source
+      ? mode === 'package'
+        ? { source: asPackage(source) }
+        : mode === 'copy'
+          ? { source: asCopy(source), cli: addCommand(source) }
+          : {
+              source: { package: asPackage(source), copy: asCopy(source) },
+              cli: addCommand(source),
+            }
+      : {}),
+    ...(withheld
+      ? {
+          note: 'The complete example uses API the Quartz backend does not have, so it is not served: use the fragments and see quartz.differences.',
+        }
+      : {}),
+    ...(quartz ? { quartz: quartzContext(key, componentsVersion) } : {}),
+  };
+}
+
+const rankComponents = createRanker(
+  Object.entries(RESPONSIBILITIES)
     .filter(([key]) => key in components)
-    .filter(([, r]) => !opts.category || r.category.toLowerCase() === opts.category.toLowerCase())
     .map(([key, r]) => ({
-      key,
-      score:
-        hits(`${key} ${r.title}`.toLowerCase()) * 4 +
-        hits(r.summary.toLowerCase()) * 2 +
-        hits(r.useWhen.join(' ').toLowerCase()),
-      ...r,
+      id: key,
+      names: [key, r.title],
+      summary: r.summary,
+      useWhen: r.useWhen.join(' '),
+      notFor: r.notFor,
+      cues: COMPONENT_CUES[key],
     }))
-    .filter(c => c.score > 0)
-    .sort((a, b) => b.score - a.score || a.key.localeCompare(b.key))
-    .slice(0, opts.limit ?? 6);
+);
+
+const notProvidedRanker = createRanker(
+  NOT_PROVIDED.map((entry, i) => ({
+    id: String(i),
+    names: [],
+    summary: '',
+    useWhen: '',
+    cues: entry.cues,
+  }))
+);
+
+/** What to do instead, when the intent names something Volt has no component for. */
+export function notProvided(intent: string): string | undefined {
+  const hit = notProvidedRanker(intent)[0];
+  return hit ? NOT_PROVIDED[Number(hit.id)].hint : undefined;
+}
+
+/** Candidates for an intent, best first, each saying why and what to consider instead. */
+export function findComponents(intent: string, opts: { category?: string; limit?: number } = {}) {
+  if (notProvided(intent)) return [];
+  const ranked = rankComponents(intent).filter(
+    r =>
+      !opts.category ||
+      RESPONSIBILITIES[r.id].category.toLowerCase() === opts.category.toLowerCase()
+  );
+  // Word overlap alone is a guess: once something confident exists, guesses are noise.
+  const confident = ranked.some(r => r.confidence !== 'low');
+  return ranked.slice(0, opts.limit ?? (confident ? 5 : 3)).map(r => {
+    const responsibility = RESPONSIBILITIES[r.id];
+    return {
+      key: r.id,
+      score: r.score,
+      ...responsibility,
+      confidence: r.confidence,
+      ...(r.matched.length ? { matched: r.matched } : {}),
+      ...(r.caution ? { caution: r.caution } : {}),
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -619,7 +717,7 @@ export function createMcpServer(): McpServer {
     'find_components',
     {
       description:
-        'Find the Volt UI components that fit a need, best first, each with what it is for, when to use it, what it is NOT for and its neighbours. Use this before building UI by hand, then get_component for the exact API.',
+        'Find the Volt UI components that fit a need, best first, each with what it is for, when to use it, what it is NOT for, its neighbours and a confidence ("low" means only words matched: check it before using it). Use this before building UI by hand, then get_component for the exact API.',
       inputSchema: {
         intent: z
           .string()
@@ -633,21 +731,28 @@ export function createMcpServer(): McpServer {
     },
     async ({ intent, category, limit }) => {
       const matches = findComponents(intent, { category, limit });
+      const missing = notProvided(intent);
+      const unsure = matches.length > 0 && matches.every(m => m.confidence === 'low');
+      const body = matches.length
+        ? matches
+        : {
+            matches: [],
+            hint:
+              missing ??
+              'Nothing matched. Try list_components, or describe the responsibility with other words. If Volt has no component for it, say so rather than rebuilding an atom.',
+          };
       return {
         content: [
-          {
-            type: 'text',
-            text: JSON.stringify(
-              matches.length
-                ? matches
-                : {
-                    matches: [],
-                    hint: 'Nothing matched. Try list_components, or describe the responsibility with other words. If Volt has no component for it, say so rather than rebuilding an atom.',
-                  },
-              null,
-              2
-            ),
-          },
+          { type: 'text', text: JSON.stringify(body) },
+          // A separate block, so the first one keeps the array shape clients already parse.
+          ...(unsure
+            ? [
+                {
+                  type: 'text' as const,
+                  text: 'No confident match: these only share words with the intent. Read list_components before choosing one, or say Volt has no component for it.',
+                },
+              ]
+            : []),
         ],
       };
     }
@@ -671,10 +776,11 @@ export function createMcpServer(): McpServer {
           .describe(
             'The project\'s distribution mode: "package" returns volt-* selectors and Volt* classes, "copy" returns ui-* and Ui*. A project whose package.json depends on @voltui/components is "package". Omit to get the copy-mode names.'
           ),
+        ...backendInput,
         ...versionInput,
       },
     },
-    async ({ name, mode, componentsVersion }) => {
+    async ({ name, mode, backend, componentsVersion }) => {
       const comp = getComponent(name);
       if (!comp) {
         return {
@@ -693,8 +799,16 @@ export function createMcpServer(): McpServer {
             type: 'text',
             text: JSON.stringify(
               {
-                ...forMode(comp, mode),
+                ...(backend === 'quartz'
+                  ? mode === 'package'
+                    ? forQuartz(name, comp)
+                    : mapStrings(forQuartz(name, comp), text =>
+                        toQuartzCopyNames(name, distribution.toCopyMode(text))
+                      )
+                  : forMode(comp, mode)),
                 mode: mode ?? 'copy',
+                backend: backend ?? 'ng-primitives',
+                ...(backend === 'quartz' ? { quartz: quartzContext(name, componentsVersion) } : {}),
                 describesVersion: LIBRARY_VERSION,
                 responsibility: responsibilityOf(name),
                 availability: componentAvailability(name, componentsVersion),
@@ -723,11 +837,12 @@ export function createMcpServer(): McpServer {
           .enum(['package', 'copy'])
           .optional()
           .describe("The project's distribution mode; omit for both import styles."),
+        ...backendInput,
         ...versionInput,
       },
     },
-    async ({ component, mode, componentsVersion }) => {
-      const found = getUsageExample(component, mode);
+    async ({ component, mode, backend, componentsVersion }) => {
+      const found = getUsageExample(component, mode, backend, componentsVersion);
       const example = found
         ? { ...found, availability: componentAvailability(component, componentsVersion) }
         : undefined;
@@ -885,6 +1000,7 @@ export function createMcpServer(): McpServer {
             '"add" only: also record what was copied in <targetDir>/.volt-ui.json, so a later "diff" can tell local edits from reference changes.'
           ),
         json: z.boolean().optional().describe('"diff" only: machine-readable JSON output.'),
+        ...backendInput,
         cliVersion: z
           .string()
           .optional()
@@ -893,13 +1009,22 @@ export function createMcpServer(): McpServer {
           ),
       },
     },
-    async ({ action, component, components: many, targetDir, track, json, cliVersion }) => {
+    async ({
+      action,
+      component,
+      components: many,
+      targetDir,
+      track,
+      json,
+      backend,
+      cliVersion,
+    }) => {
       const names = [
         ...(component ? component.split(/[\s,]+/).filter(Boolean) : []),
         ...(many ?? []),
       ];
       const result = buildCliCommand(
-        { action, components: names, targetDir, track, json, cliVersion },
+        { action, components: names, targetDir, track, json, base: backend, cliVersion },
         componentKeys
       );
       if ('error' in result) {

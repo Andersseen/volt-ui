@@ -236,6 +236,9 @@ for (const result of all) {
     packages: meta.packages,
     componentDependencies: meta.dependencies,
     backends: ['ng-primitives', ...Object.keys(meta.backends ?? {})],
+    ...(meta.backends?.quartz
+      ? { quartz: { source: meta.backendSupport.quartz, packages: meta.backends.quartz.packages } }
+      : {}),
     formControl: result.formControl,
   };
 }
@@ -271,6 +274,8 @@ export interface McpComponentApi {
   packages: string[];
   componentDependencies: string[];
   backends: string[];
+  /** With the Quartz backend: its own implementation or the shared source, and what a copy imports. */
+  quartz?: { source: string; packages: string[] };
   /** Implements ControlValueAccessor: works with formControl / formControlName / ngModel. */
   formControl: boolean;
 }

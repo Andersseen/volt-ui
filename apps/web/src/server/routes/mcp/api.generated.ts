@@ -32,6 +32,8 @@ export interface McpComponentApi {
   packages: string[];
   componentDependencies: string[];
   backends: string[];
+  /** With the Quartz backend: its own implementation or the shared source, and what a copy imports. */
+  quartz?: { source: string; packages: string[] };
   /** Implements ControlValueAccessor: works with formControl / formControlName / ngModel. */
   formControl: boolean;
 }
@@ -135,6 +137,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   alert: {
@@ -203,6 +209,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   autofill: {
@@ -232,6 +242,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['ng-primitives'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives'],
+    },
     formControl: false,
   },
   avatar: {
@@ -284,6 +298,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   badge: {
@@ -323,6 +341,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   breadcrumbs: {
@@ -453,6 +475,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   button: {
@@ -579,6 +605,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   card: {
@@ -676,6 +706,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   checkbox: {
@@ -745,6 +779,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['ng-primitives'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   combobox: {
@@ -985,6 +1023,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   'date-picker': {
@@ -1221,6 +1263,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   dialog: {
@@ -1383,6 +1429,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   drawer: {
@@ -1518,6 +1568,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   'dropdown-menu': {
@@ -1712,6 +1766,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   'empty-state': {
@@ -1759,6 +1817,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   'file-upload': {
@@ -1862,6 +1924,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   'form-field': {
@@ -1931,6 +1997,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   input: {
@@ -2046,6 +2116,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   'input-otp': {
@@ -2146,6 +2220,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   listbox: {
@@ -2288,6 +2366,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: true,
   },
   meter: {
@@ -2394,6 +2481,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   'navigation-menu': {
@@ -2638,6 +2729,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: false,
   },
   pagination: {
@@ -2823,6 +2923,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: false,
   },
   popover: {
@@ -2965,6 +3074,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   progress: {
@@ -3037,6 +3150,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   radio: {
@@ -3131,6 +3248,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   'range-slider': {
@@ -3211,6 +3332,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   resizable: {
@@ -3278,6 +3403,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   search: {
@@ -3318,6 +3447,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   select: {
@@ -3521,6 +3654,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['@floating-ui/dom', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   separator: {
@@ -3549,6 +3686,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   skeleton: {
@@ -3598,6 +3739,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   slider: {
@@ -3669,6 +3814,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   spinner: {
@@ -3713,6 +3862,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   switch: {
@@ -3772,6 +3925,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   table: {
@@ -3912,6 +4069,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: ['clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   tabs: {
@@ -4002,6 +4163,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   textarea: {
@@ -4122,6 +4287,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+    },
     formControl: true,
   },
   theme: {
@@ -4161,6 +4330,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: [],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'shared',
+      packages: [],
+    },
     formControl: false,
   },
   toast: {
@@ -4257,6 +4430,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: false,
   },
   toggle: {
@@ -4327,6 +4509,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: true,
   },
   'toggle-group': {
@@ -4439,6 +4630,15 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['class-variance-authority', 'clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: [
+        '@quartz-headless/primitives',
+        'class-variance-authority',
+        'clsx',
+        'tailwind-merge',
+      ],
+    },
     formControl: true,
   },
   toolbar: {
@@ -4483,6 +4683,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: [],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   tooltip: {
@@ -4620,6 +4824,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['theme'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
   sidebar: {
@@ -4750,6 +4958,10 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     packages: ['clsx', 'ng-primitives', 'tailwind-merge'],
     componentDependencies: ['tooltip'],
     backends: ['ng-primitives', 'quartz'],
+    quartz: {
+      source: 'separate',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+    },
     formControl: false,
   },
 };

@@ -80,6 +80,15 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     probe: { kind: 'cli-help', includes: 'volt diff' },
   },
   {
+    id: 'cli.base',
+    label: 'volt add --base=quartz',
+    package: '@voltui/cli',
+    since: '1.4.0',
+    summary:
+      '`volt init|add|diff|list --base=ng-primitives|quartz`: copy the experimental Quartz version of a component.',
+    probe: { kind: 'cli-help', includes: 'volt add <component>... --base=quartz' },
+  },
+  {
     id: 'cli.multi-add',
     label: 'volt add',
     package: '@voltui/cli',
@@ -358,6 +367,45 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       file: 'fesm2022/voltui-components.mjs',
       includes: 'forwardDescribedBy',
     },
+  },
+  // Plans 14 and 15 (source only until the next release): the manifests were not bumped, so a
+  // version number alone does not say these are published. The probes do.
+  {
+    id: 'components.form-field-composite',
+    label: 'volt-form-field',
+    package: '@voltui/components',
+    since: '1.5.0',
+    components: ['radio', 'slider', 'range-slider', 'combobox', 'form-field'],
+    summary:
+      'Form Field names and describes Radio Group and the Slider and Range Slider thumbs, and a label click focuses without selecting; with Quartz, Radio, Slider, Range Slider and Combobox are connected too.',
+    probe: {
+      kind: 'package-file',
+      file: 'fesm2022/voltui-components.mjs',
+      includes: 'injectNgpThumbField',
+    },
+  },
+  {
+    id: 'components.input-otp-naming',
+    label: 'aria-label',
+    package: '@voltui/components',
+    since: '1.5.0',
+    components: ['input-otp'],
+    summary:
+      '`aria-label`, `aria-labelledby`, `aria-describedby`, `id` and the invalid state reach the one real input of Input OTP.',
+    probe: {
+      kind: 'package-file',
+      file: 'types/voltui-components.d.ts',
+      includes: 'ariaLabelAttribute',
+    },
+  },
+  {
+    id: 'cli.copy-id-isolation',
+    label: 'volt add',
+    package: '@voltui/cli',
+    since: '1.5.0',
+    summary:
+      'Copied components generate ids in their own namespace (`ui-input-1`), so an app mixing the package and copies never renders an id twice.',
+    probe: { kind: 'package-file', file: 'lib/core.js', includes: 'copyIdPrefixes' },
   },
   {
     id: 'agent.diff-guidance',

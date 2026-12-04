@@ -81,6 +81,8 @@ export function versionContext(installed: ConsumerVersions = {}) {
     ...(Object.keys(installed).length ? { installed } : {}),
     note:
       'This server describes the source versions. "publishedOnNpm" is npm latest when the server was built. ' +
+      'Equal numbers do not mean equal contents: merged work waits under the current version until the next release, ' +
+      'so trust the capability list, not the number. ' +
       'Capabilities listed as unreleased are not in what `npm install` / `npx` get today; pass your installed versions ' +
       '(componentsVersion, cliVersion) to be told what your project has.',
     capabilities: RELEASE_CAPABILITIES.map(c => capabilityReport(c, installed)),
@@ -100,6 +102,8 @@ export interface CliCommandRequest {
   readonly targetDir?: string;
   readonly track?: boolean;
   readonly json?: boolean;
+  /** Headless backend (`--base`); omitted = the project's recorded one, else ng-primitives. */
+  readonly base?: 'ng-primitives' | 'quartz';
   /** The @voltui/cli version the command is for; default: what the server describes. */
   readonly cliVersion?: string;
 }
@@ -182,7 +186,7 @@ export function buildCliCommand(
   request: CliCommandRequest,
   knownComponents: readonly string[]
 ): CliCommand | CliCommandError {
-  const { action, components, targetDir, track, json, cliVersion } = request;
+  const { action, components, targetDir, track, json, base, cliVersion } = request;
 
   if (cliVersion !== undefined && !isPlainVersion(cliVersion)) {
     return { error: `cliVersion must be a plain version such as "1.3.3", not "${cliVersion}"` };
@@ -196,6 +200,9 @@ export function buildCliCommand(
   if (action === 'list' && targetDir) return { error: '"list" takes no targetDir' };
   if (track && action !== 'add') return { error: 'track applies only to the "add" action' };
   if (json && action !== 'diff') return { error: 'json applies only to the "diff" action' };
+  if (base && base !== 'ng-primitives' && base !== 'quartz') {
+    return { error: 'base must be "ng-primitives" or "quartz"' };
+  }
 
   const unknown = components.filter(name => !knownComponents.includes(name));
   if (unknown.length) {
@@ -225,6 +232,7 @@ export function buildCliCommand(
   if (action === 'diff') requires.push('cli.diff');
   if (track) requires.push('cli.track');
   if (action === 'add' && unique.length > 1) requires.push('cli.multi-add');
+  if (base) requires.push('cli.base');
 
   const capabilities = requires.map(id => RELEASE_CAPABILITIES.find(c => c.id === id)!);
   const supplied = cliVersion ? { cli: cliVersion } : {};
@@ -238,6 +246,7 @@ export function buildCliCommand(
       ...(targetDir !== undefined ? (usePath ? [`--path=${targetDir}`] : [targetDir]) : []),
       ...(track ? ['--track'] : []),
       ...(json ? ['--json'] : []),
+      ...(base ? [`--base=${base}`] : []),
     ];
     return { argv, command: argv.map(shellQuote).join(' ') };
   };
@@ -246,6 +255,12 @@ export function buildCliCommand(
   if (action === 'diff') {
     notes.push(
       'Compares with the source inside the @voltui/cli version that runs (pin one with npx @voltui/cli@<version>), not the latest on npm. Read-only: exit 0 no differences, 1 differences, 2 error. Copies added with --track report who changed each file; others report unknown origin.'
+    );
+  }
+
+  if (base === 'quartz') {
+    notes.push(
+      'Quartz is experimental. A folder that already holds ng-primitives copies is refused, and the choice is recorded in volt.json. On Angular 22, npm needs --legacy-peer-deps (Quartz 0.16.0 declares ^21 peers).'
     );
   }
 
