@@ -29,7 +29,7 @@ YAML reader would be a second parser to trust.
 ## Execution record (2026-12-04)
 
 Branch `feat/production-readiness-supply-chain`. Main CI before: run 47292583936 red (one unit test, the Combobox
-defect below). After: see the pull request's checks.
+defect below). After (pull request #283, commit `36d0eef`): CI and Contract Evidence green on the first run, with the three deploy jobs skipped.
 
 ### A · Deterministic catalogs
 
