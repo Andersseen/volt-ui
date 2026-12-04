@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -79,7 +80,17 @@ import { COMPONENT_SOURCES } from '../lib/component-source';
           </div>
         </div>
         <div class="overflow-hidden rounded-lg border border-border bg-muted/30">
-          <app-code-editor [code]="code()" [ariaLabel]="file.path" />
+          @if (plain()) {
+            <!-- The Markdown pages hold <main> to axe, which the code editor does not pass. -->
+            <pre
+              class="max-h-[28rem] overflow-auto p-4 font-mono text-xs text-foreground"
+              tabindex="0"
+              role="region"
+              [attr.aria-label]="file.path"
+            ><code>{{ code() }}</code></pre>
+          } @else {
+            <app-code-editor [code]="code()" [ariaLabel]="t('ui.codePanel.componentSource')" />
+          }
         </div>
       }
     </section>
@@ -87,6 +98,8 @@ import { COMPONENT_SOURCES } from '../lib/component-source';
 })
 export class ComponentSourceViewer {
   readonly name = input.required<string>();
+  /** Plain focusable code instead of the editor. */
+  readonly plain = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   protected readonly t = injectAppI18n().t;
   private readonly loaders = inject(COMPONENT_SOURCES);

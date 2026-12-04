@@ -7,7 +7,7 @@ import { ComponentSourceViewer } from '../../components/component-source';
   selector: 'app-form-field-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ComponentSourceViewer],
-  template: `<app-component-source name="form-field" />`,
+  template: `<app-component-source name="form-field" plain />`,
 })
 export class FormFieldSource {}
 
@@ -15,7 +15,7 @@ export class FormFieldSource {}
   selector: 'app-input-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ComponentSourceViewer],
-  template: `<app-component-source name="input" />`,
+  template: `<app-component-source name="input" plain />`,
 })
 export class InputSource {}
 
@@ -23,7 +23,7 @@ export class InputSource {}
   selector: 'app-checkbox-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ComponentSourceViewer],
-  template: `<app-component-source name="checkbox" />`,
+  template: `<app-component-source name="checkbox" plain />`,
 })
 export class CheckboxSource {}
 
@@ -31,6 +31,6 @@ export class CheckboxSource {}
   selector: 'app-select-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ComponentSourceViewer],
-  template: `<app-component-source name="select" />`,
+  template: `<app-component-source name="select" plain />`,
 })
 export class SelectSource {}
