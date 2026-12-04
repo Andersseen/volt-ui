@@ -13,7 +13,7 @@ import {
 } from 'volt';
 import { MOTION } from '../lib/motion';
 import { injectAppI18n } from '../i18n/i18n';
-import type { SiteNavLink } from './site-nav';
+import type { SiteNavCollapse, SiteNavLink } from './site-nav';
 
 /** The menu drawer below `md`, for either site: Volt's Drawer, Button and Close, nothing hand-built. */
 @Component({
@@ -39,7 +39,7 @@ import type { SiteNavLink } from './site-nav';
       variant="outline"
       size="icon"
       type="button"
-      class="md:hidden"
+      [class]="collapse() === 'xl' ? 'xl:hidden' : 'md:hidden'"
       [voltDrawer]="mobileMenuTemplate"
       [attr.aria-label]="t('nav.openMenu')"
     >
@@ -98,6 +98,7 @@ import type { SiteNavLink } from './site-nav';
 })
 export class SiteMobileMenu {
   readonly links = input.required<readonly SiteNavLink[]>();
+  readonly collapse = input<SiteNavCollapse>('md');
 
   protected readonly t = injectAppI18n().t;
   /** Links stagger in behind the drawer, so the panel reads as arriving rather than appearing. */

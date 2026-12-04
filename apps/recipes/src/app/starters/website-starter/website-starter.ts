@@ -8,6 +8,9 @@ import { LogoCloud } from '../../blocks/logo-cloud/logo-cloud';
 import { NavbarMarketing, type NavbarLink } from '../../blocks/navbar-marketing/navbar-marketing';
 import { PricingTiers } from '../../blocks/pricing-tiers/pricing-tiers';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 export const WEBSITE_LINKS: readonly NavbarLink[] = [
   { label: 'Product', href: '#product' },
   { label: 'Pricing', href: '#pricing' },

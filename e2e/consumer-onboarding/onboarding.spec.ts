@@ -6,25 +6,81 @@ import { expect, test, type Page } from '@playwright/test';
  * package mode and in CLI-copy mode (where one copied component was customised), prerendered on the
  * server and hydrated. E2E_ONBOARDING_APPS is a JSON list of { name, url, customised }.
  */
-const APPS: { name: string; url: string; customised: boolean }[] = JSON.parse(
-  process.env['E2E_ONBOARDING_APPS'] ?? '[]'
-);
+const APPS: {
+  name: string;
+  url: string;
+  customised: boolean;
+  /** Whether the app also carries the Recipes compositions (the Quartz ones only have the form). */
+  compositions: boolean;
+}[] = JSON.parse(process.env['E2E_ONBOARDING_APPS'] ?? '[]');
 
-async function open(page: Page, url: string) {
+async function open(page: Page, url: string, ready = 'Save changes') {
   const problems: string[] = [];
   page.on('pageerror', e => problems.push(`pageerror: ${e.message}`));
   page.on('console', m => {
     if (m.type() === 'error' || m.type() === 'warning') problems.push(`${m.type()}: ${m.text()}`);
   });
   await page.goto(url);
-  await expect(page.getByRole('button', { name: 'Save changes' })).toBeVisible();
+  await expect(page.getByRole('button', { name: ready })).toBeVisible();
   await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
   return problems;
 }
 
 test.skip(APPS.length === 0, 'E2E_ONBOARDING_APPS is not set (run scripts/check-consumer.mjs)');
 
-for (const { name, url, customised } of APPS) {
+for (const { name, url, customised, compositions } of APPS) {
+  test.describe(`${name}: new account form`, () => {
+    test('validates, picks, confirms in a dialog and announces the result', async ({ page }) => {
+      const problems = await open(page, url, 'Create account');
+      const form = page.getByRole('region', { name: 'New account' });
+      const submit = form.getByRole('button', { name: 'Create account' });
+
+      await submit.click();
+      await expect(form.getByText('Enter a valid work email.')).toBeVisible();
+      const email = form.getByLabel('Work email');
+      await expect(email).toHaveAttribute('aria-invalid', 'true');
+      await email.fill('ada@example.com');
+
+      await form.getByRole('combobox', { name: 'Plan' }).click();
+      await page.getByRole('option', { name: 'Team' }).click();
+
+      const city = form.getByRole('combobox', { name: 'City' });
+      await city.fill('lis');
+      // Within the listbox: the compositions on the page have native <option>s of their own.
+      await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(1);
+      await page.getByRole('option', { name: 'Lisbon' }).click();
+      await expect(city).toHaveValue('Lisbon');
+
+      await form.getByText('I accept the terms').click();
+      await expect(form.getByRole('checkbox')).toBeChecked();
+
+      // Keyboard path: Enter opens the dialog, Escape closes it and focus returns.
+      await submit.focus();
+      await page.keyboard.press('Enter');
+      const dialog = page.getByRole('dialog', { name: 'Confirm sign-up' });
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+      await expect(submit).toBeFocused();
+      // A rendered frame: until change detection passes `open = false` back to the dialog, setting it
+      // to true again is invisible to Angular's two-way binding (plan 16, known limitations). Only
+      // automation is that fast.
+      await page.evaluate(
+        () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      );
+
+      await page.keyboard.press('Enter');
+      await dialog.getByRole('button', { name: 'Confirm' }).click();
+      await expect(page.getByText('Account created: team, Lisbon')).toBeVisible();
+
+      await form.getByRole('button', { name: 'Toggle dark theme' }).click();
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      expect(problems).toEqual([]);
+    });
+  });
+
+  if (!compositions) continue;
+
   test.describe(name, () => {
     test('every composition is server-rendered and hydrates without warnings', async ({
       page,

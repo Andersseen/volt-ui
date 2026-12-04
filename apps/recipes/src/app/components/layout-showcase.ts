@@ -6,6 +6,7 @@ import { CompositionSource } from './composition-source';
 import { VoltAlert, VoltAlertDescription, VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 
+import { SampleContentNote } from './sample-content-note';
 /**
  * The frame every layout page shares.
  *
@@ -18,6 +19,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
   selector: 'app-layout-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SampleContentNote,
     RouterLink,
     CompositionSource,
     RelatedComponents,
@@ -31,6 +33,8 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <h1 class="text-3xl font-bold tracking-tight">{{ t(layout().labelKey) }}</h1>
         <p class="mt-2 text-lg text-muted-foreground">{{ t(layout().taglineKey) }}</p>
       </div>
+
+      <app-sample-content-note [entryId]="'layouts/' + layout().slug" />
 
       <div class="overflow-hidden rounded-xl border border-border">
         <ng-content />

@@ -26,9 +26,11 @@ describe('release capabilities', () => {
     const ids = RELEASE_CAPABILITIES.map(c => c.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const c of RELEASE_CAPABILITIES) {
-      // `since` can never be a version the source has not reached: that would describe work that is
-      // not even in this repository yet.
-      expect(compareVersions(c.since, SOURCE[c.package]), c.id).toBeLessThanOrEqual(0);
+      // Manifests are bumped by the maintainer when releasing, so merged work can wait under the
+      // current number: a capability may name the next minor at most. Anything further would
+      // describe work no release in sight ships. `pnpm check:published` proves each claim.
+      const [major, minor] = SOURCE[c.package].split('.').map(Number);
+      expect(compareVersions(c.since, `${major}.${minor + 1}.0`), c.id).toBeLessThanOrEqual(0);
     }
   });
 

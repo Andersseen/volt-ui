@@ -76,6 +76,9 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
+Copied components carry no CSS: in copy mode also run `npm install @voltui/components` for its
+stylesheet (same two `@import` lines), even if no TypeScript comes from it.
+
 Runtime dependencies required by copied components:
 
 ```bash

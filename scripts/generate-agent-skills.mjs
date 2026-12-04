@@ -2,7 +2,7 @@
 /**
  * Keeps the agent skills' derived content in step with the sources it comes from.
  *
- *   cli/agent/skills/volt-ui-component-selection/SKILL.md   the generated catalog block
+ *   cli/agent/skills/volt-ui-component-selection/reference/catalog.md   the offline catalog
  *   apps/web/src/server/routes/mcp/responsibilities.generated.ts      what the MCP `find_components` tool reads
  *   VOLT_UI_PROMPT.md                                        the catalog block (selectors read from the library)
  *   .agents/skills/volt-ui (and volt-ui-*)                    copies for agents working in this repo
@@ -23,7 +23,7 @@ import { librarySelectors } from './lib/selectors.mjs';
 // VOLT_REPO_ROOT: tests run this generator against a modified copy of the sources.
 const ROOT = process.env.VOLT_REPO_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS = join(ROOT, 'cli/agent/skills');
-const SELECTION = join(SKILLS, 'volt-ui-component-selection/SKILL.md');
+const CATALOG_REFERENCE = join(SKILLS, 'volt-ui-component-selection/reference/catalog.md');
 const RESPONSIBILITIES = join(ROOT, 'apps/web/src/server/routes/mcp/responsibilities.generated.ts');
 const PROMPT = join(ROOT, 'VOLT_UI_PROMPT.md');
 const REPO_SKILLS = join(ROOT, '.agents/skills');
@@ -32,23 +32,30 @@ const stale = [];
 
 const CATALOG = /<!-- volt:catalog:start -->[\s\S]*?<!-- volt:catalog:end -->/;
 
-function catalogBlock(catalog) {
+/**
+ * The offline fallback for `find_components`: one line per component. It sits beside the selection
+ * skill and is read only when needed, so activating the skill does not load 45 descriptions.
+ */
+function catalogReference(catalog) {
   const byCategory = new Map();
   for (const c of catalog) {
     byCategory.set(c.category, [...(byCategory.get(c.category) ?? []), c]);
   }
-  const lines = ['<!-- volt:catalog:start -->'];
+  const lines = [
+    '# Volt UI component catalog',
+    '',
+    'Generated from the component metadata; the MCP `find_components` tool returns the same facts',
+    'live. Every component is stable unless marked otherwise.',
+  ];
   for (const [category, items] of byCategory) {
-    lines.push('', `### ${category}`, '');
+    lines.push('', `## ${category}`, '');
     for (const c of items) {
-      lines.push(`- **${c.title}** (\`${c.key}\`, ${c.status}) — ${c.summary}`);
-      for (const n of c.notFor) lines.push(`  - Not for: ${n}`);
-      if (c.related.length)
-        lines.push(`  - See also: ${c.related.map(r => `\`${r}\``).join(', ')}`);
+      const status = c.status === 'stable' ? '' : `, ${c.status}`;
+      const notFor = c.notFor.length ? ` Not for: ${c.notFor.join(' ')}` : '';
+      lines.push(`- **${c.title}** (\`${c.key}\`${status}) — ${c.summary}${notFor}`);
     }
   }
-  lines.push('', '<!-- volt:catalog:end -->');
-  return lines.join('\n');
+  return `${lines.join('\n')}\n`;
 }
 
 async function prettify(path, text) {
@@ -83,12 +90,9 @@ function libraryVersion() {
   return JSON.parse(readFileSync(join(ROOT, 'packages/volt/package.json'), 'utf8')).version;
 }
 
-// 1. the catalog inside the selection skill
-const selection = readFileSync(SELECTION, 'utf8');
-if (!CATALOG.test(selection))
-  throw new Error('component-selection SKILL.md lost its catalog markers');
-const selectionOut = await prettify(SELECTION, selection.replace(CATALOG, catalogBlock(catalog)));
-sync(SELECTION, selectionOut);
+// 1. the catalog reference of the selection skill
+const referenceOut = await prettify(CATALOG_REFERENCE, catalogReference(catalog));
+sync(CATALOG_REFERENCE, referenceOut);
 
 // 2. the MCP responsibilities
 const body = `/**
@@ -166,13 +170,11 @@ const names = readdirSync(SKILLS, { withFileTypes: true })
   .filter(d => d.isDirectory())
   .map(d => d.name);
 for (const name of names) {
-  const source =
-    name === 'volt-ui-component-selection'
-      ? selectionOut
-      : readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8');
+  const source = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8');
   const target = join(REPO_SKILLS, name, 'SKILL.md');
   sync(target, await prettify(target, source));
 }
+sync(join(REPO_SKILLS, 'volt-ui-component-selection/reference/catalog.md'), referenceOut);
 // A skill removed from cli/agent/skills must not linger in .agents/skills.
 for (const d of readdirSync(REPO_SKILLS, { withFileTypes: true })) {
   if (d.isDirectory() && d.name.startsWith('volt-ui') && !names.includes(d.name)) {

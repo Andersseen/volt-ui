@@ -11,6 +11,9 @@ import {
 import { LmnArrowRightIcon, LmnCheckIcon, LmnCopyIcon } from 'lumen-icons';
 import { VoltButton, VoltToggleGroup, VoltToggleGroupItem } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
 export interface HeroFact {

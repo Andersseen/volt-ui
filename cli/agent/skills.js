@@ -32,6 +32,25 @@ function loadSkills() {
   );
 }
 
+/**
+ * Files a skill points to and reads only when needed (progressive disclosure), installed beside it.
+ *
+ * @returns {Record<string, string>} `<skill>/reference/<file>` → text
+ */
+function loadReferences() {
+  return Object.fromEntries(
+    skillNames().flatMap(name => {
+      const dir = path.join(SKILLS_DIR, name, 'reference');
+      if (!fs.existsSync(dir)) return [];
+      return fs
+        .readdirSync(dir)
+        .filter(file => file.endsWith('.md'))
+        .sort()
+        .map(file => [`${name}/reference/${file}`, fs.readFileSync(path.join(dir, file), 'utf8')]);
+    })
+  );
+}
+
 /** Name and (folded) description from the YAML frontmatter. */
 function describe(text) {
   const front = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
@@ -63,7 +82,7 @@ function routingBlock(mcpUrl) {
 
 ${digestOf(skills['volt-ui'])}
 
-MCP server \`volt-ui\` (${mcpUrl}): \`list_components\`, \`find_components\`, \`get_component\`, \`get_usage_example\`, \`get_theme_info\`, \`generate_cli_command\`.
+MCP server \`volt-ui\` (${mcpUrl}): \`list_components\`, \`find_components\`, \`get_component\`, \`get_usage_example\`, \`find_compositions\`, \`get_theme_info\`, \`get_project_info\`, \`generate_cli_command\`, \`generate_composition_command\`.
 
 ## Playbooks
 
@@ -71,4 +90,12 @@ ${sections}
 `;
 }
 
-module.exports = { SKILLS_DIR, skillNames, loadSkills, describe, digestOf, routingBlock };
+module.exports = {
+  SKILLS_DIR,
+  skillNames,
+  loadSkills,
+  loadReferences,
+  describe,
+  digestOf,
+  routingBlock,
+};

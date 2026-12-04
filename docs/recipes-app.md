@@ -143,3 +143,16 @@ The third category is **Patterns** — reusable compositions that demonstrate be
 - Catalog entry ids stay `recipes/<slug>` (stable references), the kind is `patterns`, and the source lives in `src/app/patterns/`.
 - The label comes from `gallery.patterns.title` (`KIND_TITLE_KEY`). `recipes.title` still says Recipes on purpose: the footer and docs sidebar use it to name the website.
 - Glossa token: `.mcp.json` expands `${GLOSSA_TOKEN}` from the process environment, never from `.env`. If it is only in `.env`, the server gets an empty bearer and answers 401; start the agent with `set -a; source .env; set +a` first.
+
+## Sample content
+
+Previews need figures and names to be judged, and none of them are real. The rule:
+
+- A composition that states a figure, quote, rating, customer, certification or price is listed in
+  `apps/recipes/src/app/lib/sample-content.ts`. Its page shows a note above the preview (server-rendered, translated)
+  and its catalog card a "Sample data" badge.
+- Its source opens with a `// Sample content:` comment, so whoever copies it knows what to replace. The comment is the
+  whole mechanism in the copy: no runtime label is added to copied components.
+- `sample-content.spec.ts` fails when a listed file lacks the comment, or an unlisted composition shows a rating, a
+  `$` price, SOC 2, a blockquote or a "2,000+" figure. The check is textual: review a new composition by eye too.
+- Submissions, sign-ins and payments are simulated by `fake*` functions the integration notes name.

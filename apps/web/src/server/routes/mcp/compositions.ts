@@ -25,6 +25,8 @@ import {
 } from '../../../../../../packages/shared/lib/compositions.generated';
 import { RELEASE_CAPABILITIES } from '../../../../../../packages/shared/lib/release-capabilities';
 import { capabilityReport } from './consumer-context';
+import { createRanker, type Confidence } from './ranking';
+import { COMPOSITION_CUES } from './intent-vocabulary';
 
 export { PATTERN_GUIDES } from '../../../../../../packages/shared/lib/composition-guides';
 
@@ -203,22 +205,6 @@ export function describeComposition(entry: CompositionManifestEntry) {
   };
 }
 
-const STOP = new Set([
-  'the',
-  'and',
-  'for',
-  'with',
-  'page',
-  'a',
-  'an',
-  'of',
-  'to',
-  'in',
-  'my',
-  'need',
-  'want',
-]);
-
 /** One application starter as an agent needs it: what it assembles and how to install it. */
 export function describeStarter(entry: StarterManifestEntry) {
   const guide = STARTER_GUIDES[entry.slug];
@@ -254,7 +240,38 @@ export function describeStarter(entry: StarterManifestEntry) {
   };
 }
 
-/** Compositions for an intent, kind or component, best first. Plain keyword scoring, no index. */
+const describeEntry = (entry: CompositionManifestEntry | StarterManifestEntry) =>
+  entry.kind === 'starters' ? describeStarter(entry) : describeComposition(entry);
+
+const rankCompositions = createRanker([
+  ...COMPOSITIONS.map(entry => {
+    const slug = entry.id.split('/').pop() ?? entry.slug;
+    const guide = entry.kind === 'patterns' ? PATTERN_GUIDES[slug] : undefined;
+    return {
+      id: entry.id,
+      names: [humanize(entry.slug)],
+      summary: `${humanize(`${entry.folder} ${entry.group ?? ''}`)} ${compositionPurpose(entry.id) ?? ''}`,
+      useWhen: guide?.useWhen ?? '',
+      cues: COMPOSITION_CUES[entry.id],
+    };
+  }),
+  // A starter is a whole application: it answers to "app", "starter" and its own name.
+  ...STARTERS.map(entry => {
+    const guide = STARTER_GUIDES[entry.slug];
+    return {
+      id: entry.id,
+      names: [guide?.name ?? humanize(entry.slug)],
+      summary: `${entry.slug} starter application app ${guide?.purpose ?? ''}`,
+      useWhen: guide?.useWhen ?? '',
+      cues: COMPOSITION_CUES[entry.id],
+    };
+  }),
+]);
+
+/**
+ * Compositions for an intent, kind or component, best first. With an intent each answer says how
+ * confident the match is; without one, the filtered catalog is returned in id order.
+ */
 export function findCompositions(
   opts: {
     intent?: string;
@@ -265,46 +282,28 @@ export function findCompositions(
     limit?: number;
   } = {}
 ) {
-  const words = [...new Set((opts.intent ?? '').toLowerCase().match(/[a-z][a-z-]{1,}/g) ?? [])]
-    .flatMap(w => w.split('-'))
-    .filter(w => w.length > 2 && !STOP.has(w));
-  const score = (name: string, text: string, parts: string) =>
-    words.length
-      ? words.filter(w => name.includes(w)).length * 4 +
-        words.filter(w => text.includes(w)).length * 2 +
-        words.filter(w => parts.includes(w)).length
-      : 1;
-  const compositions = COMPOSITIONS.filter(entry => !opts.kind || entry.kind === opts.kind)
-    .filter(entry => !opts.backend || entry.backends.includes(opts.backend))
-    .filter(entry => !opts.component || entry.components.includes(opts.component))
-    .map(entry => {
-      const slug = entry.id.split('/').pop() ?? entry.slug;
-      const guide = entry.kind === 'patterns' ? PATTERN_GUIDES[slug] : undefined;
-      const name = `${entry.slug} ${entry.folder} ${entry.group ?? ''}`.replace(/-/g, ' ');
-      const text = `${compositionPurpose(entry.id) ?? ''} ${guide?.useWhen ?? ''}`.toLowerCase();
-      return {
-        id: entry.id,
-        score: score(name, text, entry.components.join(' ')),
-        describe: () => describeComposition(entry),
-      };
-    });
-  const starters = STARTERS.filter(() => !opts.kind || opts.kind === 'starters')
-    .filter(entry => !opts.backend || entry.backends.includes(opts.backend))
-    .map(entry => ({ entry, described: describeStarter(entry) }))
-    .filter(({ described }) => !opts.component || described.components.includes(opts.component))
-    .map(({ entry, described }) => ({
-      id: entry.id,
-      // A starter is a whole application: it ranks with "app", "admin", "website", "starter".
-      score: score(
-        `${entry.slug} starter application app ${described.name}`.toLowerCase(),
-        `${described.description} ${described.useWhen ?? ''}`.toLowerCase(),
-        described.components.join(' ')
-      ),
-      describe: () => described,
-    }));
-  return [...compositions, ...starters]
-    .filter(({ score: s }) => s > 0)
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
-    .slice(0, opts.limit ?? 6)
-    .map(item => item.describe());
+  const entries = new Map<string, () => ReturnType<typeof describeEntry>>();
+  for (const entry of COMPOSITIONS) {
+    if (opts.kind && entry.kind !== opts.kind) continue;
+    if (opts.backend && !entry.backends.includes(opts.backend)) continue;
+    if (opts.component && !entry.components.includes(opts.component)) continue;
+    entries.set(entry.id, () => describeEntry(entry));
+  }
+  for (const entry of STARTERS) {
+    if (opts.kind && opts.kind !== 'starters') continue;
+    if (opts.backend && !entry.backends.includes(opts.backend)) continue;
+    if (opts.component && !describeStarter(entry).components.includes(opts.component)) continue;
+    entries.set(entry.id, () => describeEntry(entry));
+  }
+  const intent = opts.intent?.trim();
+  const ranked: { id: string; confidence?: Confidence; matched?: readonly string[] }[] = intent
+    ? rankCompositions(intent).filter(r => entries.has(r.id))
+    : [...entries.keys()].sort().map(id => ({ id }));
+  // A few shared words are not a recommendation once something confident exists.
+  const confident = ranked.some(r => r.confidence && r.confidence !== 'low');
+  return ranked.slice(0, opts.limit ?? (intent && !confident ? 3 : 6)).map(r => ({
+    ...entries.get(r.id)!(),
+    ...(r.confidence ? { confidence: r.confidence } : {}),
+    ...(r.matched?.length ? { matched: r.matched } : {}),
+  }));
 }

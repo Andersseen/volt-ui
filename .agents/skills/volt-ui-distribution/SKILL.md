@@ -19,8 +19,7 @@ Both modes are first-class for the whole 1.x line. Never mix them by accident.
 | `@voltui/components` in `package.json`; `import { VoltX } from '@voltui/components'` | package |
 | a `src/app/ui/` folder (or the CLI's configured dir); `import { UiX } from './ui/x'` | copy    |
 
-If unclear, ask — do not guess. A project in package mode must not get a copied `ui/` folder, and a
-copy-mode project must not import `@voltui/components`.
+If unclear, ask — do not guess, and never add the other mode's folder or imports.
 
 ## What changes between modes
 
@@ -67,12 +66,22 @@ for a component name; it is the only form a CLI older than 1.4.0 understands —
 `package.json`, also from a subfolder; in a workspace root it asks which app (`--path`). Unknown
 flags and extra arguments are errors — read the message, do not retry blindly.
 
+**Copies carry no CSS**: the tokens ship only in `@voltui/components`, so install it for its
+stylesheet and add the two `@import` lines above.
+
 The CLI copies source from the library, applies the `volt-` → `ui-` transform, and you own the
 result: edit it freely. A later `add` reuses untouched files and refuses to overwrite edited ones
 unless you pass `--force` — review `volt diff` first. Dependencies are per component: `volt add` prints
 exactly which packages the copied files need (with ranges); `--install` installs those once in the
 right package, keeps compatible versions and never upgrades Angular. Do not install a fixed list.
-Component examples on voltui.dev and from `get_usage_example` come in both modes.
+
+## Headless backend
+
+ng-primitives is the default. `quartz` is experimental: a project uses it when `volt.json` says so or
+it imports `@voltui/components/quartz`. Pass `backend: "quartz"` to `get_component`,
+`get_usage_example` and `generate_cli_command`; copy with `--base=quartz`; never mix engines in one
+folder. A few inputs do not exist there (the answers list them). Quartz declares Angular 21 peers, so
+a newer Angular major needs npm's `--legacy-peer-deps`.
 
 ## Compositions and starters
 
@@ -92,12 +101,10 @@ Before hand-building a page section, app shell, workflow or a whole admin or mar
 
 ## Source vs published
 
-voltui.dev and the MCP server describe the **source**; npm can be behind it. `get_project_info`
-lists what npm serves (`versions.publishedOnNpm`) and every capability that is not published yet.
-Pass the project's versions (`componentsVersion`, `cliVersion`) to it and to `get_component` /
-`generate_cli_command` / `generate_composition_command` to learn what that project can use. With an older CLI, use the positional
-destination instead of `--path`, and skip `--track` / `volt diff`. Never pin an unpublished version
-(`npx @voltui/cli@<next>`) or tell a user to install one.
+voltui.dev and the MCP describe the **source**; npm can be behind it, including under the same
+version number. `get_project_info` lists every capability that is not published. With an older CLI,
+use the positional destination instead of `--path` and skip `--track` / `volt diff`. Never pin or
+recommend an unpublished version.
 
 ## Updating a customised copy
 
@@ -108,23 +115,15 @@ the reference (`reference-changed`) or both changed; without one, `unknown-origi
 you want by hand and run the tests; never `--force` over edits you want to keep, and never edit or
 create `.volt-ui.json` by hand.
 
-## Agent setup
-
-```bash
-npx @voltui/agent <claude|codex|gemini|opencode|cursor|windsurf|copilot|vscode>
-npx @voltui/agent doctor            # checks the files it wrote and the endpoint
-npx @voltui/agent --uninstall <agent>
-```
-
-It writes the MCP server entry and, where the agent supports skills, these skills; for agents that
-only read a rules file it writes a short routing block.
+`npx @voltui/agent <claude|codex|gemini|opencode|cursor|windsurf|copilot|vscode>` writes the MCP
+entry and these skills (a short routing block for rules-file agents); `doctor` checks them,
+`--uninstall <agent>` removes them.
 
 ## Do not
 
-- Write `volt-*` selectors in a copy-mode project or `ui-*` in package mode.
-- Import from `'volt'` or from a path inside `node_modules/@voltui/components`.
-- Add `ng-primitives` imports to application code.
-- Replace `@import 'tailwindcss'` with only `theme.css` + `utilities.css`: that drops preflight.
+Write `volt-*` selectors in a copy project or `ui-*` in a package one, import from `'volt'` or from a
+path inside `node_modules/@voltui/components`, add `ng-primitives` imports to application code, or
+replace `@import 'tailwindcss'` with `theme.css` + `utilities.css` (that drops preflight).
 
 <!-- volt:digest:start -->
 

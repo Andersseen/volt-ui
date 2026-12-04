@@ -10,6 +10,7 @@ import type { StarterMetadata } from '../lib/starters-metadata';
 import { STARTER_FILES, STARTER_INTEGRATION } from '../lib/snippets/starters';
 import { CompositionSource } from './composition-source';
 
+import { SampleContentNote } from './sample-content-note';
 /**
  * The frame of a starter page: what it is, the starter running, the compositions it assembles
  * (each a link to its own page), how to install and connect it, what stays with the application,
@@ -20,7 +21,15 @@ import { CompositionSource } from './composition-source';
 @Component({
   selector: 'app-starter-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodePanel, CompositionSource, Prose, RouterLink, VoltBadge, VoltCard],
+  imports: [
+    SampleContentNote,
+    CodePanel,
+    CompositionSource,
+    Prose,
+    RouterLink,
+    VoltBadge,
+    VoltCard,
+  ],
   template: `
     <div class="space-y-8">
       <div>
@@ -30,6 +39,8 @@ import { CompositionSource } from './composition-source';
         <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(starter().labelKey) }}</h1>
         <p class="mt-2 text-lg text-muted-foreground">{{ t(starter().taglineKey) }}</p>
       </div>
+
+      <app-sample-content-note [entryId]="'starters/' + starter().slug" />
 
       <section aria-labelledby="starter-preview" class="space-y-3">
         <h2 id="starter-preview" class="text-lg font-semibold">{{ t('starters.preview') }}</h2>

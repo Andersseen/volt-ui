@@ -238,6 +238,13 @@ function planAdd({
   };
 
   const tracking = planProvenance({ targetDir, files, base, manifest, track });
+  // A conflicting file whose bytes still match the record was never edited: only the reference moved.
+  for (const file of files) {
+    if (file.action !== 'conflict') continue;
+    const relPath = path.relative(targetDir, file.targetPath).split(path.sep).join('/');
+    const baseline = tracking.baselines?.[relPath];
+    if (baseline?.sha256 === file.beforeSha256) file.untouchedSince = baseline.source.cli;
+  }
 
   // What the copied files import, compared with the consumer package the destination belongs to.
   const project = projectOption || resolveProject({ cwd: process.cwd(), destination: targetDir });
@@ -317,6 +324,7 @@ function planProvenance({ targetDir, files, base, manifest, track }) {
   const after = provenance.serializeRecord(record);
   const before = current.exists ? current.text : null;
   return {
+    baselines: current.exists ? current.record.files : {},
     action: before === null ? 'create' : before === after ? 'unchanged' : 'update',
     path: filePath,
     before,
@@ -330,7 +338,14 @@ function describeFile(file) {
 }
 
 function formatConflicts(plan, { dryRun = false } = {}) {
-  const list = plan.conflicts.map(file => `  - ${file.targetPath} (${describeFile(file)})`);
+  const list = plan.conflicts.map(file => {
+    const origin = file.untouchedSince
+      ? `: not edited since @voltui/cli ${file.untouchedSince} copied it; this CLI ships a newer source`
+      : '';
+    return `  - ${file.targetPath} (${describeFile(file)})${origin}`;
+  });
+  const owners = unique(plan.conflicts.flatMap(file => file.owners));
+  const allUntouched = plan.conflicts.every(file => file.untouchedSince);
   return [
     dryRun
       ? 'The real command would refuse to overwrite existing file(s) that differ from the Volt UI source:'
@@ -340,8 +355,16 @@ function formatConflicts(plan, { dryRun = false } = {}) {
     dryRun
       ? 'It would write nothing at all, not even the files that do not conflict.'
       : 'Nothing was written; your files are unchanged.',
-    'To keep your edits, leave them in place and add to a different target-dir.',
-    'To replace them with the Volt UI source, review the difference and re-run with --force.',
+    `See what differs (read-only): volt diff ${owners.join(' ')} --path=${plan.targetDir}`,
+    ...(allUntouched
+      ? [
+          'You have not edited these files, so --force loses no change of yours. Components that share a',
+          'helper get the newer one too: build and test afterwards.',
+        ]
+      : [
+          'To keep your edits, leave them in place and add to a different target-dir.',
+          'To replace them with the Volt UI source, review the difference and re-run with --force.',
+        ]),
   ].join('\n');
 }
 

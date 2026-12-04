@@ -14,3 +14,9 @@ export interface SiteNavLink {
   readonly highlight?: boolean;
   readonly badge?: string;
 }
+
+/**
+ * Below this breakpoint the links move into the drawer. A header with many links, in the longest
+ * language, needs more room than `md`.
+ */
+export type SiteNavCollapse = 'md' | 'xl';

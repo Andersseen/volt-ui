@@ -751,6 +751,8 @@
     "patterns": {
       "title": "Patterns"
     },
+    "sampleBadge": "Sample data",
+    "sampleContent": "Sample content: the figures, names, quotes, ratings and prices in this preview are invented. Replace them with your own before you publish.",
     "sections": "Gallery sections",
     "soon": "Soon",
     "whatMoves": "What moves"

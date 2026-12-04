@@ -242,7 +242,7 @@
       "files": [
         {
           "path": "hero-spotlight.ts",
-          "sha256": "a0438d1eab23ee583fdca7323f3a330c3e19d917f9f0ef7a3024091f32877a8a"
+          "sha256": "f706ec5bf0d4510107a2eddcca1bb157156fa41ae5cdbb4455220a1779bf38b2"
         }
       ],
       "compositions": [],
@@ -279,7 +279,7 @@
       "files": [
         {
           "path": "hero-split.ts",
-          "sha256": "67f010a33c7c6b62b28b09e44b49a9b10eae4c3f2c7c74f04de5c393d4f1d961"
+          "sha256": "d77d6d0e146a0fc113a0f3742212dab55cdbc893590f3a142997218d5f8a2af1"
         }
       ],
       "compositions": [],
@@ -396,7 +396,7 @@
       "files": [
         {
           "path": "hero-install.ts",
-          "sha256": "24f3d26a3ffdf1b67f5a6553187bacaf891a6d7147d3d593a72b9e5f4f65457e"
+          "sha256": "146ef7df67f2c5ee87fdc1a1f2b98619ea73b9125c659a2b4de18ddabb9d8769"
         }
       ],
       "compositions": [],
@@ -433,7 +433,7 @@
       "files": [
         {
           "path": "hero-glyphs.ts",
-          "sha256": "32aff3e636e6391f1e1deed99d5e635b391f45fac90f196cb5e721e3c1756922"
+          "sha256": "73fae1741b5cc135f94123ac493ecad2bc3aa9f544e95e107f0db3871b22b416"
         }
       ],
       "compositions": [],
@@ -991,7 +991,7 @@
       "files": [
         {
           "path": "testimonial-marquee.ts",
-          "sha256": "b4934c6307ac1236080884678b42d5b5747237174524a61d545af52f1521a9c6"
+          "sha256": "c4125b77a9abb4a202d20295c501942841c26b4eaa1c1084e72907c005d3bf43"
         }
       ],
       "compositions": [],
@@ -1028,7 +1028,7 @@
       "files": [
         {
           "path": "pricing-tiers.ts",
-          "sha256": "998bba35c5d29d4fa5ae1f42bfbf22d16fca7eb21cd6cd7abfaa25307cbb394c"
+          "sha256": "66236e9f9395254519b6e223a8027d29c62821132659ba6a0443d454f7726b70"
         }
       ],
       "compositions": [],
@@ -1186,7 +1186,7 @@
       "files": [
         {
           "path": "auth-login.ts",
-          "sha256": "1ca9f999b8493971ac0032759a8b7998c0c21099ad9972e063b1fbb5d7517d7c"
+          "sha256": "b79bc7e9da640fb1ab59e2154fa5bd101e863a3df108ddbbcbfeb72740a018be"
         }
       ],
       "compositions": [],
@@ -1260,7 +1260,7 @@
       "files": [
         {
           "path": "app-dashboard.ts",
-          "sha256": "67577c20b6bd970533a652ab510617c3efe60b419cbcc548a27c39ab73541bf5"
+          "sha256": "59ef73b37675d0c632e6f0ca3137d1c6fb0d85797c9d4d85ca8a34c31d33d397"
         }
       ],
       "compositions": [],
@@ -1334,7 +1334,7 @@
       "files": [
         {
           "path": "hero-waitlist.ts",
-          "sha256": "ffb9d1adb04996f141f784a3f7274d0120dbe76685efe77184e206baed90a810"
+          "sha256": "d73a1bffd3f37a170dc7756570e9135b001a7cfc6de950bc6951e98f1174bcf3"
         }
       ],
       "compositions": [],
@@ -1482,7 +1482,7 @@
       "files": [
         {
           "path": "logo-cloud.ts",
-          "sha256": "4980eeb38d8309a88500d579a94140f49339c14b8e3a86c72be215ef9fca050e"
+          "sha256": "6dec8b086d21808c98806de8b11e0edfbbd578c93460a7f379fbfebd7f1c1d66"
         }
       ],
       "compositions": [],
@@ -1519,7 +1519,7 @@
       "files": [
         {
           "path": "stats-band.ts",
-          "sha256": "6dd69c55851fe953649e2a041b440d4b1fbe7fa3a29ac27c4554c63bd57975aa"
+          "sha256": "18da5a007f6f5b8f1c0bc3bf01443b03eeae1f997a43dafd5093d61876d76426"
         }
       ],
       "compositions": [],
@@ -1556,7 +1556,7 @@
       "files": [
         {
           "path": "pricing-compare.ts",
-          "sha256": "dd335cce97931ca6c5c4b13124d7606fb199f81c02910cfe35aa2d33bf3402ac"
+          "sha256": "be8f8ac8889d90aefe2e5591306a5edf22ca3a4a3cbe2d1822bb698acc830d24"
         }
       ],
       "compositions": [],
@@ -1630,7 +1630,7 @@
       "files": [
         {
           "path": "cta-newsletter.ts",
-          "sha256": "8aea2184f7b64047e22848902efffc405e88033d05ffe9562972527507166c97"
+          "sha256": "7872149ba26d35fd07495e972e7fa17846ce426752a4a9a779c3a871d3cb7946"
         }
       ],
       "compositions": [],
@@ -1667,7 +1667,7 @@
       "files": [
         {
           "path": "footer-columns.ts",
-          "sha256": "fb051396609a3c1ecc784a67f8a8efeb72d721aaf183d4cddcd50be337d6808a"
+          "sha256": "f8bfaabb1bec9c0f848b1094dd8a271f1bee8c0b6f41e3c84dbc6a90fdcc2f1a"
         }
       ],
       "compositions": [],
@@ -1749,7 +1749,7 @@
       "files": [
         {
           "path": "app-orders.ts",
-          "sha256": "519921def0994aad220a4bceab7aeade34acd0580c67d10a6fc8b038875a7712"
+          "sha256": "cb349155171adbe4bcdead7413fa0047463db0a97594404c98926a25bd42eefb"
         }
       ],
       "compositions": [],
@@ -1794,7 +1794,7 @@
       "files": [
         {
           "path": "admin-dashboard.ts",
-          "sha256": "e0970e02133da20c46c562c2bcc591f913ef28439684d4bb21323f764bfbcf0b"
+          "sha256": "0ad1dd857829d9fdab6ead0e9a336a78ffcf47046b3b101ce1c43ac0eb1aa973"
         }
       ],
       "compositions": [],
@@ -1891,7 +1891,7 @@
       "files": [
         {
           "path": "analytics.ts",
-          "sha256": "2bbb06a387020d68b8c71a0a4b42cb4adfac4d8acc0b81061db490d682fcf624"
+          "sha256": "d94cd926efdaaf7071c6b05d35bab311bc85375a47381a978acce0a49625f58f"
         }
       ],
       "compositions": [],
@@ -2005,7 +2005,7 @@
       "files": [
         {
           "path": "profile.ts",
-          "sha256": "29eccb74859148b1db04bdc6ea9069bff885031e3f94657a1d620632b080b99b"
+          "sha256": "8ee0d87a31bb1070799fe1299aeab97f215e8b6cfa88d8b14527c36a880c82fe"
         }
       ],
       "compositions": [],
@@ -2285,7 +2285,7 @@
       "files": [
         {
           "path": "data-table.ts",
-          "sha256": "ad3a800484823a5b752cdce8676bfc28eeb37c85bf8d466a667351e72a336dae"
+          "sha256": "bf245ef50eadf84b6f6ae0e8b1eefabef494c3877c35ffbc7ef94e5c6c190dc8"
         }
       ],
       "compositions": [],
@@ -2493,7 +2493,7 @@
         },
         {
           "path": "admin-starter.data.ts",
-          "sha256": "12972f74de2bf0bb58b34ef18187d61ebbada09caeee06b04d32c522457cf4d4"
+          "sha256": "0959142771ea4eaaebb1f830c93b2e264beb01ec4deb63a0fda5aa339b06d1f3"
         },
         {
           "path": "admin-starter.routes.ts",
@@ -2578,7 +2578,7 @@
       "files": [
         {
           "path": "website-starter.ts",
-          "sha256": "c58cc72a7944833a2024407cbb701e62e870791706322d20326df1753fd15186"
+          "sha256": "ea20d1bbb95a5c9f4f71452418d7a2f87dfc639ccc2d79e21eab239df60f02b2"
         },
         {
           "path": "website-starter.routes.ts",

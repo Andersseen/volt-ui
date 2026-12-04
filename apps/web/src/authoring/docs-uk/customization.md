@@ -24,7 +24,7 @@ export const buttonVariants = cva('...', {
 });
 ```
 
-Тип `ButtonVariants['size']` виводиться з цього об'єкта через `VariantProps<typeof buttonVariants>`, тож `<volt-button size="xl">` повністю типізовано щойно ви збережете файл — окремої декларації типу оновлювати не потрібно.
+Тип `ButtonVariants['size']` виводиться з цього об'єкта через `VariantProps<typeof buttonVariants>`, тож `<ui-button size="xl">` повністю типізовано щойно ви збережете файл — окремої декларації типу оновлювати не потрібно.
 
 ## Як тут працюють варіанти CVA
 
@@ -47,7 +47,7 @@ protected readonly classes = computed(() =>
 
 ```html
 <!-- adds w-full; doesn't fight the variant's own width classes -->
-<volt-button class="w-full">Continue</volt-button>
+<ui-button class="w-full">Continue</ui-button>
 ```
 
 Оскільки під капотом `tailwind-merge`, `class="bg-red-500"` надійно перекриває власну утиліту фону варіанта, а не породжує два конфліктні класи `bg-*` у підсумковому виводі.

@@ -5,7 +5,11 @@ group: 'Getting Started'
 order: 1
 ---
 
-The components are built on [ng-primitives](https://ng-primitives.dev). An experimental second entry point, `@voltui/components/quartz`, runs nine of them (Accordion, Checkbox, Listbox, Radio, Select, Switch, Tabs, Toggle and Toggle Group) on Quartz Headless with the same selectors and inputs. It ships with `@voltui/components` from 1.4.1 on.
+<!-- backend-coverage:start -->
+
+The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 45 of the 45 component families: 34 with their own implementation and 11 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless declares Angular 21 peers, so Angular 22 needs `--legacy-peer-deps` with npm.
+
+<!-- backend-coverage:end -->
 
 ::demo[availability-quartz]
 
@@ -80,6 +84,12 @@ npm install @voltui/components
 
 ```bash
 npm install ng-primitives class-variance-authority clsx tailwind-merge
+```
+
+Copied components carry no CSS: Volt's design tokens ship only in `@voltui/components`. Install it for its stylesheet even if you import no TypeScript from it, and import the same two lines shown under Tailwind CSS v4 below.
+
+```bash
+npm install @voltui/components
 ```
 
 ### Tailwind CSS v4

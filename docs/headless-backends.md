@@ -3,18 +3,17 @@
 Volt UI exposes one component experience over interchangeable headless engines. The behavioural and
 accessibility contract belongs to Volt; the engine is an implementation detail of the backend you pick.
 
-> **Availability.** `@voltui/components/quartz` and `volt add --base=quartz` first ship in `@voltui/components` /
-> `@voltui/cli` **1.4.0** (pending; npm still serves 1.3.3). The application families below and
-> `volt composition|starter … --base=quartz` are in the same pending versions (`components.quartz-application`,
-> `cli.composition-backends`), and so are Progress, Slider, Textarea, Navigation Menu and Combobox with the registry
-> that marks every composition for Quartz (`components.quartz-composition-coverage`, `cli.composition-quartz-coverage`).
+> **Availability.** `@voltui/components/quartz` is on npm from `@voltui/components` **1.4.1**, and
+> `--base=quartz` from `@voltui/cli` **1.4.0**, with every family and every composition. Later changes waiting for
+> the next release (Form Field wiring for Radio, Slider, Range Slider and Combobox, and Input OTP naming) are listed
+> as capabilities in `packages/shared/lib/release-capabilities.ts` and checked against npm by `pnpm check:published`.
 > The whole backend is experimental; ng-primitives stays the recommended default.
 
 |                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                   |
 | --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | Package import  | `@voltui/components`           | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
 | CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
-| Components      | every family                   | the families marked below: both application starters and all 63 compositions                     |
+| Components      | every family                   | every family (see the table below), both application starters and all 63 compositions            |
 | Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.16.0` (optional peers)                |
 | Angular         | 21.2+ and 22                   | 21.2+; 22 needs `--legacy-peer-deps`¹                                                            |
 | Quartz version  | n/a                            | `0.16.0` (the only published release)                                                            |

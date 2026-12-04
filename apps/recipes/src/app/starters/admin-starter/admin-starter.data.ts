@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 /**
  * Demonstration data for the admin starter, and the one service the pages read it through.
  *

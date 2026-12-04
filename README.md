@@ -306,11 +306,11 @@ bootstrapApplication(AppComponent, {
 **The MCP server tells an assistant what Volt contains; the skills teach it when and how to use it.**
 Exact selectors, inputs and status always come from the server, never from a copy in a skill.
 
-| Tool                    | What it is                                                                                                                            | Install                                    |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| 🛰️ **MCP server**       | `list_components`, `find_components` (by intent), `get_component`, `get_usage_example` (`mode: package \| copy`), `get_theme_info`, … | [`/api/mcp`](https://voltui.dev/api/mcp)   |
-| 🧠 **Skills**           | Seven single-responsibility playbooks: adoption, component selection, forms, overlays, styling, distribution, plus a router           | `npx @voltui/agent claude`                 |
-| 📋 **Prompt reference** | Single file to paste into any LLM chat with no MCP                                                                                    | [`VOLT_UI_PROMPT.md`](./VOLT_UI_PROMPT.md) |
+| Tool                    | What it is                                                                                                                                                                | Install                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 🛰️ **MCP server**       | `list_components`, `find_components` (by intent), `get_component`, `get_usage_example` (`mode: package \| copy`, `backend: ng-primitives \| quartz`), `get_theme_info`, … | [`/api/mcp`](https://voltui.dev/api/mcp)   |
+| 🧠 **Skills**           | Seven single-responsibility playbooks: adoption, component selection, forms, overlays, styling, distribution, plus a router                                               | `npx @voltui/agent claude`                 |
+| 📋 **Prompt reference** | Single file to paste into any LLM chat with no MCP                                                                                                                        | [`VOLT_UI_PROMPT.md`](./VOLT_UI_PROMPT.md) |
 
 `npx @voltui/agent` supports Claude Code, Codex, OpenCode, Cursor, Windsurf, Gemini CLI and GitHub
 Copilot: agents that load skills get all of them, the others a short rules block with the same

@@ -11,6 +11,7 @@ import { VoltBadge, VoltCard, VoltCardDescription, VoltCardHeader, VoltCardTitle
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { BlockThumbnail } from './block-thumbnail';
 import type { CatalogEntry } from '../lib/catalog';
+import { SAMPLE_CONTENT } from '../lib/sample-content';
 
 /**
  * One entry on a listing or the home page.
@@ -75,6 +76,11 @@ import type { CatalogEntry } from '../lib/catalog';
         @if (summary()) {
           <volt-card-description>{{ summary() }}</volt-card-description>
         }
+        @if (sample()) {
+          <volt-badge variant="secondary" class="mt-2 self-start">
+            {{ t('gallery.sampleBadge') }}
+          </volt-badge>
+        }
       </volt-card-header>
     </volt-card>
   `,
@@ -114,6 +120,7 @@ export class CatalogCard {
     const { groupKey } = this.entry();
     return this.showGroup() && groupKey ? this.t(groupKey) : '';
   });
+  protected readonly sample = computed(() => SAMPLE_CONTENT.has(this.entry().id));
   protected readonly summary = computed(() => {
     const { summaryKey } = this.entry();
     return summaryKey ? this.t(summaryKey) : '';

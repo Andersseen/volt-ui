@@ -296,6 +296,21 @@ never reads it; you only lose the baseline.
 4. Run your tests. Then, if you want the new reference as your baseline, the next `volt add` of an
    identical file records it; otherwise the record keeps the original baseline.
 
+#### Upgrading a project copied by an earlier CLI
+
+A newer CLI never rewrites your copies on its own, and a newer component can need a newer shared helper
+(`volt-ids.ts` after 1.4.0, for example). `volt add` then stops before writing anything:
+
+1. Run the read-only `volt diff <component>... --path=<dir>` it names.
+2. A file listed as _not edited since @voltui/cli X copied it_ (known only for projects with `.volt-ui.json`) holds no
+   change of yours: `--force` is safe for it. `--force` replaces **every** conflicting file of that command, so use it
+   only when all of them are unedited; otherwise move the hunks by hand.
+3. Build and test. Older copies keep working beside newer ones; files that are not part of the command are not touched.
+
+Without a record the CLI cannot tell your edits from a newer source and assumes nothing. The copy transform is
+version 3 since the `ui-*` id change: `volt diff` notes when a difference may come from it. `pnpm check:upgrade` in this
+repository proves these cases from the published CLI to the source.
+
 ### composition
 
 Installs the Recipes compositions — every block, layout and pattern on

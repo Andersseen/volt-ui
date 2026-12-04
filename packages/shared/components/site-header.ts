@@ -5,7 +5,7 @@ import { VoltBadge, VoltNativeButton } from 'volt';
 import { injectAppI18n } from '../i18n/i18n';
 import { LanguageSwitcher } from './language-switcher';
 import { SiteMobileMenu } from './site-mobile-menu';
-import type { SiteNavLink } from './site-nav';
+import type { SiteNavCollapse, SiteNavLink } from './site-nav';
 import { ThemeSwitcher } from './theme-switcher';
 
 const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/50';
@@ -71,7 +71,7 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <nav class="hidden items-center gap-1 md:flex" [attr.aria-label]="t('nav.main')">
+          <nav [class]="navClasses[collapse()]" [attr.aria-label]="t('nav.main')">
             @for (link of links(); track link.label) {
               @if (link.path !== undefined) {
                 <a
@@ -121,7 +121,7 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
           </a>
           <app-language-switcher />
           <app-theme-switcher />
-          <app-site-mobile-menu [links]="links()" />
+          <app-site-mobile-menu [links]="links()" [collapse]="collapse()" />
         </div>
       </div>
     </header>
@@ -135,9 +135,14 @@ export class SiteHeader {
   readonly home = input.required<string>();
   readonly links = input.required<readonly SiteNavLink[]>();
   readonly github = input.required<string>();
+  readonly collapse = input<SiteNavCollapse>('md');
 
   protected readonly t = injectAppI18n().t;
   protected readonly active = ACTIVE;
+  protected readonly navClasses = {
+    md: 'hidden items-center gap-1 md:flex',
+    xl: 'hidden items-center gap-1 xl:flex',
+  };
   protected readonly highlight =
     'gap-1.5 bg-primary/10 text-foreground hover:bg-primary hover:text-primary-foreground';
 }

@@ -24,7 +24,7 @@ export const buttonVariants = cva('...', {
 });
 ```
 
-The type `ButtonVariants['size']` is inferred from this object via `VariantProps<typeof buttonVariants>`, so `<volt-button size="xl">` is fully typed the moment you save the file — no separate type declaration to update.
+The type `ButtonVariants['size']` is inferred from this object via `VariantProps<typeof buttonVariants>`, so `<ui-button size="xl">` is fully typed the moment you save the file — no separate type declaration to update.
 
 ## How CVA variants work here
 
@@ -47,7 +47,7 @@ Most components expose a `class` input that flows through `cn()` — `clsx` for 
 
 ```html
 <!-- adds w-full; doesn't fight the variant's own width classes -->
-<volt-button class="w-full">Continue</volt-button>
+<ui-button class="w-full">Continue</ui-button>
 ```
 
 Because it's `tailwind-merge` underneath, `class="bg-red-500"` reliably overrides the variant's own background utility instead of producing two conflicting `bg-*` classes in the final output.

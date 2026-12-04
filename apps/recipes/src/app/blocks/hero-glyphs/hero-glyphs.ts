@@ -69,8 +69,7 @@ interface Cell {
         >
           <!-- The space between lines keeps them apart in the accessible name. -->
           @for (line of headline(); track $index) {
-            <span class="block">{{ line }}</span
-            >{{ $last ? '' : ' ' }}
+            <span class="block">{{ line }}</span>{{ $last ? '' : ' ' }}
           }
         </h1>
 

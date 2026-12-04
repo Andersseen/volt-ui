@@ -7,6 +7,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 
 export type BlockFile = CompositionFile;
 
+import { SampleContentNote } from './sample-content-note';
 /**
  * The frame every block page shares: heading, live section, what moves, and the source.
  *
@@ -21,7 +22,14 @@ export type BlockFile = CompositionFile;
 @Component({
   selector: 'app-block-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CompositionSource, RelatedComponents, VoltAlert, VoltAlertDescription, VoltCard],
+  imports: [
+    SampleContentNote,
+    CompositionSource,
+    RelatedComponents,
+    VoltAlert,
+    VoltAlertDescription,
+    VoltCard,
+  ],
   template: `
     <div class="space-y-8">
       <div>
@@ -31,6 +39,8 @@ export type BlockFile = CompositionFile;
         <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(block().labelKey) }}</h1>
         <p class="mt-2 text-lg text-muted-foreground">{{ t(block().taglineKey) }}</p>
       </div>
+
+      <app-sample-content-note [entryId]="'blocks/' + block().slug" />
 
       <!-- overflow-clip, not hidden: hidden makes a scroll container, which stops a block's
              position: sticky (scroll-story) from sticking to the page. -->
