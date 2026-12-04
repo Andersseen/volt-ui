@@ -20,6 +20,11 @@
  *              `// Fragment: …` — an excerpt the reader is told is not standalone. The Spanish and
  *              Ukrainian pages must carry the same code. The inventory lists which release
  *              capabilities each one needs, so an example npm cannot run yet is visible.
+ *   fragments  `// Fragment:` TypeScript and every HTML block of the guides and the component pages:
+ *              compiled inside a host with real imports and typed members (scripts/lib/guide-hosts.mjs),
+ *              or listed there as illustrative. An unclassified block fails.
+ *   config     bash and CSS blocks: every `@voltui/cli` command parses with the CLI's own parser and
+ *              names real components, and every `@voltui/components/*.css` import is a shipped file.
  *   blocks     Recipes blocks, layouts and patterns: complete, package mode only; compiled by
  *              scripts/check-copied-source.mjs (unchanged, not weakened).
  *
@@ -33,7 +38,8 @@
  *   --mode=package | --mode=copy                     one mode only
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -51,6 +57,8 @@ const { COMPONENT_API } = await load('apps/web/src/server/routes/mcp/api.generat
 const { VOLT_NAMES } = await load('packages/shared/lib/volt-names.generated.ts');
 const { createDistribution } = await load('packages/shared/lib/distribution.ts');
 const { RELEASE_CAPABILITIES } = await load('packages/shared/lib/release-capabilities.ts');
+const { FRAGMENT_HOSTS, ILLUSTRATIVE } = await load('scripts/lib/guide-hosts.mjs');
+const { parseArgs } = createRequire(import.meta.url)('../cli/lib/args.js');
 const distribution = createDistribution(VOLT_NAMES);
 
 const ALLOWED_PACKAGES = [/^@angular\//, /^@voltui\/components$/, /^rxjs(\/|$)/];
@@ -80,7 +88,9 @@ for (const page of GUIDE_PAGES) {
     if (JSON.stringify(read(locale)) !== JSON.stringify(english))
       problems.push(`${locale}/${page}.md: its TypeScript examples differ from the English page`);
   }
-  english.forEach((code, i) => guides.push({ page, index: i + 1, code, fragment: FRAGMENT.test(code) }));
+  english.forEach((code, i) =>
+    guides.push({ page, index: i + 1, code, fragment: FRAGMENT.test(code) })
+  );
 }
 /** Capabilities an example relies on that are declared by name (package-exports probes). */
 const capabilitiesIn = source =>
@@ -89,6 +99,78 @@ const capabilitiesIn = source =>
       capability.probe.kind === 'package-exports' &&
       capability.probe.names.some(name => new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(source))
   ).map(capability => `${capability.id} (${capability.package} ${capability.since})`);
+// ---- fragments, HTML and configuration blocks of every authored page ---------------------------
+const authored = locale => {
+  const root = join(ROOT, 'apps/web/src/authoring', locale);
+  return [
+    ...readdirSync(root).filter(f => f.endsWith('.md')),
+    ...readdirSync(join(root, 'components')).map(f => `components/${f}`),
+  ].sort();
+};
+const blocks = text =>
+  [...text.matchAll(/^```(\w*)[^\n]*\n([\s\S]*?)^```/gm)].map(m => ({ lang: m[1], code: m[2] }));
+const fragments = [];
+const usedHosts = new Set();
+for (const page of authored('docs')) {
+  const read = locale =>
+    blocks(readFileSync(join(ROOT, 'apps/web/src/authoring', locale, page), 'utf8'));
+  const english = read('docs');
+  for (const locale of GUIDE_LOCALES.slice(1)) {
+    const code = list => list.filter(b => b.lang === 'html' || b.lang === 'bash').map(b => b.code);
+    if (JSON.stringify(code(read(locale))) !== JSON.stringify(code(english)))
+      problems.push(`${locale}/${page}: its HTML or shell examples differ from the English page`);
+  }
+  english.forEach(({ lang, code }, i) => {
+    const where = `${page} block ${i + 1}`;
+    if (lang === 'bash') checkShell(where, code);
+    if (lang === 'css') checkCss(where, code);
+    const isTs = lang === 'ts' || lang === 'typescript';
+    if (!(lang === 'html' || (isTs && FRAGMENT.test(code)))) return;
+    if (ILLUSTRATIVE.some(text => code.includes(text))) return;
+    const at = FRAGMENT_HOSTS.findIndex(h => code.includes(h.match));
+    if (at === -1) {
+      problems.push(`${where}: unclassified ${lang} block — give it a host in guide-hosts.mjs`);
+      return;
+    }
+    usedHosts.add(at);
+    const { mode, host } = FRAGMENT_HOSTS[at];
+    // The selectors of a block must be the ones of the distribution mode it is shown for.
+    const wrong =
+      mode === 'copy' ? /<\/?volt-|\svolt[A-Z]|\[volt[A-Z]/ : /<\/?ui-|\sui[A-Z]|\[ui[A-Z]/;
+    if (wrong.test(code)) problems.push(`${where}: uses the other distribution mode's selectors`);
+    fragments.push({ file: `fragment-${at}.ts`, mode, source: host(code.trimEnd()) });
+  });
+}
+FRAGMENT_HOSTS.forEach((h, i) => {
+  if (!usedHosts.has(i)) problems.push(`guide-hosts.mjs: no block contains "${h.match}"`);
+});
+
+function checkShell(where, code) {
+  for (const line of code.split('\n')) {
+    const command = line.match(/^\s*npx @voltui\/cli(?:@[\w.]+)?\s+(.*?)(?:\s+#.*)?$/)?.[1];
+    if (!command) continue;
+    const argv = command.split(/\s+/);
+    try {
+      const { command: action, positionals } = parseArgs(argv);
+      if (action === 'add' || action === 'diff') {
+        for (const name of positionals) {
+          if (!COMPONENT_API[name] && name !== 'theme' && !name.includes('/'))
+            problems.push(`${where}: "${name}" is not a component`);
+        }
+      }
+    } catch (error) {
+      problems.push(`${where}: the CLI rejects "volt ${command}": ${error.message}`);
+    }
+  }
+}
+function checkCss(where, code) {
+  for (const [, file] of code.matchAll(/@import\s+['"]@voltui\/components\/([^'"]+)['"]/g)) {
+    const path = file === 'themes.css' ? 'core.css' : file.replace(/^themes\//, '');
+    if (!existsSync(join(ROOT, 'packages/volt/src/themes', path)))
+      problems.push(`${where}: @voltui/components/${file} is not a shipped stylesheet`);
+  }
+}
+
 for (const guide of guides.filter(g => !g.fragment)) {
   complete.push({
     name: `GUIDE ${guide.page} #${guide.index}`,
@@ -218,6 +300,13 @@ function emit(dir) {
       written[mode].push(target);
     }
   }
+  for (const { file, mode, source } of fragments) {
+    if (!MODES.includes(mode)) continue;
+    const target = join(dir, mode, 'fragments', file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, source);
+    written[mode].push(target);
+  }
   const inventory = {
     complete: complete.map(c => ({
       name: c.name,
@@ -231,7 +320,7 @@ function emit(dir) {
     guides: guides.map(g => ({
       page: `${g.page}.md`,
       example: g.index,
-      kind: g.fragment ? 'illustrative fragment (not compiled)' : 'complete (both modes)',
+      kind: g.fragment ? 'context fragment (compiled in a host)' : 'complete (both modes)',
       needs: capabilitiesIn(g.code),
     })),
     blocks: 'scripts/check-copied-source.mjs (package mode)',
@@ -292,7 +381,10 @@ const angularCompilerOptions = {
   strictTemplates: true,
   // Extended diagnostics are errors too (a structural directive used without its import renders
   // nothing); only "unused standalone imports" is off, because the host imports every directive.
-  extendedDiagnostics: { defaultCategory: 'error', checks: { unusedStandaloneImports: 'suppress' } },
+  extendedDiagnostics: {
+    defaultCategory: 'error',
+    checks: { unusedStandaloneImports: 'suppress' },
+  },
 };
 
 let failed = false;
@@ -315,7 +407,7 @@ for (const mode of MODES) {
     )
   );
   console.log(
-    `\n▶ ${mode} mode: ${complete.length} complete + ${partial.length} partial examples (strict templates)`
+    `\n▶ ${mode} mode: ${complete.length} complete + ${partial.length} partial + ${fragments.filter(f => f.mode === mode).length} guide fragments (strict templates)`
   );
   try {
     execFileSync(join(ROOT, 'node_modules/.bin/ngc'), ['-p', tsconfig], {

@@ -52,6 +52,12 @@ The CLI copies the component source into your project (`src/app/ui` by default) 
 npm install ng-primitives class-variance-authority clsx tailwind-merge
 ```
 
+Copied components carry no CSS: the design tokens ship only in `@voltui/components`. Install it for its stylesheet, even if you import no TypeScript from it, and import the same two lines as in package mode.
+
+```bash
+npm install @voltui/components
+```
+
 ## More
 
 The full getting-started guide, including AI tooling, is at [voltui.dev](https://voltui.dev).

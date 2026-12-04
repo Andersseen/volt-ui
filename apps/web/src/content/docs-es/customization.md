@@ -25,7 +25,7 @@ export const buttonVariants = cva('...', {
 });
 ```
 
-El tipo `ButtonVariants['size']` se infiere de este objeto mediante `VariantProps<typeof buttonVariants>`, así que `<volt-button size="xl">` queda completamente tipado en cuanto guardas el archivo: no hay una declaración de tipo aparte que actualizar.
+El tipo `ButtonVariants['size']` se infiere de este objeto mediante `VariantProps<typeof buttonVariants>`, así que `<ui-button size="xl">` queda completamente tipado en cuanto guardas el archivo: no hay una declaración de tipo aparte que actualizar.
 
 ## Cómo funcionan aquí las variantes de CVA
 
@@ -97,7 +97,7 @@ export function cn(...inputs: ClassValue[]): string {
 
 ```html
 <!-- adds w-full; doesn't fight the variant's own width classes -->
-<volt-button class="w-full">Continue</volt-button>
+<ui-button class="w-full">Continue</ui-button>
 ```
 
 Como por debajo es `tailwind-merge`, `class="bg-red-500"` sobrescribe de forma fiable la utilidad de fondo de la propia variante en vez de producir dos clases `bg-*` en conflicto en la salida final.

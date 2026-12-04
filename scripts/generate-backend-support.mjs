@@ -85,6 +85,16 @@ const table = [
 const TABLE_FILES = [join(ROOT, 'docs/headless-backends.md'), join(ROOT, 'COMPONENT_STATUS.md')];
 const START = /<!-- backend-support:start[\s\S]*?<!-- backend-support:end -->/;
 
+// The sentence the Introduction opens with, in each language, so a coverage claim is never typed.
+const sharedNames = families.filter(([, f]) => f.status === 'shared').length;
+const covered = counts.separate + sharedNames;
+const COVERAGE = {
+  docs: `The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, \`@voltui/components/quartz\`, has a Quartz Headless version of ${covered} of the ${families.length} component families: ${counts.separate} with their own implementation and ${sharedNames} that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless declares Angular 21 peers, so Angular 22 needs \`--legacy-peer-deps\` with npm.`,
+  'docs-es': `Los componentes se construyen sobre [ng-primitives](https://ng-primitives.dev). Un segundo punto de entrada, **experimental**, \`@voltui/components/quartz\`, tiene versión sobre Quartz Headless de ${covered} de las ${families.length} familias de componentes: ${counts.separate} con implementación propia y ${sharedNames} que no necesitan motor headless y comparten el código. Cobertura no significa comportamiento idéntico: [las diferencias registradas](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) enumeran los inputs y nombres que Quartz no tiene. Quartz Headless declara peers de Angular 21, así que con Angular 22 npm necesita \`--legacy-peer-deps\`.`,
+  'docs-uk': `Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, \`@voltui/components/quartz\`, має версію на Quartz Headless для ${covered} із ${families.length} родин компонентів: ${counts.separate} з власною реалізацією та ${sharedNames}, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. Quartz Headless оголошує peer-залежності Angular 21, тому з Angular 22 npm потребує \`--legacy-peer-deps\`.`,
+};
+const COVERAGE_BLOCK = /<!-- backend-coverage:start -->[\s\S]*?<!-- backend-coverage:end -->/;
+
 const prettier = await import('prettier');
 const format = async (file, text) =>
   prettier.format(text, { ...(await prettier.resolveConfig(file)), filepath: file });
@@ -99,6 +109,17 @@ for (const file of TABLE_FILES) {
     process.exit(1);
   }
   outputs.push([file, await format(file, text.replace(START, table))]);
+}
+
+for (const [folder, sentence] of Object.entries(COVERAGE)) {
+  const file = join(ROOT, 'apps/web/src/authoring', folder, 'introduction.md');
+  const text = readFileSync(file, 'utf8');
+  if (!COVERAGE_BLOCK.test(text)) {
+    console.error(`${file.slice(ROOT.length + 1)} has no backend-coverage block.`);
+    process.exit(1);
+  }
+  const block = `<!-- backend-coverage:start -->\n\n${sentence}\n\n<!-- backend-coverage:end -->`;
+  outputs.push([file, await format(file, text.replace(COVERAGE_BLOCK, () => block))]);
 }
 
 if (CHECK) {
