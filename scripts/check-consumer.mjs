@@ -828,7 +828,7 @@ for (const [name, mode] of [
   ['onb-copy', 'copy'],
 ]) {
   const src = join(app, `src-${name}`);
-  for (const file of ['app.ts', 'main.ts', 'main.server.ts']) {
+  for (const file of ['app.ts', 'adoption.ts', 'main.ts', 'main.server.ts']) {
     const text = readFileSync(join(ONBOARDING, file), 'utf8');
     write(join(src, file), mode === 'copy' ? distribution.toCopyMode(text) : text);
   }
@@ -839,7 +839,7 @@ for (const [name, mode] of [
 const onboardingComponents = [
   ...new Set([
     ...onboarding.flatMap(c => c.components),
-    ...['main.ts', 'main.server.ts'].flatMap(f =>
+    ...['adoption.ts', 'main.ts', 'main.server.ts'].flatMap(f =>
       distribution.componentsUsed(readFileSync(join(ONBOARDING, f), 'utf8'))
     ),
   ]),
@@ -1189,17 +1189,68 @@ assert(
   /records these compositions with the quartz backend/.test(r.out),
   'switching an installed starter to the other engine is refused (never rewritten in place)'
 );
+// The same hand-written form with the Quartz backend, in both modes.
+const quartzOnboardingApps = [
+  ['onb-qz-pkg', 'package'],
+  ['onb-qz-copy', 'copy'],
+];
+for (const [name, mode] of quartzOnboardingApps) {
+  const src = join(qapp, `src-${name}`);
+  const root = `import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { AdoptionForm } from './adoption';
+
+@Component({
+  selector: 'app-root',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AdoptionForm],
+  template: '<main class="p-6"><section aria-label="New account"><app-adoption-form /></section></main>',
+})
+export class App {}
+`;
+  write(join(src, 'app.ts'), root);
+  const adoptionSource = readFileSync(join(ONBOARDING, 'adoption.ts'), 'utf8');
+  for (const file of ['adoption.ts', 'main.ts', 'main.server.ts']) {
+    const text = readFileSync(join(ONBOARDING, file), 'utf8');
+    write(
+      join(src, file),
+      mode === 'copy' ? distribution.toCopyMode(text) : forBackend(text, 'quartz')
+    );
+  }
+  for (const file of ['index.html', 'styles.css'])
+    write(join(src, file), readFileSync(join(FIXTURE, file), 'utf8'));
+  if (mode === 'copy') {
+    const components = [
+      ...new Set(
+        [adoptionSource, readFileSync(join(ONBOARDING, 'main.ts'), 'utf8')].flatMap(text =>
+          distribution.componentsUsed(text)
+        )
+      ),
+    ];
+    qvolt(['add', ...components, '--base=quartz', `--path=src-${name}/ui`]);
+  }
+}
 write(join(qapp, '.postcssrc.json'), { plugins: { '@tailwindcss/postcss': {} } });
 write(join(qapp, 'angular.json'), {
   $schema: './node_modules/@angular/cli/lib/config/schema.json',
   version: 1,
   cli: { analytics: false },
   projects: Object.fromEntries(
-    quartzStarterApps.map(([name]) => [name, project(name, true, qapp)])
+    [...quartzStarterApps, ...quartzOnboardingApps].map(([name]) => [
+      name,
+      project(name, true, qapp),
+    ])
   ),
 });
 const qng = join(qapp, 'node_modules/.bin/ng');
 const engineMarkers = /ng-primitives|\bngp[A-Z][A-Za-z]+\b|\bNgp[A-Z][A-Za-z]+\b/;
+for (const [name] of quartzOnboardingApps) {
+  exec(qng, ['build', name], { cwd: qapp });
+  const html = readFileSync(join(qapp, `dist/${name}/browser/index.html`), 'utf8');
+  assert(
+    html.includes('ngh=') && html.includes('Work email') && !/qz-[a-z-]+-\d+/.test(html),
+    `${name}: server-rendered with hydration annotations and no Quartz module-counter id`
+  );
+}
 for (const [name] of quartzStarterApps) {
   exec(qng, ['build', name], { cwd: qapp });
   for (const [route, text] of [
@@ -1456,6 +1507,24 @@ const onboardingUrls = [];
     name: name === 'onb-pkg' ? 'onboarding, package' : 'onboarding, CLI copy (customised)',
     url: `http://127.0.0.1:${port}/`,
     customised: name === 'onb-copy',
+    compositions: true,
+  });
+});
+['onb-qz-pkg', 'onb-qz-copy'].forEach((name, i) => {
+  // Ports after the starters' (PORT + 4 …).
+  const port = PORT + 20 + i;
+  servers.push(
+    spawn(
+      'node',
+      [join(ROOT, 'scripts/serve-static.mjs'), join(qapp, `dist/${name}/browser`), String(port)],
+      { stdio: 'ignore' }
+    )
+  );
+  onboardingUrls.push({
+    name: name === 'onb-qz-pkg' ? 'onboarding, Quartz package' : 'onboarding, Quartz CLI copy',
+    url: `http://127.0.0.1:${port}/`,
+    customised: false,
+    compositions: false,
   });
 });
 for (const { url } of onboardingUrls) {
