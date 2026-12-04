@@ -50,6 +50,11 @@ Expected, **computed from those job durations, not yet measured on a narrow pull
 loses the 3453 s of duplicate evidence (39 % of 8818 s); an agent-skill-only change would run static, unit, packages and
 published (about 820 s). This pull request touches shared files and therefore runs everything.
 
+Measured on this pull request (`47438200008`, head `6f8de62`): all 25 jobs that ran passed, 3993 runner-seconds, about
+11 min wall. Against the plan 16 pull request's 8818 s (CI plus Contract Evidence) that is 55 % less. It is not a
+like-for-like comparison: the two pull requests differ, and Angular 22 Quartz and compatibility no longer run on pull
+requests. A narrow pull request has not been measured.
+
 One loss to know about: Contract Evidence also ran Angular 22 Quartz and compatibility on pull requests. CI runs those
 on `main`, weekly and on manual dispatch, not on pull requests.
 
@@ -86,7 +91,7 @@ Local runs, macOS, 2026-12-04.
 | Recipes: SSR 83/83, SEO, e2e 600                                                                                                                                                                                                                                      | pass                                                                                                                                                                                                                       |
 | `release:readiness`                                                                                                                                                                                                                                                   | blocks only on the version bumps this plan does not make                                                                                                                                                                   |
 
-Not run: manual screen-reader checks (untested). GitHub Actions results are on the pull request.
+Not run: manual screen-reader checks (untested). GitHub Actions on `6f8de62`: all checks passed (deploy jobs skipped).
 
 ## Limitation found
 
