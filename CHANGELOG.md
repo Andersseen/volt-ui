@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Local themes: copy-and-own without `@voltui/components` (`@voltui/cli`, minor)
+
+`specs/v2/plans/17-first-class-dual-backend.md`.
+
+- `volt theme list|info|add|diff`: the theme CSS as consumer-owned files, derived from the package's theme sources,
+  with the same conflict, rollback and provenance rules as `volt add`. `init` and `add` are unchanged.
+
+### Reopening a controlled dialog (`@voltui/components`, minor; `@voltui/cli`, copied source)
+
+- Fixed (both backends): a `(closed)` handler that set `voltDialogRoot`'s `open` back to `true` left `open` true with
+  no dialog. Added `reopen()` for the same request made from `(openChange)`.
+
 ### Product quality and adoption (`@voltui/agent`, minor)
 
 `specs/v2/plans/16-product-quality-intelligent-adoption.md`.

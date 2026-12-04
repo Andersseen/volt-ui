@@ -88,6 +88,11 @@ const COMMANDS = {
     usage:
       'volt starter list|info|add|diff <name>... [--path=<dir>] [--ui=<dir>] [--mode=package|copy] [--base=ng-primitives|quartz] [--dry-run] [--install] [--force] [--track] [--json]',
   },
+  theme: {
+    flags: ['path', 'dry-run', 'force', 'track', 'json', 'help'],
+    usage:
+      'volt theme list|info|add|diff <theme>... [--path=<dir>] [--dry-run] [--force] [--track] [--json]',
+  },
   help: { flags: [], usage: 'volt help' },
 };
 
@@ -181,7 +186,7 @@ function parseArgs(argv) {
     const suggestion = closest(command, Object.keys(COMMANDS));
     throw new ArgsError(
       `Unknown command "${command}".${suggestion ? ` Did you mean "volt ${suggestion}"?` : ''}\n` +
-        'Commands: init, add, diff, list, composition, starter. Run "volt help" for usage.'
+        'Commands: init, add, diff, list, theme, composition, starter. Run "volt help" for usage.'
     );
   }
 

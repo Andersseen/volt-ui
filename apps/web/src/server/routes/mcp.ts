@@ -331,6 +331,19 @@ const themeInfo = {
     dynamic: `applyVoltTheme({ color: 'dusk', style: 'brutal', dark: true })`,
   },
   densities: ['compact', 'comfortable', 'spacious'],
+  /** Theme CSS as consumer-owned files. Availability says whether npm's CLI already has it. */
+  localThemes: {
+    summary:
+      'A copy-only application can own the theme CSS instead of importing it from @voltui/components.',
+    commands: [
+      'npx @voltui/cli theme list',
+      'npx @voltui/cli theme add volt-sharp --track',
+      'npx @voltui/cli theme add all',
+      'npx @voltui/cli theme diff volt-sharp',
+    ],
+    import: "@import 'tailwindcss'; then @import './styles/volt/presets/volt-sharp.css';",
+    availability: capabilityReport(capabilityById('cli.theme'), {}),
+  },
   /** Additive (plan 08): a palette of the app's own, e.g. exported by Theme Studio. */
   customThemes: {
     summary:

@@ -31,6 +31,16 @@ function copyRegistry() {
     recursive: true,
     filter: source => !source.endsWith('.spec.ts') && !source.endsWith('.test.ts'),
   });
+  copyThemes();
+}
+
+/** The package's own theme sources; every theme must resolve and have a local form. */
+function copyThemes() {
+  const { validateRegistry } = require('./lib/theme');
+  validateRegistry();
+  fs.cpSync(path.join(REPO_ROOT, 'packages/volt/src/themes'), path.join(REGISTRY_ROOT, 'themes'), {
+    recursive: true,
+  });
 }
 
 /**

@@ -465,6 +465,39 @@ Both starters support the experimental Quartz backend in both modes:
 are the same; in package mode the starter's files import `@voltui/components/quartz`, so import every Volt
 symbol of that application from there (see `docs/headless-backends.md`).
 
+### theme
+
+```bash
+volt theme list [--json]
+volt theme info <theme> [--json]
+volt theme add <theme>... [--path=<dir>] [--dry-run] [--force] [--track] [--json]
+volt theme diff <theme>... [--path=<dir>] [--json]      # 0 same, 1 differs, 2 error
+```
+
+Copies the theme CSS into your project, so a copy-only application does not need `@voltui/components`.
+Available from `@voltui/cli` 1.5.0.
+
+A theme is a preset `<color>-<style>` (25 of them), `all` (every palette and style, for runtime
+switching and `voltTheme` scopes) or `tokens` (the token contract without page colours or
+scrollbars). The files are the package's own theme sources plus its `LICENSE`; the only change is
+that `tokens.css` drops the package's `@source` for the compiled bundle. Tailwind finds your copied
+components through its own source detection.
+
+- Default destination: `src/styles/volt` in the nearest package; `--path` overrides it.
+- Identical files are reused. A file you changed stops the whole command, with nothing written,
+  unless you pass `--force`. A failed write is rolled back.
+- `--track` writes `.volt-ui.json` in the theme folder (`"base": "theme"`), so `volt theme diff` can
+  tell your edits from changes in a newer CLI. A theme folder and a components folder are separate.
+- Your stylesheet is never edited. The command prints the `@import` to add after
+  `@import 'tailwindcss'`.
+
+**Migrating from the package theme:** run `volt theme add <preset>`, then replace
+`@import '@voltui/components/themes…'` with the printed line. Keep exactly one theme entry point.
+If you still use packaged components, also keep Tailwind scanning them:
+`@source '<path>/node_modules/@voltui/components/fesm2022';`. Nothing is uninstalled for you; once
+no file imports the package, remove it yourself. Theme Studio exports are imported after either
+kind of theme, unchanged.
+
 ### list
 
 ```bash
@@ -490,9 +523,9 @@ The CLI reports unknown components clearly. Run `volt list` if a component name 
 
 ## Styles
 
-Copied components are styled with Tailwind CSS v4 utilities and Volt's semantic tokens. Import the
-tokens from the package (`npm install @voltui/components` for its CSS, even if you import no
-TypeScript from it) and let Tailwind scan your copy:
+Copied components are styled with Tailwind CSS v4 utilities and Volt's semantic tokens. Either copy
+the theme too (`volt theme add`, see [theme](#theme), CLI 1.5.0+) or import it from the package
+(`npm install @voltui/components` for its CSS, even if you import no TypeScript from it):
 
 ```css
 @import 'tailwindcss';
