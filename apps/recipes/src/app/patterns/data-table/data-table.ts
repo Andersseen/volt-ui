@@ -35,6 +35,9 @@ import {
   VoltTableRow,
 } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 /**
  * RECIPE — Data table with loading, sort, filter, pagination, empty and error states.
  *

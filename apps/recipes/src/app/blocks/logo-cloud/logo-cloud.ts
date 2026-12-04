@@ -11,6 +11,9 @@ import {
 } from 'lumen-icons';
 import { VoltBadge, VoltNativeButton } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 type Mark = 'zap' | 'globe' | 'shield' | 'package' | 'sparkles' | 'star' | 'heart' | 'database';
 
 interface Customer {

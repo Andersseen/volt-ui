@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular
 import { LmnArrowRightIcon, LmnSparklesIcon, LmnStarIcon } from 'lumen-icons';
 import { VoltAvatar, VoltAvatarFallback, VoltBadge, VoltButton } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 /**
  * Hero with a spotlight that tracks the pointer.
  *

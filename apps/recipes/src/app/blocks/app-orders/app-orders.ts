@@ -19,6 +19,9 @@ import {
   VoltToggleGroupItem,
 } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 type Status = 'paid' | 'pending' | 'refunded';
 type Filter = Status | 'all';
 

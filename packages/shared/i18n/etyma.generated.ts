@@ -422,6 +422,8 @@ export default defineMessageContract({
     "gallery.openIssue",
     "gallery.overview",
     "gallery.patterns.title",
+    "gallery.sampleBadge",
+    "gallery.sampleContent",
     "gallery.sections",
     "gallery.soon",
     "gallery.whatMoves",

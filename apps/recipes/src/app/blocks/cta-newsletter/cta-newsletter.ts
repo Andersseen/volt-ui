@@ -11,6 +11,9 @@ import {
 import { LmnCheckIcon, LmnMailIcon } from 'lumen-icons';
 import { VoltButton, VoltError, VoltFormField, VoltHint, VoltInput, VoltLabel } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 /** Deliberately loose: the server is the one that decides; this only catches typos. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

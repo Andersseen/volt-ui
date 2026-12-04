@@ -36,6 +36,9 @@ import {
   VoltToggleGroupItem,
 } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 interface NavItem {
   readonly label: string;
   readonly icon: 'home' | 'grid' | 'user' | 'mail' | 'settings';

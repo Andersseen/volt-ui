@@ -5,6 +5,7 @@ import type { RecipeMetadata } from '../lib/recipes-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
 
+import { SampleContentNote } from './sample-content-note';
 /**
  * The frame every recipe page shares: name, live recipe, what it is built from, and the source.
  *
@@ -14,7 +15,7 @@ import { CompositionSource } from './composition-source';
 @Component({
   selector: 'app-recipe-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CompositionSource, RelatedComponents, VoltCard],
+  imports: [SampleContentNote, CompositionSource, RelatedComponents, VoltCard],
   template: `
     <div class="space-y-8">
       <div>
@@ -23,6 +24,8 @@ import { CompositionSource } from './composition-source';
         </p>
         <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(recipe().labelKey) }}</h1>
       </div>
+
+      <app-sample-content-note [entryId]="'recipes/' + recipe().slug" />
 
       <div class="rounded-xl border border-border bg-background/50 p-6 md:p-10">
         <ng-content />

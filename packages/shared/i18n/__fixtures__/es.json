@@ -751,6 +751,8 @@
     "patterns": {
       "title": "Patrones"
     },
+    "sampleBadge": "Datos de ejemplo",
+    "sampleContent": "Contenido de ejemplo: las cifras, nombres, citas, valoraciones y precios de esta vista previa son inventados. Sustitúyelos por los tuyos antes de publicar.",
     "sections": "Secciones de la galería",
     "soon": "Pronto",
     "whatMoves": "Qué se mueve"

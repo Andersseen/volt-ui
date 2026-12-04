@@ -3,6 +3,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LmnStarIcon } from 'lumen-icons';
 import { VoltAvatar, VoltAvatarFallback, VoltCard } from 'volt';
 
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
 interface Testimonial {
   readonly quote: string;
   readonly name: string;
