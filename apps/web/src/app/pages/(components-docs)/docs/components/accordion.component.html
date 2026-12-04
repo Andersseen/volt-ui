@@ -45,10 +45,5 @@
     <app-api-reference [data]="accordionApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="accordionCode"
-    cliCommand="npx @voltui/cli add accordion"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/accordion' })"
-  />
+  <app-component-source name="accordion" />
 </div>

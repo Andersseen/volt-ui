@@ -1,11 +1,14 @@
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { COMPOSITIONS } from '@shared/lib/compositions.generated';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { CompositionCliInstall } from './composition-cli-install';
 
 describe('CompositionCliInstall', () => {
+  // The mode and backend are remembered between visits; each test is a first visit.
+  beforeEach(() => localStorage.clear());
+
   it('shows the stable id and the command for the mode the visitor picked', async () => {
     const { fixture } = await render(CompositionCliInstall, {
       inputs: { id: 'recipes/settings-form' },

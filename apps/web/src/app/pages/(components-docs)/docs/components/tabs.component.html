@@ -80,10 +80,5 @@
     <app-api-reference [data]="tabsApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="tabsCode"
-    cliCommand="npx @voltui/cli add tabs"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/tabs' })"
-  />
+  <app-component-source name="tabs" />
 </div>

@@ -3,15 +3,22 @@ import { VoltTooltip, VoltTooltipContent } from 'volt';
 import { VoltButton } from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
-import { TOOLTIP_SNIPPET } from '../../../../lib/snippets/index';
 import { TOOLTIP_USAGE } from '../../../../lib/snippets/usage';
 import { TOOLTIP_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-tooltip-demo',
   standalone: true,
-  imports: [VoltTooltip, VoltTooltipContent, VoltButton, CodePanel, ApiReference],
+  imports: [
+    ComponentSourceViewer,
+    VoltTooltip,
+    VoltTooltipContent,
+    VoltButton,
+    CodePanel,
+    ApiReference,
+  ],
   templateUrl: './tooltip.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -21,6 +28,5 @@ export default class TooltipDemo {
   protected readonly t = this.translations.t;
 
   readonly tooltipApi = TOOLTIP_API;
-  readonly tooltipCode = TOOLTIP_SNIPPET;
   readonly tooltipUsage = TOOLTIP_USAGE;
 }

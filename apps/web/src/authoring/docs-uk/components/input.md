@@ -48,8 +48,4 @@ npx @voltui/cli add input
 npm install @voltui/components
 ```
 
-## Вихідний код
-
-Скопіюйте цей код у свій проєкт. Компонент використовує `ng-primitives/input`.
-
-::source{file="packages/volt/src/lib/components/input/input.ts" title="input.ts"}
+::demo[source-input]

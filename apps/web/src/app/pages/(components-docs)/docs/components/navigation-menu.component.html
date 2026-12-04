@@ -147,14 +147,5 @@
     <app-api-reference [data]="navigationMenuApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="navigationMenuCode"
-    cliCommand="npx @voltui/cli add navigation-menu"
-    [description]="
-      t('ui.codePanel.copyNoteDep', {
-        dep: 'ng-primitives/navigation-menu, class-variance-authority',
-      })
-    "
-  />
+  <app-component-source name="navigation-menu" />
 </div>

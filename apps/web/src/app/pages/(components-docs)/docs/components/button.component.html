@@ -103,12 +103,5 @@
     <app-api-reference [data]="buttonApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="buttonCode"
-    cliCommand="npx @voltui/cli add button"
-    [description]="
-      t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives and class-variance-authority' })
-    "
-  />
+  <app-component-source name="button" />
 </div>

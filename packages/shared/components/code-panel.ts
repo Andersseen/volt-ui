@@ -19,6 +19,7 @@ import {
 } from 'volt';
 import { createDistribution } from '../lib/distribution';
 import { DistributionModeStore } from '../services/distribution-mode';
+import { BackendStore, copySourceFor, packageSourceFor } from '../services/backend-choice';
 import { VOLT_NAMES } from '../lib/volt-names.generated';
 import { LmnCheckIcon, LmnCopyIcon } from 'lumen-icons';
 import { CodeEditor } from './code-editor';
@@ -104,6 +105,12 @@ import { injectAppI18n } from '../i18n/i18n';
           </volt-tabs-list>
 
           <volt-tabs-content value="preview">
+            <!-- The live demo is not switched: say which engine is on screen. -->
+            @if (distribution() && backend() === 'quartz') {
+              <p class="mb-2 font-mono text-xs text-muted-foreground" data-testid="preview-backend">
+                {{ t('ui.codePanel.preview') }}: ng-primitives
+              </p>
+            }
             <!-- Grid + min-height rather than a fixed height: short demos stay
                  vertically centered, tall ones grow the box instead of hiding
                  their overflow behind an inner scrollbar. -->
@@ -183,11 +190,17 @@ export class CodePanel {
 
   private readonly modeStore = inject(DistributionModeStore);
   protected readonly mode = this.modeStore.mode;
+  protected readonly backend = inject(BackendStore).backend;
   private readonly transform = createDistribution(VOLT_NAMES);
   /** What the editor shows and what the copy button writes to the clipboard: one value. */
   protected readonly shownCode = computed(() =>
     this.distribution()
-      ? this.transform.sourceFor(this.code(), this.mode(), this.uiDir())
+      ? this.mode() === 'package'
+        ? packageSourceFor(this.code(), this.backend())
+        : copySourceFor(
+            this.transform.sourceFor(this.code(), this.mode(), this.uiDir()),
+            this.backend()
+          )
       : this.code()
   );
   /**
@@ -199,7 +212,8 @@ export class CodePanel {
     if (!this.distribution() || this.mode() === 'package') {
       return this.cliCommand() ? [this.cliCommand()] : [];
     }
-    const add = this.transform.cliAddCommand(this.code());
+    const base = this.transform.cliAddCommand(this.code());
+    const add = base && this.backend() === 'quartz' ? `${base} --base=quartz` : base;
     const extra = this.installPackages().length
       ? `pnpm add ${this.installPackages().join(' ')}`
       : null;

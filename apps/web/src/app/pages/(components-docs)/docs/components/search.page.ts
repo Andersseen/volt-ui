@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
-import { SEARCH_SNIPPET } from '../../../../lib/snippets/index';
 import { SEARCH_USAGE } from '../../../../lib/snippets/usage';
 import { VoltInput, VoltSearch, VoltSearchClear } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-search-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodePanel, VoltInput, VoltSearch, VoltSearchClear],
+  imports: [ComponentSourceViewer, CodePanel, VoltInput, VoltSearch, VoltSearchClear],
   template: `
     <div class="space-y-8">
       <div>
@@ -28,7 +28,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         </volt-search>
       </app-code-panel>
 
-      <app-code-panel [code]="sourceCode" cliCommand="npx @voltui/cli add search" />
+      <app-component-source name="search" />
     </div>
   `,
 })
@@ -36,7 +36,5 @@ export default class SearchPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
-
-  readonly sourceCode = SEARCH_SNIPPET;
   readonly usageCode = SEARCH_USAGE;
 }

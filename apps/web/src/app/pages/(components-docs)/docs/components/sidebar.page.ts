@@ -25,9 +25,9 @@ import {
 import { ApiReference } from '../../../../components/api-reference';
 import { CodePanel } from '@shared/components/code-panel';
 import { SIDEBAR_API } from '../../../../lib/api-reference.generated';
-import { SIDEBAR_SNIPPET } from '../../../../lib/snippets/index';
 import { SIDEBAR_USAGE, SIDEBAR_WIDTH_USAGE } from '../../../../lib/snippets/usage';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-sidebar-demo',
@@ -218,7 +218,7 @@ export class SidebarDemo {
 
 @Component({
   selector: 'app-docs-sidebar',
-  imports: [SidebarDemo, CodePanel, ApiReference],
+  imports: [SidebarDemo, CodePanel, ApiReference, ComponentSourceViewer],
   template: `
     <div class="max-w-4xl mx-auto py-8 px-4 w-full h-full">
       <h1 class="text-3xl font-bold tracking-tight mb-2">Sidebar Layout</h1>
@@ -258,11 +258,7 @@ export class SidebarDemo {
           />
         </div>
 
-        <app-code-panel
-          [code]="sidebarCode"
-          cliCommand="npx @voltui/cli add sidebar"
-          [description]="t('layouts.sidebarDocs.sourceNote')"
-        />
+        <app-component-source name="sidebar" />
       </div>
     </div>
   `,
@@ -273,7 +269,6 @@ export default class DocsSidebar {
   protected readonly t = this.translations.t;
 
   readonly sidebarApi = SIDEBAR_API;
-  readonly sidebarCode = SIDEBAR_SNIPPET;
   readonly sidebarUsage = SIDEBAR_USAGE;
   readonly sidebarWidth = SIDEBAR_WIDTH_USAGE;
 }

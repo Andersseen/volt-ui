@@ -48,10 +48,5 @@
     <app-api-reference [data]="cardApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="cardCode"
-    cliCommand="npx @voltui/cli add card"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'class-variance-authority for variants' })"
-  />
+  <app-component-source name="card" />
 </div>

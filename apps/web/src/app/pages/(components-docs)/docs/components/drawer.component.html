@@ -120,9 +120,5 @@
     <app-api-reference [data]="drawerApi" />
   </div>
 
-  <app-code-panel
-    [code]="drawerCode"
-    cliCommand="npx @voltui/cli add drawer"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/dialog' })"
-  />
+  <app-component-source name="drawer" />
 </div>

@@ -6,6 +6,7 @@ import { ALERT_SNIPPET } from '../../../../lib/snippets/index';
 import { ALERT_USAGE } from '../../../../lib/snippets/usage';
 import { ALERT_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 // The heading is the component name, which is identical in every locale (as every
 // `components.*.title` is). Switch it to t('components.alert.title') and add a description
@@ -14,6 +15,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
   selector: 'app-alert-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltAlert,
     VoltAlertTitle,
     VoltAlertDescription,
@@ -113,11 +115,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="api" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add alert"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'class-variance-authority' })"
-      />
+      <app-component-source name="alert" />
     </div>
   `,
 })

@@ -11,11 +11,13 @@ import { PAGINATION_SNIPPET } from '../../../../lib/snippets/index';
 import { PAGINATION_USAGE } from '../../../../lib/snippets/usage';
 import { PAGINATION_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-pagination-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltPagination,
     VoltPaginationPrevious,
     VoltPaginationButton,
@@ -54,11 +56,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="paginationApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add pagination"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/pagination' })"
-      />
+      <app-component-source name="pagination" />
     </div>
   `,
 })

@@ -33,10 +33,5 @@
     <app-api-reference [data]="progressApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="progressCode"
-    cliCommand="npx @voltui/cli add progress"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/progress' })"
-  />
+  <app-component-source name="progress" />
 </div>

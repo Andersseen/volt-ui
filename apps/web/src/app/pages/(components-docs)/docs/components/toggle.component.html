@@ -34,10 +34,5 @@
     <app-api-reference [data]="toggleApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="toggleCode"
-    cliCommand="npx @voltui/cli add toggle"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/toggle' })"
-  />
+  <app-component-source name="toggle" />
 </div>
