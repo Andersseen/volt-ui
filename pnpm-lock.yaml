@@ -49,10 +49,10 @@ importers:
         version: 0.15.0(@analogjs/content@2.9.8(ef22c3f58d71f007ccfe40272429d708))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))(rxjs@7.8.2)(typescript@6.0.3)
       '@etyma/analog':
         specifier: 1.0.0
-        version: 1.0.0(c71d9c0563d9d0a61ee5165e1ad04b7d)
+        version: 1.0.0(6d5d8d9c2553195b5e1bef01a671f18b)
       '@etyma/angular':
-        specifier: 1.0.0
-        version: 1.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
+        specifier: 1.1.0
+        version: 1.1.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
       '@etyma/core':
         specifier: 1.0.0
         version: 1.0.0
@@ -1203,8 +1203,8 @@ packages:
       '@angular/router': ^21.0.0 || ^22.0.0
       '@etyma/angular': ^1.0.0
 
-  '@etyma/angular@1.0.0':
-    resolution: {integrity: sha512-H3eobNzrEfgkPMKfjR2MZBh2SX9KWoluIS/i8AT8CDZN9uFmRkYdJk5ubQYxbglB2RNwJpvao2u9gKLHSkhkew==}
+  '@etyma/angular@1.1.0':
+    resolution: {integrity: sha512-EPwEo2Q1G+W767kmk/IaorGPaHxK5Cxi8OXT+acQUqbgjQnQDMjVshKlFjT95szlerOf62o7szX4qDM//dU1TQ==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@angular/common': ^21.0.0 || ^22.0.0
@@ -1212,6 +1212,10 @@ packages:
 
   '@etyma/core@1.0.0':
     resolution: {integrity: sha512-+S3jdc4FMxoKW8dHwRT1xzMOPd+sXKPB3SswNsu+KPZ+0wxpPLzzDTGuclIO9MTKmQyDZErFW1BEOZco1r5j8g==}
+    engines: {node: '>=22.22.0'}
+
+  '@etyma/core@1.1.0':
+    resolution: {integrity: sha512-/yRv3Ieo1+1Rimudiju3aslwvjVjANwU0NLodVzLi4rTQUIodlrCaYU69LXS8v0zaq/yE1Q5awqFtp0YwpKRcA==}
     engines: {node: '>=22.22.0'}
 
   '@etyma/tooling@1.0.0':
@@ -5038,6 +5042,10 @@ packages:
     resolution: {integrity: sha512-XKmJ/ffTWToWOlHJzt85ZChQgVGC0LHzNWuNK8zuYpNySsB0nIEmytOdSAOW9ETKtkajAUJf520m5gFHHnrTYg==}
     engines: {node: ^20.19 || ^22.12 || >=24}
 
+  messageformat@4.1.0:
+    resolution: {integrity: sha512-ZLId0BYfsNhC6/MRwVFw1yTLgG9cbJwfTsjYSS2C59PdfJWVRsX7hthADvsXefBtTg2FKso0VAJmMJJOtnJ75w==}
+    engines: {node: ^20.19 || ^22.12 || >=24}
+
   micromatch@4.0.8:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
@@ -7541,26 +7549,30 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@etyma/analog@1.0.0(c71d9c0563d9d0a61ee5165e1ad04b7d)':
+  '@etyma/analog@1.0.0(6d5d8d9c2553195b5e1bef01a671f18b)':
     dependencies:
       '@analogjs/router': 2.9.6(@analogjs/content@2.9.8(ef22c3f58d71f007ccfe40272429d708))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/router@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2))
       '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
       '@angular/router': 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@etyma/angular': 1.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
+      '@etyma/angular': 1.1.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
       '@etyma/core': 1.0.0
       tslib: 2.9.1
 
-  '@etyma/angular@1.0.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))':
+  '@etyma/angular@1.1.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))':
     dependencies:
       '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)
-      '@etyma/core': 1.0.0
+      '@etyma/core': 1.1.0
       tslib: 2.9.1
 
   '@etyma/core@1.0.0':
     dependencies:
       messageformat: 4.0.0
+
+  '@etyma/core@1.1.0':
+    dependencies:
+      messageformat: 4.1.0
 
   '@etyma/tooling@1.0.0(@angular/compiler@22.3.0)':
     dependencies:
@@ -10831,6 +10843,8 @@ snapshots:
   merge2@1.4.1: {}
 
   messageformat@4.0.0: {}
+
+  messageformat@4.1.0: {}
 
   micromatch@4.0.8:
     dependencies:
