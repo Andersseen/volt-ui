@@ -1,0 +1,23 @@
+name: Serve the catalog fixtures
+description: Serves the committed catalog snapshots in place of Glossa and waits until they answer. Run after the setup action, in a job that sets VITE_I18N_REMOTE to the same port. The server dies with the runner.
+
+inputs:
+  port:
+    description: Port to listen on
+    default: '8790'
+
+runs:
+  using: composite
+  steps:
+    - name: Serve the catalog fixtures
+      shell: bash
+      env:
+        PORT: ${{ inputs.port }}
+      run: |
+        nohup node scripts/serve-i18n-fixtures.mjs --port "$PORT" > "$RUNNER_TEMP/i18n-fixtures.log" 2>&1 &
+        server=$!
+        if ! curl --retry 20 --retry-connrefused --retry-delay 1 -sSf -o /dev/null "http://127.0.0.1:$PORT/i18n/volt-ui/en.json" || ! kill -0 "$server"; then
+          cat "$RUNNER_TEMP/i18n-fixtures.log"
+          echo "::error::the catalog fixture server did not start"
+          exit 1
+        fi

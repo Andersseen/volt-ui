@@ -58,6 +58,7 @@ type VoltComboboxPlacement =
  * active-descendant navigation, and the option choice (single, multiple, `allowDeselect`,
  * `compareWith`). Volt keeps what its contract promises and Quartz 0.16 does not:
  *
+ *  - the option the user moved to stays highlighted, whatever Quartz had deferred;
  *  - the value is Volt's (`value`, Forms). Quartz drops a single selection as soon as the typed
  *    text stops matching its label; Volt keeps it while the user searches and writes its label
  *    back when the list closes, as the default backend does;
@@ -96,6 +97,7 @@ type VoltComboboxPlacement =
       #root
       qzCombobox
       tabindex="-1"
+      (keydown)="keepNavigatedOption($event)"
       [content]="panel"
       [multiple]="multiple()"
       [disabled]="isDisabled()"
@@ -357,7 +359,29 @@ export class VoltCombobox implements ControlValueAccessor {
     });
   }
 
+  /** Counts typing, so a newer query wins over an older navigation. */
+  private typingRevision = 0;
+
+  /*
+   * Quartz 0.16 highlights the first option from an animation frame it queues on each keystroke. An
+   * arrow pressed before that frame runs would be undone, and Enter would commit the first option.
+   * Frames run in the order they were requested, so the one queued here runs after Quartz's and puts
+   * the user's option back. This listener is on the root: the input's own has already moved.
+   */
+  protected keepNavigatedOption(event: KeyboardEvent): void {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const view = this.root().nativeElement.ownerDocument.defaultView;
+    const chosen = this.combobox().activeId();
+    const revision = this.typingRevision;
+    if (!view || !chosen) return;
+    view.requestAnimationFrame(() => {
+      // `setActive` ignores an option that is gone or disabled by now.
+      if (this.open() && revision === this.typingRevision) this.combobox().setActive(chosen);
+    });
+  }
+
   protected onFilterChange(event: Event): void {
+    this.typingRevision++;
     const text = (event.target as HTMLInputElement).value;
     this.typedQuery.set(text);
     this.queryChange.emit(text);

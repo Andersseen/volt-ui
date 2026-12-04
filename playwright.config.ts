@@ -17,6 +17,10 @@ export default defineConfig({
     /consumer(-cli)?(-workflow|-async|-themes)?\.spec\.ts/,
     /storybook\//,
     /contracts\//,
+    // Served and run by scripts/check-quartz-consumer.mjs (playwright.quartz-consumer.config.ts).
+    /quartz-consumer\//,
+    // Built, served and run by scripts/check-consumer.mjs.
+    /consumer-(onboarding|starters|tarball)\//,
     // The Recipes app has its own config and server (playwright.recipes.config.ts).
     /recipes\//,
   ],

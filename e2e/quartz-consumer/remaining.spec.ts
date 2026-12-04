@@ -69,8 +69,11 @@ for (const [name, url] of BACKENDS) {
 
     test('input otp: typing fills the slots and writes the form value', async ({ page }) => {
       await open(page, url!);
-      // The input keeps its own default name: `aria-label` on `volt-input-otp` stays on the host.
-      await page.getByRole('textbox', { name: 'One-time password' }).first().focus();
+      // `aria-label` on `volt-input-otp` names the one real input, in both distribution modes.
+      const input = page.getByRole('textbox', { name: 'Code', exact: true });
+      await expect(input).toHaveCount(1);
+      await expect(input).toHaveAttribute('autocomplete', 'one-time-code');
+      await input.focus();
       await page.keyboard.type('1234');
       await expect(page.locator('#otp-value')).toHaveText('1234');
     });

@@ -1,5 +1,6 @@
 import {
   booleanAttribute,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -11,12 +12,14 @@ import {
   model,
   numberAttribute,
   output,
+  Renderer2,
   signal,
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputOtpComponent } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
+import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
 import { cn } from '../../utils';
 import { VOLT_INPUT_OTP_CONTEXT, type VoltInputOtpContext } from './input-otp-context';
 import { VoltInputOtpSlot } from './input-otp-slot';
@@ -58,7 +61,8 @@ const DEFAULT_PATTERN = '[0-9]';
       [pattern]="expression()"
       [inputMode]="inputMode()"
       [disabled]="isDisabled()"
-      [ariaLabel]="ariaLabel()"
+      [ariaLabel]="name()"
+      [labelledBy]="ariaLabelledby() ?? ''"
       [value]="value()"
       (valueChange)="onValue($event)"
       (completed)="complete.emit($event)"
@@ -86,7 +90,24 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
     'numeric'
   );
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly ariaLabel = input<string>('One-time password');
+  /** Accessible name of the one real input. Without it (or the attributes below): "One-time password". */
+  readonly ariaLabel = input<string>('');
+  /** Same as `ariaLabel`, for the attribute spelling consumers write naturally. */
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- `ariaLabel` (1.0) already owns the camelCase name
+  readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Ids of the elements that name the input; wins over the label. */
+
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' });
+  /** Ids of the elements that describe the input. */
+
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
+  /** `id` of the real input, so a `<label for>` reaches it. */
+  readonly id = input<string>('');
+  protected readonly name = computed(
+    () => this.ariaLabel() || this.ariaLabelAttribute() || 'One-time password'
+  );
   readonly placeholder = input<string>('○');
 
   private readonly controlDisabled = signal(false);
@@ -114,6 +135,36 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
 
+  /*
+   * Quartz renders the input itself and exposes only its name, so the id and the invalid state are
+   * written to it after render.
+   */
+  constructor() {
+    forwardAttributesFromHost('id', 'aria-label', 'aria-labelledby');
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.nativeInput() ?? undefined,
+      () => null
+    );
+    const renderer = inject(Renderer2);
+    afterRenderEffect({
+      write: () => {
+        const id = this.id();
+        const invalid = this.formControlState.invalid();
+        const input = this.nativeInput();
+        if (!input) return;
+        if (id) renderer.setAttribute(input, 'id', id);
+        else renderer.removeAttribute(input, 'id');
+        if (invalid) renderer.setAttribute(input, 'aria-invalid', 'true');
+        else renderer.removeAttribute(input, 'aria-invalid');
+      },
+    });
+  }
+
+  private nativeInput(): HTMLInputElement | null {
+    return this.host.nativeElement.querySelector<HTMLInputElement>('input.qz-otp-input');
+  }
+
   // VoltInputOtpContext — what the slots read
   readonly activeSlot = computed(() => this.quartz().activeSlot());
   private readonly slots = signal<readonly object[]>([]);
@@ -131,7 +182,7 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
   }
 
   focusAt(position: number): void {
-    const input = this.host.nativeElement.querySelector<HTMLInputElement>('input.qz-otp-input');
+    const input = this.nativeInput();
     if (!input) return;
     input.focus();
     input.setSelectionRange(position, position);

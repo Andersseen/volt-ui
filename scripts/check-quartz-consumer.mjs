@@ -54,7 +54,9 @@ const version = args.find(a => /^\d+(\.\d+){0,2}$/.test(a));
 const keep = args.includes('--keep');
 const noBuild = args.includes('--no-build');
 const strictPeers = args.includes('--strict-peers');
-const passThrough = args.filter(a => a.startsWith('--project') || a.startsWith('--grep'));
+const passThrough = args.filter(
+  a => a.startsWith('--project') || a.startsWith('--grep') || a.startsWith('--repeat-each')
+);
 const rootPkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const quartzVersion =
   args.find(a => a.startsWith('--quartz='))?.slice(9) ??

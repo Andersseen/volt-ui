@@ -871,7 +871,11 @@ export const INPUT_OTP_API: ComponentApi = {
           default: "'numeric'",
         },
         { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
-        { name: 'ariaLabel', type: 'string', default: "'One-time password'" },
+        { name: 'ariaLabel', type: 'string', default: "''" },
+        { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+        { name: 'aria-labelledby', type: 'string | undefined', default: 'undefined' },
+        { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+        { name: 'id', type: 'string', default: "''" },
         { name: 'placeholder', type: 'string', default: "'○'" },
       ],
       outputs: [

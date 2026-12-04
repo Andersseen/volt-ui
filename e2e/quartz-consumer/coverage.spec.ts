@@ -138,5 +138,36 @@ for (const [name, url] of BACKENDS) {
       await expect(page.locator('#owner-query')).toHaveText('car');
       expect(problems).toEqual([]);
     });
+
+    test('combobox: an arrow pressed before the next frame is not undone', async ({ page }) => {
+      // Only Quartz defers its highlight to a frame; ng-primitives does not move on events that arrive
+      // before it has rendered, so this burst says nothing about it (the unit contract covers both).
+      test.skip(!name.toLowerCase().startsWith('quartz'), 'Quartz-specific timing');
+      await open(page, url!);
+      const input = page.getByRole('combobox', { name: 'Owner' });
+      await input.click();
+      await expect(input).toHaveAttribute('aria-expanded', 'true');
+      const options = page
+        .locator(`[id="${await input.getAttribute('aria-controls')}"]`)
+        .getByRole('option');
+      // The third: the second is the current value, which Enter would deselect.
+      await expect(options.nth(2)).toBeVisible();
+      const third = (await options.nth(2).innerText()).trim();
+      // One task: the keystroke and the arrow happen before any animation frame can run.
+      await input.evaluate((element: HTMLInputElement) => {
+        element.value = '';
+        element.dispatchEvent(new Event('input', { bubbles: true }));
+        for (const key of ['ArrowDown', 'ArrowDown']) {
+          element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        }
+      });
+      await page.evaluate(
+        () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      );
+      const active = await input.getAttribute('aria-activedescendant');
+      await expect(page.locator(`[id="${active}"]`)).toHaveText(third);
+      await input.press('Enter');
+      await expect(page.locator('#owner-value')).toHaveText(third);
+    });
   });
 }

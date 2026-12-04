@@ -51,7 +51,7 @@ import { VoltInputOtp } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltInputOtp],
   template: `
-    <volt-input-otp [formControl]="code" [length]="6" />
+    <volt-input-otp aria-label="Verification code" [formControl]="code" [length]="6" />
   `,
 })
 export class MyComponent {
@@ -62,7 +62,7 @@ export class MyComponent {
 ## Accessibility
 
 - Typing, paste and the `pattern` filter are covered by tests.
-- The group has an `ariaLabel` (default “One-time password”); localise it.
+- The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby` (default “One-time password”); localise it. The cells are not focusable fields.
 
 <table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"typing/paste/pattern covered"}</td></tr><tr><td>Focus and overlays</td><td>{"per-slot active and caret covered"}</td></tr><tr><td>Forms</td><td>{"full CVA contract"}</td></tr></tbody></table>
 
@@ -80,7 +80,7 @@ Selector: <code>{"volt-input-otp-slot"}</code>
 
 Selector: <code>{"volt-input-otp"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"value"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"length"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"6"}</code></td></tr><tr><td><code>{"pattern"}</code></td><td><code>{"string"}</code></td><td><code>{"'[0-9]'"}</code></td></tr><tr><td><code>{"inputMode"}</code></td><td><code>{"'numeric' | 'text' | 'decimal' | 'tel' | 'search' | 'email' | 'url'"}</code></td><td><code>{"'numeric'"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"ariaLabel"}</code></td><td><code>{"string"}</code></td><td><code>{"'One-time password'"}</code></td></tr><tr><td><code>{"placeholder"}</code></td><td><code>{"string"}</code></td><td><code>{"'○'"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"value"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"length"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"6"}</code></td></tr><tr><td><code>{"pattern"}</code></td><td><code>{"string"}</code></td><td><code>{"'[0-9]'"}</code></td></tr><tr><td><code>{"inputMode"}</code></td><td><code>{"'numeric' | 'text' | 'decimal' | 'tel' | 'search' | 'email' | 'url'"}</code></td><td><code>{"'numeric'"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"ariaLabel"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"aria-label"}</code></td><td><code>{"string | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"aria-labelledby"}</code></td><td><code>{"string | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"aria-describedby"}</code></td><td><code>{"string | null | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"id"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"placeholder"}</code></td><td><code>{"string"}</code></td><td><code>{"'○'"}</code></td></tr></tbody></table>
 
 <table><thead><tr><th>Output</th><th>Emits</th></tr></thead><tbody><tr><td><code>{"valueChange"}</code></td><td><code>{"string"}</code></td></tr><tr><td><code>{"complete"}</code></td><td><code>{"string"}</code></td></tr></tbody></table>
 

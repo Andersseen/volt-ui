@@ -1,0 +1,27 @@
+name: Translation snapshot freshness
+
+# Read-only: compares the committed catalog snapshots with what Glossa serves today. Deliberately not
+# part of CI: pull requests build from the snapshots and never depend on Glossa being up or unchanged.
+# A red run says which of unavailable / invalid / missing-keys / stale it is (see RELEASING.md,
+# "Translation catalogs").
+on:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Compare the snapshots with live Glossa
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      - name: Compare with live Glossa
+        run: pnpm i18n:snapshots freshness

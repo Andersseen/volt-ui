@@ -2,7 +2,7 @@ import { signal, type Type } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 /*
  * The observable Volt contract of the five families the last Recipes compositions needed —
@@ -822,6 +822,101 @@ export function describeComboboxContract(label: string, imports: Imports): void 
         expect(host.control.value).toEqual(BOB);
         expect(input).toHaveValue('Bob');
         expect(screen.queryByRole('listbox')).toBeNull();
+      });
+
+      /*
+       * The engine may defer "highlight the first option" to an animation frame after typing. These
+       * hold the frames back and run them at chosen moments, so the order is not left to chance.
+       */
+      const heldFrames = () => {
+        const frames: FrameRequestCallback[] = [];
+        vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback =>
+          frames.push(callback)
+        );
+        return () => {
+          while (frames.length) frames.shift()!(performance.now());
+        };
+      };
+      const active = (input: HTMLElement) =>
+        document
+          .getElementById(input.getAttribute('aria-activedescendant') ?? '')
+          ?.textContent?.trim();
+      const CAROL = { id: 3, name: 'Carol' };
+
+      it.each([
+        ['second', '{ArrowDown}', BOB],
+        ['third', '{ArrowDown}{ArrowDown}', CAROL],
+      ])(
+        'keeps the %s option highlighted when a pending frame runs, and Enter selects it',
+        async (_, keys, expected) => {
+          const { host, input, fixture } = await remote();
+          const changes: unknown[] = [];
+          host.control.valueChanges.subscribe(value => changes.push(value));
+          await userEvent.click(input);
+          const flush = heldFrames();
+          await userEvent.type(input, 'a');
+          host.results.set([ALICE, BOB, CAROL]);
+          await fixture.whenStable();
+          await userEvent.keyboard(keys);
+          flush();
+          await fixture.whenStable();
+          expect(active(input)).toBe(expected.name);
+          await userEvent.keyboard('{Enter}');
+          flush();
+          expect(host.control.value).toEqual(expected);
+          expect(changes).toEqual([expected]);
+          expect(host.queries).toEqual(['a']);
+          vi.restoreAllMocks();
+        }
+      );
+
+      it('selects what is highlighted when the user types again after navigating', async () => {
+        const { host, input, fixture } = await remote();
+        await userEvent.click(input);
+        const flush = heldFrames();
+        await userEvent.type(input, 'a');
+        host.results.set([ALICE, BOB]);
+        await fixture.whenStable();
+        await userEvent.keyboard('{ArrowDown}');
+        await userEvent.type(input, 'l');
+        flush();
+        await fixture.whenStable();
+        const highlighted = active(input);
+        await userEvent.keyboard('{Enter}');
+        expect(host.control.value?.name).toBe(highlighted);
+        vi.restoreAllMocks();
+      });
+
+      it('selects the highlighted option after loading, empty and replaced results, and on reopening', async () => {
+        const { host, input, fixture } = await remote();
+        await userEvent.click(input);
+        await userEvent.type(input, 'x');
+        host.loading.set(true);
+        await fixture.whenStable();
+        host.loading.set(false);
+        await fixture.whenStable();
+        expect(screen.queryAllByRole('option')).toHaveLength(0);
+        host.results.set([ALICE, BOB]);
+        await fixture.whenStable();
+        host.results.set([BOB, CAROL]);
+        await fixture.whenStable();
+        await userEvent.keyboard('{ArrowDown}');
+        const highlighted = active(input);
+        await userEvent.keyboard('{Enter}');
+        expect(host.control.value?.name).toBe(highlighted);
+        const first = host.control.value;
+
+        const flush = heldFrames();
+        // Reopen with a value selected.
+        await userEvent.keyboard('{ArrowDown}');
+        flush();
+        await fixture.whenStable();
+        const reopened = active(input);
+        await userEvent.keyboard('{Enter}');
+        // Enter on the selected option deselects it (`allowDeselect`).
+        expect(host.control.value?.name).toBe(reopened === first?.name ? undefined : reopened);
+        expect(host.queries).toEqual(['x']);
+        vi.restoreAllMocks();
       });
     });
   });

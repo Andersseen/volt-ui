@@ -13,6 +13,10 @@ on:
   schedule:
     - cron: '0 5 * * 1'
 
+# Every job narrows or repeats this; none writes to the repository or asks for an OIDC token.
+permissions:
+  contents: read
+
 concurrency:
   # The weekly run gets its own group so a push to main never cancels it, nor the other way round.
   # A run dispatched by the Release workflow (to refresh the website after a publication) must not cancel,
@@ -38,8 +42,9 @@ jobs:
       web: ${{ steps.scope.outputs.web }}
       recipes: ${{ steps.scope.outputs.recipes }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           fetch-depth: 0
       - id: scope
         env:
@@ -53,8 +58,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
+
+      - name: Check the workflows (pinned Actions, permissions, deploy gates)
+        run: pnpm check:workflows
+
+      - name: Check the committed translation snapshots
+        run: pnpm check:i18n-snapshots
 
       - name: Lint
         run: pnpm lint
@@ -86,7 +99,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Run unit tests with enforced coverage
@@ -100,7 +115,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Build library
@@ -152,8 +169,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           fetch-depth: 0 # the readiness report diffs against the commit npm recorded for each version
       - uses: ./.github/actions/setup
 
@@ -170,7 +188,7 @@ jobs:
 
       - name: Upload the published report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: published-report
           path: dist/published-report.json
@@ -190,7 +208,9 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Build library
@@ -220,7 +240,9 @@ jobs:
         # only 21. Pushes to main and the weekly run check both.
         angular: ${{ fromJSON(github.event_name == 'pull_request' && '[21]' || '[21, 22]') }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
@@ -247,7 +269,9 @@ jobs:
         # A pull request checks the minimum only; pushes to main and the weekly run check all three.
         angular: ${{ fromJSON(github.event_name == 'pull_request' && '["21.2.0"]' || '["21.2.0", "21", "22"]') }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
@@ -284,7 +308,9 @@ jobs:
         # run also check the newest supported major, in all three browsers.
         angular: ${{ fromJSON(github.event_name == 'pull_request' && '["21.2.0"]' || '["21.2.0", "22"]') }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
@@ -311,7 +337,7 @@ jobs:
 
       - name: Upload the consumer report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: consumer-report-${{ matrix.angular }}
           path: dist/consumer-report.json
@@ -324,15 +350,27 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
+    # Not for deploys: they build again, from Glossa, and prove it (check:i18n-origin).
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
+
+      - name: Serve the catalog fixtures
+        uses: ./.github/actions/i18n-fixtures
 
       - name: Build application
         run: pnpm build
 
+      - name: Prove the build reads the snapshots, server and client
+        run: pnpm check:i18n-origin --app web
+
       - name: Upload build for the e2e and SSR jobs
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-files
           path: dist
@@ -349,23 +387,26 @@ jobs:
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
-    # Not for deploys: deploy-recipes builds again, from Glossa.
+    # Not for deploys: they build again, from Glossa, and prove it (check:i18n-origin).
     env:
       VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Serve the catalog fixtures
-        run: |
-          nohup node scripts/serve-i18n-fixtures.mjs --port 8790 > i18n-fixtures.log 2>&1 &
-          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://127.0.0.1:8790/i18n/volt-ui/en.json
+        uses: ./.github/actions/i18n-fixtures
 
       - name: Build Recipes
         run: pnpm build:recipes
 
+      - name: Prove the build reads the snapshots, server and client
+        run: pnpm check:i18n-origin --app recipes
+
       - name: Upload build for the Recipes checks
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-recipes-files
           path: dist/apps/recipes
@@ -378,19 +419,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
+    # Not for deploys: they build again, from Glossa, and prove it (check:i18n-origin).
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Download build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-files
           path: dist
+
+      - name: Serve the catalog fixtures
+        uses: ./.github/actions/i18n-fixtures
 
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
@@ -407,25 +457,40 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
+    # Not for deploys: they build again, from Glossa, and prove it (check:i18n-origin).
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Download build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-files
           path: dist
+
+      - name: Serve the catalog fixtures
+        uses: ./.github/actions/i18n-fixtures
 
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
 
       - name: Server-render the docs pages in the Cloudflare worker
         run: pnpm check:ssr --shard ${{ matrix.shard }}/4
+
+      # No browser has run yet: only the worker can have asked.
+      - name: Prove the server render read the snapshots
+        run: |
+          curl -sSf http://127.0.0.1:8790/__stats |
+            node -e 'process.exit(JSON.parse(require("fs").readFileSync(0)).served > 0 ? 0 : 1)'
 
       # The raw HTML a crawler receives: titles, canonical, hreflang, Open Graph, JSON-LD, robots,
       # sitemap and llms.txt, served by the same worker as production. Once is enough.
@@ -457,7 +522,7 @@ jobs:
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
-    # Not for deploys: deploy-recipes builds again, from Glossa.
+    # Not for deploys: they build again, from Glossa, and prove it (check:i18n-origin).
     env:
       VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
     strategy:
@@ -465,11 +530,13 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Download build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-recipes-files
           path: dist/apps/recipes
@@ -478,12 +545,16 @@ jobs:
         uses: ./.github/actions/setup-playwright
 
       - name: Serve the catalog fixtures
-        run: |
-          nohup node scripts/serve-i18n-fixtures.mjs --port 8790 > i18n-fixtures.log 2>&1 &
-          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://127.0.0.1:8790/i18n/volt-ui/en.json
+        uses: ./.github/actions/i18n-fixtures
 
       - name: Server-render the Recipes routes in the Cloudflare worker
         run: pnpm check:ssr:recipes --shard ${{ matrix.shard }}/4
+
+      # No browser has run yet: only the worker can have asked.
+      - name: Prove the server render read the snapshots
+        run: |
+          curl -sSf http://127.0.0.1:8790/__stats |
+            node -e 'process.exit(JSON.parse(require("fs").readFileSync(0)).served > 0 ? 0 : 1)'
 
       # Once is enough.
       - name: Check search metadata in the server-rendered HTML
@@ -506,7 +577,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Typecheck stories against the public API
@@ -526,7 +599,7 @@ jobs:
 
       - name: Upload Storybook for deployment
         if: github.event_name != 'pull_request' && github.event_name != 'schedule' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: storybook-static
           path: dist/storybook
@@ -581,7 +654,9 @@ jobs:
       name: recipes
       url: https://recipes.voltui.dev
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Build library
@@ -589,6 +664,10 @@ jobs:
 
       - name: Build Recipes
         run: pnpm build:recipes
+
+      # A deployment never ships the test snapshots.
+      - name: Require the live catalogs
+        run: pnpm check:i18n-origin --app recipes --expect live
 
       # --branch must match the Pages project's production branch (main): wrangler only tags a
       # deployment "Production", the environment the custom domain serves, when they match.
@@ -622,13 +701,15 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -659,6 +740,10 @@ jobs:
           PUBLIC_UMAMI_URL: ${{ vars.PUBLIC_UMAMI_URL || 'https://umami.andersseen.dev/script.js' }}
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID || '5baf0049-5fed-401f-a71c-eb6af6ef3166' }}
 
+      # A deployment never ships the test snapshots.
+      - name: Require the live catalogs
+        run: pnpm check:i18n-origin --app web --expect live
+
       - name: Deploy to Cloudflare Pages
         # Must match the Pages project's "Production branch" setting in the Cloudflare
         # dashboard (main) - wrangler only tags a deployment "Production" (the environment
@@ -687,11 +772,13 @@ jobs:
       name: storybook
       url: https://storybook.voltui.dev
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
 
       - name: Download the Storybook built by CI
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: storybook-static
           path: dist/storybook

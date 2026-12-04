@@ -3,17 +3,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   forwardRef,
   input,
   model,
   numberAttribute,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpInputOtpInput, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
 import { VoltInputOtpSlot } from './input-otp-slot';
 import { injectFormControlState } from '../../form-control-state';
+import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
 import { cn } from '../../utils';
 
 @Component({
@@ -40,9 +43,13 @@ import { cn } from '../../utils';
   },
   template: `
     <input
+      #control
       ngpInputOtpInput
       [disabled]="isDisabled()"
-      [attr.aria-label]="ariaLabel()"
+      [attr.id]="id() || null"
+      [attr.aria-label]="name()"
+      [attr.aria-labelledby]="ariaLabelledby() || null"
+      [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       class="sr-only"
     />
     @for (slot of slots(); track $index) {
@@ -65,15 +72,40 @@ export class VoltInputOtp implements ControlValueAccessor {
     'numeric'
   );
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly ariaLabel = input<string>('One-time password');
+  /** Accessible name of the one real input. Without it (or the attributes below): "One-time password". */
+  readonly ariaLabel = input<string>('');
+  /** Same as `ariaLabel`, for the attribute spelling consumers write naturally. */
+  // eslint-disable-next-line @angular-eslint/no-input-rename -- `ariaLabel` (1.0) already owns the camelCase name
+  readonly ariaLabelAttribute = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** Ids of the elements that name the input; wins over the label. */
+
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' });
+  /** Ids of the elements that describe the input. */
+
+  readonly ariaDescribedby = input<string | null | undefined>(undefined, {
+    alias: 'aria-describedby',
+  });
+  /** `id` of the real input, so a `<label for>` reaches it. */
+  readonly id = input<string>('');
+  protected readonly name = computed(
+    () => this.ariaLabel() || this.ariaLabelAttribute() || 'One-time password'
+  );
   readonly placeholder = input<string>('○');
   private readonly controlDisabled = signal(false);
   readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
+
+  private readonly control = viewChild.required<ElementRef<HTMLInputElement>>('control');
 
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
 
   constructor() {
+    forwardAttributesFromHost('id', 'aria-label', 'aria-labelledby');
+    forwardDescribedBy(
+      this.ariaDescribedby,
+      () => this.control().nativeElement,
+      () => null
+    );
     // Driven through the primitive's function form rather than the NgpInputOtp host directive:
     // upstream state is read-only and fed by inputs, so a host directive can only receive what
     // a consumer binds — never Volt's own defaults ('○' placeholder, numeric input mode).

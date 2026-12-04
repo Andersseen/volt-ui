@@ -125,6 +125,56 @@ rebuilds when `scripts/check-site-freshness.mjs` finds the deployed MCP behind n
 dispatched rebuild never dispatches another for staleness, so there is no loop.
 Production deploys are serialised (`concurrency: deploy-production`).
 
+## Translation catalogs
+
+Glossa is where translations are authored. `packages/shared/i18n/__fixtures__/{en,es,uk}.json` are snapshots for
+tests and CI builds only.
+
+| Command                         | Does                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `pnpm check:i18n-snapshots`     | offline: locales, value types, required keys, MF2 and variable parity, format     |
+| `pnpm i18n:snapshots freshness` | read-only against live Glossa: current, stale, unavailable, invalid, missing keys |
+| `pnpm i18n:snapshots refresh`   | downloads all three, validates them all, only then replaces the files             |
+| `pnpm check:i18n-origin`        | which endpoint a built app reads, server and client                               |
+
+Pull-request CI builds both apps from the snapshots (`scripts/serve-i18n-fixtures.mjs`). The weekly
+`i18n-freshness.yml` workflow reports drift and blocks nothing.
+
+**Production.** Deploy jobs build from live Glossa and require it (`check:i18n-origin --expect live`). If Glossa is
+unreachable or serves an invalid catalog, `vite build` fails and nothing is deployed: the previous deployment stays
+live. Recovery is to fix Glossa and re-run CI on `main`. Never deploy a snapshot build. The deployed sites also read
+Glossa at runtime, so an outage affects their copy independently of any build.
+
+## Workflow policy
+
+`pnpm check:workflows` (part of the `static` job) enforces: every external Action pinned to a full commit SHA with
+its release as a comment; no `pull_request_target`; no npm token; write permissions only on the two release jobs
+that need them; secrets and `wrangler pages deploy` only in the three deploy jobs, each requiring a non-pull-request
+event on `main` and an environment; publishing only from `release.yml` after `authorize`, with no cache or artifact;
+no persisted checkout credentials.
+
+**Updating a pin.** Dependabot proposes SHA and comment together, once a month. Before merging, check that the SHA
+is the release's commit in the upstream repository, not a fork's:
+
+```bash
+gh api repos/<owner>/<repo>/commits/<vX.Y.Z> --jq .sha
+```
+
+**Owner-side settings the repository cannot show or enforce:** branch protection and required checks on `main`;
+required reviewers and branch restrictions of the `production`, `recipes` and `storybook` environments; whether the
+Cloudflare token is scoped to Pages only (and stored per environment); Actions permissions (allowed actions, default
+`GITHUB_TOKEN` rights, approval for fork pull requests); npm Trusted Publisher configuration and account 2FA.
+
+## Verifying a published artifact
+
+The release script reads npm's `gitHead`, integrity and the commit named in the provenance payload. Reading a
+payload is **not** verifying it. To verify registry signatures and Sigstore attestations, install the version in an
+empty project and run npm's verifier:
+
+```bash
+npm install --ignore-scripts @voltui/components@<version> --legacy-peer-deps && npm audit signatures
+```
+
 ## Cutting a release
 
 1. Open a PR that bumps the version of whatever you're releasing with `pnpm release:bump <patch|minor|major>`

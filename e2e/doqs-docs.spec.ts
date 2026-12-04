@@ -86,11 +86,7 @@ test.describe('Doqs owns the migrated pages', () => {
     });
   }
 
-  test('the bare /docs still redirects to the introduction', async ({ page, browserName }) => {
-    // Pre-existing on main @ ab6dd05, not caused by Doqs: in Firefox the client keeps /docs and renders
-    // the empty components layout after hydrating the server's redirect. Reproduced on a clean main
-    // checkout; tracked in specs/plans/v1.8.md, "Findings outside this scope".
-    test.fixme(browserName === 'firefox', 'pre-existing host redirect defect in Firefox');
+  test('the bare /docs still redirects to the introduction', async ({ page }) => {
     await open(page, '/docs');
     await expect(page).toHaveURL(/\/docs\/introduction$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible();
