@@ -396,7 +396,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       kind: 'package-file',
       file: 'fesm2022/voltui-components.mjs',
       // Only Input OTP moves these three from its host; `ariaLabelAttribute` exists in other components.
-      includes: "forwardAttributesFromHost('id', 'aria-label', 'aria-labelledby')",
+      includes: 'forwardAttributesFromHost("id", "aria-label", "aria-labelledby")',
     },
   },
   {
