@@ -153,7 +153,7 @@
   },
   "devDependencies": {
     "@agentyx/cli": "^0.24.0",
-    "@analogjs/vite-plugin-angular": "^2.9.7",
+    "@analogjs/vite-plugin-angular": "^3.0.1",
     "@angular-eslint/eslint-plugin": "^22.8.0",
     "@angular-eslint/eslint-plugin-template": "^22.8.0",
     "@angular-eslint/template-parser": "^22.8.0",
