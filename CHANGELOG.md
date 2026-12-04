@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Product quality and adoption (`specs/v2/plans/16-product-quality-intelligent-adoption.md`)
+### Product quality and adoption (`@voltui/agent`, minor)
+
+`specs/v2/plans/16-product-quality-intelligent-adoption.md`.
 
 Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/agent` 0.7.0. No manifest bumped.
 
@@ -22,7 +24,7 @@ Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/ag
 - A refused `volt add` names the files you have not edited since an earlier CLI copied them (tracked projects) and the
   read-only `volt diff` to run. What gets written is unchanged.
 
-### Closing a toast or drawer from the keyboard (`@voltui/components`, patch; `@voltui/cli`: copied source)
+### Closing a toast or drawer from the keyboard (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
 
 - Fixed (both backends): Enter on `volt-toast-close` closed the toast, focus returned to the button that had opened it,
   and the same Enter activated that button, so a new toast appeared (reproduced in Firefox and Chromium). The close

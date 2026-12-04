@@ -101,4 +101,37 @@ Candidates: `@voltui/components` 1.5.0 and `@voltui/cli` 1.5.0 (pending plans 14
 
 ## Verification
 
-<!-- VERIFICATION -->
+Local, 2026-12-04, macOS, no retries. The external disk disconnected during the first full run; every step from that
+point was run again.
+
+| Check                                                                                       | Result                                              |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| lint, three typechecks, generated, dogfood, AI docs, docs completeness, contrast, workflows | pass                                                |
+| coverage suite                                                                              | 3058 pass, 4 skipped; lines 80.0 %, branches 59.4 % |
+| library, copied source, examples, MCP examples, three packs, licenses, published, upgrade   | pass                                                |
+| consumer e2e (Chromium) / CLI consumer / Storybook                                          | 27 / 22 / 29 pass                                   |
+| consumer e2e, all three browsers (before the final commits)                                 | 80 pass, 1 skipped                                  |
+| docs from snapshots: build, SSR, SEO, e2e Chromium + Firefox                                | 184 pass, 258 skipped                               |
+| hydration and legacy redirects                                                              | 126 pass                                            |
+| Recipes from snapshots: build, SSR, SEO, e2e Chromium + Firefox                             | 600 pass                                            |
+| contracts, three browsers                                                                   | 558 pass, 12 skipped                                |
+| Angular compat 21 and 22                                                                    | 163 each                                            |
+| Quartz consumer 21.2.0 and 22 (22 with `--legacy-peer-deps`)                                | 604 each, 14 skipped                                |
+| consumer matrix 21.2.0 (strict) and 22                                                      | pass                                                |
+
+Not clean: `format:check` reports 7 files this branch does not touch. `release:readiness` says `bump-required` for the
+three packages (expected: no bump authorized). The onboarding browser checks run in Chromium only.
+
+## Audit remediation ledger
+
+| Finding                                  | State                       | Proof                              | On npm / deployed | Still open                         |
+| ---------------------------------------- | --------------------------- | ---------------------------------- | ----------------- | ---------------------------------- |
+| Intent search missed Combobox            | fixed for covered phrasings | benchmark                          | no                | unseen phrasings: 22 % top-1       |
+| Guidance ignored backend and version     | fixed                       | `mcp-context.spec`, MCP examples   | no                | no model session run               |
+| "Nine Quartz families", `volt-*` in copy | fixed                       | generated coverage, examples check | no                |                                    |
+| Invented figures could pass as real      | labelled                    | `sample-content.spec`, SSR sweep   | no                | the guard is textual               |
+| Toast stays after Enter (Firefox)        | fixed                       | unit + consumer e2e                | no                |                                    |
+| Modal Tab escape (WebKit, macOS)         | documented, `test.fail`     | consumer e2e                       | n/a               | report upstream                    |
+| Skills loaded the whole catalog          | reduced 22 %                | byte measurement                   | no                | tokens not measured                |
+| Quartz does not admit Angular 22         | unchanged                   | consumer matrix                    | n/a               | upstream                           |
+| Manual AT, 28 rows                       | untested                    | none                               | n/a               | a person with assistive technology |
