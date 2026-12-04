@@ -62,6 +62,12 @@ for (const { name, url, customised, compositions } of APPS) {
       await page.keyboard.press('Escape');
       await expect(dialog).toBeHidden();
       await expect(submit).toBeFocused();
+      // A rendered frame: until change detection passes `open = false` back to the dialog, setting it
+      // to true again is invisible to Angular's two-way binding (plan 16, known limitations). Only
+      // automation is that fast.
+      await page.evaluate(
+        () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      );
 
       await page.keyboard.press('Enter');
       await dialog.getByRole('button', { name: 'Confirm' }).click();

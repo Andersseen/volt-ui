@@ -22,6 +22,7 @@ import { STARTERS_PATH } from '../lib/starters-metadata';
       [home]="path('/')"
       [links]="links()"
       [github]="github"
+      collapse="xl"
     />
   `,
 })

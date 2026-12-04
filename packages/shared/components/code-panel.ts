@@ -71,9 +71,12 @@ import { injectAppI18n } from '../i18n/i18n';
 
       <!-- Install commands for the selected mode, one row each, each copyable on its own. -->
       @for (command of shownCliCommands(); track command; let i = $index) {
-        <div class="flex items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border">
+        <!-- Wraps: a translated label and a long command do not fit one row on a phone. -->
+        <div
+          class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border"
+        >
           <span class="text-sm text-muted-foreground">{{ t('ui.codePanel.installCli') }}</span>
-          <code class="text-sm font-mono text-foreground">{{ command }}</code>
+          <code class="min-w-0 break-words text-sm font-mono text-foreground">{{ command }}</code>
           <button
             voltButton
             variant="ghost"
