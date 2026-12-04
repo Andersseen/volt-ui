@@ -52,17 +52,22 @@ const markersOf = spec => MARKERS[spec.style ?? 'html'];
 // ---------------------------------------------------------------------------
 
 function buildAgents(mcpUrl) {
-  const { CURSOR_RULES, COPILOT_INSTRUCTIONS, WINDSURF_RULES, VOLT_UI_SKILLS, VSCODE_SNIPPETS } =
-    buildContent(mcpUrl);
+  const {
+    CURSOR_RULES,
+    COPILOT_INSTRUCTIONS,
+    WINDSURF_RULES,
+    VOLT_UI_SKILLS,
+    VOLT_UI_SKILL_REFERENCES,
+    VSCODE_SNIPPETS,
+  } = buildContent(mcpUrl);
   // One owned file per skill, in the directory the agent scans: .claude/skills/<name>/ or
   // .agents/skills/<name>/. The skills are the full playbooks; agents that cannot load them get
   // the same digests in a rules block instead.
   const skillFiles = dir =>
-    Object.entries(VOLT_UI_SKILLS).map(([name, content]) => ({
-      path: `${dir}/${name}/SKILL.md`,
-      kind: 'owned',
-      content,
-    }));
+    [
+      ...Object.entries(VOLT_UI_SKILLS).map(([name, content]) => [`${name}/SKILL.md`, content]),
+      ...Object.entries(VOLT_UI_SKILL_REFERENCES),
+    ].map(([file, content]) => ({ path: `${dir}/${file}`, kind: 'owned', content }));
   // Cursor / Windsurf accept a bare `url` entry; Claude Code's `.mcp.json` and VS Code's
   // `.vscode/mcp.json` use the `http` transport type.
   const urlEntry = { type: 'url', url: mcpUrl };

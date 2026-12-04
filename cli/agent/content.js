@@ -9,7 +9,7 @@
  * reads a generated copy (`pnpm generate:mcp-content`). Edit here, never in the generated file.
  */
 
-const { routingBlock, loadSkills } = require('./skills');
+const { routingBlock, loadSkills, loadReferences } = require('./skills');
 
 const DEFAULT_MCP_URL = 'https://voltui.dev/api/mcp';
 
@@ -22,6 +22,7 @@ function buildContent(MCP_URL) {
   const COPILOT_INSTRUCTIONS = RULES;
   const WINDSURF_RULES = RULES;
   const VOLT_UI_SKILLS = loadSkills();
+  const VOLT_UI_SKILL_REFERENCES = loadReferences();
 
   const VSCODE_SNIPPETS = {
     'Volt UI Button': {
@@ -259,7 +260,14 @@ function buildContent(MCP_URL) {
     },
   };
 
-  return { CURSOR_RULES, COPILOT_INSTRUCTIONS, WINDSURF_RULES, VOLT_UI_SKILLS, VSCODE_SNIPPETS };
+  return {
+    CURSOR_RULES,
+    COPILOT_INSTRUCTIONS,
+    WINDSURF_RULES,
+    VOLT_UI_SKILLS,
+    VOLT_UI_SKILL_REFERENCES,
+    VSCODE_SNIPPETS,
+  };
 }
 
 module.exports = { DEFAULT_MCP_URL, buildContent };

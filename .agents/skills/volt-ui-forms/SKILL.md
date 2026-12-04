@@ -69,11 +69,9 @@ show failure in an `Alert`, success in a `Toast`. Do not unmount the form on fai
 
 ## Start from the patterns
 
-Two Recipes patterns are complete, tested forms workflows (`find_compositions`, kind `patterns`):
-`settings-form` (validation, one in-flight save, recovery, unsaved-changes baseline) and
-`async-search` (server search in a combobox, latest response wins, selection by id). Install one
-(`volt composition add recipes/settings-form`) and replace its `fake*` function with your service; the form state, request policy and errors stay in
-your component — Volt components hold none of it.
+`settings-form` (validation, one in-flight save, recovery) and `async-search` (server search in a
+combobox) are complete Recipes patterns: install one (`volt-ui-distribution`) and replace its `fake*`
+function. Form state and request policy stay in your component.
 
 <!-- volt:digest:start -->
 

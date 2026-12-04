@@ -23,10 +23,8 @@ behaviour, a theme that does not reach them. Reuse first.
 3. **Reuse the atom if one exists.** Keep what is specific to the app — layout, copy, domain logic,
    data fetching — in the app, around the atom.
 4. **For a whole section, shell or workflow, start from a composition.** `find_compositions`
-   ("pricing section", "dashboard shell", "settings form", "paged table") returns Recipes blocks,
-   layouts, patterns and two application starters (admin, product website) built from these atoms,
-   with install commands and the state the app owns. Install one (`volt composition add`, see
-   `volt-ui-distribution`) and adapt it rather than composing the same thing from scratch.
+   returns Recipes blocks, layouts, patterns and two application starters (admin, product website)
+   with the state the app owns. Install one (`volt-ui-distribution`) and adapt it.
 5. **Use native HTML where it is genuinely the right element**, and say why (below).
 
 ## Responsibility → atom

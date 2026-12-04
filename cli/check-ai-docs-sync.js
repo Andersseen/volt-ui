@@ -138,6 +138,7 @@ async function main() {
   // --- the hand-written prose that makes factual claims ---------------------------------------
   const files = [
     ...skills.map(s => s.file),
+    'cli/agent/skills/volt-ui-component-selection/reference/catalog.md',
     'VOLT_UI_PROMPT.md',
     'apps/web/src/server/routes/mcp.ts',
     'apps/web/src/server/routes/mcp/editorial.ts',

@@ -14,6 +14,7 @@ import {
   CURSOR_RULES,
   COPILOT_INSTRUCTIONS,
   VOLT_UI_SKILLS,
+  VOLT_UI_SKILL_REFERENCES,
   WINDSURF_RULES,
   VSCODE_SNIPPETS,
 } from './content.generated';
@@ -41,13 +42,20 @@ const MCP_ENTRY_CLAUDE = { type: 'http', url: MCP_URL };
 const MCP_ENTRY_VSCODE = { type: 'http', url: MCP_URL };
 
 /** One file per skill in the directory the agent scans (`.claude/skills` or `.agents/skills`). */
-const skillFiles = (dir: string, agent: string): FileSpec[] =>
-  Object.entries(VOLT_UI_SKILLS).map(([name, content]) => ({
+const skillFiles = (dir: string, agent: string): FileSpec[] => [
+  ...Object.entries(VOLT_UI_SKILLS).map(([name, content]) => ({
     path: `${dir}/${name}/SKILL.md`,
     description: `Volt UI skill, auto-discovered by ${agent} from ${dir}/<name>/`,
     content: content as string,
-    format: 'text',
-  }));
+    format: 'text' as const,
+  })),
+  ...Object.entries(VOLT_UI_SKILL_REFERENCES).map(([file, content]) => ({
+    path: `${dir}/${file}`,
+    description: 'Reference a skill reads only when it needs it',
+    content: content as string,
+    format: 'text' as const,
+  })),
+];
 
 const agentSetups: Record<string, AgentSetup> = {
   claude: {
