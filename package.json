@@ -96,6 +96,7 @@
     "build:all": "turbo run build",
     "typecheck:all": "turbo run typecheck",
     "check:examples": "node scripts/check-examples.mjs",
+    "check:upgrade": "node scripts/check-upgrade.mjs",
     "check:mcp-examples": "node scripts/check-mcp-examples.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
     "check:published": "node scripts/check-published.mjs",

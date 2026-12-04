@@ -135,6 +135,9 @@ jobs:
       - name: Compile every copyable example in both distribution modes
         run: pnpm check:examples
 
+      - name: Compile what the MCP server hands an agent (both modes, both backends)
+        run: pnpm check:mcp-examples
+
       - name: Check CLI package
         run: pnpm pack:cli
 
@@ -185,6 +188,9 @@ jobs:
 
       - name: Published compatibility (npm latest, isolated project)
         run: node scripts/check-published.mjs
+
+      - name: Upgrade a project made by the published CLI with the source CLI
+        run: pnpm check:upgrade
 
       - name: Upload the published report
         if: always()

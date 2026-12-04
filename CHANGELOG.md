@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrade diagnostics (`@voltui/cli`, minor)
+
+- A refused `volt add` names the files you have not edited since an earlier CLI copied them (tracked projects) and the
+  read-only `volt diff` to run. What gets written is unchanged.
+
 ### Closing a toast or drawer from the keyboard (`@voltui/components`, patch; `@voltui/cli`: copied source)
 
 - Fixed (both backends): Enter on `volt-toast-close` closed the toast, focus returned to the button that had opened it,
