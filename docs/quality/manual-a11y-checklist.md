@@ -9,8 +9,8 @@ evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is 
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
 
 Run each row with **both** backends — the Quartz consumer fixture serves the same page for each
-(`node scripts/check-quartz-consumer.mjs 22 --keep`, then serve `dist/primitives/browser` and
-`dist/quartz/browser` from the kept folder with `node scripts/serve-static.mjs <dir> <port>`). For the
+(`node scripts/check-quartz-consumer.mjs 22 --keep`, then serve `app/dist/primitives/browser` and
+`app/dist/quartz/browser` from the kept folder with `node scripts/serve-static.mjs <dir> <port>`). For the
 other families use `pnpm test:e2e:contracts` fixtures (`/contracts.html#<fixture>`) or voltui.dev.
 
 Pairs to cover at least once: **VoiceOver + Safari** (macOS), **NVDA + Firefox** (Windows), and
@@ -40,10 +40,10 @@ Serve the pages once, from the repository root:
 
 ```bash
 node scripts/check-quartz-consumer.mjs 21.2.0 --keep   # prints the kept folder
-node scripts/serve-static.mjs <folder>/dist/primitives-mixed/browser 4401   # package + copy, ng-primitives
-node scripts/serve-static.mjs <folder>/dist/quartz-mixed/browser 4402       # package + copy, Quartz
-node scripts/serve-static.mjs <folder>/dist/primitives/browser 4403         # full demo, ng-primitives
-node scripts/serve-static.mjs <folder>/dist/quartz/browser 4404             # full demo, Quartz
+node scripts/serve-static.mjs <folder>/app/dist/primitives-mixed/browser 4401   # package + copy, ng-primitives
+node scripts/serve-static.mjs <folder>/app/dist/quartz-mixed/browser 4402       # package + copy, Quartz
+node scripts/serve-static.mjs <folder>/app/dist/primitives/browser 4403         # full demo, ng-primitives
+node scripts/serve-static.mjs <folder>/app/dist/quartz/browser 4404             # full demo, Quartz
 pnpm build:lib && pnpm exec vite --config e2e/consumer/vite.config.ts --port 5185 --host   # contract fixtures
 ```
 
@@ -97,7 +97,7 @@ Both backends, in the consumer fixture's "Form fields" region.
 ## Plan 14 additions (Form Field with Radio Group, Slider, Range Slider, Combobox) — NOT TESTED
 
 Both backends, with VoiceOver, NVDA and (where available) TalkBack. Build the fixture with
-`pnpm check:quartz-consumer 22 --keep` and serve `dist/primitives-mixed` and `dist/quartz-mixed`
+`pnpm check:quartz-consumer 22 --keep` and serve `app/dist/primitives-mixed` and `app/dist/quartz-mixed`
 (`node scripts/serve-static.mjs <dir>/browser <port>`); its "Package" region has each control in a field. Automated
 support: `packages/volt/testing/form-field-composite-contract.ts` and `e2e/quartz-consumer/mixed.spec.ts`.
 
