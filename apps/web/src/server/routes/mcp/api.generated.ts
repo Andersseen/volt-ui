@@ -2102,7 +2102,27 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'ariaLabel',
             type: 'string',
-            default: "'One-time password'",
+            default: "''",
+          },
+          {
+            name: 'aria-label',
+            type: 'string | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'aria-labelledby',
+            type: 'string | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'aria-describedby',
+            type: 'string | null | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'id',
+            type: 'string',
+            default: "''",
           },
           {
             name: 'placeholder',

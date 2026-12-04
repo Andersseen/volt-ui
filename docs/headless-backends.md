@@ -351,6 +351,11 @@ it opens in the browser, so they never reach the server HTML; they are unique wi
 - **Pagination**: a page beyond `pageCount` is clamped by Quartz for its own controls (the Volt model keeps the value and
   never emits); when a boundary control disables itself, focus moves to the current page (ng-primitives loses it).
 - **Avatar**: the fallback honours `delay` (the ng-primitives fallback reads it before its inputs are set).
+- **Input OTP naming**: both backends put `aria-label`, `ariaLabel`, `aria-labelledby`, `aria-describedby`, `id` and
+  `aria-invalid` on the one real input. Quartz exposes only its name, so Volt writes the rest after render (they are
+  not in server HTML).
+- **Combobox highlight**: Quartz 0.16 re-highlights the first option from an animation frame queued on each keystroke.
+  Volt restores the option an arrow had moved to. Worth reporting upstream.
 - **Form Field**: Listbox, Toggle, Toggle Group and Input OTP are wired by neither backend. See "Form Field" below.
 - **Navigation Menu, pattern**: ng-primitives models the bar as a menubar (`role="menubar"`, a `menu` panel, `aria-haspopup="menu"`, roving
   `tabindex`, `menuitem` content items); Quartz implements the disclosure navigation pattern (no menubar roles, every top-level link and

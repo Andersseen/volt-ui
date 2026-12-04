@@ -2,8 +2,16 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published `1.x` minor release. Pre-1.0
-(`0.x`) releases are no longer maintained.
+Security fixes go into a new release of the latest published line of each package; older lines are not patched.
+
+| Package              | Receives fixes                     | Not maintained        |
+| -------------------- | ---------------------------------- | --------------------- |
+| `@voltui/components` | the latest published `1.x` minor   | earlier minors, `0.x` |
+| `@voltui/cli`        | the latest published `1.x` minor   | earlier minors, `0.x` |
+| `@voltui/agent`      | the latest published `0.x` release | earlier releases      |
+
+Source copied into your project by `@voltui/cli` is yours: a fix reaches it when you copy it again (`volt diff`
+shows what changed).
 
 ## Reporting a vulnerability
 

@@ -46,11 +46,26 @@ test.describe('Theme studio', () => {
   test('the exported stylesheet themes a page that knows nothing of the studio', async ({
     page,
     context,
+    browserName,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    // Chromium reads the real clipboard. Firefox has no `clipboard-read` permission to grant, so
+    // there the text the page hands to `writeText` is captured instead: that proves what is copied,
+    // not that the operating system received it.
+    const realClipboard = browserName === 'chromium';
+    if (realClipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    else {
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = async text => {
+          document.documentElement.dataset['copied'] = text;
+        };
+      });
+    }
     const primary = await page.getByLabel('Primary', { exact: true }).first().inputValue();
     await page.getByRole('button', { name: /copy/i }).first().click();
-    const css = await page.evaluate(() => navigator.clipboard.readText());
+    const css = await page.evaluate(
+      real => (real ? navigator.clipboard.readText() : document.documentElement.dataset['copied']!),
+      realClipboard
+    );
     expect(css).toContain("[data-volt-theme][data-color='custom-theme']");
 
     await page.goto('/docs/components/button');

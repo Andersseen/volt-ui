@@ -37,7 +37,16 @@ export const test = base.extend<{ glossaCatalogs: void }>({
           });
         });
       }
+      // A build pointed at the snapshots must never reach the live service from the browser.
+      const live: string[] = [];
+      if (process.env['VITE_I18N_REMOTE']) {
+        await page.route('https://glossa.andersseen.dev/i18n/**', route => {
+          live.push(route.request().url());
+          return route.abort();
+        });
+      }
       await use();
+      expect(live, 'requests to live Glossa from a snapshot build').toEqual([]);
     },
     { auto: true },
   ],

@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Combobox and Input OTP fixes (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
+
+- Fixed (Quartz `volt-combobox`): an arrow pressed before Quartz's deferred "highlight the first option" ran was
+  undone, so Enter could commit the first option instead of the highlighted one.
+- Fixed (both backends): `aria-label` on `volt-input-otp` stayed on the host and the input was named "One-time
+  password". It now names the one real input; `ariaLabel` keeps precedence.
+- Additive (both backends): `aria-labelledby`, `aria-describedby` and `id` on `volt-input-otp` reach the input, and an
+  invalid touched form control sets `aria-invalid` on it. The `ariaLabel` input now defaults to `''` (the name used
+  when nothing is given is unchanged).
+
+### Production readiness (repository and sites only, no package)
+
+`specs/v2/plans/15-production-readiness-supply-chain.md`.
+
+- CI builds and tests both apps from committed catalog snapshots; deployments must read live Glossa.
+- Every external GitHub Action is pinned to a commit SHA, and `pnpm check:workflows` enforces the pipeline's trust
+  boundaries.
+- voltui.dev: the bare `/docs` no longer renders an empty page in Firefox.
+- Compatible transitive updates of development tooling (`ws`, `terser`, `node-forge`, `cross-spawn`, `tar`).
+
 `specs/v2/plans/14-consumer-integrity-release-fidelity.md`. Not published; no manifest bumped.
 
 ### Package and CLI copy no longer share ids (`@voltui/cli`, minor)

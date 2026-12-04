@@ -868,7 +868,7 @@ import { VoltInputOtp } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltInputOtp],
   template: \`
-    <volt-input-otp [formControl]="code" [length]="6" />
+    <volt-input-otp aria-label="Verification code" [formControl]="code" [length]="6" />
   \`,
 })
 export class MyComponent {

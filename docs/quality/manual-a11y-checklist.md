@@ -3,13 +3,14 @@
 **Status: NOT TESTED with assistive technology.** No screen-reader session has been run for the 1.4
 verification or for plan 08 (2026-11-27): no VoiceOver, NVDA or TalkBack session was available to the
 agent that implemented it, and simulated output is not evidence. Plan 13 (2026-12-03) added rows 19–21;
-no session was run for them either. Rows 1–21 stay open. Automated
+no session was run for them either, nor for rows 22–27 (plan 14) or 28 (plan 15, 2026-12-04). **All 28 rows are
+open.** Rows are numbered by identity, not by position. Automated
 evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is in
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
 
 Run each row with **both** backends — the Quartz consumer fixture serves the same page for each
-(`node scripts/check-quartz-consumer.mjs 22 --keep`, then serve `dist/primitives/browser` and
-`dist/quartz/browser` from the kept folder with `node scripts/serve-static.mjs <dir> <port>`). For the
+(`node scripts/check-quartz-consumer.mjs 22 --keep`, then serve `app/dist/primitives/browser` and
+`app/dist/quartz/browser` from the kept folder with `node scripts/serve-static.mjs <dir> <port>`). For the
 other families use `pnpm test:e2e:contracts` fixtures (`/contracts.html#<fixture>`) or voltui.dev.
 
 Pairs to cover at least once: **VoiceOver + Safari** (macOS), **NVDA + Firefox** (Windows), and
@@ -33,6 +34,56 @@ versions, backend, and PASS / FAIL with a sentence per failure.
 
 Anything that fails here is a defect against the Volt contract, whatever the axe result.
 
+## Plan 15: how to run a session
+
+Serve the pages once, from the repository root:
+
+```bash
+node scripts/check-quartz-consumer.mjs 21.2.0 --keep   # prints the kept folder
+node scripts/serve-static.mjs <folder>/app/dist/primitives-mixed/browser 4401   # package + copy, ng-primitives
+node scripts/serve-static.mjs <folder>/app/dist/quartz-mixed/browser 4402       # package + copy, Quartz
+node scripts/serve-static.mjs <folder>/app/dist/primitives/browser 4403         # full demo, ng-primitives
+node scripts/serve-static.mjs <folder>/app/dist/quartz/browser 4404             # full demo, Quartz
+pnpm build:lib && pnpm exec vite --config e2e/consumer/vite.config.ts --port 5185 --host   # contract fixtures
+```
+
+A phone (TalkBack) or a Windows machine (NVDA) reaches them over the LAN with `--host` or a tunnel;
+`serve-static.mjs` listens on this machine only.
+
+Run in this order. "mixed" is ports 4401/4402 (sections "Package" and "Copy" = both distribution modes), "demo"
+is 4403/4404, "fixtures" is `http://localhost:5185/contracts.html#<name>` (ng-primitives, package).
+
+| Priority | Area                     | Rows       | Where                                                   |
+| -------- | ------------------------ | ---------- | ------------------------------------------------------- |
+| 1        | Form Field errors        | 12, 26     | mixed; demo "Form fields"                               |
+| 2        | Select                   | 9, 14, 21  | demo "Form fields"; fixtures `#select`; `/create-theme` |
+| 3        | Combobox                 | 25         | mixed; fixtures `#combobox`                             |
+| 4        | Radio Group              | 4, 22      | mixed; fixtures `#radio`                                |
+| 5        | Slider, Range Slider     | 23, 24     | mixed; fixtures `#sliders`                              |
+| 6        | Input OTP                | 28         | demo (4403/4404); fixtures `#otp`                       |
+| 7        | Dialog, nested overlays  | 10, 15, 27 | mixed; fixtures `#nested-overlays`                      |
+| 8        | Toast                    | 11         | demo (4403/4404)                                        |
+| 9        | Theme Studio diagnostics | 17         | `pnpm dev`, `/create-theme`                             |
+
+Pairs: VoiceOver + Safari (macOS), NVDA + Firefox (Windows), TalkBack + Chrome (Android).
+
+Add one line per row, backend, mode and pair. A line without an assistive-technology version and a tester is not a
+result.
+
+| Row | Route / fixture | Backend | Mode | Result (PASS/FAIL + what was spoken) | Browser | AT and version | Platform | Tester | Date |
+| --- | --------------- | ------- | ---- | ------------------------------------ | ------- | -------------- | -------- | ------ | ---- |
+
+Setup and interaction steps and the expected speech are the row's own columns below.
+
+### Row 28 — Input OTP
+
+| #   | Component | Steps                                                                  | Expected announcement / behaviour                                                                                          |
+| --- | --------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 28  | Input OTP | Tab to "Code"; type digits; Backspace; paste a full code; reset a form | One text field named "Code" (never one per cell); typed digits are read; autofill of a one-time code is offered on a phone |
+
+Automated support (not a substitute): `describeInputOtpContract` on both backends and
+`e2e/quartz-consumer/remaining.spec.ts`.
+
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 
 Both backends, in the consumer fixture's "Form fields" region.
@@ -46,7 +97,7 @@ Both backends, in the consumer fixture's "Form fields" region.
 ## Plan 14 additions (Form Field with Radio Group, Slider, Range Slider, Combobox) — NOT TESTED
 
 Both backends, with VoiceOver, NVDA and (where available) TalkBack. Build the fixture with
-`pnpm check:quartz-consumer 22 --keep` and serve `dist/primitives-mixed` and `dist/quartz-mixed`
+`pnpm check:quartz-consumer 22 --keep` and serve `app/dist/primitives-mixed` and `app/dist/quartz-mixed`
 (`node scripts/serve-static.mjs <dir>/browser <port>`); its "Package" region has each control in a field. Automated
 support: `packages/volt/testing/form-field-composite-contract.ts` and `e2e/quartz-consumer/mixed.spec.ts`.
 

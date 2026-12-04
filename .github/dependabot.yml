@@ -16,7 +16,16 @@ updates:
           - 'vitest'
           - '@vitest/*'
     open-pull-requests-limit: 10
+  # Actions are pinned to commit SHAs (`pnpm check:workflows`); Dependabot updates the SHA and the
+  # release comment beside it. `/` covers the workflows only, so the composite actions are listed too.
+  # One grouped pull request a month.
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns:
+          - '*'

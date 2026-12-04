@@ -246,6 +246,13 @@ Two kinds of text are deliberately **not** translated:
 The guard recognises both structurally; the handful of specimens that sit outside a code
 panel are listed with their reasons at the top of `no-hardcoded-copy.spec.ts`.
 
+## CI catalogs and workflow policy
+
+Pull-request CI builds both apps from the committed catalog snapshots, never live Glossa
+(`VITE_I18N_REMOTE` + `.github/actions/i18n-fixtures`); deployments must read Glossa. External Actions are pinned to
+commit SHAs and `pnpm check:workflows` enforces permissions and deploy/publish gates. Details: `RELEASING.md`,
+"Translation catalogs" and "Workflow policy".
+
 ## Testing
 
 > Coverage is a side effect of meaningful tests, not their purpose.

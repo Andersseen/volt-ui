@@ -370,6 +370,62 @@ export function describeInputOtpContract(label: string, imports: Imports): void 
       expect(input).toHaveAttribute('inputmode', 'numeric');
     });
 
+    it.each([
+      ['aria-label="Code"', 'Code'],
+      ['ariaLabel="Code"', 'Code'],
+      ['ariaLabel="First" aria-label="Second"', 'First'],
+      ['', 'One-time password'],
+    ])('names the real input from %s and leaves nothing on the host', async (attributes, name) => {
+      const { container } = await render(`<volt-input-otp [length]="4" ${attributes} />`, {
+        imports,
+      });
+      expect(screen.getByRole('textbox', { name })).toBeInTheDocument();
+      const host = container.querySelector('volt-input-otp')!;
+      expect(host).not.toHaveAttribute('aria-label');
+      expect(screen.getAllByRole('textbox')).toHaveLength(1);
+    });
+
+    it('applies labelledby, describedby and id to the input, and follows changes', async () => {
+      const name = signal('Code');
+      const { container, fixture } = await render(
+        `<span id="title">Sent by SMS</span><span id="help">Six digits</span>
+         <volt-input-otp id="code" aria-describedby="help" [aria-label]="name()" />
+         <volt-input-otp aria-labelledby="title" />`,
+        { imports, componentProperties: { name } }
+      );
+      const input = screen.getByRole('textbox', { name: 'Code' });
+      expect(input).toHaveAttribute('id', 'code');
+      await waitFor(() => expect(input).toHaveAccessibleDescription('Six digits'));
+      expect(container.querySelectorAll('#code')).toHaveLength(1);
+      expect(screen.getByRole('textbox', { name: 'Sent by SMS' })).toBeInTheDocument();
+      name.set('Recovery code');
+      await fixture.whenStable();
+      expect(input).toHaveAccessibleName('Recovery code');
+    });
+
+    it('marks the input invalid, and resets without reporting a change of its own', async () => {
+      const user = userEvent.setup();
+      const control = new FormControl('', { nonNullable: true, validators: Validators.required });
+      const complete = vi.fn();
+      const { fixture } = await render(
+        `<volt-input-otp [formControl]="control" [length]="4" aria-label="Code" (complete)="done($event)" />`,
+        { imports: forms, componentProperties: { control, done: complete } }
+      );
+      const input = screen.getByRole('textbox', { name: 'Code' });
+      await user.click(input);
+      await user.tab();
+      await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
+      await user.type(input, '1234');
+      await waitFor(() => expect(input).not.toHaveAttribute('aria-invalid'));
+      const changes: string[] = [];
+      control.valueChanges.subscribe(value => changes.push(value));
+      control.reset();
+      await fixture.whenStable();
+      expect(input).toHaveValue('');
+      expect(changes).toEqual(['']);
+      expect(complete).toHaveBeenCalledTimes(1);
+    });
+
     it('fills the cells as the user types and ignores characters the pattern refuses', async () => {
       const user = userEvent.setup();
       const { container } = await render(`<volt-input-otp [length]="4" ariaLabel="Code" />`, {

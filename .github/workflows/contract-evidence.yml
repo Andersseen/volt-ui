@@ -73,8 +73,9 @@ jobs:
       EVIDENCE_LABEL: default-${{ matrix.browser }}
     steps:
       # The PR's head commit, not GitHub's synthetic merge commit: the evidence is for the branch SHA.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup
 
@@ -91,7 +92,7 @@ jobs:
 
       - name: Upload evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evidence-A-default-${{ matrix.browser }}
           path: evidence/
@@ -116,8 +117,9 @@ jobs:
       EVIDENCE_LABEL: ng${{ matrix.angular }}-${{ matrix.browser }}
     steps:
       # The PR's head commit, not GitHub's synthetic merge commit: the evidence is for the branch SHA.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup
 
@@ -129,11 +131,14 @@ jobs:
       # Tries a strict install first; if Quartz's peer ranges exclude this Angular, install.json
       # records strictPeerResolution FAIL and the --legacy-peer-deps retry (runtime evidence only).
       - name: Install, build, isolate and exercise both engines
-        run: node scripts/check-quartz-consumer.mjs ${{ matrix.angular }} --project=${{ matrix.browser }}
+        env:
+          ANGULAR: ${{ matrix.angular }}
+          BROWSER: ${{ matrix.browser }}
+        run: node scripts/check-quartz-consumer.mjs "$ANGULAR" --project="$BROWSER"
 
       - name: Upload evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evidence-B-dual-backend-ng${{ matrix.angular }}-${{ matrix.browser }}
           path: evidence/
@@ -154,8 +159,9 @@ jobs:
       EVIDENCE_LABEL: compat-ng${{ matrix.angular }}
     steps:
       # The PR's head commit, not GitHub's synthetic merge commit: the evidence is for the branch SHA.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup
       - name: Install Playwright Chromium
@@ -166,7 +172,7 @@ jobs:
 
       - name: Upload evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evidence-C-compat-ng${{ matrix.angular }}
           path: evidence/
@@ -181,16 +187,17 @@ jobs:
     timeout-minutes: 10
     steps:
       # The PR's head commit, not GitHub's synthetic merge commit: the evidence is for the branch SHA.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Download every evidence artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: evidence-*
           path: downloaded
@@ -224,7 +231,7 @@ jobs:
           } | tee -a merged/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the summary
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evidence-summary
           path: merged/SUMMARY.md

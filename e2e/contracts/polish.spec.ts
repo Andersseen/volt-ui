@@ -386,6 +386,7 @@ test.describe('spinner', () => {
 test.describe('empty state', () => {
   test('content, not a notification: no role, no live region; actions in tab order', async ({
     page,
+    browserName,
   }) => {
     await load(page, 'feedback-stable');
     const full = page.getByTestId('full');
@@ -396,7 +397,10 @@ test.describe('empty state', () => {
     const create = full.getByRole('button', { name: 'Create project' });
     const importButton = full.getByRole('button', { name: 'Import' });
     await create.focus();
-    await page.keyboard.press('Tab');
+    // macOS Safari moves Tab between fields only; Option+Tab reaches every control. A platform
+    // preference, not the component's tab order, which is what is asserted.
+    const macWebKit = browserName === 'webkit' && process.platform === 'darwin';
+    await page.keyboard.press(macWebKit ? 'Alt+Tab' : 'Tab');
     await expect(importButton).toBeFocused();
     expect(await style(importButton, 'box-shadow')).not.toBe('none');
   });

@@ -169,7 +169,7 @@ export const COMPONENT_GUIDES = {
     when: ['Entering verification codes of a fixed length.'],
     a11y: [
       'Typing, paste and the `pattern` filter are covered by tests.',
-      'The group has an `ariaLabel` (default “One-time password”); localise it.',
+      'The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby` (default “One-time password”); localise it. The cells are not focusable fields.',
     ],
   },
   'file-upload': {

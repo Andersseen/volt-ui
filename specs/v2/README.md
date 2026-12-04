@@ -40,6 +40,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | [12-complete-headless-backend-coverage.md](plans/12-complete-headless-backend-coverage.md)   | Las 45 familias con Quartz: Autofill, Range Slider, Input OTP, File Upload, Drawer, Popover, Toast, Toolbar, Date Picker |
 | [13-quartz-form-field-integration.md](plans/13-quartz-form-field-integration.md)             | Checkbox, Switch y Select de Quartz integrados en Form Field                                                             |
 | [14-consumer-integrity-release-fidelity.md](plans/14-consumer-integrity-release-fidelity.md) | IDs de paquete y copia aislados, resto de Form Field, LICENSE y frescura de la web                                       |
+| [15-production-readiness-supply-chain.md](plans/15-production-readiness-supply-chain.md)     | CI determinista, cadena de suministro, Combobox y OTP                                                                    |
 
 ## Hoja de ruta
 
@@ -58,6 +59,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 11    | Todas las composiciones de Recipes se instalan con Quartz         | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)           |
 | 13    | Con Quartz, Form Field conecta Checkbox, Switch y Select          | P2        | S–M             | 11                   | Hecho: plan 13 (AT manual pendiente)           |
 | 14    | Paquete y copia conviven; lo publicado y lo anunciado coinciden   | P1        | M               | 13                   | Hecho: plan 14 (AT manual pendiente)           |
+| 15    | La CI no depende de Glossa; la cadena de publicación está fijada  | P1        | M               | 14                   | Hecho: plan 15 (AT manual pendiente)           |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar
