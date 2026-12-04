@@ -10,7 +10,7 @@
       "dependsOn": ["^build"],
       "outputs": ["../../dist/apps/**"],
       "cache": false,
-      "env": ["PUBLIC_UMAMI_URL", "PUBLIC_UMAMI_WEBSITE_ID"]
+      "env": ["PUBLIC_UMAMI_URL", "PUBLIC_UMAMI_WEBSITE_ID", "VITE_I18N_REMOTE"]
     },
     "typecheck": {
       "inputs": [
