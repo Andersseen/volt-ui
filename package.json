@@ -136,7 +136,7 @@
     "@doqs/analog": "^0.15.0",
     "@etyma/analog": "1.0.0",
     "@etyma/angular": "1.0.0",
-    "@etyma/core": "1.0.0",
+    "@etyma/core": "1.1.0",
     "@floating-ui/dom": "^1.6.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "angular-movement": "^1.2.0",
