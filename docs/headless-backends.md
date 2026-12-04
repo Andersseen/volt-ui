@@ -432,3 +432,9 @@ yourself are untouched. `pnpm check:quartz-consumer` builds such an application 
 tarballs (`e2e/quartz-consumer/mixed.spec.ts`).
 
 Automated evidence only. Screen-reader rows 19-27 of `docs/quality/manual-a11y-checklist.md` are NOT TESTED.
+
+## Quartz status (2026-12-04)
+
+Experimental on every Angular range. Angular 22 cannot be installed strictly (`@quartz-headless/*` 0.16.0 declares
+`^21`), and on 21.2 the promotion criteria of plan 17 (visual parity and behavioural evidence for every family, manual
+assistive-technology checks) are not met.

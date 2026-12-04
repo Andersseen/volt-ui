@@ -33,7 +33,9 @@ function integration(plan, cwd) {
   const lines = [
     `Load it from your global stylesheet (${relative(cwd, stylesheet || path.join(root, 'src/styles.css'))}); Volt does not edit it:`,
     "  @import 'tailwindcss';",
-    ...(plan.themes.length > 1 ? [entries[0], '  (import one of them, or add "all" instead)'] : entries),
+    ...(plan.themes.length > 1
+      ? [entries[0], '  (import one of them, or add "all" instead)']
+      : entries),
   ];
   if (stylesheet && /@voltui\/components\/themes/.test(fs.readFileSync(stylesheet, 'utf-8'))) {
     lines.push(
@@ -113,7 +115,8 @@ function runThemeCommand(positionals, flags, { cwd, manifest, out, err }) {
     };
     if (!json) {
       if (dryRun) out('Dry run: nothing is written.');
-      for (const file of plan.files) out(`  ${file.action.padEnd(8)} ${displayDir}/${file.relPath}`);
+      for (const file of plan.files)
+        out(`  ${file.action.padEnd(8)} ${displayDir}/${file.relPath}`);
     }
     if (plan.conflicts.length > 0) {
       const message =
@@ -133,7 +136,8 @@ function runThemeCommand(positionals, flags, { cwd, manifest, out, err }) {
     }
     return 0;
   } catch (error) {
-    if (json) print({ schemaVersion: 1, error: { code: error.code || 'ERROR', message: error.message } });
+    if (json)
+      print({ schemaVersion: 1, error: { code: error.code || 'ERROR', message: error.message } });
     err(`❌ ${error.message}`);
     return failureCode;
   }

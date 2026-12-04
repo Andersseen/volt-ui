@@ -48,7 +48,10 @@ async function build(root, entry) {
     `@import 'tailwindcss';\n@import '${join(root, entry)}';\n${CUSTOM}`,
     { base: root, loadStylesheet }
   );
-  return compiler.build(CANDIDATES).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*\n/g, '\n');
+  return compiler
+    .build(CANDIDATES)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\n\s*\n/g, '\n');
 }
 
 describe('local theme CSS', () => {

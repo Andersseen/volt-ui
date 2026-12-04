@@ -56,10 +56,7 @@ function registryRoot() {
 function listThemes(root = registryRoot().themes) {
   const presetDir = path.join(root, 'presets');
   if (!fs.existsSync(presetDir)) {
-    throw new ThemeError(
-      'The theme registry is missing. Reinstall @voltui/cli.',
-      'MISSING_SOURCE'
-    );
+    throw new ThemeError('The theme registry is missing. Reinstall @voltui/cli.', 'MISSING_SOURCE');
   }
   const presets = fs
     .readdirSync(presetDir)
@@ -296,7 +293,11 @@ function diffThemes({ themeIds, targetDir, displayDir, manifest }) {
 
   return {
     schemaVersion: 1,
-    reference: { cli: versions.cli, registry: versions.registry, transform: THEME_TRANSFORM_VERSION },
+    reference: {
+      cli: versions.cli,
+      registry: versions.registry,
+      transform: THEME_TRANSFORM_VERSION,
+    },
     themes: themes.map(theme => theme.id),
     target: displayDir,
     tracked: record.exists,

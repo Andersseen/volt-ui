@@ -1636,7 +1636,9 @@ for (const [i, base] of ['ng-primitives', 'quartz'].entries()) {
     { cwd: dir }
   );
   const volt = join(dir, 'node_modules/.bin/volt');
-  exec(
+  // With a legacy Quartz install, `--install` stops at npm's strict peer resolution (Quartz declares
+  // Angular ^21). Run the command the CLI prints instead, with the override visible.
+  const added = exec(
     volt,
     [
       'starter',
@@ -1647,10 +1649,19 @@ for (const [i, base] of ['ng-primitives', 'quartz'].entries()) {
       `--base=${base}`,
       `--path=src-${name}`,
       `--ui=src-${name}/ui`,
-      '--install',
+      ...(legacy ? [] : ['--install']),
     ],
     { cwd: dir }
-  );
+  ).out;
+  if (legacy) {
+    const printed = /npm install ([^\n]+)/.exec(added)?.[1].trim().split(/\s+/);
+    assert(printed, `${name}: the CLI prints the packages the copied source needs`);
+    exec(
+      'npx',
+      ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund', '--legacy-peer-deps', ...printed],
+      { cwd: dir }
+    );
+  }
   exec(volt, ['theme', 'add', 'all', `--path=src-${name}/volt`, '--track'], { cwd: dir });
   exec(volt, ['theme', 'diff', 'all', `--path=src-${name}/volt`], { cwd: dir });
   for (const file of ['app.ts', 'main.ts', 'main.server.ts']) {
