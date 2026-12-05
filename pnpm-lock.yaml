@@ -295,7 +295,7 @@ importers:
         specifier: ^0.132.0
         version: 0.132.0(c7f004f2f906e1cb998446565a487f97)
       tailwind-merge:
-        specifier: ^3.7.2
+        specifier: ^3.0.0
         version: 3.7.2
       tslib:
         specifier: ^2.9.1
