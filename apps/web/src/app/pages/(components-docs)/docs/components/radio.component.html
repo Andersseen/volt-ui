@@ -32,10 +32,5 @@
     <app-api-reference [data]="radioApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="radioCode"
-    cliCommand="npx @voltui/cli add radio"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/radio' })"
-  />
+  <app-component-source name="radio" />
 </div>

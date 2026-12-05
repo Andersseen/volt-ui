@@ -17,11 +17,13 @@ import { DATE_PICKER_SNIPPET } from '../../../../lib/snippets/index';
 import { DATE_PICKER_USAGE } from '../../../../lib/snippets/usage';
 import { DATE_PICKER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-date-picker-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltDatePicker,
     VoltDatePickerCell,
     VoltDatePickerDateButton,
@@ -97,11 +99,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="datePickerApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add date-picker"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/date-picker' })"
-      />
+      <app-component-source name="date-picker" />
     </div>
   `,
 })

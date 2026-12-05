@@ -12,11 +12,13 @@ import { EMPTY_STATE_SNIPPET } from '../../../../lib/snippets/index';
 import { EMPTY_STATE_USAGE } from '../../../../lib/snippets/usage';
 import { EMPTY_STATE_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-empty-state-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltEmptyState,
     VoltEmptyStateTitle,
     VoltEmptyStateDescription,
@@ -84,11 +86,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="api" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add empty-state"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'class-variance-authority' })"
-      />
+      <app-component-source name="empty-state" />
     </div>
   `,
 })

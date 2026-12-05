@@ -6,11 +6,12 @@ import { TOOLBAR_SNIPPET } from '../../../../lib/snippets/index';
 import { TOOLBAR_USAGE } from '../../../../lib/snippets/usage';
 import { TOOLBAR_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-toolbar-demo',
   standalone: true,
-  imports: [VoltToolbar, VoltToolbarButton, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltToolbar, VoltToolbarButton, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -54,11 +55,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="toolbarApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add toolbar"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/toolbar' })"
-      />
+      <app-component-source name="toolbar" />
     </div>
   `,
 })

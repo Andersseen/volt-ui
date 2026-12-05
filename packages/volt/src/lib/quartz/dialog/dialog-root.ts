@@ -1,5 +1,6 @@
 import {
   booleanAttribute,
+  ChangeDetectorRef,
   DestroyRef,
   Directive,
   effect,
@@ -42,6 +43,10 @@ import {
  * overlay click, `close()`), `open` becomes `false` and `closed` emits the result. Works with
  * `voltDrawerContent` as well.
  *
+ * Setting `open` back to `true` from a `(closed)` handler reopens the dialog. From an
+ * `(openChange)` handler a boolean cannot say "closed, then open again" within one turn: call
+ * `reopen()` on the exported reference (`#root="voltDialogRoot"`) there instead.
+ *
  * Opening and closing are deferred to a microtask: views are never created during change
  * detection (where the `effect()` runs), and nothing happens on the server. A render hook is not
  * used on purpose — the dialog's focus trap moves focus in its own `afterNextRender`, which does
@@ -56,6 +61,7 @@ export class VoltDialogRoot<R = unknown> {
   private readonly dialog = inject(VoltDialogService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly viewContainerRef = inject(ViewContainerRef);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly open = model(false);
   readonly role = input<VoltDialogRole>('dialog');
@@ -97,6 +103,12 @@ export class VoltDialogRoot<R = unknown> {
     });
   }
 
+  /** Sets `open` to `true` and opens the dialog, even when the binding saw no change. */
+  reopen(): void {
+    this.open.set(true);
+    if (this.isBrowser) queueMicrotask(() => this.sync());
+  }
+
   private sync(): void {
     if (this.destroyed) return;
     const shouldOpen = this.open();
@@ -117,6 +129,9 @@ export class VoltDialogRoot<R = unknown> {
         if (this.ref === ref) {
           this.ref = null;
           this.open.set(false);
+          // Let the parent's `[open]` binding record this `false` before `closed` is emitted.
+          // Without it a handler writing `true` back changes nothing Angular can see.
+          this.changeDetector.detectChanges();
         }
         this.closed.emit(result);
       });

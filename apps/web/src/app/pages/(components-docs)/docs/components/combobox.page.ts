@@ -6,11 +6,12 @@ import { COMBOBOX_SNIPPET } from '../../../../lib/snippets/index';
 import { COMBOBOX_USAGE } from '../../../../lib/snippets/usage';
 import { COMBOBOX_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-combobox-demo',
   standalone: true,
-  imports: [VoltCombobox, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltCombobox, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -42,11 +43,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="comboboxApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add combobox"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/combobox' })"
-      />
+      <app-component-source name="combobox" />
     </div>
   `,
 })

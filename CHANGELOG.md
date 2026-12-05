@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Local themes: copy-and-own without the components package (`@voltui/cli`, minor; `@voltui/agent`, minor: skills)
+
+`specs/v2/plans/17-first-class-dual-backend.md`.
+
+- `volt theme list|info|add|diff`: the theme CSS as consumer-owned files, derived from the package's theme sources,
+  with the same conflict, rollback and provenance rules as `volt add`. `init` and `add` are unchanged.
+
+### Backend and distribution on voltui.dev (deployed, no package)
+
+- Component pages select headless backend and distribution (persisted, shareable as `?backend=` / `?mode=`); the source
+  section shows the library files or what `volt add` writes for that selection. Live demos still run ng-primitives and
+  say so.
+
+### CI (repository only, no package)
+
+- Pull requests run the jobs their changed paths can affect; the aggregate check fails closed; Contract Evidence is
+  manual only. `main`, weekly and manual runs are unchanged.
+
+### Reopening a controlled dialog (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
+
+- Fixed (both backends): a `(closed)` handler that set `voltDialogRoot`'s `open` back to `true` left `open` true with
+  no dialog. Added `reopen()` for the same request made from `(openChange)`.
+
 ### Product quality and adoption (`@voltui/agent`, minor)
 
 `specs/v2/plans/16-product-quality-intelligent-adoption.md`.

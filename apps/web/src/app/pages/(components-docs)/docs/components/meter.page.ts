@@ -12,11 +12,13 @@ import { METER_SNIPPET } from '../../../../lib/snippets/index';
 import { METER_USAGE } from '../../../../lib/snippets/usage';
 import { METER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-meter-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltMeter,
     VoltMeterTrack,
     VoltMeterIndicator,
@@ -58,11 +60,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="meterApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add meter"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/meter' })"
-      />
+      <app-component-source name="meter" />
     </div>
   `,
 })

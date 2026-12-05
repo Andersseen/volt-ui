@@ -362,5 +362,6 @@ module.exports = {
   diffComponents,
   formatReport,
   classify,
+  readContained,
   STATUS_HELP,
 };

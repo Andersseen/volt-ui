@@ -109,10 +109,5 @@
     <app-api-reference [data]="dialogApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="dialogCode"
-    cliCommand="npx @voltui/cli add dialog"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/dialog' })"
-  />
+  <app-component-source name="dialog" />
 </div>

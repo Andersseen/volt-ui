@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { VoltRangeSlider } from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
-import { RANGE_SLIDER_SNIPPET } from '../../../../lib/snippets/index';
 import { RANGE_SLIDER_USAGE } from '../../../../lib/snippets/usage';
 import { RANGE_SLIDER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-range-slider-demo',
   standalone: true,
-  imports: [VoltRangeSlider, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltRangeSlider, CodePanel, ApiReference],
   templateUrl: './range-slider.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -20,7 +20,6 @@ export default class RangeSliderDemo {
   protected readonly t = this.translations.t;
 
   readonly rangeSliderApi = RANGE_SLIDER_API;
-  readonly rangeSliderCode = RANGE_SLIDER_SNIPPET;
   readonly rangeSliderUsage = RANGE_SLIDER_USAGE;
   readonly low = signal(20);
   readonly high = signal(80);

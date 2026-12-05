@@ -7,11 +7,12 @@ import { SPINNER_SNIPPET } from '../../../../lib/snippets/index';
 import { SPINNER_USAGE } from '../../../../lib/snippets/usage';
 import { SPINNER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-spinner-demo',
   standalone: true,
-  imports: [VoltSpinner, VoltNativeButton, CodePanel, Prose, ApiReference],
+  imports: [ComponentSourceViewer, VoltSpinner, VoltNativeButton, CodePanel, Prose, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -62,11 +63,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="api" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add spinner"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'class-variance-authority' })"
-      />
+      <app-component-source name="spinner" />
     </div>
   `,
 })

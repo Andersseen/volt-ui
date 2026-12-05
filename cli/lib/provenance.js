@@ -29,7 +29,8 @@ const path = require('path');
 const PROVENANCE_FILE = '.volt-ui.json';
 const PROVENANCE_SCHEMA_VERSION = 1;
 const MAX_RECORD_BYTES = 1024 * 1024;
-const BASES = ['ng-primitives', 'quartz'];
+// `theme` marks a folder of copied theme files (`volt theme add --track`), which has no backend.
+const BASES = ['ng-primitives', 'quartz', 'theme'];
 
 class ProvenanceError extends Error {
   constructor(message, code) {
@@ -196,7 +197,8 @@ function mergeRecord(existing, entries, { base, source }) {
   if (existing && existing.base !== base) {
     throw new ProvenanceError(
       `${PROVENANCE_FILE} records the "${existing.base}" base, but this add uses "${base}".\n` +
-        '   Mixing headless engines in one directory is not supported. Nothing was changed.',
+        '   Mixing headless engines, or components and theme files, in one tracked directory is not supported.\n' +
+        '   Nothing was changed.',
       'BASE_MISMATCH'
     );
   }

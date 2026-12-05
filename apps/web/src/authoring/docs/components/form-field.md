@@ -51,14 +51,4 @@ Or import it from the package:
 npm install @voltui/components
 ```
 
-## Source
-
-Copy this code to your project. The component uses `ng-primitives/form-field`.
-
-::source{file="packages/volt/src/lib/components/form-field/form-field.ts" title="form-field.ts"}
-
-::source{file="packages/volt/src/lib/components/form-field/form-field-label.ts" title="form-field-label.ts"}
-
-::source{file="packages/volt/src/lib/components/form-field/form-field-hint.ts" title="form-field-hint.ts"}
-
-::source{file="packages/volt/src/lib/components/form-field/form-field-error.ts" title="form-field-error.ts"}
+::demo[source-form-field]

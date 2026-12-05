@@ -2,15 +2,16 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltAccordion, VoltAccordionItem, VoltAccordionTrigger, VoltAccordionContent } from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
-import { ACCORDION_SNIPPET } from '../../../../lib/snippets/index';
 import { ACCORDION_USAGE } from '../../../../lib/snippets/usage';
 import { ACCORDION_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-accordion-demo',
   standalone: true,
   imports: [
+    ComponentSourceViewer,
     VoltAccordion,
     VoltAccordionItem,
     VoltAccordionTrigger,
@@ -27,6 +28,5 @@ export default class AccordionDemo {
   protected readonly t = this.translations.t;
 
   readonly accordionApi = ACCORDION_API;
-  readonly accordionCode = ACCORDION_SNIPPET;
   readonly accordionUsage = ACCORDION_USAGE;
 }

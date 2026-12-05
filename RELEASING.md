@@ -145,6 +145,23 @@ unreachable or serves an invalid catalog, `vite build` fails and nothing is depl
 live. Recovery is to fix Glossa and re-run CI on `main`. Never deploy a snapshot build. The deployed sites also read
 Glossa at runtime, so an outage affects their copy independently of any build.
 
+## CI profiles
+
+**Pull request: affected verification.** `scripts/ci-scope.mjs` maps each changed path to the jobs it can affect and
+takes the union. Lint/typecheck/generated files and the unit tests always run. Shared code, the library, themes,
+scripts, dependencies, workflows and any path no rule claims select everything, as does a diff that cannot be read.
+
+**Full verification** runs every job: pushes to `main`, the weekly schedule, and on demand with Actions → CI → Run
+workflow (any branch) or `gh workflow run CI --ref <branch>`. Release follows only a successful run of CI on the exact
+`main` commit, which is always a full one.
+
+**The gate.** `Verify · …` is the one check to require in branch protection (name unchanged). `scripts/ci-gate.mjs`
+fails it unless every selected job succeeded; a job may be skipped only when the scope did not select it. A new job
+must be listed there and in `verify.needs`.
+
+**Contract Evidence** is manual only. On pull requests it repeated jobs CI already runs for the same commit. Run it
+when you want the downloadable reports, or Angular 22 evidence before merging.
+
 ## Workflow policy
 
 `pnpm check:workflows` (part of the `static` job) enforces: every external Action pinned to a full commit SHA with

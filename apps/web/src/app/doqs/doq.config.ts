@@ -14,6 +14,12 @@ import {
   ThemeDensityAvailability,
 } from './host/availability';
 import { ComponentCatalog } from './host/component-catalog';
+import {
+  CheckboxSource,
+  FormFieldSource,
+  InputSource,
+  SelectSource,
+} from './host/component-sources';
 import { ThemePresets } from './host/theme-presets';
 import { CheckboxPlayground } from './playgrounds/checkbox-playground';
 import { FormFieldPlayground } from './playgrounds/form-field-playground';
@@ -59,6 +65,10 @@ export const doqConfig = defineDoqConfig({
     'api-input': InputApi,
     'api-checkbox': CheckboxApi,
     'api-select': SelectApi,
+    'source-form-field': FormFieldSource,
+    'source-input': InputSource,
+    'source-checkbox': CheckboxSource,
+    'source-select': SelectSource,
     'component-catalog': ComponentCatalog,
     'theme-presets': ThemePresets,
     'availability-cli': CliAvailability,

@@ -34,10 +34,5 @@
     <app-api-reference [data]="tooltipApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="tooltipCode"
-    cliCommand="npx @voltui/cli add tooltip"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/tooltip' })"
-  />
+  <app-component-source name="tooltip" />
 </div>

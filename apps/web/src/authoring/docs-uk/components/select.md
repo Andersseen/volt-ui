@@ -55,12 +55,4 @@ npx @voltui/cli add select
 npm install @voltui/components
 ```
 
-## Вихідний код
-
-Скопіюйте цей код у свій проєкт. Компонент використовує `ng-primitives/select`.
-
-::source{file="packages/volt/src/lib/components/select/select.ts" title="select.ts"}
-
-::source{file="packages/volt/src/lib/components/select/select-content.ts" title="select-content.ts"}
-
-::source{file="packages/volt/src/lib/components/select/select-item.ts" title="select-item.ts"}
+::demo[source-select]

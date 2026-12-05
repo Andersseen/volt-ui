@@ -6,11 +6,12 @@ import { TOAST_SNIPPET } from '../../../../lib/snippets/index';
 import { TOAST_USAGE } from '../../../../lib/snippets/usage';
 import { TOAST_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { ComponentSourceViewer } from '../../../../components/component-source';
 
 @Component({
   selector: 'app-toast-demo',
   standalone: true,
-  imports: [VoltNativeButton, CodePanel, ApiReference],
+  imports: [ComponentSourceViewer, VoltNativeButton, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
@@ -38,11 +39,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
         <app-api-reference [data]="toastApi" />
       </div>
 
-      <app-code-panel
-        [code]="code"
-        cliCommand="npx @voltui/cli add toast"
-        [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/toast' })"
-      />
+      <app-component-source name="toast" />
     </div>
   `,
 })

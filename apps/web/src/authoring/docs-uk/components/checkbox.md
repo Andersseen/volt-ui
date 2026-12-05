@@ -49,8 +49,4 @@ npx @voltui/cli add checkbox
 npm install @voltui/components
 ```
 
-## Вихідний код
-
-Скопіюйте цей код у свій проєкт. Компонент використовує `ng-primitives/checkbox`.
-
-::source{file="packages/volt/src/lib/components/checkbox/checkbox.ts" title="checkbox.ts"}
+::demo[source-checkbox]

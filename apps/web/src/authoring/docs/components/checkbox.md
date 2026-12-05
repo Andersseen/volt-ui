@@ -49,8 +49,4 @@ Or import it from the package:
 npm install @voltui/components
 ```
 
-## Source
-
-Copy this code to your project. The component uses `ng-primitives/checkbox`.
-
-::source{file="packages/volt/src/lib/components/checkbox/checkbox.ts" title="checkbox.ts"}
+::demo[source-checkbox]

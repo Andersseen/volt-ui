@@ -42,10 +42,5 @@
     <app-api-reference [data]="avatarApi" />
   </div>
 
-  <!-- Source Code Section -->
-  <app-code-panel
-    [code]="avatarCode"
-    cliCommand="npx @voltui/cli add avatar"
-    [description]="t('ui.codePanel.copyNoteDep', { dep: 'ng-primitives/avatar' })"
-  />
+  <app-component-source name="avatar" />
 </div>
