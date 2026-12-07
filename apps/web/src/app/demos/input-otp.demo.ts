@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltInputOtp } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-input-otp-live-demo',
@@ -8,5 +9,5 @@ import { VoltInputOtp } from 'volt';
   templateUrl: './input-otp.demo.html',
 })
 export class InputOtpDemo {
-  readonly codeValue = signal('');
+  readonly codeValue = preserved('codeValue', '');
 }

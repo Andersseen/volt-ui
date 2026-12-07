@@ -1,5 +1,6 @@
 import { NgComponentOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -39,6 +40,8 @@ export type RenderedEngine = 'ng-primitives' | 'quartz' | 'shared';
     class: 'block',
     '[attr.data-demo]': 'name()',
     '[attr.data-demo-engine]': 'engine()',
+    // Set once the browser has rendered (and hydrated) the demo: from then on it answers input.
+    '[attr.data-demo-ready]': 'ready() ? "" : null',
   },
   template: `
     <p class="mb-2 font-mono text-xs text-muted-foreground" data-testid="demo-engine">
@@ -57,6 +60,7 @@ export class BackendDemo {
 
   private readonly backend = inject(BackendStore).backend;
   private readonly quartzHost = signal<Type<unknown> | null>(null);
+  protected readonly ready = signal(false);
   private readonly loader = computed(() => QUARTZ_DEMOS[this.name()]);
 
   protected readonly component = computed(() =>
@@ -80,6 +84,7 @@ export class BackendDemo {
   });
 
   constructor() {
+    afterNextRender(() => this.ready.set(true));
     effect(() => {
       const load = this.loader();
       if (this.backend() !== 'quartz' || !load || untracked(this.quartzHost)) return;

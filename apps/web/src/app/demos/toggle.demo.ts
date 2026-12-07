@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltToggle } from 'volt';
 import { LmnBoldIcon, LmnItalicIcon } from 'lumen-icons';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-toggle-live-demo',
@@ -9,6 +10,6 @@ import { LmnBoldIcon, LmnItalicIcon } from 'lumen-icons';
   templateUrl: './toggle.demo.html',
 })
 export class ToggleDemo {
-  italic = signal(false);
-  bold = signal(true);
+  italic = preserved('italic', false);
+  bold = preserved('bold', true);
 }

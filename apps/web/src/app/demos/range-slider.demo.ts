@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltRangeSlider } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-range-slider-live-demo',
@@ -8,6 +9,6 @@ import { VoltRangeSlider } from 'volt';
   templateUrl: './range-slider.demo.html',
 })
 export class RangeSliderDemo {
-  readonly low = signal(20);
-  readonly high = signal(80);
+  readonly low = preserved('low', 20);
+  readonly high = preserved('high', 80);
 }

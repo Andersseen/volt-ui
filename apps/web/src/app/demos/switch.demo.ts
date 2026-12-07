@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltSwitch, VoltLabel } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-switch-live-demo',
@@ -8,5 +9,5 @@ import { VoltSwitch, VoltLabel } from 'volt';
   templateUrl: './switch.demo.html',
 })
 export class SwitchDemo {
-  readonly enabled = signal(false);
+  readonly enabled = preserved('enabled', false);
 }

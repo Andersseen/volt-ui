@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-listbox-live-demo',
@@ -8,5 +9,5 @@ import { VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection }
   templateUrl: './listbox.demo.html',
 })
 export class ListboxDemo {
-  readonly selected = signal(['angular']);
+  readonly selected = preserved('selected', ['angular']);
 }

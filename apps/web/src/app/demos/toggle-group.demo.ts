@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-toggle-group-live-demo',
@@ -8,5 +9,5 @@ import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
   templateUrl: './toggle-group.demo.html',
 })
 export class ToggleGroupDemo {
-  readonly value = signal(['bold']);
+  readonly value = preserved('value', ['bold']);
 }

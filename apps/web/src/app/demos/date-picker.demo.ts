@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import {
   NgpDatePickerCellRender,
   NgpDatePickerRowRender,
@@ -10,6 +10,7 @@ import {
   VoltDatePickerNextMonth,
   VoltDatePickerPreviousMonth,
 } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-date-picker-live-demo',
@@ -28,8 +29,8 @@ import {
   templateUrl: './date-picker.demo.html',
 })
 export class DatePickerDemo {
-  readonly date = signal<Date | undefined>(new Date(2026, 4, 14));
-  readonly focusedDate = signal<Date>(new Date(2026, 4, 14));
+  readonly date = preserved<Date | undefined>('date', new Date(2026, 4, 14));
+  readonly focusedDate = preserved<Date>('focusedDate', new Date(2026, 4, 14));
   readonly label = computed(() =>
     this.focusedDate().toLocaleString('en-US', {
       month: 'long',

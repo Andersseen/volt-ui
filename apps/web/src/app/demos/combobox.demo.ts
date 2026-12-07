@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltCombobox } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-combobox-live-demo',
@@ -8,6 +9,6 @@ import { VoltCombobox } from 'volt';
   templateUrl: './combobox.demo.html',
 })
 export class ComboboxDemo {
-  readonly framework = signal('');
+  readonly framework = preserved('framework', '');
   readonly frameworks = ['Angular', 'React', 'Vue', 'Svelte'];
 }

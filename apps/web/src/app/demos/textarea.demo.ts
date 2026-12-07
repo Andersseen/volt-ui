@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltTextarea } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-textarea-live-demo',
@@ -8,5 +9,5 @@ import { VoltTextarea } from 'volt';
   templateUrl: './textarea.demo.html',
 })
 export class TextareaDemo {
-  readonly message = signal('Write a short note...');
+  readonly message = preserved('message', 'Write a short note...');
 }

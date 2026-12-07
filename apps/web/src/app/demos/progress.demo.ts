@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltProgress, VoltProgressLabel, VoltProgressValue } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-progress-live-demo',
@@ -8,5 +9,5 @@ import { VoltProgress, VoltProgressLabel, VoltProgressValue } from 'volt';
   templateUrl: './progress.demo.html',
 })
 export class ProgressDemo {
-  readonly value = signal(60);
+  readonly value = preserved('value', 60);
 }

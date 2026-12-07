@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   VoltPagination,
   VoltPaginationPrevious,
   VoltPaginationButton,
   VoltPaginationNext,
 } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-pagination-live-demo',
@@ -13,5 +14,5 @@ import {
   templateUrl: './pagination.demo.html',
 })
 export class PaginationDemo {
-  readonly page = signal(2);
+  readonly page = preserved('page', 2);
 }

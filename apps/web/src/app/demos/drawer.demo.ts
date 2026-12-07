@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   VoltDrawer,
   VoltDrawerContent,
@@ -10,6 +10,7 @@ import {
   VoltSwitch,
 } from 'volt';
 import { LmnXIcon } from 'lumen-icons';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-drawer-live-demo',
@@ -28,6 +29,6 @@ import { LmnXIcon } from 'lumen-icons';
   templateUrl: './drawer.demo.html',
 })
 export class DrawerDemo {
-  readonly darkMode = signal(false);
-  readonly notifications = signal(false);
+  readonly darkMode = preserved('darkMode', false);
+  readonly notifications = preserved('notifications', false);
 }

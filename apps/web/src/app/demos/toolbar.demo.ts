@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { VoltToolbar, VoltToolbarButton } from 'volt';
+import { preserved } from '../components/demo/demo-memory';
 
 @Component({
   selector: 'app-toolbar-live-demo',
@@ -8,6 +9,6 @@ import { VoltToolbar, VoltToolbarButton } from 'volt';
   templateUrl: './toolbar.demo.html',
 })
 export class ToolbarDemo {
-  protected readonly bold = signal(false);
-  protected readonly italic = signal(false);
+  protected readonly bold = preserved('bold', false);
+  protected readonly italic = preserved('italic', false);
 }
