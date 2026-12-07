@@ -99,7 +99,51 @@ const prettier = await import('prettier');
 const format = async (file, text) =>
   prettier.format(text, { ...(await prettier.resolveConfig(file)), filepath: file });
 
-const outputs = [[TS_OUT, await format(TS_OUT, ts)]];
+// What each backend installs on, derived from peer ranges: Volt's own and the Quartz release in
+// node_modules (the pinned one). A major Volt supports that Quartz's peers exclude installs only
+// with --legacy-peer-deps; the sites say so from these values instead of typing the versions.
+const voltPackage = JSON.parse(readFileSync(join(ROOT, 'packages/volt/package.json'), 'utf8'));
+const quartzPackage = JSON.parse(
+  readFileSync(join(ROOT, 'node_modules/@quartz-headless/primitives/package.json'), 'utf8')
+);
+const voltRange = voltPackage.peerDependencies['@angular/core'];
+const quartzRange = quartzPackage.peerDependencies['@angular/core'];
+/** `^21.2.0 || ^22.0.0` → [{ major: 21, minor: 2 }, { major: 22, minor: 0 }] (caret ranges only). */
+const caretRanges = range =>
+  range.split('||').map(part => {
+    const match = /^\s*\^(\d+)\.(\d+)\.\d+\s*$/.exec(part);
+    if (!match) throw new Error(`backend-support: cannot read the Angular peer range "${range}"`);
+    return { major: Number(match[1]), minor: Number(match[2]) };
+  });
+const label = ({ major, minor }) => (minor > 0 ? `${major}.${minor}+` : `${major}`);
+const voltAngular = caretRanges(voltRange);
+const quartzMajors = new Set(caretRanges(quartzRange).map(entry => entry.major));
+const summary = `
+/** How many families each classification holds: the numbers every coverage claim is built from. */
+export const BACKEND_COVERAGE = ${JSON.stringify({
+  families: families.length,
+  quartzImplementations: counts.separate,
+  shared: counts.shared,
+  ngPrimitivesOnly: counts['ng-primitives-only'],
+})} as const;
+
+/**
+ * The Angular versions each backend installs on. \`strict\`: a plain install resolves. \`legacyPeerDeps\`:
+ * Volt supports the version and the suite passes on it, but the Quartz release pinned here declares
+ * peers that exclude it, so npm needs --legacy-peer-deps.
+ */
+export const BACKEND_ANGULAR = ${JSON.stringify({
+  'ng-primitives': { peerRange: voltRange, strict: voltAngular.map(label) },
+  quartz: {
+    version: quartzPackage.version,
+    peerRange: quartzRange,
+    strict: voltAngular.filter(entry => quartzMajors.has(entry.major)).map(label),
+    legacyPeerDeps: voltAngular.filter(entry => !quartzMajors.has(entry.major)).map(label),
+  },
+})} as const;
+`;
+
+const outputs = [[TS_OUT, await format(TS_OUT, ts + summary)]];
 for (const file of TABLE_FILES) {
   const text = readFileSync(file, 'utf8');
   if (!START.test(text)) {

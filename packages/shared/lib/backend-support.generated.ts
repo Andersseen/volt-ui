@@ -391,3 +391,21 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications. Differences: no swipe-to-dismiss, a notification past `maxToasts` is dropped (oldest first) instead of stacked behind, and an expired or dismissed toast leaves immediately (no exit animation).",
   },
 };
+
+/** How many families each classification holds: the numbers every coverage claim is built from. */
+export const BACKEND_COVERAGE = {
+  families: 45,
+  quartzImplementations: 34,
+  shared: 11,
+  ngPrimitivesOnly: 0,
+} as const;
+
+/**
+ * The Angular versions each backend installs on. `strict`: a plain install resolves. `legacyPeerDeps`:
+ * Volt supports the version and the suite passes on it, but the Quartz release pinned here declares
+ * peers that exclude it, so npm needs --legacy-peer-deps.
+ */
+export const BACKEND_ANGULAR = {
+  'ng-primitives': { peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
+  quartz: { version: '0.16.0', peerRange: '^21.0.0', strict: ['21.2+'], legacyPeerDeps: ['22'] },
+} as const;
