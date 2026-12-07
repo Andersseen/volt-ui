@@ -170,10 +170,10 @@ const index =
   `export const SHARED_DEMOS: readonly string[] = ${JSON.stringify(shared)};\n`;
 files.set(join(OUT, 'index.generated.ts'), index);
 
-const config = await resolveConfig(join(OUT, 'index.generated.ts'));
 let stale = false;
 for (const [path, raw] of files) {
-  const text = await format(raw, { ...config, filepath: path });
+  // Per file: an .html twin is formatted by the HTML overrides, exactly as lint-staged would.
+  const text = await format(raw, { ...((await resolveConfig(path)) ?? {}), filepath: path });
   const current = existsSync(path) ? readFileSync(path, 'utf8') : null;
   if (current === text) continue;
   if (CHECK) {

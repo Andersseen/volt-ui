@@ -19,7 +19,9 @@
       </div>
       <div *voltDatePickerRowRender class="grid grid-cols-7 gap-1">
         <volt-date-picker-cell *voltDatePickerCellRender="let day">
-          <volt-date-picker-date-button> {{ day.getDate() }} </volt-date-picker-date-button>
+          <volt-date-picker-date-button>
+            {{ day.getDate() }}
+          </volt-date-picker-date-button>
         </volt-date-picker-cell>
       </div>
     </volt-date-picker-grid>
