@@ -20,8 +20,9 @@ import { CodeWindow } from '../code-window';
         <div class="mt-5 space-y-2 border-t border-border/60 pt-4">
           @for (attr of attributes; track attr.name) {
             <p class="truncate">
-              <span class="text-primary">{{ attr.name }}</span
-              >=<span class="text-muted-foreground">"{{ attr.value }}"</span>
+              <span class="text-primary">{{ attr.name }}</span>=<span class="text-muted-foreground"
+                >"{{ attr.value }}"</span
+              >
             </p>
           }
         </div>

@@ -69,13 +69,17 @@ describe('generated outputs follow the source or fail', () => {
     // Regenerating repairs it.
     expect(run('scripts/generate-api-reference.mjs').status).toBe(0);
     expect(run('scripts/generate-api-reference.mjs', '--check').status).toBe(0);
-    expect(readFileSync(join(copy, 'apps/web/src/server/routes/mcp/api.generated.ts'), 'utf8')).toMatch(
-      /name: 'tone'|"name": "tone"/
-    );
+    expect(
+      readFileSync(join(copy, 'apps/web/src/server/routes/mcp/api.generated.ts'), 'utf8')
+    ).toMatch(/name: 'tone'|"name": "tone"/);
   }, 60_000);
 
   it('a changed selector makes the copy-mode names stale', () => {
-    edit('packages/volt/src/lib/components/card/card.ts', "selector: 'volt-card-title'", "selector: 'volt-card-heading'");
+    edit(
+      'packages/volt/src/lib/components/card/card.ts',
+      "selector: 'volt-card-title'",
+      "selector: 'volt-card-heading'"
+    );
     const result = run('scripts/generate-api-reference.mjs', '--check');
     expect(result.status).toBe(1);
     expect(result.out).toContain('packages/shared/lib/volt-names.generated.ts');
@@ -91,7 +95,10 @@ describe('generated outputs follow the source or fail', () => {
     const table = readFileSync(join(copy, 'COMPONENT_STATUS.md'), 'utf8');
     const row = table.split('\n').find(line => /^\|\s*avatar\s*\|\s*stable\s*\|/.test(line));
     expect(row, 'avatar row').toBeTruthy();
-    writeFileSync(join(copy, 'COMPONENT_STATUS.md'), table.replace(row, row.replace('stable', 'beta')));
+    writeFileSync(
+      join(copy, 'COMPONENT_STATUS.md'),
+      table.replace(row, row.replace('stable', 'beta'))
+    );
     const stale = run('cli/generate-manifest.js', '--check');
     expect(stale.status).toBe(1);
     expect(stale.out).toContain('is stale');
@@ -100,11 +107,18 @@ describe('generated outputs follow the source or fail', () => {
 
   it('an npm import the package does not declare fails the manifest', () => {
     const file = join(copy, 'packages/volt/src/lib/components/separator/separator.ts');
-    writeFileSync(file, `import { something } from 'left-pad';\nvoid something;\n${readFileSync(file, 'utf8')}`);
+    writeFileSync(
+      file,
+      `import { something } from 'left-pad';\nvoid something;\n${readFileSync(file, 'utf8')}`
+    );
     const result = run('cli/generate-manifest.js', '--check');
     expect(result.status).toBe(1);
-    expect(result.out).toContain('imports "left-pad", which packages/volt/package.json does not declare');
+    expect(result.out).toContain(
+      'imports "left-pad", which packages/volt/package.json does not declare'
+    );
     rmSync(dirname(file), { recursive: true, force: true });
-    cpSync(join(ROOT, 'packages/volt/src/lib/components/separator'), dirname(file), { recursive: true });
+    cpSync(join(ROOT, 'packages/volt/src/lib/components/separator'), dirname(file), {
+      recursive: true,
+    });
   }, 60_000);
 });
