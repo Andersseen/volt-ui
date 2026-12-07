@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { VoltNativeButton, VoltToastService } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { TOAST_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,12 +6,13 @@ import { TOAST_USAGE } from '../../../../lib/snippets/usage';
 import { TOAST_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ToastDemo } from '../../../../demos/toast.demo';
 
 @Component({
   selector: 'app-toast-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltNativeButton, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -23,15 +23,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex flex-wrap items-center justify-center gap-3"
-        >
-          <button voltButton type="button" (click)="save()">Show toast</button>
-          <button voltButton variant="outline" type="button" (click)="copy()">Success</button>
-          <button voltButton variant="outline" type="button" (click)="warn()">Warning</button>
-          <button voltButton variant="outline" type="button" (click)="info()">Info</button>
-          <button voltButton variant="destructive" type="button" (click)="fail()">Error</button>
-        </div>
+        <app-backend-demo name="toast" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -43,9 +35,8 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class ToastDemo {
+export default class ToastPage {
   private readonly translations = injectAppI18n();
-  private readonly toast = inject(VoltToastService);
 
   protected readonly t = this.translations.t;
 
@@ -53,25 +44,5 @@ export default class ToastDemo {
   readonly code = TOAST_SNIPPET;
   readonly usage = TOAST_USAGE;
 
-  protected save(): void {
-    this.toast.show({ title: 'Changes saved', description: 'Your workspace has been updated.' });
-  }
-
-  protected copy(): void {
-    this.toast.success('Copied to clipboard');
-  }
-
-  protected warn(): void {
-    this.toast.warning('Connection needs attention', {
-      description: 'Reconnect your Cloudflare account.',
-    });
-  }
-
-  protected info(): void {
-    this.toast.info('New version available');
-  }
-
-  protected fail(): void {
-    this.toast.error('Could not save', { description: 'Check your connection and try again.' });
-  }
+  protected readonly demoHost = ToastDemo;
 }

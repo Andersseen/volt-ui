@@ -29,9 +29,24 @@ export interface ApiVariantGroup {
   default?: string;
 }
 
+/**
+ * The family as `@voltui/components/quartz` provides it. `shared`: no headless engine, one source,
+ * the same API. `own`: the Quartz implementation's directives, read from its source, and the public
+ * names only one of the two entry points exports (lib/quartz/contract-exceptions.json).
+ */
+export type QuartzApi =
+  | { source: 'shared' }
+  | {
+      source: 'own';
+      directives: ApiDirectiveInfo[];
+      omittedExports: string[];
+      addedExports: string[];
+    };
+
 export interface ComponentApi {
   directives: ApiDirectiveInfo[];
   variants?: ApiVariantGroup[];
+  quartz?: QuartzApi;
 }
 
 export const ACCORDION_API: ComponentApi = {
@@ -72,6 +87,47 @@ export const ACCORDION_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltAccordionContent',
+        selector: 'volt-accordion-content',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltAccordionItem',
+        selector: 'volt-accordion-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', required: true },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltAccordionTrigger',
+        selector: 'volt-accordion-trigger',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltAccordion',
+        selector: 'volt-accordion',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'type', type: 'VoltAccordionType', default: "'single'" },
+          { name: 'collapsible', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'value', type: 'string | string[] | null', default: 'null' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'vertical'" },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string | string[] | null' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const ALERT_API: ComponentApi = {
@@ -106,6 +162,7 @@ export const ALERT_API: ComponentApi = {
       default: 'default',
     },
   ],
+  quartz: { source: 'shared' },
 };
 
 export const AUTOFILL_API: ComponentApi = {
@@ -118,6 +175,25 @@ export const AUTOFILL_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltAutofill',
+        selector: '[voltAutofill]',
+        inputs: [],
+        outputs: [{ name: 'autofillChange', type: 'boolean' }],
+      },
+    ],
+    omittedExports: [
+      'NgpAutofillProps',
+      'NgpAutofillState',
+      'injectAutofillState',
+      'ngpAutofill',
+      'provideAutofillState',
+    ],
+    addedExports: [],
+  },
 };
 
 export const AVATAR_API: ComponentApi = {
@@ -145,6 +221,34 @@ export const AVATAR_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltAvatarFallback',
+        selector: 'volt-avatar-fallback',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'delay', type: 'number', default: '0' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltAvatarImage',
+        selector: 'img[voltAvatarImage]',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltAvatar',
+        selector: 'volt-avatar',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const BADGE_API: ComponentApi = {
@@ -166,6 +270,7 @@ export const BADGE_API: ComponentApi = {
       default: 'solid',
     },
   ],
+  quartz: { source: 'shared' },
 };
 
 export const BREADCRUMBS_API: ComponentApi = {
@@ -223,6 +328,7 @@ export const BREADCRUMBS_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const BUTTON_API: ComponentApi = {
@@ -277,6 +383,59 @@ export const BUTTON_API: ComponentApi = {
     },
     { name: 'size', options: ['sm', 'md', 'lg', 'icon'], default: 'md' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltButton',
+        selector: 'volt-button',
+        inputs: [
+          { name: 'variant', type: "ButtonVariants['variant']", default: "'solid'" },
+          { name: 'size', type: "ButtonVariants['size']", default: "'md'" },
+          { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'customClass', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'aria-labelledby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          {
+            name: 'aria-expanded',
+            type: 'string | null',
+            default: 'null',
+            transform: 'toAriaString',
+          },
+          {
+            name: 'aria-pressed',
+            type: 'string | null',
+            default: 'null',
+            transform: 'toAriaString',
+          },
+          { name: 'aria-controls', type: 'string | null | undefined', default: 'undefined' },
+          {
+            name: 'aria-haspopup',
+            type: 'string | null',
+            default: 'null',
+            transform: 'toAriaString',
+          },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNativeButton',
+        selector: 'button[voltButton], a[voltButton]',
+        inputs: [
+          { name: 'variant', type: "ButtonVariants['variant']", default: "'solid'" },
+          { name: 'size', type: "ButtonVariants['size']", default: "'md'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const CARD_API: ComponentApi = {
@@ -319,6 +478,7 @@ export const CARD_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const CHECKBOX_API: ComponentApi = {
@@ -343,6 +503,31 @@ export const CHECKBOX_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltCheckbox',
+        selector: 'volt-checkbox',
+        inputs: [
+          { name: 'id', type: 'unknown', default: "injectVoltId('volt-checkbox')" },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'checked', type: 'boolean', default: 'false' },
+          { name: 'indeterminate', type: 'boolean', default: 'false' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'required', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [
+          { name: 'checkedChange', type: 'boolean' },
+          { name: 'indeterminateChange', type: 'boolean' },
+        ],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const COMBOBOX_API: ComponentApi = {
@@ -437,6 +622,103 @@ export const COMBOBOX_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltComboboxButton',
+        selector: 'volt-combobox-button',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox-button')" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltComboboxDropdown',
+        selector: 'volt-combobox-dropdown',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox-dropdown')" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltComboboxInput',
+        selector: 'input[voltComboboxInput]',
+        inputs: [
+          { name: 'id', type: 'string' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltComboboxOption',
+        selector: 'volt-combobox-option',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'unknown', required: true },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'index', type: 'number | undefined' },
+        ],
+        outputs: [{ name: 'activated', type: 'void' }],
+      },
+      {
+        className: 'VoltCombobox',
+        selector: 'volt-combobox',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'unknown', default: "injectVoltId('volt-combobox')" },
+          { name: 'label', type: 'string' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'value', type: 'unknown' },
+          { name: 'multiple', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'allowDeselect',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+          {
+            name: 'compareWith',
+            type: '(a: unknown, b: unknown) => boolean',
+            default: 'Object.is',
+          },
+          { name: 'dropdownPlacement', type: 'VoltComboboxPlacement', default: "'bottom'" },
+          { name: 'flip', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+          { name: 'items', type: 'unknown[]', default: '[]' },
+          { name: 'filterMode', type: 'VoltComboboxFilterMode', default: "'local'" },
+          { name: 'loading', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'loadingText', type: 'string', default: "'Loading…'" },
+          { name: 'toggleLabel', type: 'string', default: "'Toggle dropdown'" },
+          { name: 'emptyText', type: 'string', default: "'No results found.'" },
+          {
+            name: 'resultsText',
+            type: '(count: number) => string',
+            default: "count => count === 1 ? '1 result available.' : `${count} results available.`",
+          },
+          { name: 'placeholder', type: 'string', default: "'Select...'" },
+          {
+            name: 'itemLabel',
+            type: '(item: unknown) => string',
+            default: "item => typeof item === 'string' ? item : String(item)",
+          },
+          {
+            name: 'trackByFn',
+            type: '(index: number, item: unknown) => unknown',
+            default: '(_i, item) => item',
+          },
+        ],
+        outputs: [
+          { name: 'valueChange', type: 'unknown' },
+          { name: 'queryChange', type: 'string' },
+        ],
+      },
+    ],
+    omittedExports: ['NgpComboboxPortal'],
+    addedExports: [],
+  },
 };
 
 export const DATE_PICKER_API: ComponentApi = {
@@ -524,6 +806,110 @@ export const DATE_PICKER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltDatePickerCell',
+        selector: 'volt-date-picker-cell',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePickerDateButton',
+        selector: 'volt-date-picker-date-button',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePickerGrid',
+        selector: 'volt-date-picker-grid',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePickerLabel',
+        selector: 'volt-date-picker-label',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string' },
+          { name: 'aria-live', type: 'string', default: "'polite'" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePickerNextMonth',
+        selector: 'volt-date-picker-next-month',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | null', default: 'null' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePickerPreviousMonth',
+        selector: 'volt-date-picker-previous-month',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | null', default: 'null' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDatePicker',
+        selector: 'volt-date-picker',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'min', type: 'Date' },
+          { name: 'max', type: 'Date' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'dateDisabled', type: '(date: Date) => boolean', default: '() => false' },
+          { name: 'firstDayOfWeek', type: 'VoltDatePickerFirstDayOfWeek', default: '7' },
+          { name: 'date', type: 'Date | undefined' },
+          { name: 'focusedDate', type: 'Date | undefined' },
+        ],
+        outputs: [
+          { name: 'dateChange', type: 'Date | undefined' },
+          { name: 'focusedDateChange', type: 'Date | undefined' },
+        ],
+      },
+      {
+        className: 'VoltDateRangePicker',
+        selector: 'volt-date-range-picker',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'min', type: 'Date' },
+          { name: 'max', type: 'Date' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'dateDisabled', type: '(date: Date) => boolean', default: '() => false' },
+          { name: 'firstDayOfWeek', type: 'VoltDatePickerFirstDayOfWeek', default: '7' },
+          { name: 'startDate', type: 'Date | undefined' },
+          { name: 'endDate', type: 'Date | undefined' },
+          { name: 'focusedDate', type: 'Date | undefined' },
+        ],
+        outputs: [
+          { name: 'startDateChange', type: 'Date | undefined' },
+          { name: 'endDateChange', type: 'Date | undefined' },
+          { name: 'focusedDateChange', type: 'Date | undefined' },
+        ],
+      },
+    ],
+    omittedExports: [
+      'NgpDatePickerCellRender',
+      'NgpDatePickerRowRender',
+      'injectDatePickerCellDate',
+      'injectDatePickerWeek',
+    ],
+    addedExports: [
+      'VoltDatePickerCellContext',
+      'VoltDatePickerCellRender',
+      'VoltDatePickerRowContext',
+      'VoltDatePickerRowRender',
+    ],
+  },
 };
 
 export const DIALOG_API: ComponentApi = {
@@ -586,6 +972,97 @@ export const DIALOG_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltDialogContent',
+        selector: '[voltDialogContent]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'role', type: "'dialog' | 'alertdialog' | undefined", default: 'undefined' },
+          { name: 'modal', type: 'boolean', default: 'true' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDialogDescription',
+        selector: '[voltDialogDescription]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDialogOverlay',
+        selector: '[voltDialogOverlay]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'closeOnClick', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDialogRoot',
+        selector: 'ng-template[voltDialogRoot]',
+        inputs: [
+          { name: 'open', type: 'boolean', default: 'false' },
+          { name: 'role', type: 'VoltDialogRole', default: "'dialog'" },
+          {
+            name: 'closeOnEscape',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+          { name: 'closeOnClick', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+          { name: 'initialFocus', type: 'string | undefined', default: 'undefined' },
+          { name: 'dismissible', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+        ],
+        outputs: [
+          { name: 'openChange', type: 'boolean' },
+          { name: 'closed', type: 'R | undefined' },
+        ],
+      },
+      {
+        className: 'VoltDialogTitle',
+        selector: '[voltDialogTitle]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDialog',
+        selector: '[voltDialog]',
+        inputs: [
+          {
+            name: 'voltDialog',
+            type: 'TemplateRef<VoltDialogContext> | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'closeOnEscape',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+        ],
+        outputs: [{ name: 'closed', type: 'unknown' }],
+      },
+    ],
+    omittedExports: [
+      'NgpDialogConfig',
+      'NgpDialogManager',
+      'NgpDialogRef',
+      'injectDialogRef',
+      'injectDialogState',
+      'provideDialogConfig',
+      'provideDialogState',
+    ],
+    addedExports: [],
+  },
 };
 
 export const DRAWER_API: ComponentApi = {
@@ -642,6 +1119,86 @@ export const DRAWER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltDrawerClose',
+        selector: 'volt-drawer-close',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'label', type: 'string', default: "'Close'" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDrawerContent',
+        selector: '[voltDrawerContent]',
+        inputs: [
+          { name: 'side', type: 'DrawerSide', default: "'right'" },
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'role', type: "'dialog' | 'alertdialog' | undefined", default: 'undefined' },
+          { name: 'modal', type: 'boolean', default: 'true' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDrawerDescription',
+        selector: '[voltDrawerDescription]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDrawerOverlay',
+        selector: '[voltDrawerOverlay]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'closeOnClick', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDrawerTitle',
+        selector: '[voltDrawerTitle]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDrawer',
+        selector: '[voltDrawer]',
+        inputs: [
+          {
+            name: 'voltDrawer',
+            type: 'TemplateRef<VoltDialogContext> | undefined',
+            default: 'undefined',
+          },
+          {
+            name: 'closeOnEscape',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+        ],
+        outputs: [{ name: 'closed', type: 'unknown' }],
+      },
+    ],
+    omittedExports: [
+      'NgpDialogConfig',
+      'NgpDialogManager',
+      'NgpDialogRef',
+      'injectDialogRef',
+      'injectDialogState',
+      'provideDialogConfig',
+      'provideDialogState',
+    ],
+    addedExports: [],
+  },
 };
 
 export const DROPDOWN_MENU_API: ComponentApi = {
@@ -719,6 +1276,78 @@ export const DROPDOWN_MENU_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltDropdownMenuItem',
+        selector: 'volt-dropdown-menu-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDropdownMenuLabel',
+        selector: 'volt-dropdown-menu-label',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltDropdownMenuSeparator',
+        selector: 'volt-dropdown-menu-separator',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltDropdownMenuSubmenuTrigger',
+        selector: 'volt-dropdown-menu-submenu-trigger',
+        inputs: [
+          { name: 'submenu', type: 'TemplateRef<unknown> | undefined', default: 'undefined' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltDropdownMenuTrigger',
+        selector: '[voltDropdownMenu]',
+        inputs: [
+          { name: 'placement', type: 'VoltDropdownMenuPlacement', default: "'bottom-start'" },
+          { name: 'offset', type: 'number', default: '4' },
+          { name: 'flip', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'voltDropdownMenu', type: 'TemplateRef<unknown>' },
+        ],
+        outputs: [
+          { name: 'opened', type: 'void' },
+          { name: 'closed', type: 'void' },
+        ],
+      },
+      {
+        className: 'VoltDropdownMenu',
+        selector: 'volt-dropdown-menu',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+    ],
+    omittedExports: [
+      'NgpMenuConfig',
+      'NgpMenuPlacement',
+      'injectMenuContext',
+      'injectMenuItemState',
+      'injectMenuState',
+      'injectMenuTriggerState',
+      'injectSubmenuTriggerState',
+      'provideMenuConfig',
+      'provideMenuItemState',
+      'provideMenuState',
+      'provideMenuTriggerState',
+      'provideSubmenuTriggerState',
+    ],
+    addedExports: ['VoltDropdownMenuPlacement'],
+  },
 };
 
 export const EMPTY_STATE_API: ComponentApi = {
@@ -743,6 +1372,7 @@ export const EMPTY_STATE_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const FILE_UPLOAD_API: ComponentApi = {
@@ -782,6 +1412,46 @@ export const FILE_UPLOAD_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltFileDropzone',
+        selector: 'volt-file-dropzone',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'fileTypes', type: 'string | string[]' },
+          { name: 'multiple', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'directory', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [
+          { name: 'selected', type: 'FileList | null' },
+          { name: 'rejected', type: 'void' },
+          { name: 'dragOverChange', type: 'boolean' },
+        ],
+      },
+      {
+        className: 'VoltFileUpload',
+        selector: '[voltFileUpload]',
+        inputs: [
+          { name: 'fileTypes', type: 'string | string[]' },
+          { name: 'multiple', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'directory', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'dragDrop', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [
+          { name: 'selected', type: 'FileList | null' },
+          { name: 'canceled', type: 'void' },
+          { name: 'rejected', type: 'void' },
+          { name: 'dragOverChange', type: 'boolean' },
+        ],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const FORM_FIELD_API: ComponentApi = {
@@ -816,6 +1486,41 @@ export const FORM_FIELD_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltError',
+        selector: 'volt-error',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltHint',
+        selector: 'volt-hint',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltLabel',
+        selector: 'volt-label',
+        inputs: [
+          { name: 'error', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'htmlFor', type: 'string', default: "''" },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltFormField',
+        selector: 'volt-form-field',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const INPUT_API: ComponentApi = {
@@ -847,6 +1552,35 @@ export const INPUT_API: ComponentApi = {
     { name: 'size', options: ['sm', 'md', 'lg'], default: 'md' },
     { name: 'state', options: ['default', 'error', 'success'], default: 'default' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltInput',
+        selector: 'volt-input',
+        inputs: [
+          { name: 'id', type: 'string', default: "''" },
+          { name: 'type', type: 'string', default: "'text'" },
+          { name: 'name', type: 'string', default: "''" },
+          { name: 'placeholder', type: 'string', default: "''" },
+          { name: 'autocomplete', type: 'string', default: "''" },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'value', type: 'string', default: "''" },
+          { name: 'size', type: "InputVariants['size']", default: "'md'" },
+          { name: 'state', type: "InputVariants['state']", default: "'default'" },
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'readonly', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'required', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const INPUT_OTP_API: ComponentApi = {
@@ -885,6 +1619,45 @@ export const INPUT_OTP_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltInputOtpSlot',
+        selector: 'volt-input-otp-slot',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltInputOtp',
+        selector: 'volt-input-otp',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', default: "''" },
+          { name: 'length', type: 'number', default: '6', transform: 'numberAttribute' },
+          { name: 'pattern', type: 'string', default: 'DEFAULT_PATTERN' },
+          {
+            name: 'inputMode',
+            type: "'numeric' | 'text' | 'decimal' | 'tel' | 'search' | 'email' | 'url'",
+            default: "'numeric'",
+          },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-labelledby', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'id', type: 'string', default: "''" },
+          { name: 'placeholder', type: 'string', default: "'○'" },
+        ],
+        outputs: [
+          { name: 'valueChange', type: 'string' },
+          { name: 'complete', type: 'string' },
+        ],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const LISTBOX_API: ComponentApi = {
@@ -931,6 +1704,53 @@ export const LISTBOX_API: ComponentApi = {
     },
   ],
   variants: [{ name: 'inset', options: ['true', 'false'], default: 'false' }],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltListboxHeader',
+        selector: 'volt-listbox-header',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltListboxOption',
+        selector: 'volt-listbox-option',
+        inputs: [
+          { name: 'id', type: 'string' },
+          { name: 'value', type: 'T', required: true },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'inset', type: "ListboxOptionVariants['inset']", default: 'false' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltListboxSection',
+        selector: 'volt-listbox-section',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltListbox',
+        selector: 'volt-listbox',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string' },
+          { name: 'mode', type: 'VoltListboxMode', default: "'single'" },
+          { name: 'value', type: 'T[]', default: '[]' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'compareWith', type: '(a: T, b: T) => boolean', default: '(a, b) => a === b' },
+        ],
+        outputs: [{ name: 'valueChange', type: 'T[]' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: ['VoltListboxMode'],
+  },
 };
 
 export const METER_API: ComponentApi = {
@@ -976,6 +1796,52 @@ export const METER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltMeterIndicator',
+        selector: 'volt-meter-indicator',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltMeterLabel',
+        selector: 'volt-meter-label',
+        inputs: [
+          { name: 'id', type: 'string', default: "injectVoltId('volt-meter-label')" },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltMeterTrack',
+        selector: 'volt-meter-track',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltMeterValue',
+        selector: 'volt-meter-value',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltMeter',
+        selector: 'volt-meter',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'min', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'max', type: 'number', default: '100', transform: 'numberAttribute' },
+          { name: 'valueLabel', type: '(value: number, max: number) => string' },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const NAVIGATION_MENU_API: ComponentApi = {
@@ -1061,6 +1927,97 @@ export const NAVIGATION_MENU_API: ComponentApi = {
     { name: 'layout', options: ['inline', 'contained'], default: 'inline' },
     { name: 'variant', options: ['subtle', 'pill', 'underline', 'outline'], default: 'subtle' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltNavigationMenuContentItem',
+        selector: 'volt-navigation-menu-content-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenuContent',
+        selector: 'volt-navigation-menu-content',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'" },
+          { name: 'wrap', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenuItem',
+        selector: 'volt-navigation-menu-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenuLink',
+        selector: 'a[voltNavigationMenuLink]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'active', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'current', type: 'VoltNavigationMenuCurrent', default: "'page'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenuList',
+        selector: 'volt-navigation-menu-list',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'wrap', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenuTrigger',
+        selector: 'volt-navigation-menu-trigger',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'content', type: 'TemplateRef<unknown>', required: true },
+          { name: 'placement', type: 'NavigationMenuPlacement', default: "'bottom-start'" },
+          { name: 'offset', type: 'number', default: '4' },
+          { name: 'flip', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltNavigationMenu',
+        selector: 'volt-navigation-menu',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'variant', type: 'VoltNavigationMenuVariant', default: "'subtle'" },
+          { name: 'layout', type: 'VoltNavigationMenuLayout', default: "'inline'" },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+          { name: 'showDelay', type: 'number', default: '200' },
+          { name: 'hideDelay', type: 'number', default: '150' },
+          { name: 'value', type: 'string | null', default: 'null' },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string | null' }],
+      },
+      {
+        className: 'VoltQuartzNavigationMenuItem',
+        selector: null,
+        inputs: [
+          { name: 'qzNavigationMenuItem', type: 'string', default: "''" },
+          { name: 'qzNavigationMenuItemDisabled', type: 'boolean' },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: ['VoltQuartzNavigationMenuItem'],
+  },
 };
 
 export const PAGINATION_API: ComponentApi = {
@@ -1129,6 +2086,75 @@ export const PAGINATION_API: ComponentApi = {
     },
   ],
   variants: [{ name: 'variant', options: ['default', 'outline'], default: 'default' }],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltPaginationButton',
+        selector: 'volt-pagination-button',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'page', type: 'number', required: true, transform: 'numberAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'variant', type: "PaginationButtonVariants['variant']", default: "'default'" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPaginationFirst',
+        selector: 'volt-pagination-first',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'label', type: 'string', default: "'First page'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPaginationLast',
+        selector: 'volt-pagination-last',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'label', type: 'string', default: "'Last page'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPaginationNext',
+        selector: 'volt-pagination-next',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'label', type: 'string', default: "'Next page'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPaginationPrevious',
+        selector: 'volt-pagination-previous',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'label', type: 'string', default: "'Previous page'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPagination',
+        selector: 'volt-pagination',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'page', type: 'number', default: '1' },
+          { name: 'pageCount', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [{ name: 'pageChange', type: 'number' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const POPOVER_API: ComponentApi = {
@@ -1186,6 +2212,58 @@ export const POPOVER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltPopoverArrow',
+        selector: 'volt-popover-arrow',
+        inputs: [
+          { name: 'hidden', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltPopoverContent',
+        selector: 'volt-popover-content',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltPopoverTrigger',
+        selector: '[voltPopover]',
+        inputs: [
+          { name: 'placement', type: 'VoltPopoverPlacement', default: "'bottom'" },
+          { name: 'offset', type: 'number', default: '8' },
+          { name: 'flip', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'closeOnOutsideClick',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+          {
+            name: 'closeOnEscape',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+          { name: 'voltPopover', type: 'TemplateRef<unknown>' },
+        ],
+        outputs: [{ name: 'openChange', type: 'boolean' }],
+      },
+    ],
+    omittedExports: [
+      'NgpPopoverArrowProps',
+      'NgpPopoverArrowState',
+      'injectPopoverArrowState',
+      'injectPopoverContext',
+      'providePopoverArrowState',
+      'providePopoverConfig',
+    ],
+    addedExports: ['VoltPopoverPlacement'],
+  },
 };
 
 export const PROGRESS_API: ComponentApi = {
@@ -1224,6 +2302,45 @@ export const PROGRESS_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltProgressLabel',
+        selector: 'volt-progress-label',
+        inputs: [
+          { name: 'id', type: 'string', default: "injectVoltId('volt-progress-label')" },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltProgressValue',
+        selector: 'volt-progress-value',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltProgress',
+        selector: 'volt-progress',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'number | null', default: 'null', transform: 'numberAttribute' },
+          { name: 'min', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'max', type: 'number', default: '100', transform: 'numberAttribute' },
+          {
+            name: 'valueLabel',
+            type: '(value: number, max: number, min: number) => string',
+            default:
+              '(value, max, min) => `${max === min ? 0 : Math.round(((value - min) / (max - min)) * 100)}%`',
+          },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const RADIO_API: ComponentApi = {
@@ -1261,6 +2378,44 @@ export const RADIO_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltRadioGroup',
+        selector: 'volt-radio-group',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'vertical'" },
+          { name: 'value', type: 'string | null', default: 'null' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'compareWith',
+            type: '(a: string | null, b: string | null) => boolean',
+            default: 'Object.is',
+          },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string | null' }],
+      },
+      {
+        className: 'VoltRadioItem',
+        selector: 'volt-radio-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', required: true },
+          { name: 'id', type: 'string' },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const RANGE_SLIDER_API: ComponentApi = {
@@ -1288,6 +2443,34 @@ export const RANGE_SLIDER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltRangeSlider',
+        selector: 'volt-range-slider',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'low', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'high', type: 'number', default: '100', transform: 'numberAttribute' },
+          { name: 'min', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'max', type: 'number', default: '100', transform: 'numberAttribute' },
+          { name: 'step', type: 'number', default: '1', transform: 'numberAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+          { name: 'ariaLabelLow', type: 'string' },
+          { name: 'ariaLabelHigh', type: 'string' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+        ],
+        outputs: [
+          { name: 'lowChange', type: 'number' },
+          { name: 'highChange', type: 'number' },
+        ],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const RESIZABLE_API: ComponentApi = {
@@ -1319,6 +2502,7 @@ export const RESIZABLE_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const SEARCH_API: ComponentApi = {
@@ -1340,6 +2524,28 @@ export const SEARCH_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltSearchClear',
+        selector: 'volt-search-clear',
+        inputs: [
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSearch',
+        selector: 'volt-search',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+    ],
+    omittedExports: ['injectSearchState', 'provideSearchState'],
+    addedExports: [],
+  },
 };
 
 export const SELECT_API: ComponentApi = {
@@ -1415,6 +2621,86 @@ export const SELECT_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltNativeSelect',
+        selector: 'select[voltNativeSelect]',
+        inputs: [
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSelectContent',
+        selector: 'volt-select-content',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltSelectItem',
+        selector: 'volt-select-item',
+        inputs: [
+          { name: 'value', type: 'unknown', default: 'undefined' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSelectLabel',
+        selector: 'volt-select-label',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltSelectSeparator',
+        selector: 'volt-select-separator',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltSelect',
+        selector: 'volt-select',
+        inputs: [
+          { name: 'placeholder', type: 'string', default: "'Select an option'" },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'value', type: 'unknown', default: 'undefined' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'multiple', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'required', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'compareWith',
+            type: '(a: unknown, b: unknown) => boolean',
+            default: 'Object.is',
+          },
+          { name: 'dropdownPlacement', type: 'OverlayPlacement', default: "'bottom-start'" },
+          { name: 'flip', type: 'boolean | string', default: 'true', transform: 'inline' },
+          {
+            name: 'displayWith',
+            type: '(value: unknown) => string',
+            default: 'value => String(value)',
+          },
+        ],
+        outputs: [{ name: 'valueChange', type: 'unknown' }],
+      },
+    ],
+    omittedExports: [
+      'injectNativeSelectState',
+      'injectSelectConfig',
+      'injectSelectState',
+      'provideNativeSelectState',
+      'provideSelectConfig',
+      'provideSelectState',
+    ],
+    addedExports: [],
+  },
 };
 
 export const SEPARATOR_API: ComponentApi = {
@@ -1430,6 +2716,7 @@ export const SEPARATOR_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const SKELETON_API: ComponentApi = {
@@ -1447,6 +2734,7 @@ export const SKELETON_API: ComponentApi = {
     },
   ],
   variants: [{ name: 'variant', options: ['circle', 'rectangle', 'text'], default: 'rectangle' }],
+  quartz: { source: 'shared' },
 };
 
 export const SLIDER_API: ComponentApi = {
@@ -1470,6 +2758,30 @@ export const SLIDER_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltSlider',
+        selector: 'volt-slider',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'string' },
+          { name: 'value', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'min', type: 'number', default: '0', transform: 'numberAttribute' },
+          { name: 'max', type: 'number', default: '100', transform: 'numberAttribute' },
+          { name: 'step', type: 'number', default: '1', transform: 'numberAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+          { name: 'ariaLabel', type: 'string' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+        ],
+        outputs: [{ name: 'valueChange', type: 'number' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const SPINNER_API: ComponentApi = {
@@ -1486,6 +2798,7 @@ export const SPINNER_API: ComponentApi = {
     },
   ],
   variants: [{ name: 'size', options: ['sm', 'md', 'lg'], default: 'md' }],
+  quartz: { source: 'shared' },
 };
 
 export const SWITCH_API: ComponentApi = {
@@ -1506,6 +2819,27 @@ export const SWITCH_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltSwitch',
+        selector: 'volt-switch',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'id', type: 'unknown', default: "injectVoltId('volt-switch')" },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'checked', type: 'boolean', default: 'false' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [{ name: 'checkedChange', type: 'boolean' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TABLE_API: ComponentApi = {
@@ -1567,6 +2901,7 @@ export const TABLE_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: { source: 'shared' },
 };
 
 export const TABS_API: ComponentApi = {
@@ -1613,6 +2948,53 @@ export const TABS_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltTabsContent',
+        selector: 'volt-tabs-content',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', required: true },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltTabsList',
+        selector: 'volt-tabs-list',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltTabsTrigger',
+        selector: 'volt-tabs-trigger',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', required: true },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltTabs',
+        selector: 'volt-tabs',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string | undefined', default: 'undefined' },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+          {
+            name: 'activateOnFocus',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string | undefined' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TEXTAREA_API: ComponentApi = {
@@ -1649,6 +3031,39 @@ export const TEXTAREA_API: ComponentApi = {
     { name: 'size', options: ['sm', 'md', 'lg'], default: 'md' },
     { name: 'state', options: ['default', 'error', 'success'], default: 'default' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltTextarea',
+        selector: 'volt-textarea',
+        inputs: [
+          { name: 'id', type: 'string', default: "''" },
+          { name: 'name', type: 'string', default: "''" },
+          { name: 'placeholder', type: 'string', default: "''" },
+          { name: 'variant', type: "TextareaVariants['variant']", default: "'default'" },
+          { name: 'size', type: "TextareaVariants['size']", default: "'md'" },
+          { name: 'state', type: "TextareaVariants['state']", default: "'default'" },
+          {
+            name: 'resize',
+            type: "'none' | 'vertical' | 'horizontal' | 'both'",
+            default: "'vertical'",
+          },
+          { name: 'rows', type: 'number', default: '3', transform: 'numberAttribute' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'readonly', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'required', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'value', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'aria-describedby', type: 'string | null | undefined', default: 'undefined' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TOAST_API: ComponentApi = {
@@ -1688,6 +3103,40 @@ export const TOAST_API: ComponentApi = {
       default: 'default',
     },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltToastClose',
+        selector: 'volt-toast-close',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [{ name: 'closeChange', type: 'void' }],
+      },
+      {
+        className: 'VoltToastDescription',
+        selector: 'volt-toast-description',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltToastTitle',
+        selector: 'volt-toast-title',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltToast',
+        selector: 'volt-toast',
+        inputs: [
+          { name: 'variant', type: "ToastVariants['variant']", default: "'default'" },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: ['NgpToastManager', 'provideToastConfig'],
+    addedExports: [],
+  },
 };
 
 export const TOGGLE_API: ComponentApi = {
@@ -1710,6 +3159,26 @@ export const TOGGLE_API: ComponentApi = {
     { name: 'variant', options: ['default', 'outline', 'ghost', 'solid'], default: 'default' },
     { name: 'size', options: ['sm', 'md', 'lg', 'icon'], default: 'md' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltToggle',
+        selector: 'volt-toggle',
+        inputs: [
+          { name: 'variant', type: "ToggleVariants['variant']", default: "'default'" },
+          { name: 'size', type: "ToggleVariants['size']", default: "'md'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'pressed', type: 'boolean', default: 'false' },
+          { name: 'ariaLabel', type: 'string', default: "''" },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+        ],
+        outputs: [{ name: 'pressedChange', type: 'boolean' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TOGGLE_GROUP_API: ComponentApi = {
@@ -1751,6 +3220,45 @@ export const TOGGLE_GROUP_API: ComponentApi = {
     { name: 'variant', options: ['default', 'outline'], default: 'default' },
     { name: 'size', options: ['sm', 'md', 'lg'], default: 'md' },
   ],
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltToggleGroupItem',
+        selector: 'volt-toggle-group-item',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string', required: true },
+          { name: 'aria-label', type: 'string | undefined', default: 'undefined' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'variant', type: "ToggleGroupItemVariants['variant']", default: "'default'" },
+          { name: 'size', type: "ToggleGroupItemVariants['size']", default: "'md'" },
+          { name: 'buttonClass', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltToggleGroup',
+        selector: 'volt-toggle-group',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'value', type: 'string[]', default: '[]' },
+          { name: 'type', type: "'single' | 'multiple'", default: "'single'" },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'allowDeselection',
+            type: 'boolean',
+            default: 'true',
+            transform: 'booleanAttribute',
+          },
+        ],
+        outputs: [{ name: 'valueChange', type: 'string[]' }],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TOOLBAR_API: ComponentApi = {
@@ -1775,6 +3283,31 @@ export const TOOLBAR_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltToolbarButton',
+        selector: '[voltToolbarButton]',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltToolbar',
+        selector: 'volt-toolbar',
+        inputs: [
+          { name: 'class', type: 'string', default: "''" },
+          { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };
 
 export const TOOLTIP_API: ComponentApi = {
@@ -1833,6 +3366,41 @@ export const TOOLTIP_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltTooltipContent',
+        selector: 'volt-tooltip-content',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltTooltip',
+        selector: '[voltTooltip]',
+        inputs: [
+          { name: 'voltTooltip', type: 'TemplateRef<unknown> | string | null', default: 'null' },
+          { name: 'placement', type: 'VoltTooltipPlacement', default: "'top'" },
+          { name: 'offset', type: 'number', default: '8' },
+          { name: 'delay', type: 'number', default: '300' },
+          { name: 'closeDelay', type: 'number', default: '100' },
+          { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'context', type: 'unknown', default: 'undefined' },
+        ],
+        outputs: [],
+      },
+    ],
+    omittedExports: [
+      'NgpTooltipArrowProps',
+      'NgpTooltipArrowState',
+      'VoltTooltipArrow',
+      'injectTooltipArrowState',
+      'injectTooltipContext',
+      'provideTooltipArrowState',
+      'provideTooltipConfig',
+    ],
+    addedExports: ['VoltTooltipPlacement'],
+  },
 };
 
 export const SIDEBAR_API: ComponentApi = {
@@ -1888,4 +3456,60 @@ export const SIDEBAR_API: ComponentApi = {
     },
   ],
   variants: undefined,
+  quartz: {
+    source: 'own',
+    directives: [
+      {
+        className: 'VoltSidebarItem',
+        selector: 'volt-sidebar-item',
+        inputs: [
+          { name: 'routerLink', type: 'string', required: true },
+          { name: 'queryParams', type: 'Record<string, string> | undefined', default: 'undefined' },
+          { name: 'label', type: 'string', required: true },
+          { name: 'exact', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSidebar',
+        selector: 'volt-sidebar',
+        inputs: [
+          { name: 'width', type: 'string' },
+          { name: 'collapsedWidth', type: 'string' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSidebarHeader',
+        selector: 'volt-sidebar-header',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltSidebarContent',
+        selector: 'volt-sidebar-content',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+      {
+        className: 'VoltSidebarGroup',
+        selector: 'volt-sidebar-group',
+        inputs: [
+          { name: 'label', type: 'string' },
+          { name: 'class', type: 'string', default: "''" },
+        ],
+        outputs: [],
+      },
+      {
+        className: 'VoltSidebarFooter',
+        selector: 'volt-sidebar-footer',
+        inputs: [{ name: 'class', type: 'string', default: "''" }],
+        outputs: [],
+      },
+    ],
+    omittedExports: [],
+    addedExports: [],
+  },
 };

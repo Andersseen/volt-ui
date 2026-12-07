@@ -1,0 +1,4 @@
+<div class="p-8 border border-border rounded-lg bg-card/30 flex flex-col items-center gap-4">
+  <volt-input-otp [(value)]="codeValue" [length]="6" />
+  <p class="text-sm text-muted-foreground">Code: {{ codeValue() || 'empty' }}</p>
+</div>

@@ -530,11 +530,30 @@ function classIO(cls, diagnostics, depth = 0) {
       inherited.inputs.push(...io.inputs);
       inherited.outputs.push(...io.outputs);
     } else {
-      diagnostics.push({
-        severity: 'error',
-        where: where(cls),
-        message: `${cls.name?.text} extends ${baseName}, which is outside the library source; its inherited inputs/outputs cannot be documented`,
-      });
+      // A base class from a package (a Quartz directive a Volt host directive subclasses): its
+      // inputs and outputs are read from the package's compiled declarations, like a host directive's.
+      const imported = ts.isIdentifier(base) ? importsOf(sf).get(baseName) : null;
+      const external =
+        imported && !imported.from.startsWith('.')
+          ? externalDirectiveIO(
+              imported.imported,
+              declarationFileFor(imported.from, dirname(sf.fileName))
+            )
+          : null;
+      if (external) {
+        for (const [name, type] of external.inputs) {
+          inherited.inputs.push({ name, type, source: 'inherited' });
+        }
+        for (const [name, type] of external.outputs) {
+          inherited.outputs.push({ name, type, source: 'inherited' });
+        }
+      } else {
+        diagnostics.push({
+          severity: 'error',
+          where: where(cls),
+          message: `${cls.name?.text} extends ${baseName}, which is outside the library source; its inherited inputs/outputs cannot be documented`,
+        });
+      }
     }
   }
   const call = decoratorCall(cls, ['Component', 'Directive']);

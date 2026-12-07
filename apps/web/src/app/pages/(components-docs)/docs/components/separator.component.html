@@ -11,26 +11,7 @@
     [code]="separatorUsage"
     [tabbed]="true"
   >
-    <div
-      class="border rounded-xl border-border/50 p-6 md:p-10 flex flex-col items-center justify-center bg-background/50 relative overflow-hidden min-h-[300px]"
-    >
-      <div
-        class="relative z-10 w-full max-w-md bg-background p-6 rounded-lg shadow-sm border border-border/50"
-      >
-        <div class="space-y-1">
-          <h4 class="text-sm font-medium leading-none">Volt UI Core</h4>
-          <p class="text-sm text-muted-foreground">An open-source UI component library.</p>
-        </div>
-        <volt-separator class="my-4"></volt-separator>
-        <div class="flex h-5 items-center space-x-4 text-sm">
-          <div>Blog</div>
-          <volt-separator orientation="vertical"></volt-separator>
-          <div>Docs</div>
-          <volt-separator orientation="vertical"></volt-separator>
-          <div>Source</div>
-        </div>
-      </div>
-    </div>
+    <app-backend-demo name="separator" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

@@ -105,12 +105,6 @@ import { injectAppI18n } from '../i18n/i18n';
           </volt-tabs-list>
 
           <volt-tabs-content value="preview">
-            <!-- The live demo is not switched: say which engine is on screen. -->
-            @if (distribution() && backend() === 'quartz') {
-              <p class="mb-2 font-mono text-xs text-muted-foreground" data-testid="preview-backend">
-                {{ t('ui.codePanel.preview') }}: ng-primitives
-              </p>
-            }
             <!-- Grid + min-height rather than a fixed height: short demos stay
                  vertically centered, tall ones grow the box instead of hiding
                  their overflow behind an inner scrollbar. -->

@@ -1,27 +1,26 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltToggle } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { TOGGLE_USAGE } from '../../../../lib/snippets/usage';
 import { TOGGLE_API } from '../../../../lib/api-reference.generated';
-import { LmnBoldIcon, LmnItalicIcon } from 'lumen-icons';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ToggleDemo } from '../../../../demos/toggle.demo';
 
 @Component({
   selector: 'app-toggle-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltToggle, CodePanel, LmnItalicIcon, LmnBoldIcon, ApiReference],
-  templateUrl: './toggle.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
+  templateUrl: './toggle.component.html',
 })
-export default class ToggleDemo {
+export default class TogglePage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
 
   readonly toggleApi = TOGGLE_API;
-  italic = signal(false);
-  bold = signal(true);
   readonly toggleUsage = TOGGLE_USAGE;
+
+  protected readonly demoHost = ToggleDemo;
 }

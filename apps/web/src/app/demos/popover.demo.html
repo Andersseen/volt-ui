@@ -1,0 +1,12 @@
+<volt-button variant="outline" [voltPopover]="myPopover" placement="bottom">
+  Open Popover
+</volt-button>
+
+<ng-template #myPopover>
+  <volt-popover-content>
+    <div class="space-y-2">
+      <h4 class="font-medium leading-none">Dimensions</h4>
+      <p class="text-sm text-muted-foreground">Set the dimensions for the layer.</p>
+    </div>
+  </volt-popover-content>
+</ng-template>

@@ -11,21 +11,7 @@
     [code]="badgeUsage"
     [tabbed]="true"
   >
-    <div
-      class="border rounded-xl border-border/50 p-6 md:p-10 flex flex-col items-center justify-center bg-background/50 relative overflow-hidden min-h-[300px]"
-    >
-      <div class="relative z-10 flex flex-wrap gap-4 justify-center items-center">
-        <volt-badge variant="solid">Solid</volt-badge>
-        <volt-badge variant="secondary">Secondary</volt-badge>
-        <volt-badge variant="outline">Outline</volt-badge>
-        <volt-badge variant="destructive">Destructive</volt-badge>
-      </div>
-      <div class="relative z-10 mt-6 flex flex-wrap gap-4 justify-center items-center">
-        <volt-badge variant="success">Connected</volt-badge>
-        <volt-badge variant="warning">Needs attention</volt-badge>
-        <volt-badge variant="info">Beta</volt-badge>
-      </div>
-    </div>
+    <app-backend-demo name="badge" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

@@ -1,43 +1,25 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { VoltButton, VoltNativeButton, VoltSpinner } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ApiReference } from '../../../../components/api-reference';
 import { CodePanel } from '@shared/components/code-panel';
 import { BUTTON_API } from '../../../../lib/api-reference.generated';
 import { BUTTON_USAGE } from '../../../../lib/snippets/usage';
-import { LmnArrowRightIcon, LmnChevronRightIcon, LmnMailIcon } from 'lumen-icons';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ButtonDemo } from '../../../../demos/button.demo';
 
 @Component({
   selector: 'app-button-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    RouterLink,
-    VoltButton,
-    VoltNativeButton,
-    VoltSpinner,
-    CodePanel,
-    ApiReference,
-    LmnChevronRightIcon,
-    LmnMailIcon,
-    LmnArrowRightIcon,
-  ],
-  templateUrl: './button.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
+  templateUrl: './button.component.html',
 })
-export default class ButtonDemo {
+export default class ButtonPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
   readonly buttonUsage = BUTTON_USAGE;
   readonly buttonApi = BUTTON_API;
 
-  protected readonly saving = signal(false);
-
-  protected save(): void {
-    this.saving.set(true);
-    setTimeout(() => this.saving.set(false), 1500);
-  }
+  protected readonly demoHost = ButtonDemo;
 }

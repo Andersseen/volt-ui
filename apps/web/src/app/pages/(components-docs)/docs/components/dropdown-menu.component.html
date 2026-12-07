@@ -16,23 +16,7 @@
     [code]="dropdownMenuUsage"
     [tabbed]="true"
   >
-    <div
-      class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center min-h-[300px]"
-    >
-      <volt-button variant="outline" [voltDropdownMenu]="myMenu"> Open Menu </volt-button>
-
-      <ng-template #myMenu>
-        <volt-dropdown-menu>
-          <volt-dropdown-menu-label>My Account</volt-dropdown-menu-label>
-          <volt-dropdown-menu-separator />
-          <volt-dropdown-menu-item>Profile</volt-dropdown-menu-item>
-          <volt-dropdown-menu-item>Settings</volt-dropdown-menu-item>
-          <volt-dropdown-menu-item>Billing</volt-dropdown-menu-item>
-          <volt-dropdown-menu-separator />
-          <volt-dropdown-menu-item>Sign out</volt-dropdown-menu-item>
-        </volt-dropdown-menu>
-      </ng-template>
-    </div>
+    <app-backend-demo name="dropdown-menu" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

@@ -1,10 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  VoltPagination,
-  VoltPaginationPrevious,
-  VoltPaginationButton,
-  VoltPaginationNext,
-} from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { PAGINATION_SNIPPET } from '../../../../lib/snippets/index';
@@ -12,20 +6,13 @@ import { PAGINATION_USAGE } from '../../../../lib/snippets/usage';
 import { PAGINATION_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { PaginationDemo } from '../../../../demos/pagination.demo';
 
 @Component({
   selector: 'app-pagination-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    VoltPagination,
-    VoltPaginationPrevious,
-    VoltPaginationButton,
-    VoltPaginationNext,
-    CodePanel,
-    ApiReference,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -38,17 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <volt-pagination [(page)]="page" [pageCount]="5">
-            <volt-pagination-previous />
-            <volt-pagination-button [page]="1" />
-            <volt-pagination-button [page]="2" />
-            <volt-pagination-button [page]="3" />
-            <volt-pagination-next />
-          </volt-pagination>
-        </div>
+        <app-backend-demo name="pagination" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -60,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class PaginationDemo {
+export default class PaginationPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -68,5 +45,6 @@ export default class PaginationDemo {
   readonly paginationApi = PAGINATION_API;
   readonly code = PAGINATION_SNIPPET;
   readonly usage = PAGINATION_USAGE;
-  readonly page = signal(2);
+
+  protected readonly demoHost = PaginationDemo;
 }

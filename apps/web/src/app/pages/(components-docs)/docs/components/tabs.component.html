@@ -6,72 +6,7 @@
 
   <!-- Usage Example -->
   <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="tabsUsage" [tabbed]="true">
-    <div
-      class="border rounded-xl border-border/50 p-6 md:p-10 flex flex-col items-center justify-center bg-background/50 relative overflow-hidden min-h-[500px]"
-    >
-      <div class="relative z-10 w-full max-w-[400px]">
-        <volt-tabs value="account">
-          <volt-tabs-list class="grid w-full grid-cols-2">
-            <volt-tabs-trigger value="account">Account</volt-tabs-trigger>
-            <volt-tabs-trigger value="password">Password</volt-tabs-trigger>
-          </volt-tabs-list>
-
-          <volt-tabs-content value="account">
-            <volt-card>
-              <form (submit)="$event.preventDefault()">
-                <volt-card-header>
-                  <volt-card-title>Account</volt-card-title>
-                  <volt-card-description
-                    >Make changes to your account here. Click save when you're
-                    done.</volt-card-description
-                  >
-                </volt-card-header>
-                <volt-card-content class="space-y-4">
-                  <div class="space-y-2">
-                    <volt-label htmlFor="name">Name</volt-label>
-                    <volt-input id="name" value="Jane Doe" />
-                  </div>
-                  <div class="space-y-2">
-                    <volt-label htmlFor="username">Username</volt-label>
-                    <volt-input id="username" value="@janedoe" />
-                  </div>
-                </volt-card-content>
-                <volt-card-footer>
-                  <volt-button type="submit">Save changes</volt-button>
-                </volt-card-footer>
-              </form>
-            </volt-card>
-          </volt-tabs-content>
-
-          <volt-tabs-content value="password">
-            <volt-card>
-              <form (submit)="$event.preventDefault()">
-                <volt-card-header>
-                  <volt-card-title>Password</volt-card-title>
-                  <volt-card-description
-                    >Change your password here. After saving, you'll be logged
-                    out.</volt-card-description
-                  >
-                </volt-card-header>
-                <volt-card-content class="space-y-4">
-                  <div class="space-y-2">
-                    <volt-label htmlFor="current">Current password</volt-label>
-                    <volt-input id="current" type="password" />
-                  </div>
-                  <div class="space-y-2">
-                    <volt-label htmlFor="new">New password</volt-label>
-                    <volt-input id="new" type="password" />
-                  </div>
-                </volt-card-content>
-                <volt-card-footer>
-                  <volt-button type="submit">Save password</volt-button>
-                </volt-card-footer>
-              </form>
-            </volt-card>
-          </volt-tabs-content>
-        </volt-tabs>
-      </div>
-    </div>
+    <app-backend-demo name="tabs" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

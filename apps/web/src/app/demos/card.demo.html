@@ -1,0 +1,34 @@
+<div
+  class="border rounded-xl border-border/50 p-6 md:p-10 flex items-center justify-center bg-background/50 relative overflow-hidden min-h-[400px]"
+>
+  <div class="relative z-10 w-full max-w-[350px]">
+    <volt-card>
+      <volt-card-header>
+        <volt-card-title>Create project</volt-card-title>
+        <volt-card-description>Deploy your new project in one-click.</volt-card-description>
+      </volt-card-header>
+      <volt-card-content>
+        <form>
+          <volt-form-field>
+            <volt-label>Name</volt-label>
+            <volt-input placeholder="Name of your project" />
+          </volt-form-field>
+        </form>
+      </volt-card-content>
+      <volt-card-footer class="justify-between">
+        <button voltButton variant="outline" type="button">Cancel</button>
+        <button voltButton type="button">Deploy</button>
+      </volt-card-footer>
+    </volt-card>
+
+    <volt-card class="mt-6" data-testid="card-custom">
+      <volt-card-content class="p-3 md:p-4 text-center">
+        <p class="text-sm text-muted-foreground">No deployments yet</p>
+      </volt-card-content>
+      <volt-card-footer class="justify-end gap-2 border-t border-border p-3">
+        <button voltButton variant="ghost" size="sm" type="button">Dismiss</button>
+        <button voltButton size="sm" type="button">Deploy now</button>
+      </volt-card-footer>
+    </volt-card>
+  </div>
+</div>

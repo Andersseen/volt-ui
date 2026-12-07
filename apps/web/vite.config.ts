@@ -99,6 +99,9 @@ export default defineConfig(() => ({
   resolve: {
     dedupe: ['@analogjs/router'],
     alias: {
+      // Before `volt`: an alias key also matches as a path prefix. The Quartz entry point, used only
+      // by the generated demo twins (apps/web/src/app/demos/quartz), each behind a dynamic import.
+      'volt/quartz': resolve(ROOT, 'packages/volt/src/quartz-api.ts'),
       volt: resolve(ROOT, 'packages/volt/src/public-api.ts'),
       // The Doqs examples (apps/web/src/app/doqs/examples) are shown as source with `::source`, so they
       // import the package by the name a consumer writes; it is the same public entry point.

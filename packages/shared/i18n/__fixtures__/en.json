@@ -1235,6 +1235,23 @@
     }
   },
   "landing": {
+    "backends": {
+      "backendHeading": "Headless backend",
+      "commandLabel": "Your install command",
+      "copyBody": "The CLI copies the source into your project, theme CSS included. A copy-only app does not depend on the package.",
+      "defaultBadge": "Default",
+      "differences": "Where an engine's API genuinely differs, the component's page says so next to the API it affects.",
+      "distributionHeading": "Distribution",
+      "experimentalBadge": "Experimental",
+      "eyebrow": "Dual backend",
+      "lead": "The backend changes what runs underneath, not how Volt looks or what it promises. Pick it independently of how the code reaches your project.",
+      "liveDemos": "Component pages run their live demos on the backend you pick here.",
+      "ngpBody": "All {$total} component families, on Angular {$angular}.",
+      "packageBody": "Install `@voltui/components` and import what you use. Updates arrive with the package.",
+      "quartzBody": "{$covered} of {$total} families: {$own} with a Quartz implementation and {$shared} that use no engine at all. Installs cleanly on Angular 21.2+; Angular 22 needs `--legacy-peer-deps` for now.",
+      "sameTokens": "Both backends carry the same classes and read the same design tokens, so a theme looks the same on either.",
+      "title": "One design system. Two headless backends. Your choice."
+    },
     "cta": {
       "body": "Explore {$components} components, accessible layouts, {$themes} theme combinations, and an AI-ready workflow.",
       "browse": "Browse components",
@@ -1419,8 +1436,12 @@
       }
     },
     "sidebarDocs": {
+      "description": "A composable, responsive sidebar layout that you can copy and paste into your apps.",
       "minimalShape": "The live demo above is the full page-shell composition; this is the minimal shape.",
       "sourceNote": "Copy this code to your project. VoltSidebarService holds the collapsed/mobile-open state as signals; nothing else in the layout depends on Angular Router beyond routerLink.",
+      "title": "Sidebar Layout",
+      "widthBody": "The sidebar is **18rem** expanded and **4rem** collapsed by default. Override either one with the `width` / `collapsedWidth` inputs, or globally with the `--volt-sidebar-width` / `--volt-sidebar-collapsed-width` custom properties — useful for a resizable sidebar, where you drive the custom property from a drag handle. Inputs win over custom properties, and both accept any CSS length.",
+      "widthHeading": "Width",
       "widthNote": "Reach for the custom property when the width is dynamic or set from outside Angular.",
       "widthTitle": "Configuring the width"
     }
@@ -1954,10 +1975,17 @@
   "ui": {
     "api": {
       "default": "Default",
+      "defaultOnly": "ng-primitives only",
+      "entryPoint": "Entry point: `{$entry}`",
       "input": "Input",
+      "notInQuartz": "Not available with Quartz Headless",
+      "onlyInQuartz": "Only with Quartz Headless",
       "options": "Options",
       "output": "Output",
       "prop": "Prop",
+      "quartzOnly": "Quartz only",
+      "sameNote": "Same inputs and outputs with ng-primitives and Quartz Headless.",
+      "sharedNote": "One implementation for both backends: this family uses no headless engine, so its API is identical.",
       "title": "API Reference",
       "type": "Type",
       "variants": "CVA variants"
@@ -1986,6 +2014,11 @@
       "action": "Copy",
       "code": "Copy code",
       "copied": "Copied!"
+    },
+    "demo": {
+      "engineDefault": "Running on ng-primitives",
+      "engineQuartz": "Running on Quartz Headless",
+      "engineShared": "Shared implementation: no headless engine, identical with both backends"
     },
     "docs": {
       "breadcrumb": "Breadcrumb",

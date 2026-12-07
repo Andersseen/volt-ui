@@ -1235,6 +1235,23 @@
     }
   },
   "landing": {
+    "backends": {
+      "backendHeading": "Backend headless",
+      "commandLabel": "Tu comando de instalación",
+      "copyBody": "La CLI copia el código fuente a tu proyecto, incluido el CSS del tema. Una app solo con copias no depende del paquete.",
+      "defaultBadge": "Predeterminado",
+      "differences": "Donde la API de un motor difiere de verdad, la página del componente lo indica junto a la API afectada.",
+      "distributionHeading": "Distribución",
+      "experimentalBadge": "Experimental",
+      "eyebrow": "Doble backend",
+      "lead": "El backend cambia lo que se ejecuta por debajo, no el aspecto de Volt ni lo que promete. Elígelo con independencia de cómo llega el código a tu proyecto.",
+      "liveDemos": "Las páginas de componentes ejecutan sus demos en vivo con el backend que elijas aquí.",
+      "ngpBody": "Las {$total} familias de componentes, en Angular {$angular}.",
+      "packageBody": "Instala `@voltui/components` e importa lo que uses. Las actualizaciones llegan con el paquete.",
+      "quartzBody": "{$covered} de {$total} familias: {$own} con implementación Quartz y {$shared} que no usan ningún motor. Se instala sin avisos en Angular 21.2+; Angular 22 necesita `--legacy-peer-deps` por ahora.",
+      "sameTokens": "Ambos backends llevan las mismas clases y leen los mismos tokens de diseño, así que un tema se ve igual en los dos.",
+      "title": "Un sistema de diseño. Dos backends headless. Tú eliges."
+    },
     "cta": {
       "body": "Explora {$components} componentes, layouts accesibles, {$themes} combinaciones de tema y un flujo listo para IA.",
       "browse": "Ver componentes",
@@ -1419,8 +1436,12 @@
       }
     },
     "sidebarDocs": {
+      "description": "Un layout de barra lateral componible y adaptable que puedes copiar y pegar en tus apps.",
       "minimalShape": "La demo de arriba es la composición completa del shell de página; esto es la forma mínima.",
       "sourceNote": "Copia este código en tu proyecto. VoltSidebarService guarda el estado plegado/abierto en móvil como signals; nada más en el layout depende de Angular Router más allá de routerLink.",
+      "title": "Layout con barra lateral",
+      "widthBody": "La barra lateral mide **18rem** expandida y **4rem** contraída por defecto. Cambia cualquiera de los dos con las entradas `width` / `collapsedWidth`, o de forma global con las propiedades personalizadas `--volt-sidebar-width` / `--volt-sidebar-collapsed-width`, útiles para una barra redimensionable en la que un tirador de arrastre controla la propiedad. Las entradas tienen prioridad sobre las propiedades personalizadas, y ambas aceptan cualquier longitud CSS.",
+      "widthHeading": "Ancho",
       "widthNote": "Recurre a la custom property cuando el ancho sea dinámico o se fije desde fuera de Angular.",
       "widthTitle": "Configurar el ancho"
     }
@@ -1954,10 +1975,17 @@
   "ui": {
     "api": {
       "default": "Por defecto",
+      "defaultOnly": "solo ng-primitives",
+      "entryPoint": "Punto de entrada: `{$entry}`",
       "input": "Entrada",
+      "notInQuartz": "No disponible con Quartz Headless",
+      "onlyInQuartz": "Solo con Quartz Headless",
       "options": "Opciones",
       "output": "Salida",
       "prop": "Propiedad",
+      "quartzOnly": "solo Quartz",
+      "sameNote": "Las mismas entradas y salidas con ng-primitives y Quartz Headless.",
+      "sharedNote": "Una sola implementación para ambos backends: esta familia no usa ningún motor headless, así que su API es idéntica.",
       "title": "Referencia de la API",
       "type": "Tipo",
       "variants": "Variantes CVA"
@@ -1986,6 +2014,11 @@
       "action": "Copiar",
       "code": "Copiar código",
       "copied": "¡Copiado!"
+    },
+    "demo": {
+      "engineDefault": "Ejecutándose con ng-primitives",
+      "engineQuartz": "Ejecutándose con Quartz Headless",
+      "engineShared": "Implementación compartida: sin motor headless, idéntica con ambos backends"
     },
     "docs": {
       "breadcrumb": "Ruta de navegación",

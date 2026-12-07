@@ -29,6 +29,7 @@ const ROOT = process.env.VOLT_REPO_ROOT ?? join(__dirname, '..');
 const COMP_ROOT = join(ROOT, 'packages/volt/src/lib/components');
 const LAYOUT_ROOT = join(ROOT, 'packages/volt/src/lib/layouts');
 const OUT_FILE = join(ROOT, 'apps/web/src/app/lib/api-reference.generated.ts');
+const QUARTZ_ROOT = join(ROOT, 'packages/volt/src/lib/quartz');
 
 // Components with no renderable directive (documented as a prose guide
 // instead of a Preview+Code demo page — see themes.page.ts).
@@ -95,7 +96,69 @@ try {
   console.error(`[api-reference] ${error.message}`);
   process.exit(1);
 }
-for (const { name, directives, variants } of results) {
+// ---------------------------------------------------------------------------------------------
+// The same family as the Quartz entry point provides it (`@voltui/components/quartz`), read from
+// the Quartz source with the same extractor: nothing about the second backend is typed by hand.
+//   shared  the family uses no headless engine, one source serves both entry points
+//   own     lib/quartz/<name>: its own directives, plus the default family's engine-free parts
+//           its barrel re-exports. The names only one entry point exports come from
+//           lib/quartz/contract-exceptions.json, which cli/lib/backend-support.js keeps honest.
+// ---------------------------------------------------------------------------------------------
+const backendRequire = createRequire(import.meta.url);
+const { assertBackendSupport, classifyBackends } = backendRequire('../cli/lib/backend-support.js');
+const backendFamilies = assertBackendSupport(classifyBackends(ROOT)).families;
+const quartzExceptions = JSON.parse(
+  readFileSync(join(QUARTZ_ROOT, 'contract-exceptions.json'), 'utf8')
+);
+
+function quartzApiFor(name, base) {
+  const status = backendFamilies[name]?.status;
+  if (status === 'shared') return { source: 'shared' };
+  if (status !== 'separate') return null;
+  const own = processComponentDir(join(QUARTZ_ROOT, name));
+  try {
+    assertNoErrors([{ name: `quartz/${name}`, ...own }]);
+  } catch (error) {
+    console.error(`[api-reference] ${error.message}`);
+    process.exit(1);
+  }
+  const declaredHere = new Set(own.declared.map(d => d.className));
+  // Engine-free parts of the default family that the Quartz barrel re-exports unchanged.
+  const reexported = base.directives.filter(
+    d => own.exports.includes(d.className) && !declaredHere.has(d.className)
+  );
+  const order = new Map(base.directives.map((d, index) => [d.className, index]));
+  // Internal helpers of the Quartz family (a container, a host directive nobody imports) are not API.
+  const directives = [...own.directives.filter(d => d.exported), ...reexported].sort(
+    (a, b) =>
+      (order.get(a.className) ?? Number.MAX_SAFE_INTEGER) -
+        (order.get(b.className) ?? Number.MAX_SAFE_INTEGER) ||
+      a.className.localeCompare(b.className)
+  );
+  const exception = quartzExceptions[name] ?? {};
+  return {
+    source: 'own',
+    directives,
+    omittedExports: [...(exception.omittedExports ?? [])].sort(),
+    addedExports: [...(exception.addedExports ?? [])].sort(),
+  };
+}
+
+function renderQuartz(api) {
+  if (!api) return 'undefined';
+  if (api.source === 'shared') return `{ source: 'shared' }`;
+  return `{
+    source: 'own',
+    directives: [
+${api.directives.map(renderDirective).join(',\n')}
+    ],
+    omittedExports: ${JSON.stringify(api.omittedExports)},
+    addedExports: ${JSON.stringify(api.addedExports)},
+  }`;
+}
+
+for (const result of results) {
+  const { name, directives, variants } = result;
   if (directives.length === 0) continue;
   const constName = `${toUpperSnake(name)}_API`;
   entries.push(`export const ${constName}: ComponentApi = {
@@ -103,6 +166,7 @@ for (const { name, directives, variants } of results) {
 ${directives.map(renderDirective).join(',\n')}
   ],
   variants: ${renderVariants(variants)},
+  quartz: ${renderQuartz(quartzApiFor(name, result))},
 };`);
 }
 
@@ -137,9 +201,24 @@ export interface ApiVariantGroup {
   default?: string;
 }
 
+/**
+ * The family as \`@voltui/components/quartz\` provides it. \`shared\`: no headless engine, one source,
+ * the same API. \`own\`: the Quartz implementation's directives, read from its source, and the public
+ * names only one of the two entry points exports (lib/quartz/contract-exceptions.json).
+ */
+export type QuartzApi =
+  | { source: 'shared' }
+  | {
+      source: 'own';
+      directives: ApiDirectiveInfo[];
+      omittedExports: string[];
+      addedExports: string[];
+    };
+
 export interface ComponentApi {
   directives: ApiDirectiveInfo[];
   variants?: ApiVariantGroup[];
+  quartz?: QuartzApi;
 }
 
 `;

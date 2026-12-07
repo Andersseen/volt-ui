@@ -1,0 +1,10 @@
+<div class="p-8 border border-border rounded-lg bg-card/30 flex justify-center">
+  <div class="w-full max-w-md space-y-4">
+    <volt-file-dropzone multiple (selected)="setFiles($event)">
+      <span class="font-medium text-foreground">Drop files here</span>
+      <span class="mt-1 text-xs">or use the button below to browse</span>
+    </volt-file-dropzone>
+    <volt-button voltFileUpload multiple (selected)="setFiles($event)"> Browse files </volt-button>
+    <p class="text-sm text-muted-foreground">{{ fileLabel() }}</p>
+  </div>
+</div>

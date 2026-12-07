@@ -1,0 +1,84 @@
+<div class="space-y-8">
+  <div class="space-y-4">
+    <h3 class="font-semibold text-lg">{{ t('ui.section.variants') }}</h3>
+    <div
+      class="border rounded-xl border-border/50 p-6 md:p-10 flex items-center justify-center bg-background/50 relative overflow-hidden"
+    >
+      <div class="relative z-10 flex flex-wrap gap-4 items-center justify-center">
+        <volt-button variant="solid">Solid</volt-button>
+        <volt-button variant="outline">Outline</volt-button>
+        <volt-button variant="ghost">Ghost</volt-button>
+        <volt-button variant="link">Link</volt-button>
+        <volt-button variant="destructive">Destructive</volt-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="font-semibold text-lg">{{ t('ui.section.sizes') }}</h3>
+    <div
+      class="border rounded-xl border-border/50 p-6 md:p-10 flex items-center justify-center bg-background/50 relative overflow-hidden"
+    >
+      <div class="relative z-10 flex flex-wrap gap-4 items-center justify-center">
+        <volt-button size="sm">Small (sm)</volt-button>
+        <volt-button size="md">Default (md)</volt-button>
+        <volt-button size="lg">Large (lg)</volt-button>
+        <volt-button size="icon" aria-label="Icon">
+          <lmn-chevron-right [size]="16" />
+        </volt-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="font-semibold text-lg">{{ t('ui.section.example') }}</h3>
+    <div
+      class="border rounded-xl border-border/50 p-6 md:p-10 flex items-center justify-center bg-background/50 relative overflow-hidden"
+      data-testid="native-button-demo"
+    >
+      <div class="relative z-10 flex flex-wrap gap-4 items-center justify-center">
+        <button voltButton type="button">Save</button>
+        <a voltButton variant="outline" routerLink="/docs/components">Documentation</a>
+        <a
+          voltButton
+          variant="ghost"
+          href="https://github.com/Andersseen/volt-ui"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+        <button voltButton variant="ghost" size="icon" type="button" aria-label="Switch theme">
+          <lmn-chevron-right [size]="16" aria-hidden="true" />
+        </button>
+        <button voltButton type="button" [disabled]="saving()" (click)="save()">
+          @if (saving()) {
+            <volt-spinner size="sm" />
+          }
+          {{ saving() ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="font-semibold text-lg">{{ t('components.button.statesSlots') }}</h3>
+    <div
+      class="border rounded-xl border-border/50 p-6 md:p-10 flex items-center justify-center bg-background/50 relative overflow-hidden"
+    >
+      <div class="relative z-10 flex flex-wrap gap-4 items-center justify-center">
+        <volt-button disabled>Disabled</volt-button>
+
+        <volt-button variant="outline">
+          <lmn-mail slot="leading" [size]="16" />
+          Login with Email
+        </volt-button>
+
+        <volt-button variant="solid">
+          Continue
+          <lmn-arrow-right slot="trailing" [size]="16" />
+        </volt-button>
+      </div>
+    </div>
+  </div>
+</div>

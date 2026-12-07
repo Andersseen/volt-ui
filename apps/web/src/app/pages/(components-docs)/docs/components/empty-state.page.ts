@@ -1,33 +1,19 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  VoltEmptyState,
-  VoltEmptyStateDescription,
-  VoltEmptyStateTitle,
-  VoltNativeButton,
-} from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
-import { Prose } from '@shared/components/prose';
 import { ApiReference } from '../../../../components/api-reference';
 import { EMPTY_STATE_SNIPPET } from '../../../../lib/snippets/index';
 import { EMPTY_STATE_USAGE } from '../../../../lib/snippets/usage';
 import { EMPTY_STATE_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { Prose } from '@shared/components/prose';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { EmptyStateDemo } from '../../../../demos/empty-state.demo';
 
 @Component({
   selector: 'app-empty-state-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    VoltEmptyState,
-    VoltEmptyStateTitle,
-    VoltEmptyStateDescription,
-    VoltNativeButton,
-    CodePanel,
-    Prose,
-    ApiReference,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo, Prose],
   template: `
     <div class="space-y-6">
       <div>
@@ -40,34 +26,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
 
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div class="grid gap-4 p-6 md:p-10 border border-border/50 rounded-xl bg-background/50">
-          <volt-empty-state>
-            <svg
-              slot="icon"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-            </svg>
-            <volt-empty-state-title>No projects yet</volt-empty-state-title>
-            <volt-empty-state-description
-              >Create your first project to get started.</volt-empty-state-description
-            >
-            <div slot="actions">
-              <button voltButton type="button">Create project</button>
-            </div>
-          </volt-empty-state>
-
-          <volt-empty-state>
-            <volt-empty-state-title>No matches for “invoices”</volt-empty-state-title>
-            <div slot="actions">
-              <button voltButton variant="outline" type="button">Clear search</button>
-            </div>
-          </volt-empty-state>
-        </div>
+        <app-backend-demo name="empty-state" [host]="demoHost" />
       </app-code-panel>
 
       <div class="space-y-4">
@@ -90,7 +49,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class EmptyStateDemo {
+export default class EmptyStatePage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -98,4 +57,6 @@ export default class EmptyStateDemo {
   readonly api = EMPTY_STATE_API;
   readonly code = EMPTY_STATE_SNIPPET;
   readonly usage = EMPTY_STATE_USAGE;
+
+  protected readonly demoHost = EmptyStateDemo;
 }

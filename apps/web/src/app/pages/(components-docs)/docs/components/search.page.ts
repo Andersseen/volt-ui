@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { SEARCH_USAGE } from '../../../../lib/snippets/usage';
-import { VoltInput, VoltSearch, VoltSearchClear } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { SearchDemo } from '../../../../demos/search.demo';
 
 @Component({
   selector: 'app-search-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ComponentSourceViewer, CodePanel, VoltInput, VoltSearch, VoltSearchClear],
+  imports: [ComponentSourceViewer, CodePanel, BackendDemo],
   template: `
     <div class="space-y-8">
       <div>
@@ -22,10 +23,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
         [code]="usageCode"
         [tabbed]="true"
       >
-        <volt-search class="flex max-w-md items-center gap-2">
-          <volt-input type="search" placeholder="Search components..." class="flex-1" />
-          <volt-search-clear>Clear</volt-search-clear>
-        </volt-search>
+        <app-backend-demo name="search" [host]="demoHost" />
       </app-code-panel>
 
       <app-component-source name="search" />
@@ -37,4 +35,6 @@ export default class SearchPage {
 
   protected readonly t = this.translations.t;
   readonly usageCode = SEARCH_USAGE;
+
+  protected readonly demoHost = SearchDemo;
 }

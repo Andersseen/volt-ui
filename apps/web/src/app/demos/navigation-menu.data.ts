@@ -1,3 +1,4 @@
+import { Injectable, computed, signal } from '@angular/core';
 import type { VoltNavigationMenuLayout, VoltNavigationMenuVariant } from 'volt';
 
 /**
@@ -62,4 +63,20 @@ export function usageFor(
     /<volt-navigation-menu aria-label="Main" variant="[a-z]+" layout="[a-z]+">/,
     `<volt-navigation-menu aria-label="Main" variant="${variant}" layout="${layout}">`
   );
+}
+
+/**
+ * The combination picked in the showcase. The page reads it to rewrite the usage snippet, and both
+ * backend hosts of the demo write it, so the choice also survives a backend switch.
+ */
+@Injectable({ providedIn: 'root' })
+export class NavigationMenuShowcase {
+  /** Toggle groups hold an array; `allowDeselection` is off, so there is always exactly one. */
+  readonly variantValue = signal<string[]>(['subtle']);
+  readonly layoutValue = signal<string[]>(['inline']);
+
+  readonly variant = computed(
+    () => (this.variantValue()[0] ?? 'subtle') as VoltNavigationMenuVariant
+  );
+  readonly layout = computed(() => (this.layoutValue()[0] ?? 'inline') as VoltNavigationMenuLayout);
 }

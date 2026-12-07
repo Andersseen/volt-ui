@@ -1,0 +1,7 @@
+<div class="p-8 border border-border rounded-lg bg-card/30 flex justify-center">
+  <div class="w-full max-w-xs">
+    <volt-combobox [(value)]="framework" [items]="frameworks" placeholder="Select framework">
+      <ng-template let-item>{{ item }}</ng-template>
+    </volt-combobox>
+  </div>
+</div>

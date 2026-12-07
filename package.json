@@ -102,6 +102,7 @@
     "check:published": "node scripts/check-published.mjs",
     "generate:compositions": "node scripts/generate-compositions.mjs",
     "generate:backend-support": "node scripts/generate-backend-support.mjs",
+    "generate:quartz-demos": "node scripts/generate-quartz-demos.mjs",
     "i18n:snapshots": "node scripts/i18n-snapshots.mjs",
     "check:i18n-snapshots": "node scripts/i18n-snapshots.mjs check",
     "check:i18n-origin": "node scripts/check-i18n-origin.mjs",

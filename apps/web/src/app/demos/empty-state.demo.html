@@ -1,0 +1,28 @@
+<div class="grid gap-4 p-6 md:p-10 border border-border/50 rounded-xl bg-background/50">
+  <volt-empty-state>
+    <svg
+      slot="icon"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    </svg>
+    <volt-empty-state-title>No projects yet</volt-empty-state-title>
+    <volt-empty-state-description
+      >Create your first project to get started.</volt-empty-state-description
+    >
+    <div slot="actions">
+      <button voltButton type="button">Create project</button>
+    </div>
+  </volt-empty-state>
+
+  <volt-empty-state>
+    <volt-empty-state-title>No matches for “invoices”</volt-empty-state-title>
+    <div slot="actions">
+      <button voltButton variant="outline" type="button">Clear search</button>
+    </div>
+  </volt-empty-state>
+</div>

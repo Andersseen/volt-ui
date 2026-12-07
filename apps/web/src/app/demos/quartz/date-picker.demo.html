@@ -1,0 +1,27 @@
+<div class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center">
+  <volt-date-picker [(date)]="date" [(focusedDate)]="focusedDate">
+    <div class="flex items-center justify-between">
+      <volt-date-picker-previous-month aria-label="Previous month">
+        ‹
+      </volt-date-picker-previous-month>
+      <volt-date-picker-label>{{ label() }}</volt-date-picker-label>
+      <volt-date-picker-next-month aria-label="Next month"> › </volt-date-picker-next-month>
+    </div>
+    <volt-date-picker-grid>
+      <!-- Visual column labels only: each day is already named with its full date. -->
+      <div
+        aria-hidden="true"
+        class="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground"
+      >
+        @for (day of weekDays; track day) {
+          <span class="py-1">{{ day }}</span>
+        }
+      </div>
+      <div *voltDatePickerRowRender class="grid grid-cols-7 gap-1">
+        <volt-date-picker-cell *voltDatePickerCellRender="let day">
+          <volt-date-picker-date-button> {{ day.getDate() }} </volt-date-picker-date-button>
+        </volt-date-picker-cell>
+      </div>
+    </volt-date-picker-grid>
+  </volt-date-picker>
+</div>

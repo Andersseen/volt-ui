@@ -1,11 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  VoltMeter,
-  VoltMeterIndicator,
-  VoltMeterLabel,
-  VoltMeterTrack,
-  VoltMeterValue,
-} from 'volt';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { METER_SNIPPET } from '../../../../lib/snippets/index';
@@ -13,21 +6,13 @@ import { METER_USAGE } from '../../../../lib/snippets/usage';
 import { METER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { MeterDemo } from '../../../../demos/meter.demo';
 
 @Component({
   selector: 'app-meter-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    VoltMeter,
-    VoltMeterTrack,
-    VoltMeterIndicator,
-    VoltMeterLabel,
-    VoltMeterValue,
-    CodePanel,
-    ApiReference,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -38,21 +23,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <div class="w-full max-w-sm space-y-3">
-            <volt-meter [value]="72">
-              <div class="mb-2 flex items-center justify-between gap-3">
-                <volt-meter-label>Capacity</volt-meter-label>
-                <volt-meter-value>72 of 100 capacity</volt-meter-value>
-              </div>
-              <volt-meter-track>
-                <volt-meter-indicator />
-              </volt-meter-track>
-            </volt-meter>
-          </div>
-        </div>
+        <app-backend-demo name="meter" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -64,7 +35,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class MeterDemo {
+export default class MeterPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -72,4 +43,6 @@ export default class MeterDemo {
   readonly meterApi = METER_API;
   readonly code = METER_SNIPPET;
   readonly usage = METER_USAGE;
+
+  protected readonly demoHost = MeterDemo;
 }

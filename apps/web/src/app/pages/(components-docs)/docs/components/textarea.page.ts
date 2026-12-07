@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltTextarea } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { TEXTAREA_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,12 +6,13 @@ import { TEXTAREA_USAGE } from '../../../../lib/snippets/usage';
 import { TEXTAREA_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { TextareaDemo } from '../../../../demos/textarea.demo';
 
 @Component({
   selector: 'app-textarea-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltTextarea, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -25,12 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div class="p-8 border border-border rounded-lg bg-card/30 flex justify-center">
-          <div class="w-full max-w-md space-y-3">
-            <volt-textarea [(value)]="message" [rows]="4" />
-            <p class="text-sm text-muted-foreground">{{ message().length }} characters</p>
-          </div>
-        </div>
+        <app-backend-demo name="textarea" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -42,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class TextareaDemo {
+export default class TextareaPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -50,5 +45,6 @@ export default class TextareaDemo {
   readonly textareaApi = TEXTAREA_API;
   readonly code = TEXTAREA_SNIPPET;
   readonly usage = TEXTAREA_USAGE;
-  readonly message = signal('Write a short note...');
+
+  protected readonly demoHost = TextareaDemo;
 }

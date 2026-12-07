@@ -15,16 +15,7 @@
     [code]="progressUsage"
     [tabbed]="true"
   >
-    <div
-      class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center min-h-[300px]"
-    >
-      <div class="w-full max-w-sm space-y-4">
-        <volt-progress [value]="value()">
-          <volt-progress-label>Upload progress</volt-progress-label>
-          <volt-progress-value>{{ value() }}% complete</volt-progress-value>
-        </volt-progress>
-      </div>
-    </div>
+    <app-backend-demo name="progress" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

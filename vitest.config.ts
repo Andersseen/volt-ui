@@ -22,6 +22,8 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
+      // Before `volt` (an alias key also matches as a prefix): the generated Quartz demo twins.
+      'volt/quartz': resolve(ROOT, 'packages/volt/src/quartz-api.ts'),
       volt: resolve(ROOT, 'packages/volt/src/public-api.ts'),
       // The Doqs examples import the package by its published name (see apps/web/vite.config.ts).
       '@voltui/components': resolve(ROOT, 'packages/volt/src/public-api.ts'),

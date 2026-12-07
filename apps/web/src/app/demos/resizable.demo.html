@@ -1,0 +1,31 @@
+<div
+  class="border rounded-xl border-border/50 p-6 md:p-10 flex flex-col items-center justify-center bg-background/50 relative overflow-hidden min-h-[300px]"
+>
+  <div class="relative z-10 w-full max-w-2xl space-y-6">
+    <div>
+      <p class="text-sm font-medium mb-2">{{ t('ui.section.horizontal') }}</p>
+      <volt-resizable orientation="horizontal" class="h-48 rounded-lg border border-border">
+        <volt-resizable-panel class="p-4 bg-muted/30 border-r border-border">
+          <p class="text-sm text-muted-foreground">Left panel</p>
+        </volt-resizable-panel>
+        <volt-resizable-handle />
+        <volt-resizable-panel class="p-4 bg-muted/30">
+          <p class="text-sm text-muted-foreground">Right panel</p>
+        </volt-resizable-panel>
+      </volt-resizable>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium mb-2">{{ t('ui.section.vertical') }}</p>
+      <volt-resizable orientation="vertical" class="h-48 rounded-lg border border-border">
+        <volt-resizable-panel class="p-4 bg-muted/30 border-b border-border">
+          <p class="text-sm text-muted-foreground">Top panel</p>
+        </volt-resizable-panel>
+        <volt-resizable-handle />
+        <volt-resizable-panel class="p-4 bg-muted/30">
+          <p class="text-sm text-muted-foreground">Bottom panel</p>
+        </volt-resizable-panel>
+      </volt-resizable>
+    </div>
+  </div>
+</div>
