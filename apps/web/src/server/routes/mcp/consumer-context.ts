@@ -93,7 +93,8 @@ export function versionContext(installed: ConsumerVersions = {}) {
 // CLI commands
 // ---------------------------------------------------------------------------------------------
 
-export type CliAction = 'init' | 'add' | 'diff' | 'list';
+export type ThemeAction = 'theme-list' | 'theme-info' | 'theme-add' | 'theme-diff';
+export type CliAction = 'init' | 'add' | 'diff' | 'list' | ThemeAction;
 
 export interface CliCommandRequest {
   readonly action: CliAction;
@@ -106,6 +107,12 @@ export interface CliCommandRequest {
   readonly base?: 'ng-primitives' | 'quartz';
   /** The @voltui/cli version the command is for; default: what the server describes. */
   readonly cliVersion?: string;
+  /** Theme actions: presets (`volt-sharp`), `all` or `tokens`. */
+  readonly themes?: readonly string[];
+  /** `theme-add` only: print the plan, write nothing. */
+  readonly dryRun?: boolean;
+  /** `theme-add` only: overwrite theme files that were edited. */
+  readonly force?: boolean;
 }
 
 export interface CliCommand {
@@ -190,6 +197,10 @@ export function buildCliCommand(
 
   if (cliVersion !== undefined && !isPlainVersion(cliVersion)) {
     return { error: `cliVersion must be a plain version such as "1.3.3", not "${cliVersion}"` };
+  }
+  if (action.startsWith('theme-')) return buildThemeCommand(request);
+  if (request.themes?.length || request.dryRun || request.force) {
+    return { error: 'themes, dryRun and force apply only to the theme actions' };
   }
   if ((action === 'add' || action === 'diff') && components.length === 0) {
     return { error: `component is required for the "${action}" action` };
@@ -306,6 +317,108 @@ export function buildCliCommand(
       status: missing.some(r => r.published === 'unknown') ? 'unknown' : 'unreleased',
       missing,
       ...(alternativePossible ? { publishedAlternative: build(false) } : {}),
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Theme commands
+// ---------------------------------------------------------------------------------------------
+
+const THEME_COLORS = ['volt', 'ember', 'sage', 'dusk', 'glacier'];
+const THEME_STYLES = ['sharp', 'soft', 'brutal', 'ghost', 'retro'];
+/** What `volt theme` accepts: the 25 presets, `all` and `tokens`. */
+export const THEME_NAMES: readonly string[] = [
+  ...THEME_COLORS.flatMap(color => THEME_STYLES.map(style => `${color}-${style}`)),
+  'all',
+  'tokens',
+];
+
+/**
+ * `volt theme list|info|add|diff`: the theme CSS as files the application owns. The same files serve
+ * both headless backends and both distributions, so there is no `--base`; the answer says so instead
+ * of inventing a flag. The whole command needs `cli.theme`: with a `cliVersion` that lacks it the
+ * answer is an error with the import that works today, never a command that cannot run.
+ */
+function buildThemeCommand(request: CliCommandRequest): CliCommand | CliCommandError {
+  const { targetDir, track, json, base, cliVersion, dryRun, force } = request;
+  const sub = request.action.slice('theme-'.length) as 'list' | 'info' | 'add' | 'diff';
+  const themes = [...new Set(request.themes ?? [])];
+  if (request.components.length) {
+    return { error: 'theme actions take themes, not components' };
+  }
+  if (sub === 'list' && themes.length) return { error: '"theme-list" takes no themes' };
+  if (sub === 'info' && themes.length !== 1)
+    return { error: '"theme-info" takes exactly one theme' };
+  if ((sub === 'add' || sub === 'diff') && !themes.length) {
+    return {
+      error: `"theme-${sub}" needs at least one theme (a preset such as "volt-sharp", "all" or "tokens")`,
+    };
+  }
+  const unknown = themes.filter(name => !THEME_NAMES.includes(name));
+  if (unknown.length) {
+    return {
+      error: `Unknown theme${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}. A theme is <color>-<style> (${THEME_COLORS.join(', ')} × ${THEME_STYLES.join(', ')}), "all" or "tokens".`,
+      suggestions: Object.fromEntries(unknown.map(name => [name, suggest(name, THEME_NAMES)])),
+    };
+  }
+  if (targetDir !== undefined && (sub === 'list' || sub === 'info')) {
+    return { error: `"theme-${sub}" takes no targetDir` };
+  }
+  const problem = checkDir('targetDir', targetDir);
+  if (problem) return { error: problem };
+  for (const [flag, value] of Object.entries({ track, dryRun, force })) {
+    if (value && sub !== 'add') return { error: `${flag} applies only to "theme-add"` };
+  }
+
+  const capability = RELEASE_CAPABILITIES.find(c => c.id === 'cli.theme')!;
+  const report = capabilityReport(capability, cliVersion ? { cli: cliVersion } : {});
+  const fallback =
+    "Works with any published version: keep the theme in the package, `npm install @voltui/components` and `@import '@voltui/components/themes.css';` after `@import 'tailwindcss';` (a copy-only application installs the package for its CSS alone).";
+  if (cliVersion && report.installed === 'unavailable') {
+    return {
+      error: `@voltui/cli ${cliVersion} has no "volt theme" command (needs ${capability.since}). ${fallback}`,
+      missing: [report],
+    };
+  }
+  const argv = [
+    ...PREFIX,
+    'theme',
+    sub,
+    ...themes,
+    ...(targetDir !== undefined ? [`--path=${targetDir}`] : []),
+    ...(dryRun ? ['--dry-run'] : []),
+    ...(force ? ['--force'] : []),
+    ...(track ? ['--track'] : []),
+    ...(json ? ['--json'] : []),
+  ];
+  const notes: string[] = [];
+  if (sub === 'add') {
+    notes.push(
+      "Default destination: src/styles/volt. Your stylesheet is never edited: the command prints the @import to add after @import 'tailwindcss'. Keep exactly one theme entry point; if the application still uses packaged components, keep Tailwind scanning them with @source. A Theme Studio export is imported after either kind of theme, unchanged."
+    );
+    notes.push(
+      'Package mode does not need this command: @voltui/components/themes.css already ships the theme. Owning the theme files is for a copy-only application, or one that wants to edit them.'
+    );
+  }
+  if (sub === 'diff') {
+    notes.push(
+      'Read-only: exit 0 same, 1 differs, 2 error. Themes added with --track report who changed each file.'
+    );
+  }
+  if (base) {
+    notes.push(
+      `The theme files are the same for ng-primitives and Quartz, so "volt theme" has no --base; "${base}" changes nothing here.`
+    );
+  }
+  const result = { command: argv.map(shellQuote).join(' '), argv, requires: ['cli.theme'], notes };
+  if (cliVersion || report.published === 'available') return result;
+  return {
+    ...result,
+    notes: [...notes, fallback],
+    availability: {
+      status: report.published === 'unknown' ? 'unknown' : 'unreleased',
+      missing: [report],
     },
   };
 }

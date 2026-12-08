@@ -16,6 +16,90 @@ import {
 
 const KEYS = ['button', 'card', 'dialog', 'sidebar', 'tooltip', 'table'];
 
+describe('buildCliCommand, theme actions (version-aware, engine-neutral)', () => {
+  const theme = (request: Partial<Parameters<typeof buildCliCommand>[0]>) =>
+    buildCliCommand({ action: 'theme-add', components: [], ...request }, KEYS);
+
+  it('builds volt theme commands with validated names and quoted paths', () => {
+    const add = theme({
+      themes: ['volt-sharp', 'tokens', 'volt-sharp'],
+      targetDir: 'src/my styles',
+      track: true,
+      dryRun: true,
+      cliVersion: '1.5.0',
+    });
+    if ('error' in add) throw new Error(add.error);
+    expect(add.argv).toEqual([
+      'npx',
+      '@voltui/cli',
+      'theme',
+      'add',
+      'volt-sharp',
+      'tokens',
+      '--path=src/my styles',
+      '--dry-run',
+      '--track',
+    ]);
+    expect(add.command).toContain("'--path=src/my styles'");
+    expect(add.requires).toEqual(['cli.theme']);
+
+    const list = theme({ action: 'theme-list', json: true, cliVersion: '1.5.0' });
+    expect('command' in list && list.command).toBe('npx @voltui/cli theme list --json');
+  });
+
+  it('a CLI older than the command gets an error with what works today, never the command', () => {
+    const old = theme({ themes: ['volt-sharp'], cliVersion: '1.4.0' });
+    expect('error' in old && old.error).toMatch(
+      /1\.4\.0 has no "volt theme" command \(needs 1\.5\.0\)/
+    );
+    expect('error' in old && old.error).toContain("@import '@voltui/components/themes.css'");
+    expect('error' in old && old.missing?.map(m => m.id)).toEqual(['cli.theme']);
+  });
+
+  it('without a version it says whether npm serves the command yet', () => {
+    const r = theme({ themes: ['all'] });
+    if ('error' in r) throw new Error(r.error);
+    const capability = RELEASE_CAPABILITIES.find(c => c.id === 'cli.theme')!;
+    const published = RELEASES['@voltui/cli'].published;
+    if (published && compareVersions(published, capability.since) < 0) {
+      expect(r.availability?.status).toBe('unreleased');
+      expect(r.notes.join(' ')).toContain('@voltui/components/themes.css');
+    } else {
+      expect(r.availability).toBeUndefined();
+    }
+    expect(r.command).not.toMatch(/@voltui\/cli@/);
+  });
+
+  it('says the theme is the same for both backends instead of inventing --base', () => {
+    const r = theme({ themes: ['ember-soft'], base: 'quartz', cliVersion: '1.5.0' });
+    if ('error' in r) throw new Error(r.error);
+    expect(r.argv.join(' ')).not.toContain('--base');
+    expect(r.notes.join(' ')).toMatch(/same for ng-primitives and Quartz/);
+    expect(r.notes.join(' ')).toMatch(/Package mode does not need this command/);
+  });
+
+  it('rejects unknown themes, unsafe paths and flags that do not apply', () => {
+    const unknown = theme({ themes: ['volt-sharpp', 'x; rm -rf ~'] });
+    expect('error' in unknown && unknown.suggestions?.['volt-sharpp']).toContain('volt-sharp');
+    for (const request of [
+      { themes: [] },
+      { themes: ['volt-sharp'], targetDir: '../outside' },
+      { themes: ['volt-sharp'], targetDir: '-rf' },
+      { action: 'theme-list' as const, themes: ['volt-sharp'] },
+      { action: 'theme-info' as const, themes: ['volt-sharp', 'all'] },
+      { action: 'theme-diff' as const, themes: ['volt-sharp'], track: true },
+      { action: 'theme-list' as const, targetDir: 'src' },
+      { themes: ['volt-sharp'], components: ['card'] },
+    ]) {
+      expect('error' in theme(request), JSON.stringify(request)).toBe(true);
+    }
+    // And the theme-only inputs are refused by the component actions.
+    expect(
+      'error' in buildCliCommand({ action: 'add', components: ['card'], themes: ['all'] }, KEYS)
+    ).toBe(true);
+  });
+});
+
 describe('buildCliCommand (no execution, untrusted input)', () => {
   const ok = (result: ReturnType<typeof buildCliCommand>) => {
     if ('error' in result) throw new Error(result.error);
