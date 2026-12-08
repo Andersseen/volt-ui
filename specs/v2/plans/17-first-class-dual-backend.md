@@ -7,6 +7,18 @@ done, what is partial and what has not started. Nothing was published or deploye
 
 ## State by workstream
 
+> **Continued in Plan 18** (`18-dual-backend-production-parity.md`). The rows below are as this plan left them; the
+> column "After Plan 18" in the list that follows says what Plan 18 closed.
+>
+> - A1 positioning, A5 live demos, A3 per-backend API tables: **done**. A7 localisation: done for workstream A; the
+>   Glossa credential was rejected again later, so one Recipes sentence is still missing.
+> - B visual parity: **done** (44 of 45 families, three browsers, 22 recorded differences).
+> - C behaviour: **done** (exception audit enforced, real-browser dialog evidence); three missing adapters open.
+> - D Quartz stability: reassessed, still **experimental**, six criteria left.
+> - A6 Theme Studio export: **done**; Recipes previews on Quartz: still not started.
+> - F CI: parity job reuses the docs build; library build reuse evaluated and declined; no new measurement.
+> - G metadata: **done** (`generate_cli_command` theme actions). H consumer matrix: unchanged, still partial.
+
 | Workstream                  | State       | Delivered                                                                                        | Missing                                                                                                              |
 | --------------------------- | ----------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | A1 positioning              | not started |                                                                                                  | Homepage copy and numbers (needs new Glossa keys)                                                                    |

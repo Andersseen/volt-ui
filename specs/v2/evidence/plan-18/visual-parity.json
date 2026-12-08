@@ -1,0 +1,959 @@
+{
+  "generated": "2026-12-08",
+  "server": "vite preview of the production build",
+  "command": "E2E_SERVER=preview pnpm test:e2e:parity",
+  "result": "132 passed",
+  "browsers": {
+    "chromium": {
+      "families": 44,
+      "states": 376,
+      "elementsCompared": 5096,
+      "knownDifferencesObserved": 22,
+      "unexpectedDifferences": 0,
+      "byFamily": {
+        "accordion": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 130,
+          "known": 1,
+          "unexpected": 0
+        },
+        "alert": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 90,
+          "known": 0,
+          "unexpected": 0
+        },
+        "autofill": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 8,
+          "known": 0,
+          "unexpected": 0
+        },
+        "avatar": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "badge": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "breadcrumbs": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "button": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 290,
+          "known": 0,
+          "unexpected": 0
+        },
+        "card": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "checkbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 240,
+          "known": 0,
+          "unexpected": 0
+        },
+        "combobox": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "date-picker": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 862,
+          "known": 7,
+          "unexpected": 0
+        },
+        "dialog": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 102,
+          "known": 3,
+          "unexpected": 0
+        },
+        "drawer": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 178,
+          "known": 2,
+          "unexpected": 0
+        },
+        "dropdown-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 52,
+          "known": 0,
+          "unexpected": 0
+        },
+        "empty-state": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "file-upload": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "form-field": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 160,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input-otp": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 270,
+          "known": 0,
+          "unexpected": 0
+        },
+        "listbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 60,
+          "known": 0,
+          "unexpected": 0
+        },
+        "meter": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 30,
+          "known": 0,
+          "unexpected": 0
+        },
+        "navigation-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 382,
+          "known": 3,
+          "unexpected": 0
+        },
+        "pagination": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 88,
+          "known": 0,
+          "unexpected": 0
+        },
+        "popover": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "progress": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "radio": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 70,
+          "known": 0,
+          "unexpected": 0
+        },
+        "range-slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "resizable": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "search": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "select": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 190,
+          "known": 3,
+          "unexpected": 0
+        },
+        "separator": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "sidebar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 222,
+          "known": 0,
+          "unexpected": 0
+        },
+        "skeleton": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "spinner": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 36,
+          "known": 0,
+          "unexpected": 0
+        },
+        "switch": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "table": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 174,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tabs": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 380,
+          "known": 0,
+          "unexpected": 0
+        },
+        "textarea": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toast": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 108,
+          "known": 3,
+          "unexpected": 0
+        },
+        "toggle-group": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toggle": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toolbar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 32,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tooltip": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        }
+      }
+    },
+    "firefox": {
+      "families": 44,
+      "states": 376,
+      "elementsCompared": 5096,
+      "knownDifferencesObserved": 22,
+      "unexpectedDifferences": 0,
+      "byFamily": {
+        "accordion": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 130,
+          "known": 1,
+          "unexpected": 0
+        },
+        "alert": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 90,
+          "known": 0,
+          "unexpected": 0
+        },
+        "autofill": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 8,
+          "known": 0,
+          "unexpected": 0
+        },
+        "avatar": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "badge": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "breadcrumbs": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "button": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 290,
+          "known": 0,
+          "unexpected": 0
+        },
+        "card": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "checkbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 240,
+          "known": 0,
+          "unexpected": 0
+        },
+        "combobox": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "date-picker": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 862,
+          "known": 7,
+          "unexpected": 0
+        },
+        "dialog": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 102,
+          "known": 3,
+          "unexpected": 0
+        },
+        "drawer": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 178,
+          "known": 2,
+          "unexpected": 0
+        },
+        "dropdown-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 52,
+          "known": 0,
+          "unexpected": 0
+        },
+        "empty-state": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "file-upload": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "form-field": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 160,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input-otp": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 270,
+          "known": 0,
+          "unexpected": 0
+        },
+        "listbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 60,
+          "known": 0,
+          "unexpected": 0
+        },
+        "meter": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 30,
+          "known": 0,
+          "unexpected": 0
+        },
+        "navigation-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 382,
+          "known": 3,
+          "unexpected": 0
+        },
+        "pagination": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 88,
+          "known": 0,
+          "unexpected": 0
+        },
+        "popover": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "progress": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "radio": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 70,
+          "known": 0,
+          "unexpected": 0
+        },
+        "range-slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "resizable": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "search": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "select": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 190,
+          "known": 3,
+          "unexpected": 0
+        },
+        "separator": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "sidebar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 222,
+          "known": 0,
+          "unexpected": 0
+        },
+        "skeleton": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "spinner": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 36,
+          "known": 0,
+          "unexpected": 0
+        },
+        "switch": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "table": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 174,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tabs": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 380,
+          "known": 0,
+          "unexpected": 0
+        },
+        "textarea": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toast": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 108,
+          "known": 3,
+          "unexpected": 0
+        },
+        "toggle-group": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toggle": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toolbar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 32,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tooltip": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        }
+      }
+    },
+    "webkit": {
+      "families": 44,
+      "states": 376,
+      "elementsCompared": 5096,
+      "knownDifferencesObserved": 22,
+      "unexpectedDifferences": 0,
+      "byFamily": {
+        "accordion": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 130,
+          "known": 1,
+          "unexpected": 0
+        },
+        "alert": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 90,
+          "known": 0,
+          "unexpected": 0
+        },
+        "autofill": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 8,
+          "known": 0,
+          "unexpected": 0
+        },
+        "avatar": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "badge": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "breadcrumbs": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "button": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 290,
+          "known": 0,
+          "unexpected": 0
+        },
+        "card": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 108,
+          "known": 0,
+          "unexpected": 0
+        },
+        "checkbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 240,
+          "known": 0,
+          "unexpected": 0
+        },
+        "combobox": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "date-picker": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 862,
+          "known": 7,
+          "unexpected": 0
+        },
+        "dialog": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 102,
+          "known": 3,
+          "unexpected": 0
+        },
+        "drawer": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 178,
+          "known": 2,
+          "unexpected": 0
+        },
+        "dropdown-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 52,
+          "known": 0,
+          "unexpected": 0
+        },
+        "empty-state": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 42,
+          "known": 0,
+          "unexpected": 0
+        },
+        "file-upload": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "form-field": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 160,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input-otp": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "input": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 270,
+          "known": 0,
+          "unexpected": 0
+        },
+        "listbox": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 60,
+          "known": 0,
+          "unexpected": 0
+        },
+        "meter": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 30,
+          "known": 0,
+          "unexpected": 0
+        },
+        "navigation-menu": {
+          "engines": "ng-primitives | quartz",
+          "states": 14,
+          "elements": 382,
+          "known": 3,
+          "unexpected": 0
+        },
+        "pagination": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 88,
+          "known": 0,
+          "unexpected": 0
+        },
+        "popover": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "progress": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "radio": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 70,
+          "known": 0,
+          "unexpected": 0
+        },
+        "range-slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        },
+        "resizable": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 48,
+          "known": 0,
+          "unexpected": 0
+        },
+        "search": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "select": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 190,
+          "known": 3,
+          "unexpected": 0
+        },
+        "separator": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 18,
+          "known": 0,
+          "unexpected": 0
+        },
+        "sidebar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 222,
+          "known": 0,
+          "unexpected": 0
+        },
+        "skeleton": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 78,
+          "known": 0,
+          "unexpected": 0
+        },
+        "slider": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "spinner": {
+          "engines": "ng-primitives | quartz",
+          "states": 6,
+          "elements": 36,
+          "known": 0,
+          "unexpected": 0
+        },
+        "switch": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "table": {
+          "engines": "shared | shared",
+          "states": 6,
+          "elements": 174,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tabs": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 380,
+          "known": 0,
+          "unexpected": 0
+        },
+        "textarea": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 16,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toast": {
+          "engines": "ng-primitives | quartz",
+          "states": 12,
+          "elements": 108,
+          "known": 3,
+          "unexpected": 0
+        },
+        "toggle-group": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 56,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toggle": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 40,
+          "known": 0,
+          "unexpected": 0
+        },
+        "toolbar": {
+          "engines": "ng-primitives | quartz",
+          "states": 8,
+          "elements": 32,
+          "known": 0,
+          "unexpected": 0
+        },
+        "tooltip": {
+          "engines": "ng-primitives | quartz",
+          "states": 10,
+          "elements": 24,
+          "known": 0,
+          "unexpected": 0
+        }
+      }
+    }
+  }
+}

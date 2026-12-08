@@ -540,8 +540,29 @@ tarballs (`e2e/quartz-consumer/mixed.spec.ts`).
 
 Automated evidence only. Screen-reader rows 19-27 of `docs/quality/manual-a11y-checklist.md` are NOT TESTED.
 
-## Quartz status (2026-12-04)
+## Quartz status (2026-12-08)
 
-Experimental on every Angular range. Angular 22 cannot be installed strictly (`@quartz-headless/*` 0.16.0 declares
-`^21`), and on 21.2 the promotion criteria of plan 17 (visual parity and behavioural evidence for every family, manual
-assistive-technology checks) are not met.
+Experimental on every Angular range. Plan 18 produced the visual parity evidence (44 of 45 families in Chromium, Firefox
+and WebKit, with the recorded differences in `e2e/visual-parity/inventory.json`), the audit of every API difference
+above and real-browser evidence for controlled dialog reopening. What is left before a promotion can be considered:
+
+1. A Quartz release whose peers include Angular 22 (0.16.0 declares `^21`, so a strict install fails there).
+2. A manual assistive-technology pass of the Quartz overlay and composite families. Not performed.
+3. The three missing adapters closed or accepted: the tooltip arrow, the dropdown trigger's `opened` / `closed` outputs
+   on the default entry, and the Quartz toast's swipe, exit animation and stack layout.
+4. The toast stack difference resolved.
+5. The parity job green on `main` in three browsers over consecutive full runs.
+6. An upstream statement of API stability (Quartz is 0.x).
+
+## Visual parity suite
+
+```bash
+pnpm check:visual-parity                       # every family has a fixture or a recorded exclusion
+pnpm test:e2e:parity -- --project=chromium     # dev server
+E2E_SERVER=preview pnpm test:e2e:parity        # a production build (pnpm build first), three browsers
+```
+
+Each family's docs demo is loaded with one engine and then the other in the same browser and compared: elements, roles,
+boxes (to half a pixel), computed styles and pixels. Nothing is compared between browsers and there is no stored
+baseline. A new family needs an entry in `e2e/visual-parity/inventory.json`; a difference that is meant to stay goes in
+its `known` list with a reason, and fails once it is no longer observed. Reports land in `test-results/visual-parity`.

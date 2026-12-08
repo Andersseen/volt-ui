@@ -8,6 +8,7 @@ import starters from '../playwright.consumer-starters.config';
 import tarball from '../playwright.consumer-tarball.config';
 import consumer from '../playwright.consumer.config';
 import contracts from '../playwright.contracts.config';
+import parity from '../playwright.parity.config';
 import quartz from '../playwright.quartz-consumer.config';
 import recipes from '../playwright.recipes.config';
 import storybook from '../playwright.storybook.config';
@@ -27,6 +28,7 @@ const configs = {
   tarball,
   consumer,
   contracts,
+  parity,
   quartz,
   recipes,
   storybook,
