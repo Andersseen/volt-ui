@@ -56,8 +56,7 @@ grid, the dialog and drawer wrapper, navigation-menu roles, select focus model, 
 
 **Harness noise that was removed, not hidden.** Each was reproduced on a family that shares one source between the
 engines, which no engine difference can explain: boxes are compared to half a pixel, the step they are rounded to
-(Firefox's table layout moves the same shared table by one step between two loads); a page that did not arrive is
-requested once more and the engine switch is given 20 s (a comparison is never retried); the pointer is parked after
+(Firefox's table layout moves the same shared table by one step between two loads); a page, or the lazy chunk of the selected engine, that the preview server did not deliver is requested once more (with nine browsers at once a chunk took 8.7 s and its import stalled; a comparison is never retried); the pointer is parked after
 opening a modal overlay or an accordion item, because whether the covered trigger still counts as hovered differs per
 run in WebKit.
 
@@ -79,6 +78,13 @@ run in WebKit.
 before they were copied into the repository, so there is no before-set in `specs/v2/evidence/plan-18/`. What remains
 is the measured values above, the tests that fail without each fix, and the parity reports of the final runs
 (`specs/v2/evidence/plan-18/visual-parity.json`).
+
+**A regression of this milestone, found by the docs e2e suite and fixed.** Moving each demo into its own host
+(workstream B) put its content two levels below the preview frame, whose `[&>*]:mx-auto` no longer reached it: a demo
+that constrains its own width was pinned left instead of centred, in both engines alike, so the parity suite could not
+see it. `app-backend-demo` repeats the rule for the host's children. The same run found a homepage test that now
+matched two "Copy the install command" buttons, and a server-render assertion that cannot hold against the static
+preview; the assertion now also runs against the worker (`e2e/ssr-docs.spec.ts`).
 
 **Found, not fixed.** `volt-button`'s host is `display: inline`, so an overlay anchored to it in an inline context
 measures the line box (both engines, identical, older than this plan). The toast stack of several notifications

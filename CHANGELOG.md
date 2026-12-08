@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Backend parity (`@voltui/components`, patch-level fixes inside the pending minor; `@voltui/cli`: copied source)
+### Backend parity (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
 
 `specs/v2/plans/18-dual-backend-production-parity.md`.
 
@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both backends, so there is no `--base`.
 - Storybook's backend page states the generated coverage and that its canvases run on ng-primitives.
 
-### Verification (repository only)
+### Verification (repository only, no package)
 
 - `pnpm test:e2e:parity` and `pnpm check:visual-parity`: 44 of 45 families compared engine against engine in three
   browsers; a CI job reuses the docs build. Controlled dialog reopening is proven in three browsers on both backends.
