@@ -1,0 +1,51 @@
+import '@angular/compiler';
+import { NgComponentOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  provideZonelessChangeDetection,
+  type Type,
+} from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AnchorPrimitives, AnchorQuartz } from './anchor';
+import { ArrowPrimitives, ArrowQuartz } from './arrow';
+import { DropdownPrimitives, DropdownQuartz } from './dropdown';
+import { ToastPrimitives, ToastQuartz } from './toast';
+import '../styles.css';
+
+/**
+ * `/two-engine.html#<engine>/<scenario>`: one scenario, one engine per page load, each compiled
+ * from one template against `@voltui/components` and `@voltui/components/quartz` (the built
+ * package, not library source). Its own entry for the same reason as `dialog-reopen.html`: the
+ * Angular compatibility project installs no Quartz packages.
+ */
+const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>>> = {
+  anchor: { 'ng-primitives': AnchorPrimitives, quartz: AnchorQuartz },
+  arrow: { 'ng-primitives': ArrowPrimitives, quartz: ArrowQuartz },
+  dropdown: { 'ng-primitives': DropdownPrimitives, quartz: DropdownQuartz },
+  toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
+};
+
+@Component({
+  selector: 'app-two-engine',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgComponentOutlet],
+  template: `
+    <main class="p-8" [attr.data-engine]="engine">
+      @if (fixture) {
+        <ng-container [ngComponentOutlet]="fixture" />
+      } @else {
+        <p>Unknown scenario {{ scenario }}</p>
+      }
+    </main>
+  `,
+})
+class TwoEngineHost {
+  protected readonly engine = location.hash.slice(1).split('/')[0] as 'ng-primitives' | 'quartz';
+  protected readonly scenario = location.hash.slice(1).split('/')[1] ?? '';
+  protected readonly fixture = SCENARIOS[this.scenario]?.[this.engine] ?? null;
+}
+
+bootstrapApplication(TwoEngineHost, {
+  providers: [provideZonelessChangeDetection()],
+}).catch(error => console.error(error));

@@ -26,8 +26,11 @@ const baseURL = external ?? `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: './e2e/contracts',
   // An external build serves `contracts.html` only. Theme CSS does not depend on the Angular version,
-  // and the two-engine dialog page needs Quartz, which that project does not install.
-  testIgnore: external ? /(theme-(matrix|scope|custom)|dialog-reopen)\.spec\.ts/ : undefined,
+  // and the two-engine pages (dialog-reopen, two-engine-*) need Quartz, which that project does not
+  // install.
+  testIgnore: external
+    ? /(theme-(matrix|scope|custom)|dialog-reopen|two-engine-[a-z-]+)\.spec\.ts/
+    : undefined,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI && !evidenceEnabled ? 1 : 0,

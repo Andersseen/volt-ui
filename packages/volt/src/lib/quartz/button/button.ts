@@ -45,7 +45,8 @@ const FORWARDED_ARIA = [
  * element instead: `<a voltButton routerLink="/docs">`.
  *
  * `class` styles the native button. For 1.x compatibility Angular also leaves a static `class` on
- * the host, where layout utilities such as `ml-auto` keep working.
+ * the host, where layout utilities such as `ml-auto` or `w-full` keep working. The host is
+ * `inline-flex`, the button's own box, so an overlay anchored to it is placed against the button.
  */
 @Component({
   selector: 'volt-button',
@@ -72,6 +73,11 @@ const FORWARDED_ARIA = [
     </button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // The host is the box an overlay directive on it (tooltip, popover, dropdown menu) measures. An
+  // inline host measures the line box, not the button: `inline-flex` makes it exactly the button's
+  // box while staying inline-level and keeping the button's baseline. In the `components` layer, so
+  // a utility on the host (`hidden`, `block`, `w-full`) still wins.
+  styles: '@layer components { :host { display: inline-flex; } }',
 })
 export class VoltButton {
   readonly variant = input<ButtonVariants['variant']>('solid');
