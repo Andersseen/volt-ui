@@ -37,7 +37,10 @@ export type RenderedEngine = 'ng-primitives' | 'quartz' | 'shared';
   imports: [NgComponentOutlet],
   providers: [DemoMemory],
   host: {
-    class: 'block',
+    // The preview frame centres its direct children (`[&>*]:mx-auto` in the code panel). The demo's
+    // content is now two levels down, inside its host element, so the same rule is repeated for it:
+    // a demo that constrains its own width (`max-w-md`) stays centred, a full-width one is untouched.
+    class: 'block [&>*>*]:mx-auto',
     '[attr.data-demo]': 'name()',
     '[attr.data-demo-engine]': 'engine()',
     // Set once the browser has rendered (and hydrated) the demo: from then on it answers input.
