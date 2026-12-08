@@ -2184,7 +2184,7 @@ export const POPOVER_API: ComponentApi = {
           default: 'undefined',
         },
         { name: 'placement', type: 'NgpPopoverPlacement', default: "'bottom'" },
-        { name: 'offset', type: 'NgpOffset', default: '8' },
+        { name: 'offset', type: 'NgpOffset', default: '4' },
         { name: 'showDelay', type: 'number', default: '0' },
         { name: 'hideDelay', type: 'number', default: '0' },
         { name: 'flip', type: 'NgpFlip', default: 'true' },
@@ -2234,7 +2234,7 @@ export const POPOVER_API: ComponentApi = {
         selector: '[voltPopover]',
         inputs: [
           { name: 'placement', type: 'VoltPopoverPlacement', default: "'bottom'" },
-          { name: 'offset', type: 'number', default: '8' },
+          { name: 'offset', type: 'number', default: '4' },
           { name: 'flip', type: 'boolean', default: 'true', transform: 'booleanAttribute' },
           { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
           {

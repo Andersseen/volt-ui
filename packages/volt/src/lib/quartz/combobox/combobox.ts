@@ -179,6 +179,8 @@ type VoltComboboxPlacement =
           voltThemeInherit
           [attr.aria-busy]="loading() ? 'true' : null"
           [style.width.px]="panelWidth()"
+          [style.margin-left.px]="panelShift().x"
+          [style.margin-top]="panelShift().y"
           class="absolute top-full left-0 z-50 mt-1 max-h-[240px] overflow-y-auto rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-md outline-hidden"
         >
           @if (loading()) {
@@ -320,6 +322,12 @@ export class VoltCombobox implements ControlValueAccessor {
   protected readonly open = signal(false);
   /** The popup is as wide as the whole field (input and toggle), measured when it opens. */
   protected readonly panelWidth = signal<number | null>(null);
+  /**
+   * Quartz 0.16 anchors the popup to the `<input>`; Volt's popup belongs to the whole field (input
+   * and toggle). The difference between the two boxes, on the edge the placement aligns, moves the
+   * popup from where Quartz put it to where the field is.
+   */
+  protected readonly panelShift = signal<{ x: number; y: string | null }>({ x: 0, y: null });
 
   protected readonly statusMessage = computed(() => {
     if (!this.open()) return '';
@@ -357,7 +365,31 @@ export class VoltCombobox implements ControlValueAccessor {
       const value = this.value();
       untracked(() => this.showValue(value));
     });
+    /*
+     * Quartz 0.16 drops its selection as soon as the text stops matching it, and its own value
+     * effect then rewrites the input from that (now empty) selection: the edit that caused it is
+     * lost — "Angular" plus one keystroke becomes an empty field. The text the user typed is kept
+     * here and put back once that effect has run.
+     */
+    effect(() => {
+      const typed = this.typedText();
+      const shown = this.combobox().inputValue();
+      if (typed === null || shown === typed) return;
+      untracked(() => {
+        const input = this.inputRef().nativeElement;
+        this.combobox().inputValue.set(typed);
+        input.value = typed;
+        // Rewriting the value moves the caret to the end; an edit in the middle stays where it was.
+        if (this.typedCaret !== null && input.ownerDocument.activeElement === input) {
+          input.setSelectionRange(this.typedCaret, this.typedCaret);
+        }
+      });
+    });
   }
+
+  /** What the user last typed, until a selection or closing the list replaces the text. */
+  private readonly typedText = signal<string | null>(null);
+  private typedCaret: number | null = null;
 
   /** Counts typing, so a newer query wins over an older navigation. */
   private typingRevision = 0;
@@ -383,27 +415,49 @@ export class VoltCombobox implements ControlValueAccessor {
   protected onFilterChange(event: Event): void {
     this.typingRevision++;
     const text = (event.target as HTMLInputElement).value;
+    this.typedCaret = (event.target as HTMLInputElement).selectionStart;
     this.typedQuery.set(text);
+    this.typedText.set(text);
     this.queryChange.emit(text);
   }
 
   /** Single mode: an option was chosen (or the selected one chosen again to deselect it). */
   protected onSelected(value: unknown): void {
+    // Quartz reports `null` when typing cleared the selection: the typed text stays.
+    if (value != null) this.typedText.set(null);
     if (this.multiple()) return;
     this.commit(value ?? undefined);
   }
 
   /** Multiple mode: an option was toggled in or out of the selection. */
   protected onValues(values: readonly unknown[]): void {
+    this.typedText.set(null);
     this.commit([...values]);
   }
 
   protected onOpened(): void {
-    this.panelWidth.set(this.root().nativeElement.getBoundingClientRect().width || null);
+    const field = this.root().nativeElement.getBoundingClientRect();
+    const anchor = this.inputRef().nativeElement.getBoundingClientRect();
+    const [side, align] = this.dropdownPlacement().split('-');
+    this.panelWidth.set(field.width || null);
+    if (field.width && (side === 'bottom' || side === 'top')) {
+      const x =
+        align === 'start'
+          ? field.left - anchor.left
+          : align === 'end'
+            ? field.right - anchor.right
+            : field.left + field.width / 2 - (anchor.left + anchor.width / 2);
+      const y = side === 'bottom' ? field.bottom - anchor.bottom : field.top - anchor.top;
+      // Added to the popup's own 0.25rem gap (`mt-1`).
+      this.panelShift.set({ x, y: `calc(0.25rem + ${y}px)` });
+    } else {
+      this.panelShift.set({ x: 0, y: null });
+    }
     this.open.set(true);
   }
 
   protected onClosed(): void {
+    this.typedText.set(null);
     this.open.set(false);
     this.typedQuery.set('');
     this.showValue(this.value());

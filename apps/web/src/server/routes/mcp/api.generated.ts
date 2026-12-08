@@ -2994,7 +2994,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'offset',
             type: 'NgpOffset',
-            default: '8',
+            default: '4',
           },
           {
             name: 'showDelay',

@@ -137,8 +137,10 @@ function containerStyle(position: ToastPosition, config: VoltToastConfig): Recor
     display: 'flex',
     'flex-direction': 'column',
     gap: `${config.gap}px`,
-    width: '24rem',
-    'max-width': `calc(100vw - ${config.offsetLeft + config.offsetRight}px)`,
+    // As wide as the widest notification, up to 24rem (the toast's own `max-w-sm`) and never
+    // wider than the viewport allows: the same box the ng-primitives layer gives its stack.
+    width: 'fit-content',
+    'max-width': `min(24rem, calc(100vw - ${config.offsetLeft + config.offsetRight}px))`,
     'pointer-events': 'none',
   };
   const [vertical, horizontal] = position.split('-');

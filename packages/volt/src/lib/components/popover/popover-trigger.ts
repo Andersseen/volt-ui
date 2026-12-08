@@ -33,7 +33,11 @@ import type { NgpFlip, NgpOffset, NgpOverlayContent, NgpShift } from 'ng-primiti
 export class VoltPopoverTrigger {
   readonly voltPopover = input<NgpOverlayContent<unknown> | undefined>(undefined);
   readonly placement = input<NgpPopoverPlacement>('bottom');
-  readonly offset = input<NgpOffset>(8);
+  /**
+   * Gap between the trigger and the popover. Unbound, the primitive's own default applies, which
+   * is 4 px: the value declared here states it, it does not set it.
+   */
+  readonly offset = input<NgpOffset>(4);
   readonly showDelay = input(0);
   readonly hideDelay = input(0);
   readonly flip = input<NgpFlip>(true);

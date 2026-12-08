@@ -59,7 +59,7 @@ export class VoltPopoverTrigger {
   private readonly document = inject(DOCUMENT);
 
   readonly placement = input<VoltPopoverPlacement>('bottom');
-  readonly offset = input<number>(8);
+  readonly offset = input<number>(4);
   readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input<boolean, unknown>(true, { transform: booleanAttribute });

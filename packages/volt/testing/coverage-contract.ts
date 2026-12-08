@@ -592,6 +592,42 @@ export function describeComboboxContract(label: string, imports: Imports): void 
       expect(screen.queryByRole('listbox')).toBeNull();
     });
 
+    // Quartz 0.16 drops its selection when the text diverges and then rewrote the input from the
+    // empty selection: "Angular" plus one keystroke became an empty field, and with `''` as the
+    // "nothing selected" value the first character typed was lost.
+    it('keeps what the user types when the text stops matching the selection', async () => {
+      const value = signal<string | undefined>('Angular');
+      const { fixture } = await render(
+        `<volt-combobox label="Framework" [items]="items" [(value)]="value" />`,
+        { imports, componentProperties: { items: ['Angular', 'React'], value } }
+      );
+      const input = screen.getByRole('combobox');
+      await userEvent.click(input);
+      await userEvent.type(input, 'x');
+      await fixture.whenStable();
+      expect(input).toHaveValue('Angularx');
+      await userEvent.type(input, 'y');
+      await fixture.whenStable();
+      expect(input).toHaveValue('Angularxy');
+    });
+
+    it('keeps the first character typed when the value is an empty string', async () => {
+      const value = signal<string | undefined>('');
+      const { fixture } = await render(
+        `<volt-combobox label="Framework" [items]="items" [(value)]="value" />`,
+        { imports, componentProperties: { items: ['Angular', 'React'], value } }
+      );
+      const input = screen.getByRole('combobox');
+      await userEvent.click(input);
+      await userEvent.type(input, 'R');
+      await fixture.whenStable();
+      expect(input).toHaveValue('R');
+      await userEvent.type(input, 'e');
+      await fixture.whenStable();
+      expect(input).toHaveValue('Re');
+      expect(screen.getAllByRole('option').map(o => o.textContent?.trim())).toEqual(['React']);
+    });
+
     it('clears the input when the value is reset', async () => {
       const value = signal<string | undefined>('React');
       const { fixture } = await render(

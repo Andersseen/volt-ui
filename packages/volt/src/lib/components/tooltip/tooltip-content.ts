@@ -17,7 +17,7 @@ export class VoltTooltipContent {
 
   protected readonly classes = computed(() =>
     cn(
-      'fixed z-50 max-w-xs select-none overflow-hidden rounded-sm bg-foreground px-3 py-1.5 text-xs leading-tight font-medium text-background shadow-md',
+      'fixed z-50 w-max max-w-xs select-none overflow-hidden rounded-sm bg-foreground px-3 py-1.5 text-xs leading-tight font-medium text-background shadow-md',
       this.class()
     )
   );
