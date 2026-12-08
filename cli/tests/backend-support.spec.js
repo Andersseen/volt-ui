@@ -133,4 +133,19 @@ describe('backend support fails when an entry point contradicts the source', () 
     expect(problems).toMatch(/lib\/quartz\/meter does not export VoltMeterValue/);
     expect(problems).toMatch(/lists "placement", which lib\/quartz\/tooltip does declare/);
   });
+
+  it('an exception that was never audited: no reason, no classification, an unknown class', () => {
+    const exceptions = join(root, 'packages/volt/src/lib/quartz/contract-exceptions.json');
+    const data = JSON.parse(readFileSync(exceptions, 'utf-8'));
+    delete data.search.reason;
+    delete data.select.classification.omittedInputs;
+    data.toast.classification.behaviour = 'fine';
+    data.listbox.classification.omittedInputs = 'intentional';
+    writeFileSync(exceptions, JSON.stringify(data));
+    const problems = classifyBackends(root).problems.join('\n');
+    expect(problems).toMatch(/search has no reason/);
+    expect(problems).toMatch(/select\.omittedInputs is not classified/);
+    expect(problems).toMatch(/toast\.classification\.behaviour is "fine"/);
+    expect(problems).toMatch(/listbox\.classification\.omittedInputs classifies a difference/);
+  });
 });
