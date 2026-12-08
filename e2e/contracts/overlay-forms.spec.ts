@@ -109,9 +109,15 @@ test.describe('select and combobox inside overlays', () => {
     await expect.poll(() => danglingRefs(page)).toEqual([]);
 
     await input.fill('re');
+    // The list reopens after the change is rendered: an arrow sent before the filtered option
+    // exists has nothing to move to, and Enter would then commit nothing.
+    await expect(page.getByRole('option', { name: 'React' })).toBeVisible();
     await page.keyboard.press('ArrowDown');
+    // The arrow must land on an option before Enter can commit it; a failure here, and not on
+    // the value below, says the key was lost and not the commit.
+    await expect(input).toHaveAttribute('aria-activedescendant', /.+/);
     const active = await input.getAttribute('aria-activedescendant');
-    if (active) await expect(page.locator(`[id="${active}"]`)).toHaveText(/React/);
+    await expect(page.locator(`[id="${active}"]`)).toHaveText(/React/);
     await page.keyboard.press('Enter');
     await expect(input).toHaveValue('React');
     await expect(state(page)).toHaveText(/\|React\|false\|1\|/);
