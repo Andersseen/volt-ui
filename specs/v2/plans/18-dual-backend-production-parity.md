@@ -160,6 +160,52 @@ ng-primitives stays the default.
   about a minute net, for one more job in the gate. Not worth the coupling.
 - **Not measured.** Runner time of this pull request and of a narrow one; Plan 17's numbers are still the latest.
 
+## Verification
+
+Run locally on 2026-12-08 (macOS, Playwright's Chromium, Firefox and WebKit). Only what was executed is listed.
+
+| Check                                                                                 | Result                                                                    |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `pnpm lint`, `pnpm format:check`                                                      | pass (0 errors)                                                           |
+| `pnpm typecheck`, `typecheck:recipes`, `typecheck:storybook`                          | pass                                                                      |
+| `pnpm test:coverage`                                                                  | 3163 passed, 239 files                                                    |
+| `check:generated`, `ai-docs`, `docs-completeness`, `contrast`, `dogfood`, `workflows` | pass                                                                      |
+| `check:storybook`, `visual-parity`, `i18n-snapshots`, `copied-source`, `licenses`     | pass                                                                      |
+| `pnpm docs:content:check`                                                             | pass                                                                      |
+| `pnpm test:e2e:contracts` (three browsers)                                            | 606 passed, 12 skipped                                                    |
+| `pnpm test:e2e` against `vite preview` (Chromium, Firefox)                            | 298 passed                                                                |
+| `pnpm test:e2e:ssr` (Cloudflare worker)                                               | 62 passed                                                                 |
+| `pnpm test:e2e:parity` against the production build (three browsers)                  | 132 passed                                                                |
+| `node scripts/check-angular-compat.mjs 21` / `22`                                     | 165 passed each (22 on the second run, see below)                         |
+| `node scripts/check-quartz-consumer.mjs 22` / `21`                                    | 604 passed each (21 on the second run, see below)                         |
+| `pnpm check:consumer`                                                                 | pass (54 starter tests among others)                                      |
+| `pnpm test:e2e:consumer`, `test:e2e:consumer-cli`                                     | 27 passed, 22 passed                                                      |
+| `pnpm pack:lib`, `pack:cli`, `pack:agent` (dry run)                                   | 48, 519 and 15 files                                                      |
+| `pnpm check:examples`, `check:mcp-examples`, `check:upgrade`                          | pass                                                                      |
+| `pnpm check:published`                                                                | pass for 1.4.1 / 1.4.0 / 0.6.1                                            |
+| `pnpm build:storybook`, `pnpm test:storybook`                                         | built; 29 passed                                                          |
+| `pnpm check:ssr`, `check:ssr:recipes`                                                 | 61 of 61 and 83 of 83 routes rendered in the worker                       |
+| `pnpm check:seo`                                                                      | pass                                                                      |
+| `pnpm build:recipes` and its e2e on the worker (Chromium)                             | 300 passed                                                                |
+| `pnpm release:readiness`                                                              | `bump-required` for the three packages, as expected with no bump (Semver) |
+
+Two intermittent failures were seen and are not explained away:
+
+- **Combobox inside a dialog (the transient failure Plan 17 reported in Firefox).** Seen once here in Chromium, on Angular
+  22 against the packed package: after typing, `ArrowDown` and `Enter` left the typed text in the input. The test sent
+  the arrow without waiting for the filtered option and tolerated a missing active option with an `if`. It now waits
+  for the option and requires `aria-activedescendant` before `Enter`, so a lost key and a lost commit fail on different
+  lines. 150 of 150 in three browsers after the change, and 580 of 582 runs of that one test before it; the two
+  failures of that series were not captured. Keyboard handling is ng-primitives' own, so if it returns, the failing
+  line says where to look.
+- **axe scans in `e2e/quartz-consumer` (the "Quartz axe timeouts").** Seen once on Angular 21: four Chromium tests used
+  their whole 30 s, three of them on a click after the scan and with **ng-primitives** consumers among them; every
+  other axe test of the same run took under 6 s. The same command passed 604 of 604 when repeated alone. It is a hang
+  in Chromium under load, independent of the engine, not a slow Quartz scan; a longer timeout would not cure it and
+  none was added. Root cause not found.
+
+Not run locally: Linux runners, the `deploy-*` jobs, manual assistive-technology passes.
+
 ## Semver
 
 No manifest bumped. Everything joins the pending candidates: `@voltui/components` 1.5.0 (fixes above, additive),
