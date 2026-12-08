@@ -22,8 +22,14 @@ describe('CI scope of a pull request', () => {
     [
       'a Quartz adapter',
       ['packages/volt/src/lib/quartz/dialog/dialog-root.ts'],
-      ['packages', 'published', 'quartz', 'consumer'],
+      ['packages', 'published', 'contracts', 'quartz', 'consumer', 'web', 'parity'],
     ],
+    [
+      'a component demo page',
+      ['apps/web/src/app/pages/(components-docs)/docs/components/select.page.ts'],
+      ['web', 'parity'],
+    ],
+    ['the parity inventory', ['e2e/visual-parity/inventory.json'], ['web', 'parity']],
     ['a unit spec only', ['packages/volt/src/lib/components/button/button.spec.ts'], []],
   ])('%s', (_, files, expected) => {
     expect(selected(files)).toEqual(expected);
