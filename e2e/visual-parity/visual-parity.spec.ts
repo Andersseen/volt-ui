@@ -99,23 +99,26 @@ async function open(page: Page, family: Family, backend: string): Promise<string
   await page.mouse.move(0, 0);
   const url = `/docs/components/${family.page}?backend=${backend}`;
   const demo = page.locator('app-backend-demo').first();
-  await page.goto(url);
-  // Loading is not what is being compared: a page that did not arrive under a busy runner is
-  // asked for once more, and only then is its absence a failure. No comparison is ever retried.
-  if (
-    !(await demo.waitFor({ state: 'attached', timeout: 15_000 }).then(
-      () => true,
-      () => false
-    ))
-  ) {
+  // Loading is not what is being compared. A page, or the lazy chunk of the selected engine, that a
+  // busy server did not deliver (a stalled import leaves the default host mounted, by design) is
+  // asked for once more, and only then is it a failure. No comparison is ever retried.
+  const engine = new RegExp(`^(${backend}|shared)$`);
+  const arrived = async (): Promise<boolean> => {
     await page.goto(url);
+    try {
+      await expect(demo).toHaveAttribute('data-demo-ready', '', { timeout: 15_000 });
+      // The host that is mounted, not the one that was asked for.
+      await expect(demo).toHaveAttribute('data-demo-engine', engine, { timeout: 15_000 });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (!(await arrived())) {
+    await page.goto(url);
+    await expect(demo).toHaveAttribute('data-demo-ready', '', { timeout: 20_000 });
+    await expect(demo).toHaveAttribute('data-demo-engine', engine, { timeout: 20_000 });
   }
-  await expect(demo).toHaveAttribute('data-demo-ready', '', { timeout: 20_000 });
-  // The host that is mounted, not the one that was asked for.
-  // It is applied after hydration and its host is a lazy chunk, which a busy runner delivers late.
-  await expect(demo).toHaveAttribute('data-demo-engine', new RegExp(`^(${backend}|shared)$`), {
-    timeout: 20_000,
-  });
   // Catalogs, lazy chunks and the initial navigation have finished: nothing re-renders the demo
   // under the pointer after this.
   await page.waitForLoadState('networkidle');

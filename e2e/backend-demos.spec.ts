@@ -161,6 +161,8 @@ test.describe('switching', () => {
   });
 
   test('the server renders the default host, whatever the link says', async ({ request }) => {
+    // `vite preview` serves the client shell for this route; the dev server and the worker render it.
+    test.skip(process.env['E2E_SERVER'] === 'preview', 'the static preview does not server-render');
     const html = await (await request.get('/docs/components/switch?backend=quartz')).text();
     expect(html).toContain('data-demo-engine="ng-primitives"');
     expect(html).not.toContain('app-switch-live-demo-quartz');
