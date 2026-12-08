@@ -266,6 +266,24 @@ export class VoltField extends FieldBase { readonly label = input(''); }`,
     expect(field.outputs.map(o => o.name)).toEqual(['touched']);
   });
 
+  it('inherits inputs from a base class in a package, read from its declarations', () => {
+    const result = component('nav', {
+      'item.ts': `
+import { Directive, input } from '@angular/core';
+import { NavigationMenuItemDirective } from '@quartz-headless/primitives';
+@Directive({ selector: '[voltNavItem]' })
+export class VoltNavItem extends NavigationMenuItemDirective {
+  override readonly qzNavigationMenuItem = input('');
+}`,
+    });
+    expect(() => assertNoErrors([result])).not.toThrow();
+    const item = result.directives.find(d => d.className === 'VoltNavItem');
+    // Its own redeclared input once, plus what only the package's directive declares.
+    const names = item.inputs.map(i => i.name);
+    expect(names.filter(name => name === 'qzNavigationMenuItem')).toHaveLength(1);
+    expect(names).toContain('qzNavigationMenuItemDisabled');
+  });
+
   it('an unreachable base class is an error', () => {
     const result = component('ext', {
       'ext.ts': `

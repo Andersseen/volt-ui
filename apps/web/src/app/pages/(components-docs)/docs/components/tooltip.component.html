@@ -15,17 +15,7 @@
     [code]="tooltipUsage"
     [tabbed]="true"
   >
-    <div
-      class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center min-h-[300px]"
-    >
-      <volt-button variant="outline" [voltTooltip]="myTooltip" placement="top" [offset]="8">
-        Hover me
-      </volt-button>
-
-      <ng-template #myTooltip>
-        <volt-tooltip-content>Add to library</volt-tooltip-content>
-      </ng-template>
-    </div>
+    <app-backend-demo name="tooltip" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

@@ -58,13 +58,14 @@ const EXEMPT = [
   'apps/web/src/app/components/theme-studio/preview/',
   // Carries `SidebarDemo`, a full sample application shell, alongside its own docs.
   'apps/recipes/src/app/pages/(gallery)/layouts/sidebar.page.ts',
-  'apps/web/src/app/pages/(components-docs)/docs/components/sidebar.page.ts',
+  // The live demo of every component page, one host per demo (and its generated Quartz twin in
+  // `quartz/`). `<app-backend-demo>` mounts it inside the page's code panel, so it is the same
+  // specimen as before, in its own file so it can be compiled against either headless backend.
+  'apps/web/src/app/demos/',
   // Doqs examples and playgrounds: live specimens shown beside their own source (`::source`) or
   // their generated usage code on the Markdown pages, the Doqs equivalent of a code panel's demo.
   'apps/web/src/app/doqs/examples/',
   'apps/web/src/app/doqs/playgrounds/',
-  // Its demo is a bare bordered box rather than a code panel, so nothing marks it as one.
-  'apps/web/src/app/pages/(components-docs)/docs/components/popover.component.html',
 ];
 
 /**

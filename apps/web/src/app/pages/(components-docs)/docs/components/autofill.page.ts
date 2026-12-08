@@ -1,16 +1,17 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { AUTOFILL_USAGE } from '../../../../lib/snippets/usage';
 import { AUTOFILL_API } from '../../../../lib/api-reference.generated';
-import { VoltAutofill } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { AutofillDemo } from '../../../../demos/autofill.demo';
 
 @Component({
   selector: 'app-autofill-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ComponentSourceViewer, CodePanel, VoltAutofill, ApiReference],
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-8">
       <div>
@@ -24,17 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
         [code]="usageCode"
         [tabbed]="true"
       >
-        <div class="max-w-md space-y-2">
-          <input
-            voltAutofill
-            type="email"
-            autocomplete="email"
-            placeholder="Email address"
-            (autofillChange)="autofilled.set($event)"
-            class="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-          <p class="text-sm text-muted-foreground">Autofill active: {{ autofilled() }}</p>
-        </div>
+        <app-backend-demo name="autofill" [host]="demoHost" />
       </app-code-panel>
 
       <!-- API Reference -->
@@ -53,6 +44,7 @@ export default class AutofillPage {
   protected readonly t = this.translations.t;
 
   readonly autofillApi = AUTOFILL_API;
-  readonly autofilled = signal(false);
   readonly usageCode = AUTOFILL_USAGE;
+
+  protected readonly demoHost = AutofillDemo;
 }

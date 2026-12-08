@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { TOGGLE_GROUP_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,12 +6,13 @@ import { TOGGLE_GROUP_USAGE } from '../../../../lib/snippets/usage';
 import { TOGGLE_GROUP_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ToggleGroupDemo } from '../../../../demos/toggle-group.demo';
 
 @Component({
   selector: 'app-toggle-group-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltToggleGroup, VoltToggleGroupItem, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -25,15 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <volt-toggle-group [(value)]="value">
-            <volt-toggle-group-item value="bold">Bold</volt-toggle-group-item>
-            <volt-toggle-group-item value="italic">Italic</volt-toggle-group-item>
-            <volt-toggle-group-item value="code">Code</volt-toggle-group-item>
-          </volt-toggle-group>
-        </div>
+        <app-backend-demo name="toggle-group" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -45,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class ToggleGroupDemo {
+export default class ToggleGroupPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -53,5 +45,6 @@ export default class ToggleGroupDemo {
   readonly toggleGroupApi = TOGGLE_GROUP_API;
   readonly code = TOGGLE_GROUP_SNIPPET;
   readonly usage = TOGGLE_GROUP_USAGE;
-  readonly value = signal(['bold']);
+
+  protected readonly demoHost = ToggleGroupDemo;
 }

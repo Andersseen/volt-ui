@@ -15,20 +15,7 @@
     [code]="sliderUsage"
     [tabbed]="true"
   >
-    <div
-      class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center min-h-[300px]"
-    >
-      <div class="w-full max-w-sm space-y-4">
-        <volt-slider
-          [value]="value()"
-          (valueChange)="value.set($event)"
-          [min]="0"
-          [max]="100"
-          [step]="1"
-        />
-        <p class="text-sm text-muted-foreground text-center">Value: {{ value() }}</p>
-      </div>
-    </div>
+    <app-backend-demo name="slider" [host]="demoHost" />
   </app-code-panel>
 
   <!-- API Reference -->

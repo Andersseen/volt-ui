@@ -194,24 +194,46 @@ export const BACKEND_SUPPORT: Readonly<Record<string, FamilyBackendSupport>> = {
   },
 };
 
-/** Public names a Quartz family deliberately does not share with its ng-primitives family. */
-export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
-  Record<
-    string,
-    {
-      readonly omittedExports?: readonly string[];
-      readonly addedExports?: readonly string[];
-      readonly omittedInputs?: Readonly<Record<string, readonly string[]>>;
-      readonly reason: string;
-    }
-  >
-> = {
+/** By selector: the members of a directive that differ. */
+type MembersBySelector = Readonly<Record<string, readonly string[]>>;
+
+/** What an audited difference is. */
+export type ExceptionClass =
+  'intentional' | 'upstream-limitation' | 'missing-adapter' | 'volt-defect' | 'obsolete';
+
+/** What a Quartz family does not share with its ng-primitives family, and why. */
+export interface QuartzContractException {
+  readonly omittedExports?: readonly string[];
+  readonly addedExports?: readonly string[];
+  readonly omittedInputs?: MembersBySelector;
+  readonly addedInputs?: MembersBySelector;
+  readonly omittedOutputs?: MembersBySelector;
+  readonly addedOutputs?: MembersBySelector;
+  /** By selector, then input: "same values" or what Quartz does not accept. */
+  readonly retypedInputs?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  /** Per kind of difference listed above, or behaviour. */
+  readonly classification: Readonly<Record<string, ExceptionClass>>;
+  readonly reason: string;
+}
+
+export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractException>> = {
   combobox: {
     omittedExports: ['NgpComboboxPortal'],
     reason:
       "NgpComboboxPortal is ng-primitives' portal directive, re-exported by the default entry for advanced compositions; Quartz renders the popup through its own overlay. container, scrollToOption and allOptions configure ng-primitives' portal and virtual-scroll support, which Quartz 0.16 has no equivalent for (its popup is always portalled to the body and options are ordered by DOM position).",
     omittedInputs: {
       'volt-combobox': ['container', 'scrollToOption', 'allOptions'],
+    },
+    retypedInputs: {
+      'volt-combobox': {
+        dropdownPlacement: 'same values',
+        flip: 'narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)',
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      omittedInputs: 'upstream-limitation',
+      retypedInputs: 'upstream-limitation',
     },
   },
   dialog: {
@@ -225,7 +247,29 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       'NgpDialogConfig',
     ],
     reason:
-      'Low-level ng-primitives dialog APIs re-exported by the default entry for 1.x compatibility. VoltDialogService, VoltDialogRef and voltDialogRoot are the engine-neutral API; component content reads inject(VoltDialogRef) (with `data`) instead of injectDialogRef().',
+      'Low-level ng-primitives dialog APIs re-exported by the default entry for 1.x compatibility. VoltDialogService, VoltDialogRef and voltDialogRoot are the engine-neutral API; component content reads inject(VoltDialogRef) (with `data`) instead of injectDialogRef(). The Quartz title and description declare `id` as an input because Volt wires aria-labelledby / aria-describedby itself there; on the default entry `id` is the native attribute and a template that sets it reads the same.',
+    addedInputs: {
+      voltDialogTitle: ['id'],
+      voltDialogDescription: ['id'],
+    },
+    retypedInputs: {
+      voltDialogContent: {
+        role: 'same values',
+      },
+      voltDialogOverlay: {
+        closeOnClick: 'same values',
+      },
+      voltDialog: {
+        voltDialog:
+          "same shape: the template context is Volt's own type (close, data) instead of NgpDialogContext",
+        closeOnEscape: 'narrower: a boolean only; ng-primitives also takes a guard function',
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      addedInputs: 'intentional',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   'dropdown-menu': {
     omittedExports: [
@@ -244,7 +288,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     ],
     addedExports: ['VoltDropdownMenuPlacement'],
     reason:
-      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
+      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement. The Quartz trigger forwards Quartz's `opened` and `closed` outputs; the default trigger declares neither, so a template that listens to them compiles only against the Quartz entry (a gap on the default side, not a Quartz one).",
     omittedInputs: {
       voltDropdownMenu: [
         'shift',
@@ -258,11 +302,42 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       ],
       'volt-dropdown-menu-submenu-trigger': ['placement', 'offset'],
     },
+    addedOutputs: {
+      voltDropdownMenu: ['opened', 'closed'],
+    },
+    retypedInputs: {
+      voltDropdownMenu: {
+        voltDropdownMenu: 'narrower: a TemplateRef only; ng-primitives also takes a component type',
+        placement: 'same values',
+        offset:
+          'narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }',
+        flip: 'narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)',
+      },
+      'volt-dropdown-menu-submenu-trigger': {
+        submenu: 'narrower: a TemplateRef only; ng-primitives also takes a component type',
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      addedExports: 'intentional',
+      omittedInputs: 'upstream-limitation',
+      addedOutputs: 'missing-adapter',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   listbox: {
     addedExports: ['VoltListboxMode'],
     reason:
       'The Quartz listbox names the type of its `mode` input; the default entry types the same input inline.',
+    retypedInputs: {
+      'volt-listbox': {
+        mode: 'same values',
+      },
+    },
+    classification: {
+      addedExports: 'intentional',
+      retypedInputs: 'intentional',
+    },
   },
   'navigation-menu': {
     addedExports: ['VoltQuartzNavigationMenuItem'],
@@ -271,11 +346,24 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     omittedInputs: {
       'volt-navigation-menu-trigger': ['cooldown'],
     },
+    retypedInputs: {
+      'volt-navigation-menu-trigger': {
+        content: 'narrower: a TemplateRef only; ng-primitives also takes a component type',
+      },
+    },
+    classification: {
+      addedExports: 'upstream-limitation',
+      omittedInputs: 'upstream-limitation',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   search: {
     omittedExports: ['injectSearchState', 'provideSearchState'],
     reason:
       'ng-primitives search state APIs re-exported by the default entry. The Quartz search keeps its state in VoltSearch.',
+    classification: {
+      omittedExports: 'intentional',
+    },
   },
   select: {
     omittedExports: [
@@ -290,6 +378,17 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     omittedInputs: {
       'volt-select': ['container', 'scrollToOption', 'allOptions'],
     },
+    retypedInputs: {
+      'volt-select': {
+        dropdownPlacement: 'same values',
+        flip: 'narrower: a boolean (or its string form) only; ng-primitives also takes flip options',
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      omittedInputs: 'upstream-limitation',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   tooltip: {
     omittedExports: [
@@ -303,7 +402,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     ],
     addedExports: ['VoltTooltipPlacement'],
     reason:
-      "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values).",
+      "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values). The arrow is classified missing-adapter rather than an upstream limitation: the Quartz popover arrow is already drawn from that geometry, and the tooltip could be.",
     omittedInputs: {
       voltTooltip: [
         'flip',
@@ -317,6 +416,21 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
         'cooldown',
       ],
     },
+    retypedInputs: {
+      voltTooltip: {
+        voltTooltip:
+          'narrower: a string or a TemplateRef; ng-primitives also takes a component type',
+        placement: 'same values',
+        offset:
+          'narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }',
+      },
+    },
+    classification: {
+      omittedExports: 'missing-adapter',
+      addedExports: 'intentional',
+      omittedInputs: 'upstream-limitation',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   autofill: {
     omittedExports: [
@@ -328,6 +442,10 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     ],
     reason:
       "ng-primitives' autofill state API, re-exported by the default entry for 1.x compatibility. The `autofillChange` output and the `data-autofill` hook are the shared contract. Quartz reports only real transitions: ng-primitives also emits the initial `false`. Detection is best-effort in both engines (a CSS animation the browser starts for `:-webkit-autofill`); Volt adds the rule to the document once for the Quartz entry.",
+    classification: {
+      omittedExports: 'intentional',
+      behaviour: 'intentional',
+    },
   },
   'date-picker': {
     omittedExports: [
@@ -343,7 +461,16 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       'VoltDatePickerRowContext',
     ],
     reason:
-      "The calendar is composed from structural render directives. The default entry re-exports ng-primitives' (`*ngpDatePickerRowRender`, `*ngpDatePickerCellRender`, with `injectDatePickerWeek` / `injectDatePickerCellDate` to read the week and the day); the Quartz entry has Volt's own (`*voltDatePickerRowRender`, `*voltDatePickerCellRender=\"let day\"`) that render Quartz's six-week month grid, so only those two attributes differ in a template. The day button is a real `<button>` inside `volt-date-picker-date-button`.",
+      "The calendar is composed from structural render directives. The default entry re-exports ng-primitives' (`*ngpDatePickerRowRender`, `*ngpDatePickerCellRender`, with `injectDatePickerWeek` / `injectDatePickerCellDate` to read the week and the day); the Quartz entry has Volt's own (`*voltDatePickerRowRender`, `*voltDatePickerCellRender=\"let day\"`) that render Quartz's six-week month grid, so only those two attributes differ in a template. The day button is a real `<button>` inside `volt-date-picker-date-button`. The Quartz month controls declare `aria-label` as an input because they set the attribute themselves; on the default entry it is the native attribute.",
+    addedInputs: {
+      'volt-date-picker-next-month': ['aria-label'],
+      'volt-date-picker-previous-month': ['aria-label'],
+    },
+    classification: {
+      omittedExports: 'upstream-limitation',
+      addedExports: 'upstream-limitation',
+      addedInputs: 'intentional',
+    },
   },
   drawer: {
     omittedExports: [
@@ -357,6 +484,27 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
     ],
     reason:
       'Low-level ng-primitives dialog APIs re-exported by the default entry for 1.x compatibility. `volt-drawer-close` and `VoltDialogService` (same dialog infrastructure as the Quartz dialog) are the engine-neutral API; content reads inject(VoltDialogRef) instead of injectDialogRef().',
+    addedInputs: {
+      voltDrawerTitle: ['id'],
+      voltDrawerDescription: ['id'],
+    },
+    retypedInputs: {
+      voltDrawerContent: {
+        role: 'same values',
+      },
+      voltDrawerOverlay: {
+        closeOnClick: 'same values',
+      },
+      voltDrawer: {
+        voltDrawer:
+          "same shape: the template context is Volt's own type (close, data) instead of NgpDialogContext",
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      addedInputs: 'intentional',
+      retypedInputs: 'intentional',
+    },
   },
   popover: {
     omittedExports: [
@@ -384,10 +532,110 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<
       ],
       'volt-popover-arrow': ['padding'],
     },
+    retypedInputs: {
+      voltPopover: {
+        voltPopover: 'narrower: a TemplateRef only; ng-primitives also takes a component type',
+        placement: 'same values',
+        offset:
+          'narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }',
+        flip: 'narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)',
+      },
+    },
+    classification: {
+      omittedExports: 'intentional',
+      addedExports: 'intentional',
+      omittedInputs: 'upstream-limitation',
+      retypedInputs: 'upstream-limitation',
+    },
   },
   toast: {
     omittedExports: ['NgpToastManager', 'provideToastConfig'],
     reason:
-      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications. Differences: no swipe-to-dismiss, a notification past `maxToasts` is dropped (oldest first) instead of stacked behind, and an expired or dismissed toast leaves immediately (no exit animation).",
+      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications. Differences: no swipe-to-dismiss, a notification past `maxToasts` is dropped (oldest first) instead of stacked behind, and an expired or dismissed toast leaves immediately (no exit animation). Volt renders the Quartz notifications, so swipe, the exit animation and the order and spacing of a stack of several are Volt's to add (missing-adapter), not Quartz limitations.",
+    classification: {
+      omittedExports: 'intentional',
+      behaviour: 'missing-adapter',
+    },
+  },
+  accordion: {
+    reason:
+      "The Quartz accordion names the type of its `type` input ('single' | 'multiple'); the default entry uses ng-primitives' NgpAccordionType, the same two values.",
+    retypedInputs: {
+      'volt-accordion': {
+        type: 'same values',
+      },
+    },
+    classification: {
+      retypedInputs: 'intentional',
+    },
+  },
+  radio: {
+    reason:
+      "The Quartz implementation spells the `orientation` type out ('horizontal' | 'vertical'); the default entry uses ng-primitives' NgpOrientation, the same two values.",
+    retypedInputs: {
+      'volt-radio-group': {
+        orientation: 'same values',
+      },
+    },
+    classification: {
+      retypedInputs: 'intentional',
+    },
+  },
+  'range-slider': {
+    reason:
+      "The Quartz implementation spells the `orientation` type out ('horizontal' | 'vertical'); the default entry uses ng-primitives' NgpOrientation, the same two values.",
+    retypedInputs: {
+      'volt-range-slider': {
+        orientation: 'same values',
+      },
+    },
+    classification: {
+      retypedInputs: 'intentional',
+    },
+  },
+  slider: {
+    reason:
+      "The Quartz implementation spells the `orientation` type out ('horizontal' | 'vertical'); the default entry uses ng-primitives' NgpOrientation, the same two values.",
+    retypedInputs: {
+      'volt-slider': {
+        orientation: 'same values',
+      },
+    },
+    classification: {
+      retypedInputs: 'intentional',
+    },
+  },
+  toolbar: {
+    reason:
+      '`orientation` is the same two values under another type name. ng-primitives\' button also accepts disabled="soft" (disabled yet focusable); Quartz 0.16 has no soft-disabled state, so the Quartz toolbar button takes a boolean.',
+    retypedInputs: {
+      'volt-toolbar': {
+        orientation: 'same values',
+      },
+      voltToolbarButton: {
+        disabled: "narrower: a boolean only; ng-primitives also takes 'soft'",
+      },
+    },
+    classification: {
+      retypedInputs: 'upstream-limitation',
+    },
   },
 };
+
+/** How many families each classification holds: the numbers every coverage claim is built from. */
+export const BACKEND_COVERAGE = {
+  families: 45,
+  quartzImplementations: 34,
+  shared: 11,
+  ngPrimitivesOnly: 0,
+} as const;
+
+/**
+ * The Angular versions each backend installs on. `strict`: a plain install resolves. `legacyPeerDeps`:
+ * Volt supports the version and the suite passes on it, but the Quartz release pinned here declares
+ * peers that exclude it, so npm needs --legacy-peer-deps.
+ */
+export const BACKEND_ANGULAR = {
+  'ng-primitives': { peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
+  quartz: { version: '0.16.0', peerRange: '^21.0.0', strict: ['21.2+'], legacyPeerDeps: ['22'] },
+} as const;

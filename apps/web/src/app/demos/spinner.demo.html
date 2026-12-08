@@ -1,0 +1,18 @@
+<div
+  class="flex flex-col items-center gap-8 p-6 md:p-10 border border-border/50 rounded-xl bg-background/50"
+>
+  <div class="flex items-center gap-6">
+    <volt-spinner size="sm" />
+    <volt-spinner size="md" />
+    <volt-spinner size="lg" class="text-primary" />
+  </div>
+
+  <button voltButton type="button" disabled>
+    <volt-spinner size="sm" />
+    Saving…
+  </button>
+
+  <div class="grid place-items-center gap-2 text-sm text-muted-foreground" aria-busy="true">
+    <volt-spinner size="lg" label="Loading projects" />
+  </div>
+</div>

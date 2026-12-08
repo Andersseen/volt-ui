@@ -48,3 +48,11 @@ for (const route of ROUTES) {
     expect(problems).toEqual([]);
   });
 }
+
+// The backend a link asks for is applied after hydration: the worker always renders the default
+// host, so its HTML and the hydrated page never depend on a query parameter or a stored choice.
+test('the worker renders the default backend host, whatever the link says', async ({ request }) => {
+  const html = await (await request.get('/docs/components/switch?backend=quartz')).text();
+  expect(html).toContain('data-demo-engine="ng-primitives"');
+  expect(html).not.toContain('app-switch-live-demo-quartz');
+});

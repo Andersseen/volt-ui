@@ -171,6 +171,12 @@ does (`volt composition|starter add --base=quartz`).
 - Contract: `packages/volt/testing/{headless,group,disclosure,selection,application,coverage}-contract.ts` run against both engines
   (`lib/quartz/ngp-and-quartz*.spec.ts`); `backend-parity*.spec.ts` compare attributes, classes and the public API. A new
   Quartz component needs a row in both.
+- Differences between the two APIs (exports, inputs, outputs, accepted types) are data: `lib/quartz/contract-exceptions.json`,
+  one reason and one class per kind of difference. `pnpm generate:api-reference` and `pnpm generate:backend-support` fail on
+  one that is not recorded; never describe a difference only in prose.
+- Visual parity: `e2e/visual-parity` (`pnpm test:e2e:parity`, `pnpm check:visual-parity`) loads each family's docs demo with
+  both engines in one browser and compares elements, computed styles and pixels. A family needs a fixture in
+  `inventory.json`; a difference meant to stay goes in its `known` list with a reason. See `docs/headless-backends.md`.
 - CLI: `volt init|add|composition|starter --base=ng-primitives|quartz`, recorded in `volt.json` / `.volt-compositions.json`;
   the manifest `backends` field and the registry's `backends`/`unsupported` come from the classification. Unsupported pairs
   are rejected before any write, never silently generated with the other engine. See `docs/headless-backends.md`.

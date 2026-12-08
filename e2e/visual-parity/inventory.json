@@ -1,0 +1,705 @@
+{
+  "$comment": "Visual parity inventory: for every Volt family, the docs page whose live demo is rendered once per headless engine and the states compared there (e2e/visual-parity/visual-parity.spec.ts). `pnpm check:visual-parity` fails when a family of the backend classification (cli/lib/backend-support.js) has neither an entry nor an exclusion with a reason, or when an entry names a family that no longer exists. A step is {click|hover|focus|fill|press}; its selector is resolved inside the first demo unless `page` is true (portalled content). `initial` is always compared and is not listed. `known` lists differences that are deliberate or upstream, each with a reason; an entry that no longer matches a real difference fails the run. `same` maps an ng-primitives element key (tag plus its volt* attributes) to the Quartz element that plays the same part, so the two are compared with each other. `ignore` is a selector for engine plumbing left out of the comparison (its descendants are still compared). A known entry may carry `state` to apply to one state only.",
+  "families": {
+    "accordion": {
+      "page": "accordion",
+      "states": {
+        "expanded": [
+          {
+            "click": "role=button[name=\"Is it accessible?\"]",
+            "expect": "role=region[name=\"Is it accessible?\"]",
+            "leave": true
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=button[name=\"Is it styled with Tailwind CSS?\"]"
+          }
+        ]
+      },
+      "known": [
+        {
+          "kind": "style",
+          "element": "volt-accordion-content",
+          "property": "visibility",
+          "reason": "A closed panel is hidden with `hidden=\"until-found\"` by ng-primitives (content-visibility, so find-in-page can open it) and with `visibility: hidden` by the Quartz wrapper. Neither paints nor exposes the panel's content."
+        }
+      ]
+    },
+    "alert": {
+      "page": "alert"
+    },
+    "autofill": {
+      "page": "autofill",
+      "states": {
+        "focus": [
+          {
+            "focus": "role=textbox"
+          }
+        ]
+      }
+    },
+    "avatar": {
+      "page": "avatar"
+    },
+    "badge": {
+      "page": "badge"
+    },
+    "breadcrumbs": {
+      "page": "breadcrumbs"
+    },
+    "button": {
+      "page": "button",
+      "states": {
+        "hover": [
+          {
+            "hover": "role=button >> nth=0"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=button >> nth=0"
+          }
+        ]
+      }
+    },
+    "card": {
+      "page": "card"
+    },
+    "checkbox": {
+      "page": "checkbox",
+      "states": {
+        "checked": [
+          {
+            "click": "role=checkbox >> nth=0"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=checkbox >> nth=0"
+          }
+        ]
+      }
+    },
+    "combobox": {
+      "page": "combobox",
+      "states": {
+        "open": [
+          {
+            "click": "role=button[name=\"Toggle dropdown\"]",
+            "expect": "role=option >> nth=0"
+          }
+        ],
+        "filtered": [
+          {
+            "click": "role=combobox",
+            "expect": "role=option >> nth=0"
+          },
+          {
+            "fill": "role=combobox",
+            "value": "an"
+          }
+        ],
+        "active option": [
+          {
+            "click": "role=combobox",
+            "expect": "role=option >> nth=0"
+          },
+          {
+            "press": "ArrowDown"
+          },
+          {
+            "press": "ArrowDown"
+          }
+        ]
+      }
+    },
+    "date-picker": {
+      "page": "date-picker",
+      "states": {
+        "selected": [
+          {
+            "click": "role=button[name=/ 15, /] >> nth=0"
+          }
+        ],
+        "next month": [
+          {
+            "click": "role=button[name=\"Next month\"]"
+          }
+        ]
+      },
+      "known": [
+        {
+          "kind": "structure",
+          "element": "volt-date-picker-date-button",
+          "reason": "In the Quartz entry `volt-date-picker-date-button` is a `display: contents` host around a real `<button>`; in the default entry the host is the button. The two buttons are compared with each other (contract-exceptions.json, date-picker)."
+        },
+        {
+          "kind": "role",
+          "element": "volt-date-picker-date-button",
+          "reason": "So the default entry's host carries `role=button` and the Quartz entry's native `<button>` needs no role attribute."
+        },
+        {
+          "kind": "structure",
+          "element": "div",
+          "reason": "Quartz renders a fixed six-week month grid; ng-primitives renders only the weeks the month spans, so a month of five weeks has one more row with Quartz."
+        },
+        {
+          "kind": "structure",
+          "element": "volt-date-picker-cell",
+          "reason": "The cells of that sixth week."
+        },
+        {
+          "kind": "structure",
+          "element": "button",
+          "reason": "The day buttons of that sixth week."
+        },
+        {
+          "kind": "rect",
+          "element": "volt-date-picker",
+          "reason": "One row taller when the sixth week is rendered."
+        },
+        {
+          "kind": "rect",
+          "element": "volt-date-picker-grid",
+          "reason": "One row taller when the sixth week is rendered."
+        }
+      ],
+      "same": {
+        "volt-date-picker-date-button": "button"
+      }
+    },
+    "dialog": {
+      "page": "dialog",
+      "states": {
+        "open": [
+          {
+            "click": "role=button[name=\"Open Dialog\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ],
+        "controlled open": [
+          {
+            "click": "role=button[name=\"Rename project\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ],
+        "confirm open": [
+          {
+            "click": "role=button[name=\"Delete project\"]",
+            "expect": "[role=alertdialog], [role=dialog]",
+            "leave": true
+          }
+        ]
+      },
+      "known": [
+        {
+          "kind": "structure",
+          "element": "div",
+          "reason": "Quartz renders a full-viewport `role=dialog` wrapper that holds the overlay and the content; with ng-primitives the content element is the dialog and the overlay is its sibling."
+        },
+        {
+          "kind": "role",
+          "element": "div",
+          "reason": "So `voltDialogContent` carries `role=dialog` with ng-primitives and none with Quartz, whose wrapper has it."
+        },
+        {
+          "kind": "role",
+          "element": "form",
+          "reason": "Same, for a dialog whose content element is a `<form>`."
+        }
+      ]
+    },
+    "drawer": {
+      "page": "drawer",
+      "states": {
+        "right": [
+          {
+            "click": "role=button[name=\"Open Right Drawer\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ],
+        "left": [
+          {
+            "click": "role=button[name=\"Open Left Drawer\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ],
+        "top": [
+          {
+            "click": "role=button[name=\"Open Top Drawer\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ],
+        "bottom": [
+          {
+            "click": "role=button[name=\"Open Bottom Drawer\"]",
+            "expect": "role=dialog",
+            "leave": true
+          }
+        ]
+      },
+      "known": [
+        {
+          "kind": "structure",
+          "element": "div",
+          "reason": "Same dialog infrastructure as the dialog family: Quartz's `role=dialog` wrapper holds the overlay and the drawer content."
+        },
+        {
+          "kind": "role",
+          "element": "div",
+          "reason": "`voltDrawerContent` carries `role=dialog` with ng-primitives; with Quartz the wrapper does."
+        }
+      ]
+    },
+    "dropdown-menu": {
+      "page": "dropdown-menu",
+      "states": {
+        "open": [
+          {
+            "click": "role=button[name=\"Open Menu\"]",
+            "expect": "role=menu"
+          }
+        ],
+        "active item": [
+          {
+            "focus": "role=button[name=\"Open Menu\"]"
+          },
+          {
+            "press": "Enter",
+            "expect": "[role=menu] [role=menuitem]:focus"
+          },
+          {
+            "press": "ArrowDown"
+          }
+        ]
+      }
+    },
+    "empty-state": {
+      "page": "empty-state"
+    },
+    "file-upload": {
+      "page": "file-upload",
+      "states": {
+        "focus": [
+          {
+            "focus": "role=button[name=\"Browse files\"]"
+          }
+        ]
+      }
+    },
+    "form-field": {
+      "page": "form-field",
+      "states": {
+        "invalid": [
+          {
+            "focus": "role=textbox >> nth=0"
+          },
+          {
+            "press": "Tab"
+          },
+          {
+            "press": "Tab"
+          }
+        ]
+      }
+    },
+    "input": {
+      "page": "input",
+      "states": {
+        "focus": [
+          {
+            "focus": "role=textbox >> nth=0"
+          }
+        ],
+        "filled": [
+          {
+            "fill": "role=textbox >> nth=0",
+            "value": "ada@example.com"
+          }
+        ]
+      }
+    },
+    "input-otp": {
+      "page": "input-otp",
+      "states": {
+        "partly filled": [
+          {
+            "fill": "role=textbox",
+            "value": "123"
+          }
+        ]
+      }
+    },
+    "listbox": {
+      "page": "listbox",
+      "states": {
+        "selected": [
+          {
+            "click": "role=option[name=\"React\"]",
+            "expect": "role=option[name=\"React\"][selected]"
+          }
+        ],
+        "active option": [
+          {
+            "focus": "role=listbox"
+          },
+          {
+            "press": "ArrowDown"
+          }
+        ]
+      }
+    },
+    "meter": {
+      "page": "meter"
+    },
+    "navigation-menu": {
+      "page": "navigation-menu",
+      "states": {
+        "open": [
+          {
+            "click": "role=button[name=\"Components\"]",
+            "expect": "text=Button >> nth=0"
+          }
+        ],
+        "pill variant": [
+          {
+            "click": "role=radio[name=\"pill\"]"
+          }
+        ],
+        "underline variant": [
+          {
+            "click": "role=radio[name=\"underline\"]"
+          }
+        ],
+        "contained layout": [
+          {
+            "click": "role=radio[name=\"contained\"]"
+          }
+        ]
+      },
+      "known": [
+        {
+          "kind": "role",
+          "element": "volt-navigation-menu-list",
+          "reason": "ng-primitives' navigation menu list is a `menubar`; Quartz's is a plain list inside the `navigation` landmark (docs/headless-backends.md, Known differences). Paint and geometry are the same."
+        },
+        {
+          "kind": "role",
+          "element": "volt-navigation-menu-content",
+          "reason": "ng-primitives' panel is a `menu` of `menuitem`s; Quartz's is a labelled `region` of links (docs/headless-backends.md, Known differences)."
+        },
+        {
+          "kind": "role",
+          "element": "volt-navigation-menu-content-item",
+          "reason": "Same: `menuitem` with ng-primitives, no role with Quartz, where the link inside is the control."
+        }
+      ]
+    },
+    "pagination": {
+      "page": "pagination",
+      "states": {
+        "page 2": [
+          {
+            "click": "role=button[name=\"2\"]"
+          }
+        ]
+      }
+    },
+    "popover": {
+      "page": "popover",
+      "states": {
+        "open": [
+          {
+            "click": "role=button[name=\"Open Popover\"]",
+            "expect": "text=Set the dimensions for the layer."
+          }
+        ]
+      }
+    },
+    "progress": {
+      "page": "progress"
+    },
+    "radio": {
+      "page": "radio",
+      "states": {
+        "selected": [
+          {
+            "click": "role=radio >> nth=2"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=radio >> nth=0"
+          }
+        ]
+      }
+    },
+    "range-slider": {
+      "page": "range-slider",
+      "states": {
+        "moved": [
+          {
+            "focus": "role=slider >> nth=0"
+          },
+          {
+            "press": "ArrowRight"
+          },
+          {
+            "press": "ArrowRight"
+          }
+        ]
+      }
+    },
+    "resizable": {
+      "page": "resizable"
+    },
+    "search": {
+      "page": "search",
+      "states": {
+        "with a query": [
+          {
+            "fill": "role=searchbox",
+            "value": "dialog"
+          }
+        ]
+      }
+    },
+    "select": {
+      "page": "select",
+      "states": {
+        "open": [
+          {
+            "click": "role=combobox >> nth=0",
+            "expect": "role=listbox"
+          }
+        ],
+        "active option": [
+          {
+            "click": "role=combobox >> nth=0",
+            "expect": "[role=option]:focus, [role=combobox][aria-activedescendant]"
+          },
+          {
+            "press": "ArrowDown"
+          },
+          {
+            "press": "ArrowDown"
+          }
+        ]
+      },
+      "same": {
+        "volt-select-content": "volt-select-content (boxless wrapper)",
+        "div voltthemeinherit": "volt-select-content"
+      },
+      "known": [
+        {
+          "kind": "structure",
+          "element": "volt-select-content",
+          "reason": "ng-primitives positions an inner `div` and leaves `volt-select-content` as a boxless wrapper; Quartz positions the first element of the template it is given, so the host is the panel (lib/quartz/select/select-content.ts). The two panels are compared with each other."
+        },
+        {
+          "kind": "style",
+          "element": "button",
+          "reason": "Focus model: ng-primitives keeps focus on the trigger while the popup is open (aria-activedescendant), so its focus ring stays; Quartz moves focus into the listbox. Recorded in docs/headless-backends.md, Known differences."
+        },
+        {
+          "kind": "role",
+          "element": "volt-select-separator",
+          "reason": "The Quartz separator is `role=presentation aria-hidden`; the default one carries no role. Neither is announced."
+        }
+      ]
+    },
+    "separator": {
+      "page": "separator"
+    },
+    "sidebar": {
+      "page": "sidebar",
+      "states": {
+        "collapsed": [
+          {
+            "click": "role=button >> nth=0"
+          }
+        ]
+      }
+    },
+    "skeleton": {
+      "page": "skeleton"
+    },
+    "slider": {
+      "page": "slider",
+      "states": {
+        "moved": [
+          {
+            "focus": "role=slider"
+          },
+          {
+            "press": "ArrowRight"
+          },
+          {
+            "press": "ArrowRight"
+          }
+        ]
+      }
+    },
+    "spinner": {
+      "page": "spinner"
+    },
+    "switch": {
+      "page": "switch",
+      "states": {
+        "toggled": [
+          {
+            "click": "role=switch",
+            "expect": "role=switch[checked]"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=switch"
+          }
+        ]
+      }
+    },
+    "table": {
+      "page": "table"
+    },
+    "tabs": {
+      "page": "tabs",
+      "states": {
+        "second tab": [
+          {
+            "click": "role=tab[name=\"Password\"]",
+            "expect": "role=tabpanel[name=\"Password\"]"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=tab[name=\"Account\"]"
+          }
+        ]
+      }
+    },
+    "textarea": {
+      "page": "textarea",
+      "states": {
+        "filled": [
+          {
+            "fill": "role=textbox",
+            "value": "Two\nlines"
+          }
+        ]
+      }
+    },
+    "toast": {
+      "page": "toast",
+      "states": {
+        "default": [
+          {
+            "click": "role=button[name=\"Show toast\"]",
+            "expect": "volt-toast >> nth=0"
+          }
+        ],
+        "error": [
+          {
+            "click": "role=button[name=\"Error\"]",
+            "expect": "volt-toast >> nth=0"
+          }
+        ],
+        "stack of three": [
+          {
+            "click": "role=button[name=\"Show toast\"]",
+            "expect": "volt-toast >> nth=0"
+          },
+          {
+            "click": "role=button[name=\"Error\"]",
+            "expect": "volt-toast >> nth=1"
+          },
+          {
+            "click": "role=button[name=\"Success\"]",
+            "expect": "volt-toast >> nth=2"
+          }
+        ]
+      },
+      "ignore": "[data-ngp-toast-container], volt-toast-container, [data-volt-toast-container]",
+      "known": [
+        {
+          "kind": "rect",
+          "state": "stack of three",
+          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
+        },
+        {
+          "kind": "structure",
+          "state": "stack of three",
+          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
+        },
+        {
+          "kind": "style",
+          "state": "stack of three",
+          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
+        }
+      ]
+    },
+    "toggle": {
+      "page": "toggle",
+      "states": {
+        "pressed": [
+          {
+            "click": "role=button[name=\"Toggle italic\"]",
+            "expect": "role=button[name=\"Toggle italic\"][pressed]"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=button[name=\"Toggle bold\"]"
+          }
+        ]
+      }
+    },
+    "toggle-group": {
+      "page": "toggle-group",
+      "states": {
+        "selected": [
+          {
+            "click": "role=radio[name=\"Italic\"]",
+            "expect": "role=radio[name=\"Italic\"][checked]"
+          }
+        ]
+      }
+    },
+    "toolbar": {
+      "page": "toolbar",
+      "states": {
+        "focus": [
+          {
+            "focus": "role=button[name=\"Italic\"]"
+          }
+        ]
+      }
+    },
+    "tooltip": {
+      "page": "tooltip",
+      "states": {
+        "hover": [
+          {
+            "hover": "role=button[name=\"Hover me\"]",
+            "expect": "role=tooltip"
+          }
+        ],
+        "focus": [
+          {
+            "focus": "role=button[name=\"Hover me\"]",
+            "expect": "role=tooltip"
+          }
+        ]
+      }
+    }
+  },
+  "excluded": {
+    "theme": "The theme family is the token stylesheets and applyVoltTheme(); it renders no element of its own. Its paint is what every other family's comparison measures, under each theme of the matrix."
+  }
+}

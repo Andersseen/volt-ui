@@ -1,43 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  NgpDatePickerCellRender,
-  NgpDatePickerRowRender,
-  VoltDatePickerCell,
-  VoltDatePickerDateButton,
-  VoltDatePicker,
-  VoltDatePickerGrid,
-  VoltDatePickerLabel,
-  VoltDatePickerNextMonth,
-  VoltDatePickerPreviousMonth,
-} from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
-import { Prose } from '@shared/components/prose';
 import { ApiReference } from '../../../../components/api-reference';
 import { DATE_PICKER_SNIPPET } from '../../../../lib/snippets/index';
 import { DATE_PICKER_USAGE } from '../../../../lib/snippets/usage';
 import { DATE_PICKER_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { Prose } from '@shared/components/prose';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { DatePickerDemo } from '../../../../demos/date-picker.demo';
 
 @Component({
   selector: 'app-date-picker-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    VoltDatePicker,
-    VoltDatePickerCell,
-    VoltDatePickerDateButton,
-    VoltDatePickerGrid,
-    VoltDatePickerLabel,
-    VoltDatePickerNextMonth,
-    VoltDatePickerPreviousMonth,
-    NgpDatePickerCellRender,
-    NgpDatePickerRowRender,
-    CodePanel,
-    Prose,
-    ApiReference,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo, Prose],
   template: `
     <div class="space-y-6">
       <div>
@@ -50,37 +26,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <volt-date-picker [(date)]="date" [(focusedDate)]="focusedDate">
-            <div class="flex items-center justify-between">
-              <volt-date-picker-previous-month aria-label="Previous month">
-                ‹
-              </volt-date-picker-previous-month>
-              <volt-date-picker-label>{{ label() }}</volt-date-picker-label>
-              <volt-date-picker-next-month aria-label="Next month"> › </volt-date-picker-next-month>
-            </div>
-            <volt-date-picker-grid>
-              <!-- Visual column labels only: each day is already named with its full date. -->
-              <div
-                aria-hidden="true"
-                class="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground"
-              >
-                @for (day of weekDays; track day) {
-                  <span class="py-1">{{ day }}</span>
-                }
-              </div>
-              <div *ngpDatePickerRowRender class="grid grid-cols-7 gap-1">
-                <volt-date-picker-cell *ngpDatePickerCellRender="let day">
-                  <volt-date-picker-date-button>
-                    {{ day.getDate() }}
-                  </volt-date-picker-date-button>
-                </volt-date-picker-cell>
-              </div>
-            </volt-date-picker-grid>
-          </volt-date-picker>
-        </div>
+        <app-backend-demo name="date-picker" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-4">
@@ -103,7 +49,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class DatePickerDemo {
+export default class DatePickerPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -111,13 +57,6 @@ export default class DatePickerDemo {
   readonly datePickerApi = DATE_PICKER_API;
   readonly code = DATE_PICKER_SNIPPET;
   readonly usage = DATE_PICKER_USAGE;
-  readonly date = signal<Date | undefined>(new Date(2026, 4, 14));
-  readonly focusedDate = signal<Date>(new Date(2026, 4, 14));
-  readonly label = computed(() =>
-    this.focusedDate().toLocaleString('en-US', {
-      month: 'long',
-      year: 'numeric',
-    })
-  );
-  readonly weekDays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+  protected readonly demoHost = DatePickerDemo;
 }

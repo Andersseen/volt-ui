@@ -92,10 +92,7 @@ const inCountry = (lon, lat, country) =>
   );
 
 const round = value => Math.round(value * 10) / 10;
-const project = (lon, lat) => [
-  round((lon - WEST) * LON_SCALE * UNIT),
-  round((NORTH - lat) * UNIT),
-];
+const project = (lon, lat) => [round((lon - WEST) * LON_SCALE * UNIT), round((NORTH - lat) * UNIT)];
 
 const highlight = [];
 const rest = [];

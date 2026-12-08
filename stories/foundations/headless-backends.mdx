@@ -17,8 +17,21 @@ contract belongs to Volt UI; the primitive library is an implementation detail o
 
 ## Quartz Headless — experimental
 
-Nine component families can be backed by [Quartz Headless](https://github.com/Andersseen/quartz) instead of
-ng-primitives: **Accordion** (accordion + item + trigger + content), **Checkbox**, **Listbox** (listbox + option + section + header + trigger), **Radio** (group + item), **Select** (select + content + item + label + separator), **Switch**, **Tabs** (tabs + list + trigger + content), **Toggle** and **ToggleGroup** (group + item). Everything else is ng-primitives only.
+{/* backend-coverage:start */}
+
+45 of the 45 component families work with [Quartz Headless](https://github.com/Andersseen/quartz): 34 have their own Quartz implementation and 11 use no headless engine and share one source with the default entry point. None is ng-primitives only. The backend stays **experimental**.
+
+{/* backend-coverage:end */}
+
+Which family has its own Quartz implementation, which shares one source and what differs between the two
+APIs is generated from the code, not typed: see the table and the audited differences in
+[docs/headless-backends.md](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md), and
+the API reference of each component on [voltui.dev](https://voltui.dev), which follows the backend you choose.
+
+**What Storybook renders.** Every story imports the default entry point, so the canvases on these pages
+run on **ng-primitives**. The Quartz implementations are rendered next to the default ones in the
+**Side by side** story, in the live demos of voltui.dev (switch the backend there), and compared with the
+default ones, element by element, by the visual parity suite (`pnpm test:e2e:parity`).
 
 ### Package mode
 
@@ -48,12 +61,11 @@ point never loads ng-primitives and the main entry point never loads Quartz.
 
 ```bash
 npx @voltui/cli init --base=quartz
-npx @voltui/cli add checkbox radio switch toggle toggle-group tabs accordion listbox select --base=quartz
+npx @voltui/cli add checkbox select dialog --base=quartz
 ```
 
 The base is recorded in `volt.json` and reused by later `volt add` calls. A flag that contradicts
-`volt.json`, or a component without a Quartz implementation, is rejected rather than silently
-generating the other engine's source.
+`volt.json` is rejected rather than silently generating the other engine's source.
 
 ### Requirements
 

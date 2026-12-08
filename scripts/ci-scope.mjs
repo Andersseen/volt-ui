@@ -21,6 +21,7 @@ export const SCOPES = [
   'quartz', // packed Quartz consumer
   'consumer', // packed tarballs in an isolated app
   'web', // docs build, e2e, SSR
+  'parity', // the two engines compared on the docs demos (needs the docs build, so rules pair it with web)
   'recipes', // Recipes build, SSR, e2e
   'storybook',
 ];
@@ -41,6 +42,12 @@ export const RULES = [
   ['mcp', /^apps\/web\/src\/server\//, ['web', 'packages', 'published']],
   // Snippets and usage examples are compiled by the packages job.
   ['site snippets', /^apps\/web\/src\/app\/lib\//, ['web', 'packages']],
+  // The parity suite reads the live demos of the component pages, so a demo change can move it.
+  [
+    'visual parity',
+    /^(e2e\/visual-parity\/|playwright\.parity\.config\.ts$|apps\/web\/src\/app\/(pages\/\(components-docs\)|components\/demo)\/)/,
+    ['web', 'parity'],
+  ],
   [
     'website',
     /^(apps\/web\/|e2e\/[^/]+\.spec\.ts$|playwright\.config\.ts$|docs\/doqs-docs\.md$)/,
@@ -65,7 +72,8 @@ export const RULES = [
   [
     'quartz backend',
     /^(packages\/volt\/src\/lib\/quartz\/|packages\/volt\/quartz\/|e2e\/quartz-consumer\/)/,
-    ['packages', 'published', 'quartz', 'consumer'],
+    // Also the docs demos that run on it (parity) and the two-engine dialog contract (contracts).
+    ['packages', 'published', 'quartz', 'consumer', 'contracts', 'web', 'parity'],
   ],
   [
     'default-backend contracts',

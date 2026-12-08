@@ -4,43 +4,28 @@ import {
   Component,
   DestroyRef,
   effect,
+  forwardRef,
   inject,
   input,
   output,
   signal,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { VoltError, VoltFormField, VoltHint, VoltInput, VoltLabel } from 'volt';
+import { FormControl, Validators } from '@angular/forms';
+import { BackendDemo } from '../../components/demo/backend-demo';
+import { DEMO_CONTEXT } from '../../components/demo/demo-context';
+import { FormFieldPlaygroundStage } from './form-field-playground.stage';
 
 /**
  * A real `FormControl` behind a form field. `required` adds or removes the validator; the error is
- * rendered once the control is touched, which is when it is announced.
+ * rendered once the control is touched, which is when it is announced. The control lives here, so
+ * it survives the stage being swapped for the other headless backend's.
  */
 @Component({
   selector: 'app-form-field-playground',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, VoltFormField, VoltLabel, VoltHint, VoltError, VoltInput],
-  template: `
-    <volt-form-field class="mx-auto max-w-xs">
-      <volt-label>{{ label() }}</volt-label>
-      <volt-input
-        [formControl]="control"
-        type="email"
-        autocomplete="email"
-        [required]="required()"
-      />
-      @if (hint()) {
-        <volt-hint>{{ hint() }}</volt-hint>
-      }
-      @if (control.touched && control.invalid) {
-        <volt-error>{{ error() }}</volt-error>
-      }
-      <p class="text-sm text-muted-foreground">
-        status: <code class="text-foreground">{{ status() }}</code> · touched:
-        <code class="text-foreground">{{ touched() }}</code>
-      </p>
-    </volt-form-field>
-  `,
+  imports: [BackendDemo],
+  providers: [{ provide: DEMO_CONTEXT, useExisting: forwardRef(() => FormFieldPlayground) }],
+  template: `<app-backend-demo name="form-field-playground.stage" [host]="stage" />`,
 })
 export class FormFieldPlayground {
   readonly label = input('Work email');
@@ -52,9 +37,11 @@ export class FormFieldPlayground {
   readonly statusChange = output<string>();
   readonly touchedChange = output<boolean>();
 
-  protected readonly control = new FormControl('', { nonNullable: true });
-  protected readonly status = signal('VALID');
-  protected readonly touched = signal(false);
+  readonly control = new FormControl('', { nonNullable: true });
+  readonly status = signal('VALID');
+  readonly touched = signal(false);
+
+  protected readonly stage = FormFieldPlaygroundStage;
 
   constructor() {
     effect(() => {

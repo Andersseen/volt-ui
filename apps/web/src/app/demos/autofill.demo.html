@@ -1,0 +1,11 @@
+<div class="max-w-md space-y-2">
+  <input
+    voltAutofill
+    type="email"
+    autocomplete="email"
+    placeholder="Email address"
+    (autofillChange)="autofilled.set($event)"
+    class="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  />
+  <p class="text-sm text-muted-foreground">Autofill active: {{ autofilled() }}</p>
+</div>

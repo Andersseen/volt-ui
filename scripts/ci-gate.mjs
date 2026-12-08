@@ -21,6 +21,7 @@ export const JOBS = {
   build: 'web',
   e2e: 'web',
   ssr: 'web',
+  parity: 'parity',
   'build-recipes': 'recipes',
   recipes: 'recipes',
   storybook: 'storybook',

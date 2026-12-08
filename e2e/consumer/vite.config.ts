@@ -14,6 +14,10 @@ export default defineConfig({
     alias: {
       '@voltui/components/themes.css': resolve(repoRoot, 'dist/volt/themes.css'),
       '@voltui/components/themes': resolve(repoRoot, 'dist/volt/themes'),
+      '@voltui/components/quartz': resolve(
+        repoRoot,
+        'dist/volt/fesm2022/voltui-components-quartz.mjs'
+      ),
       '@voltui/components': resolve(repoRoot, 'dist/volt/fesm2022/voltui-components.mjs'),
     },
   },

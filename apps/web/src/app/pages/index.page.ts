@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LandingBackends } from '../components/landing/backends/landing-backends';
 import { LandingCta } from '../components/landing/landing-cta';
 import { LandingHero } from '../components/landing/hero/landing-hero';
 import { LandingPillars } from '../components/landing/pillars/landing-pillars';
@@ -19,6 +20,7 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
   imports: [
     LandingHero,
     LandingProofPoints,
+    LandingBackends,
     LandingPillars,
     LandingShowcase,
     LandingPlayground,
@@ -39,6 +41,7 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
     <div class="relative z-10 overflow-x-clip">
       <app-landing-hero />
       <app-landing-proof-points />
+      <app-landing-backends />
       <app-landing-pillars />
       <app-landing-showcase />
       <app-landing-playground />

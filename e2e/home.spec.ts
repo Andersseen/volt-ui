@@ -65,7 +65,8 @@ test.describe('Official landing page', () => {
     // silently clipped by `overflow-hidden` on <main> — which is exactly how the
     // hero column used to run past the right edge on a phone. Assert the far edge
     // of the install command bar stays inside the viewport instead.
-    const copyCommand = page.getByRole('button', { name: 'Copy the install command' });
+    // The hero's bar: the backends section further down has an install command of its own.
+    const copyCommand = page.getByRole('button', { name: 'Copy the install command' }).first();
     const box = await copyCommand.boundingBox();
     expect(box).not.toBeNull();
     expect(box!.x + box!.width).toBeLessThanOrEqual(390);

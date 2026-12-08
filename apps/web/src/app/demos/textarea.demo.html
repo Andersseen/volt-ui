@@ -1,0 +1,6 @@
+<div class="p-8 border border-border rounded-lg bg-card/30 flex justify-center">
+  <div class="w-full max-w-md space-y-3">
+    <volt-textarea [(value)]="message" [rows]="4" />
+    <p class="text-sm text-muted-foreground">{{ message().length }} characters</p>
+  </div>
+</div>

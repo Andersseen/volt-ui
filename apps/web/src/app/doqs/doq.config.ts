@@ -1,10 +1,12 @@
 import { defineDoqConfig, formatDoqUsage, type DoqPreviewSize } from '@doqs/analog/config';
 import { doqPaths } from '../../doq.paths';
-import { CheckboxExample } from './examples/checkbox-example';
-import { FormFieldExample } from './examples/form-field-example';
-import { InputExample } from './examples/input-example';
-import { NativeSelectExample } from './examples/native-select-example';
-import { SelectExample } from './examples/select-example';
+import {
+  CheckboxExampleHost,
+  FormFieldExampleHost,
+  InputExampleHost,
+  NativeSelectExampleHost,
+  SelectExampleHost,
+} from './host/backend-examples';
 import { CheckboxApi, FormFieldApi, InputApi, SelectApi } from './host/api-references';
 import {
   CliAvailability,
@@ -56,11 +58,11 @@ export const doqConfig = defineDoqConfig({
   sidebar: 'hidden',
   showTableOfContents: false,
   demos: {
-    'input-example': InputExample,
-    'checkbox-example': CheckboxExample,
-    'form-field-example': FormFieldExample,
-    'select-example': SelectExample,
-    'native-select-example': NativeSelectExample,
+    'input-example': InputExampleHost,
+    'checkbox-example': CheckboxExampleHost,
+    'form-field-example': FormFieldExampleHost,
+    'select-example': SelectExampleHost,
+    'native-select-example': NativeSelectExampleHost,
     'api-form-field': FormFieldApi,
     'api-input': InputApi,
     'api-checkbox': CheckboxApi,

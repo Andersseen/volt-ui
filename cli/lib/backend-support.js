@@ -343,6 +343,28 @@ function classifyBackends(repoRoot) {
       );
   }
 
+  // Every recorded difference is audited: a reason, and a classification per kind of difference.
+  for (const [name, exception] of Object.entries(exceptions)) {
+    if (typeof exception.reason !== 'string' || !exception.reason.trim())
+      problems.push(`contract-exceptions.json: ${name} has no reason`);
+    const classification = exception.classification ?? {};
+    for (const field of EXCEPTION_FIELDS)
+      if (exception[field] && !(field in classification))
+        problems.push(
+          `contract-exceptions.json: ${name}.${field} is not classified (classification.${field}: ${EXCEPTION_CLASSES.join(' | ')})`
+        );
+    for (const [field, value] of Object.entries(classification)) {
+      if (field !== 'behaviour' && !exception[field])
+        problems.push(
+          `contract-exceptions.json: ${name}.classification.${field} classifies a difference the entry does not list`
+        );
+      if (!EXCEPTION_CLASSES.includes(value))
+        problems.push(
+          `contract-exceptions.json: ${name}.classification.${field} is "${value}", not one of ${EXCEPTION_CLASSES.join(', ')}`
+        );
+    }
+  }
+
   // Inputs a Quartz implementation does not carry over: real in the default source, absent in Quartz's.
   const declaresInput = (files, input) =>
     files.some(file =>
@@ -393,6 +415,25 @@ function classifyBackends(repoRoot) {
 
   return { families, quartzEntry, exceptions, problems };
 }
+
+/** The kinds of difference an entry of contract-exceptions.json can list. */
+const EXCEPTION_FIELDS = [
+  'omittedExports',
+  'addedExports',
+  'omittedInputs',
+  'addedInputs',
+  'omittedOutputs',
+  'addedOutputs',
+  'retypedInputs',
+];
+/** What an audited difference is (Plan 18, workstream E). */
+const EXCEPTION_CLASSES = [
+  'intentional',
+  'upstream-limitation',
+  'missing-adapter',
+  'volt-defect',
+  'obsolete',
+];
 
 function readExceptions(lib) {
   const file = path.join(lib, 'quartz', 'contract-exceptions.json');

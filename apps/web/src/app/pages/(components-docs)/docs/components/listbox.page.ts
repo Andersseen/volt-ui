@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltListbox, VoltListboxHeader, VoltListboxOption, VoltListboxSection } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { LISTBOX_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,20 +6,13 @@ import { LISTBOX_USAGE } from '../../../../lib/snippets/usage';
 import { LISTBOX_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ListboxDemo } from '../../../../demos/listbox.demo';
 
 @Component({
   selector: 'app-listbox-demo',
-  standalone: true,
-  imports: [
-    ComponentSourceViewer,
-    VoltListbox,
-    VoltListboxHeader,
-    VoltListboxOption,
-    VoltListboxSection,
-    CodePanel,
-    ApiReference,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -33,18 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <volt-listbox [(value)]="selected">
-            <volt-listbox-section>
-              <volt-listbox-header>Frameworks</volt-listbox-header>
-              <volt-listbox-option value="angular">Angular</volt-listbox-option>
-              <volt-listbox-option value="react">React</volt-listbox-option>
-              <volt-listbox-option value="vue">Vue</volt-listbox-option>
-            </volt-listbox-section>
-          </volt-listbox>
-        </div>
+        <app-backend-demo name="listbox" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -56,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class ListboxDemo {
+export default class ListboxPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -64,5 +45,6 @@ export default class ListboxDemo {
   readonly listboxApi = LISTBOX_API;
   readonly code = LISTBOX_SNIPPET;
   readonly usage = LISTBOX_USAGE;
-  readonly selected = signal(['angular']);
+
+  protected readonly demoHost = ListboxDemo;
 }

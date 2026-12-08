@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Backend parity (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
+
+`specs/v2/plans/18-dual-backend-production-parity.md`.
+
+- Fixed, found by comparing the two backends in one browser: a Quartz tooltip no longer wraps a short label; the
+  popover's declared offset is 4 in both backends (the default one always rendered 4; **Quartz rendered 8**); the Quartz
+  combobox popup lines up with the field and keeps typed text that stops matching the selection; the active select
+  option is painted on the default backend too; a keyboard-focused dropdown item is visible, and after opening a
+  dropdown with the pointer the first arrow key enters the list; the Quartz toast stack is as wide as its content.
+- `lib/quartz/contract-exceptions.json` records and classifies every API difference between the entry points (inputs,
+  outputs and accepted types as well as exports); the build fails on one that is not recorded.
+- Quartz stays experimental. `docs/headless-backends.md` lists the six criteria left.
+
+### Backend-aware site, Theme Studio and MCP (deployed, no package)
+
+- voltui.dev: the homepage presents the two backends and the two distributions; every live demo runs on the selected
+  backend and names the engine on screen; the API reference shows the selected entry point's own API.
+- Theme Studio exports the TypeScript for the chosen distribution (package names, or the copied `ui/theme`).
+- MCP `generate_cli_command`: `theme-list`, `theme-info`, `theme-add`, `theme-diff`, version-aware; one theme serves
+  both backends, so there is no `--base`.
+- Storybook's backend page states the generated coverage and that its canvases run on ng-primitives.
+
+### Verification (repository only, no package)
+
+- `pnpm test:e2e:parity` and `pnpm check:visual-parity`: 44 of 45 families compared engine against engine in three
+  browsers; a CI job reuses the docs build. Controlled dialog reopening is proven in three browsers on both backends.
+
 ### Local themes: copy-and-own without the components package (`@voltui/cli`, minor; `@voltui/agent`, minor: skills)
 
 `specs/v2/plans/17-first-class-dual-backend.md`.

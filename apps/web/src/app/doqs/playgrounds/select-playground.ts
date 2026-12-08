@@ -1,36 +1,28 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { VoltFormField, VoltLabel, VoltSelect, VoltSelectContent, VoltSelectItem } from 'volt';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  forwardRef,
+  input,
+  model,
+} from '@angular/core';
+import { BackendDemo } from '../../components/demo/backend-demo';
+import { DEMO_CONTEXT } from '../../components/demo/demo-context';
+import { SelectPlaygroundStage } from './select-playground.stage';
 
 /** The list is mounted on `<body>`; the playground opts into Doqs's overlay-compatible expanded view. */
 @Component({
   selector: 'app-select-playground',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltFormField, VoltLabel, VoltSelect, VoltSelectContent, VoltSelectItem],
-  template: `
-    <volt-form-field class="mx-auto max-w-xs">
-      <volt-label>Plan</volt-label>
-      <volt-select
-        [placeholder]="placeholder()"
-        [disabled]="disabled()"
-        [required]="required()"
-        [(value)]="value"
-      >
-        <volt-select-content>
-          <volt-select-item value="free">Free</volt-select-item>
-          <volt-select-item value="team" disabled>Team</volt-select-item>
-          <volt-select-item value="pro">Pro</volt-select-item>
-          <volt-select-item value="enterprise">Enterprise</volt-select-item>
-        </volt-select-content>
-      </volt-select>
-      <p class="text-sm text-muted-foreground" aria-live="polite">
-        Value: <code class="text-foreground">{{ value() ?? '—' }}</code>
-      </p>
-    </volt-form-field>
-  `,
+  imports: [BackendDemo],
+  providers: [{ provide: DEMO_CONTEXT, useExisting: forwardRef(() => SelectPlayground) }],
+  template: `<app-backend-demo name="select-playground.stage" [host]="stage" />`,
 })
 export class SelectPlayground {
   readonly placeholder = input('Choose a plan');
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly value = model<string | undefined>(undefined);
+
+  protected readonly stage = SelectPlaygroundStage;
 }

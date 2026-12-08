@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { load, TAB_SKIPS_BUTTONS } from './helpers';
+import { load, paint, TAB_SKIPS_BUTTONS } from './helpers';
 
 test.describe('dialog and drawer', () => {
   test.beforeEach(async ({ page }) => load(page, 'overlays'));
@@ -211,5 +211,35 @@ test.describe('dropdown menu', () => {
     await expect(page.getByRole('menu')).toBeVisible();
     await page.mouse.click(2, 300);
     await expect(page.getByRole('menu')).toBeHidden();
+  });
+
+  test('opened with the pointer, the first arrow key enters the list', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Open menu' });
+    for (const [key, item] of [
+      ['ArrowDown', 'Profile'],
+      ['ArrowUp', 'Settings'],
+      ['Home', 'Profile'],
+      ['End', 'Settings'],
+    ] as const) {
+      await trigger.click();
+      const menu = page.getByRole('menu');
+      await expect(menu).toBeVisible();
+      await expect.poll(() => menu.evaluate(el => el.contains(document.activeElement))).toBe(true);
+      await page.keyboard.press(key);
+      await expect(page.getByRole('menuitem', { name: item }), key).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+    }
+  });
+
+  test('the item focused from the keyboard is painted, not only focused', async ({ page }) => {
+    await page.getByRole('button', { name: 'Open menu' }).focus();
+    await page.keyboard.press('Enter');
+    const focused = page.getByRole('menuitem', { name: 'Profile' });
+    await expect(focused).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    const settings = page.getByRole('menuitem', { name: 'Settings' });
+    await expect(settings).toBeFocused();
+    expect(await paint(settings)).not.toBe(await paint(focused));
   });
 });

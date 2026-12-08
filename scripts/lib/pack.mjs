@@ -25,7 +25,13 @@ function npmPack(cwd, dest, env) {
   // npm prints lifecycle output before the JSON array on stdout.
   const json = result.stdout.slice(result.stdout.indexOf('['));
   const [info] = JSON.parse(json);
-  return { file: join(dest, info.filename), name: info.name, version: info.version, files: info.files.length, size: info.size };
+  return {
+    file: join(dest, info.filename),
+    name: info.name,
+    version: info.version,
+    files: info.files.length,
+    size: info.size,
+  };
 }
 
 /**
@@ -65,7 +71,9 @@ export function packAll({ root, dest, build = true, env = process.env, log = con
     if (tarball.version !== expected[key]) {
       throw new Error(`${tarball.name} packed as ${tarball.version}, source says ${expected[key]}`);
     }
-    log(`  ${tarball.name}@${tarball.version}: ${tarball.files} files, ${(tarball.size / 1024).toFixed(1)} KiB`);
+    log(
+      `  ${tarball.name}@${tarball.version}: ${tarball.files} files, ${(tarball.size / 1024).toFixed(1)} KiB`
+    );
   }
   return tarballs;
 }

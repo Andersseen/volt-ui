@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltToolbar, VoltToolbarButton } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { TOOLBAR_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,12 +6,13 @@ import { TOOLBAR_USAGE } from '../../../../lib/snippets/usage';
 import { TOOLBAR_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ToolbarDemo } from '../../../../demos/toolbar.demo';
 
 @Component({
   selector: 'app-toolbar-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltToolbar, VoltToolbarButton, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -25,29 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div
-          class="p-8 border border-border rounded-lg bg-card/30 flex items-center justify-center"
-        >
-          <volt-toolbar aria-label="Formatting">
-            <button
-              voltToolbarButton
-              type="button"
-              [attr.aria-pressed]="bold()"
-              (click)="bold.set(!bold())"
-            >
-              Bold
-            </button>
-            <button
-              voltToolbarButton
-              type="button"
-              [attr.aria-pressed]="italic()"
-              (click)="italic.set(!italic())"
-            >
-              Italic
-            </button>
-            <button voltToolbarButton type="button">Save</button>
-          </volt-toolbar>
-        </div>
+        <app-backend-demo name="toolbar" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -59,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class ToolbarDemo {
+export default class ToolbarPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -68,6 +46,5 @@ export default class ToolbarDemo {
   readonly code = TOOLBAR_SNIPPET;
   readonly usage = TOOLBAR_USAGE;
 
-  protected readonly bold = signal(false);
-  protected readonly italic = signal(false);
+  protected readonly demoHost = ToolbarDemo;
 }

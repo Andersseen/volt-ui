@@ -192,6 +192,8 @@ export class VoltSelect implements ControlValueAccessor {
       'content',
       computed(() => this.popup())
     );
+    // The popup sits against the trigger, as the ng-primitives one does (Quartz's default gap is 4).
+    overrideQuartzInput(this.select, 'offset', signal(0));
 
     effect(() => {
       const value = this.value();

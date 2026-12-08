@@ -44,6 +44,7 @@ jobs:
       quartz: ${{ steps.scope.outputs.quartz }}
       consumer: ${{ steps.scope.outputs.consumer }}
       web: ${{ steps.scope.outputs.web }}
+      parity: ${{ steps.scope.outputs.parity }}
       recipes: ${{ steps.scope.outputs.recipes }}
       storybook: ${{ steps.scope.outputs.storybook }}
     steps:
@@ -85,6 +86,9 @@ jobs:
 
       - name: Check committed generated files are current
         run: pnpm check:generated
+
+      - name: Check every component family has a parity fixture or a recorded exclusion
+        run: pnpm check:visual-parity
 
       - name: Check the site dogfoods Volt
         run: pnpm check:dogfood
@@ -462,6 +466,59 @@ jobs:
           E2E_SERVER: preview
           E2E_PORT: 5174
 
+  # The two headless engines compared on the built docs demos: element geometry, computed styles and
+  # pixels, engine against engine inside one browser (e2e/visual-parity). It reuses the docs build
+  # the e2e and SSR jobs download, so it adds no build. Pull requests compare in Chromium; pushes to
+  # main, the weekly run and manual runs compare in all three browsers.
+  parity:
+    name: Backend visual parity (${{ matrix.browser }})
+    needs: [changes, build]
+    if: needs.changes.outputs.parity == 'true'
+    # Pinned for WebKit: see the contracts job.
+    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+    env:
+      VITE_I18N_REMOTE: http://127.0.0.1:8790/i18n/volt-ui/{locale}.json
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(github.event_name == 'pull_request' && '["chromium"]' || '["chromium","firefox","webkit"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      - name: Download build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build-files
+          path: dist
+
+      - name: Serve the catalog fixtures
+        uses: ./.github/actions/i18n-fixtures
+
+      - name: Install Playwright ${{ matrix.browser }}
+        uses: ./.github/actions/setup-playwright
+        with:
+          browser: ${{ matrix.browser }}
+
+      - name: Compare the two engines
+        run: pnpm exec playwright test -c playwright.parity.config.ts --project=${{ matrix.browser }}
+        env:
+          E2E_SERVER: preview
+          E2E_PORT: 5176
+
+      - name: Upload the parity report and the differing screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-parity-${{ matrix.browser }}
+          path: test-results/visual-parity
+          if-no-files-found: ignore
+          retention-days: 7
+
   ssr:
     name: Server render and hydration (${{ matrix.shard }}/4)
     needs: build
@@ -633,6 +690,7 @@ jobs:
         build,
         build-recipes,
         e2e,
+        parity,
         ssr,
         recipes,
         storybook,

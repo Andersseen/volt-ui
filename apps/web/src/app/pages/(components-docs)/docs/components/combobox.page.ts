@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { VoltCombobox } from 'volt';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
 import { ApiReference } from '../../../../components/api-reference';
 import { COMBOBOX_SNIPPET } from '../../../../lib/snippets/index';
@@ -7,12 +6,13 @@ import { COMBOBOX_USAGE } from '../../../../lib/snippets/usage';
 import { COMBOBOX_API } from '../../../../lib/api-reference.generated';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
+import { BackendDemo } from '../../../../components/demo/backend-demo';
+import { ComboboxDemo } from '../../../../demos/combobox.demo';
 
 @Component({
   selector: 'app-combobox-demo',
-  standalone: true,
-  imports: [ComponentSourceViewer, VoltCombobox, CodePanel, ApiReference],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
   template: `
     <div class="space-y-6">
       <div>
@@ -25,17 +25,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
       </div>
       <div class="w-full h-px bg-border"></div>
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
-        <div class="p-8 border border-border rounded-lg bg-card/30 flex justify-center">
-          <div class="w-full max-w-xs">
-            <volt-combobox
-              [(value)]="framework"
-              [items]="frameworks"
-              placeholder="Select framework"
-            >
-              <ng-template let-item>{{ item }}</ng-template>
-            </volt-combobox>
-          </div>
-        </div>
+        <app-backend-demo name="combobox" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->
       <div class="space-y-3">
@@ -47,7 +37,7 @@ import { ComponentSourceViewer } from '../../../../components/component-source';
     </div>
   `,
 })
-export default class ComboboxDemo {
+export default class ComboboxPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
@@ -55,6 +45,6 @@ export default class ComboboxDemo {
   readonly comboboxApi = COMBOBOX_API;
   readonly code = COMBOBOX_SNIPPET;
   readonly usage = COMBOBOX_USAGE;
-  readonly framework = signal('');
-  readonly frameworks = ['Angular', 'React', 'Vue', 'Svelte'];
+
+  protected readonly demoHost = ComboboxDemo;
 }

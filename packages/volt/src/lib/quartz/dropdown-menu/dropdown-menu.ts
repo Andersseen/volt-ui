@@ -22,7 +22,7 @@ export class VoltDropdownMenu {
 
   protected readonly classes = computed(() =>
     cn(
-      'fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-md',
+      'fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-md outline-hidden',
       this.class()
     )
   );

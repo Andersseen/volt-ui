@@ -335,6 +335,9 @@ const themeInfo = {
   localThemes: {
     summary:
       'A copy-only application can own the theme CSS instead of importing it from @voltui/components.',
+    tool: 'generate_cli_command with action "theme-add" (or theme-list, theme-info, theme-diff) builds the command for a given cliVersion.',
+    backends:
+      'One set of theme files serves both headless backends and both distributions: there is no --base.',
     commands: [
       'npx @voltui/cli theme list',
       'npx @voltui/cli theme add volt-sharp --track',
@@ -644,7 +647,7 @@ export const SERVER_INVENTORY = {
     },
     {
       name: 'generate_cli_command',
-      description: 'Generate Volt UI CLI commands (init, add, diff, list)',
+      description: 'Generate Volt UI CLI commands (init, add, diff, list, theme)',
     },
     {
       name: 'generate_composition_command',
@@ -985,13 +988,36 @@ export function createMcpServer(): McpServer {
     'generate_cli_command',
     {
       description:
-        'Generate the npx command to set up Volt UI, copy components, compare a customised copy with the CLI reference (read-only diff) or list components.',
+        'Generate the npx command to set up Volt UI, copy components, compare a customised copy with the CLI reference (read-only diff), list components, or own the theme CSS as local files (theme-list, theme-info, theme-add, theme-diff). Version-aware: with a cliVersion that lacks the command it returns an error with what works today.',
       inputSchema: {
         action: z
-          .enum(['init', 'add', 'diff', 'list'])
+          .enum([
+            'init',
+            'add',
+            'diff',
+            'list',
+            'theme-list',
+            'theme-info',
+            'theme-add',
+            'theme-diff',
+          ])
           .describe(
-            '"init" to set up Volt UI, "add" to copy a component, "diff" to compare a copied (possibly customised) component with the source shipped in the CLI version that runs — read-only, never changes files — and "list" to list components.'
+            '"init" to set up Volt UI, "add" to copy a component, "diff" to compare a copied (possibly customised) component with the source shipped in the CLI version that runs — read-only, never changes files — and "list" to list components. "theme-*" runs `volt theme`: the theme CSS as files the application owns, the same for both backends.'
           ),
+        themes: z
+          .array(z.string())
+          .optional()
+          .describe(
+            'Theme actions only: presets "<color>-<style>" (e.g. "volt-sharp"), "all" or "tokens". One for theme-info, one or more for theme-add and theme-diff.'
+          ),
+        dryRun: z
+          .boolean()
+          .optional()
+          .describe('"theme-add" only: print the plan, write nothing. Recommended first.'),
+        force: z
+          .boolean()
+          .optional()
+          .describe('"theme-add" only: overwrite theme files that were edited.'),
         component: z
           .string()
           .optional()
@@ -1031,13 +1057,27 @@ export function createMcpServer(): McpServer {
       json,
       backend,
       cliVersion,
+      themes,
+      dryRun,
+      force,
     }) => {
       const names = [
         ...(component ? component.split(/[\s,]+/).filter(Boolean) : []),
         ...(many ?? []),
       ];
       const result = buildCliCommand(
-        { action, components: names, targetDir, track, json, base: backend, cliVersion },
+        {
+          action,
+          components: names,
+          targetDir,
+          track,
+          json,
+          base: backend,
+          cliVersion,
+          themes,
+          dryRun,
+          force,
+        },
         componentKeys
       );
       if ('error' in result) {

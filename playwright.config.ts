@@ -23,6 +23,8 @@ export default defineConfig({
     /consumer-(onboarding|starters|tarball)\//,
     // The Recipes app has its own config and server (playwright.recipes.config.ts).
     /recipes\//,
+    // Engine-against-engine visual parity has its own run (playwright.parity.config.ts).
+    /visual-parity\//,
   ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
