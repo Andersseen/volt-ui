@@ -1,5 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import {
   VoltCard,
   VoltCardContent,
@@ -11,10 +18,16 @@ import {
   VoltTabsContent,
   VoltTabsList,
   VoltTabsTrigger,
+  VoltToggleGroup,
+  VoltToggleGroupItem,
 } from 'volt';
 import { CodeEditor, type CodeEditorLanguage } from '@shared/components/code-editor';
 import { CopyButton } from '@shared/components/copy-button';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
+import { createDistribution } from '@shared/lib/distribution';
+import { VOLT_NAMES } from '@shared/lib/volt-names.generated';
+import { DistributionModeStore } from '@shared/services/distribution-mode';
+import { themeIntegrationSnippet } from '../../lib/theme-draft';
 import { ThemeStudioStore } from '../../services/theme-studio-store';
 
 type OutputKind = 'css' | 'json' | 'ts';
@@ -59,6 +72,10 @@ const OUTPUTS: readonly Output[] = [
  * What the draft becomes: the stylesheet, the editable project, and the TypeScript that wires the
  * palette into an app. Shown, copied and downloaded from the same strings the store derives from
  * the one draft — there is no second serializer.
+ *
+ * The TypeScript follows the distribution the visitor chose anywhere on the site: the package names,
+ * or what the CLI writes into a copied `ui/` folder, produced by the same transform the code panels
+ * use. The stylesheet and the project file are the same for both, and for both headless backends.
  */
 @Component({
   selector: 'app-theme-studio-output',
@@ -76,6 +93,8 @@ const OUTPUTS: readonly Output[] = [
     VoltTabsContent,
     VoltTabsList,
     VoltTabsTrigger,
+    VoltToggleGroup,
+    VoltToggleGroupItem,
   ],
   template: `
     <volt-card
@@ -96,7 +115,23 @@ const OUTPUTS: readonly Output[] = [
             <volt-tabs-content [value]="output.kind">
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <p class="text-xs text-muted-foreground">{{ t(output.descriptionKey) }}</p>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  @if (output.kind === 'ts') {
+                    <volt-toggle-group
+                      type="single"
+                      [allowDeselection]="false"
+                      [value]="[mode()]"
+                      (valueChange)="onMode($event)"
+                      [attr.aria-label]="t('ui.codePanel.modeLabel')"
+                    >
+                      <volt-toggle-group-item value="package" size="sm">{{
+                        t('ui.codePanel.modePackage')
+                      }}</volt-toggle-group-item>
+                      <volt-toggle-group-item value="copy" size="sm">{{
+                        t('ui.codePanel.modeCopy')
+                      }}</volt-toggle-group-item>
+                    </volt-toggle-group>
+                  }
                   <app-copy-button [code]="contents()[output.kind]" />
                   <button
                     voltButton
@@ -135,10 +170,34 @@ export class ThemeStudioOutput {
   protected readonly outputs = OUTPUTS;
   protected readonly active = signal<OutputKind>('css');
 
+  private readonly distribution = inject(DistributionModeStore);
+  private readonly transform = createDistribution(VOLT_NAMES);
+  protected readonly mode = this.distribution.mode;
+
+  /** Package names, or the names and import paths of a CLI copy, from the canonical transform. */
+  private readonly integration = computed(() =>
+    this.mode() === 'package'
+      ? this.store.integrationSnippet()
+      : this.transform.toCopyMode(
+          themeIntegrationSnippet(
+            this.store.theme(),
+            'import it after your theme: the files `volt theme add` copied, or @voltui/components/themes.css'
+          )
+        )
+  );
+
+  constructor() {
+    afterNextRender(() => this.distribution.restore());
+  }
+
+  protected onMode([next]: string[]): void {
+    if (next === 'package' || next === 'copy') this.distribution.set(next);
+  }
+
   protected readonly contents = computed<Record<OutputKind, string>>(() => ({
     css: this.store.generatedCss(),
     json: this.store.projectJson(),
-    ts: this.store.integrationSnippet(),
+    ts: this.integration(),
   }));
 
   protected setActive(value: unknown): void {

@@ -353,14 +353,21 @@ export function themeCss(theme: ThemeDraft, selectorName = normalizeThemeName(th
 /**
  * The TypeScript that makes the exported palette part of an app: the declared name, the theme at
  * bootstrap, and the first-paint script that may restore it. Plain Volt APIs, no studio code.
+ *
+ * Written for the npm package. A CLI-copy project gets the same file through the canonical
+ * distribution transform (see `ThemeStudioOutput`), so `whereToImport` is the only part that
+ * differs by hand: where the stylesheet goes when the theme itself is a set of local files.
  */
-export function themeIntegrationSnippet(theme: ThemeDraft): string {
+export function themeIntegrationSnippet(
+  theme: ThemeDraft,
+  whereToImport = 'import it after @voltui/components/themes.css'
+): string {
   const name = normalizeThemeName(theme.name);
   const constant = name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
   return [
     `import { provideVoltTheme, voltCustomColor, voltThemeInitScript } from '@voltui/components';`,
     ``,
-    `// The palette defined in ${name}.css (import it after @voltui/components/themes.css).`,
+    `// The palette defined in ${name}.css (${whereToImport}).`,
     `export const ${constant} = voltCustomColor('${name}');`,
     ``,
     `export const appConfig = {`,

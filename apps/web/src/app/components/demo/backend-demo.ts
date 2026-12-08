@@ -44,7 +44,12 @@ export type RenderedEngine = 'ng-primitives' | 'quartz' | 'shared';
     '[attr.data-demo-ready]': 'ready() ? "" : null',
   },
   template: `
-    <p class="mb-2 font-mono text-xs text-muted-foreground" data-testid="demo-engine">
+    <!-- w-0 + min-w-full: the label fills the demo but never widens it, so the engine's name
+         cannot move what is being demonstrated. -->
+    <p
+      class="mb-2 w-0 min-w-full font-mono text-xs whitespace-nowrap text-muted-foreground"
+      data-testid="demo-engine"
+    >
       {{ label() }}
     </p>
     <ng-container *ngComponentOutlet="component()" />
