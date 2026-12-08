@@ -259,6 +259,28 @@ for (const [folder, sentence] of Object.entries(COVERAGE)) {
   ]);
 }
 
+// Storybook's foundations page states the same coverage; MDX comments are the markers there.
+{
+  const file = join(ROOT, 'stories/foundations/headless-backends.mdx');
+  const text = readFileSync(file, 'utf8');
+  const block = /\{\/\* backend-coverage:start \*\/\}[\s\S]*?\{\/\* backend-coverage:end \*\/\}/;
+  if (!block.test(text)) {
+    console.error('stories/foundations/headless-backends.mdx has no backend-coverage block.');
+    process.exit(1);
+  }
+  const sentence = `${covered} of the ${families.length} component families work with [Quartz Headless](https://github.com/Andersseen/quartz): ${counts.separate} have their own Quartz implementation and ${sharedNames} use no headless engine and share one source with the default entry point.${counts['ng-primitives-only'] ? ` ${counts['ng-primitives-only']} are ng-primitives only.` : ' None is ng-primitives only.'} The backend stays **experimental**.`;
+  outputs.push([
+    file,
+    await format(
+      file,
+      text.replace(
+        block,
+        () => `{/* backend-coverage:start */}\n\n${sentence}\n\n{/* backend-coverage:end */}`
+      )
+    ),
+  ]);
+}
+
 if (CHECK) {
   const stale = outputs.filter(
     ([file, text]) => (existsSync(file) ? readFileSync(file, 'utf8') : '') !== text
