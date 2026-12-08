@@ -3,6 +3,14 @@ import { NgpToast } from 'ng-primitives/toast';
 import { toastVariants, type ToastVariants } from './variants';
 import { cn } from '../../utils';
 
+/*
+ * ng-primitives keeps the queue and the gesture; Volt draws them. Its attributes and custom
+ * properties drive four rules here, the same contract the Quartz layer renders:
+ * - `data-visible="false"` (past `maxToasts`): hidden until newer notifications leave;
+ * - `data-front="false"` (every notification but the newest): `gap` px below it, `--ngp-toast-gap`;
+ * - `--ngp-toast-swipe-amount-{x,y}`: the notification follows the pointer while swiped, and snaps
+ *   back (200 ms, none with reduced motion) when the swipe is cancelled.
+ */
 @Component({
   selector: 'volt-toast',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +29,11 @@ export class VoltToast {
   readonly class = input<string>('');
 
   protected readonly classes = computed(() =>
-    cn(toastVariants({ variant: this.variant() }), this.class())
+    cn(
+      toastVariants({ variant: this.variant() }),
+      'data-[visible=false]:hidden data-[front=false]:mb-(--ngp-toast-gap)',
+      '[translate:var(--ngp-toast-swipe-amount-x,0px)_var(--ngp-toast-swipe-amount-y,0px)] transition-[translate] duration-200 ease-out data-[swiping=true]:transition-none motion-reduce:transition-none',
+      this.class()
+    )
   );
 }

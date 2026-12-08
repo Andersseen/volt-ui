@@ -625,24 +625,7 @@
           }
         ]
       },
-      "ignore": "[data-ngp-toast-container], volt-toast-container, [data-volt-toast-container]",
-      "known": [
-        {
-          "kind": "rect",
-          "state": "stack of three",
-          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
-        },
-        {
-          "kind": "structure",
-          "state": "stack of three",
-          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
-        },
-        {
-          "kind": "style",
-          "state": "stack of three",
-          "reason": "A stack of several notifications: ng-primitives lays it out oldest first with its own spacing; the Quartz layer puts the newest nearest the screen edge with a 14 px gap, so the same notification is at a different place in the stack. One notification is identical. Volt-owned, not yet aligned (plan 18, remaining differences)."
-        }
-      ]
+      "ignore": "[data-ngp-toast-container], volt-toast-container, [data-volt-toast-container]"
     },
     "toggle": {
       "page": "toggle",

@@ -1,0 +1,186 @@
+{
+  "ng-primitives:toast:top-end": [
+    {
+      "text": "Toast 1",
+      "x": 592,
+      "y": 24,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 592,
+      "y": 116,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 592,
+      "y": 228,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "ng-primitives:toast:bottom-start": [
+    {
+      "text": "Toast 1",
+      "x": 24,
+      "y": 394,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 24,
+      "y": 486,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 24,
+      "y": 598,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "ng-primitives:toast:top-center": [
+    {
+      "text": "Toast 1",
+      "x": 308,
+      "y": 24,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 308,
+      "y": 116,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 308,
+      "y": 228,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "ng-primitives:anchor": {
+    "tooltip-button": {
+      "hostTop": 39,
+      "hostBottom": 56,
+      "buttonBottom": 65,
+      "overlayTop": 64,
+      "gapFromButton": -1
+    },
+    "menu-button": {
+      "hostTop": 39,
+      "hostBottom": 56,
+      "buttonBottom": 65,
+      "overlayTop": 60,
+      "gapFromButton": -5
+    },
+    "popover-button": {
+      "hostTop": 72,
+      "hostBottom": 89,
+      "buttonBottom": 98,
+      "overlayTop": 93,
+      "gapFromButton": -5
+    }
+  },
+  "quartz:toast:top-end": [
+    {
+      "text": "Toast 1",
+      "x": 592,
+      "y": 24,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 592,
+      "y": 116,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 592,
+      "y": 228,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "quartz:toast:bottom-start": [
+    {
+      "text": "Toast 1",
+      "x": 24,
+      "y": 394,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 24,
+      "y": 486,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 24,
+      "y": 598,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "quartz:toast:top-center": [
+    {
+      "text": "Toast 1",
+      "x": 308,
+      "y": 24,
+      "w": 384,
+      "h": 78
+    },
+    {
+      "text": "Toast 2",
+      "x": 308,
+      "y": 116,
+      "w": 384,
+      "h": 98
+    },
+    {
+      "text": "Toast 3",
+      "x": 308,
+      "y": 228,
+      "w": 384,
+      "h": 78
+    }
+  ],
+  "quartz:anchor": {
+    "tooltip-button": {
+      "hostTop": 39,
+      "hostBottom": 56,
+      "buttonBottom": 65,
+      "overlayTop": 64,
+      "gapFromButton": -1
+    },
+    "menu-button": {
+      "hostTop": 39,
+      "hostBottom": 56,
+      "buttonBottom": 65,
+      "overlayTop": 60,
+      "gapFromButton": -5
+    },
+    "popover-button": {
+      "hostTop": 72,
+      "hostBottom": 89,
+      "buttonBottom": 98,
+      "overlayTop": 93,
+      "gapFromButton": -5
+    }
+  }
+}

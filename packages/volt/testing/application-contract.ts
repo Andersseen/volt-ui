@@ -366,6 +366,30 @@ export function describeTooltipContract(label: string, imports: Imports): void {
       }
     });
 
+    it('an arrow inside the content is decorative: rendered, hidden from assistive technology', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        await render(
+          `<button [voltTooltip]="tip" [delay]="0" [closeDelay]="0">Save</button>
+           <ng-template #tip><volt-tooltip-content>Save changes<volt-tooltip-arrow /></volt-tooltip-content></ng-template>`,
+          { imports }
+        );
+        const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+        await u.tab();
+        await vi.advanceTimersByTimeAsync(50);
+        const tooltip = await screen.findByRole('tooltip');
+        const arrow = tooltip.querySelector('volt-tooltip-arrow');
+        expect(arrow).toBeTruthy();
+        expect(
+          arrow?.closest('[aria-hidden="true"]') ?? arrow?.querySelector('[aria-hidden="true"]')
+        ).toBeTruthy();
+        // The arrow adds no text to the description.
+        expect(tooltip.textContent?.trim()).toBe('Save changes');
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('a disabled tooltip never shows', async () => {
       await render(`<button voltTooltip="Hidden" [disabled]="true" [delay]="0">X</button>`, {
         imports,
@@ -429,6 +453,58 @@ export function describeDropdownMenuContract(label: string, imports: Imports): v
       await u.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
       await waitFor(() => expect(trigger).toHaveFocus());
+    });
+
+    it('emits opened and closed once per transition, and nothing when its trigger is destroyed', async () => {
+      const events: string[] = [];
+      const shown = signal(true);
+      const { fixture } = await render(
+        `@if (shown()) {
+           <button type="button" [voltDropdownMenu]="menu"
+             (opened)="log('opened')" (closed)="log('closed')">Account</button>
+         }
+         <ng-template #menu>
+           <volt-dropdown-menu>
+             <volt-dropdown-menu-item>Profile</volt-dropdown-menu-item>
+           </volt-dropdown-menu>
+         </ng-template>`,
+        { imports, componentProperties: { shown, log: (event: string) => events.push(event) } }
+      );
+      const u = user();
+      const trigger = screen.getByRole('button', { name: 'Account' });
+      await u.click(trigger);
+      await screen.findByRole('menu');
+      await u.click(screen.getByRole('menuitem', { name: 'Profile' }));
+      await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+      await waitFor(() => expect(events).toEqual(['opened', 'closed']));
+
+      await u.click(trigger);
+      await screen.findByRole('menu');
+      await waitFor(() => expect(events).toEqual(['opened', 'closed', 'opened']));
+      shown.set(false);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await new Promise(r => setTimeout(r, 50));
+      expect(events).toEqual(['opened', 'closed', 'opened']);
+    });
+
+    it('a disabled trigger opens nothing and emits nothing', async () => {
+      const events: string[] = [];
+      await render(
+        `<button type="button" [voltDropdownMenu]="menu" [disabled]="true"
+           (opened)="log('opened')" (closed)="log('closed')">Account</button>
+         <ng-template #menu>
+           <volt-dropdown-menu><volt-dropdown-menu-item>Profile</volt-dropdown-menu-item></volt-dropdown-menu>
+         </ng-template>`,
+        { imports, componentProperties: { log: (event: string) => events.push(event) } }
+      );
+      const trigger = screen.getByRole('button', { name: 'Account' });
+      trigger.click();
+      trigger.focus();
+      await user().keyboard('{Enter}');
+      await new Promise(r => setTimeout(r, 50));
+      expect(screen.queryByRole('menu')).toBeNull();
+      expect(events).toEqual([]);
     });
 
     it('a disabled item is marked and Enter does not select it', async () => {

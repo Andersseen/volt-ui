@@ -188,6 +188,17 @@ export function describeToastContract(
       expect(within(toast).getByRole('button', { name: 'Close' })).toBeInTheDocument();
     });
 
+    it('has a polite live region for each of the six placements before the first toast', async () => {
+      await renderHost();
+      await waitFor(() =>
+        expect(
+          document.querySelectorAll('[role="status"][aria-live="polite"]').length
+        ).toBeGreaterThanOrEqual(6)
+      );
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(document.querySelector('volt-toast')).toBeNull();
+    });
+
     it('announces errors assertively', async () => {
       await renderHost();
       await userEvent.setup().click(screen.getByRole('button', { name: 'Fail' }));

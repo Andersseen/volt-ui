@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  afterNextRender,
   ApplicationRef,
   ChangeDetectionStrategy,
   Component,
@@ -7,7 +8,6 @@ import {
   createComponent,
   DestroyRef,
   DOCUMENT,
-  effect,
   EnvironmentInjector,
   inject,
   Injectable,
@@ -124,20 +124,21 @@ export class VoltToastService implements VoltToastHost {
   private container: ReturnType<typeof createComponent<VoltToastContainer>> | null = null;
 
   constructor() {
-    // A notification Quartz drops (expired, or past the per-placement limit) takes its content along.
-    effect(() => {
-      const live = new Set(this.toasts().map(toast => toast.id));
-      for (const id of [...this.messages.keys(), ...this.contents.keys()]) {
-        if (!live.has(id)) {
-          this.messages.delete(id);
-          this.contents.delete(id);
-        }
-      }
-    });
+    // The six live regions are in the page from the first render after the service exists, as
+    // with ng-primitives, not from the first `show()`: a region announced into as it is created may
+    // stay silent. (`show()` still creates them itself if it comes first.)
+    if (this.isBrowser) {
+      afterNextRender({ write: () => this.ensureContainer() });
+    }
+    // A notification's message and content stay until the container has finished its exit and
+    // calls `release()`: Quartz drops it from `toasts` before that (dismissed, expired, or past
+    // the per-placement limit).
     inject(DestroyRef).onDestroy(() => {
       this.container?.destroy();
       this.container?.location.nativeElement.remove();
       this.container = null;
+      this.messages.clear();
+      this.contents.clear();
     });
   }
 
@@ -146,6 +147,7 @@ export class VoltToastService implements VoltToastHost {
 
     const variant = options.variant ?? 'default';
     const dismissible = options.dismissible ?? true;
+    this.ensureContainer();
     const id = this.quartz.show({
       type: QUARTZ_TYPE[variant],
       title: options.title,
@@ -166,7 +168,7 @@ export class VoltToastService implements VoltToastHost {
       class: options.class ?? '',
     });
     this.contents.set(id, VoltToastMessage);
-    return this.attach(id);
+    return this.refFor(id);
   }
 
   success(title: string, options: Omit<VoltToastOptions, 'title' | 'variant'> = {}): VoltToastRef {
@@ -195,6 +197,7 @@ export class VoltToastService implements VoltToastHost {
   ): VoltToastRef {
     if (!this.isBrowser) return NOOP_REF;
 
+    this.ensureContainer();
     const id = this.quartz.show({
       type: 'info',
       duration: options.duration ?? this.config.duration,
@@ -204,7 +207,7 @@ export class VoltToastService implements VoltToastHost {
       maxVisible: this.config.maxToasts,
     });
     this.contents.set(id, content);
-    return this.attach(id);
+    return this.refFor(id);
   }
 
   /** Dismisses every visible toast. */
@@ -241,12 +244,26 @@ export class VoltToastService implements VoltToastHost {
     this.quartz.dismiss(id);
   }
 
-  private attach(id: string): VoltToastRef {
-    this.ensureContainer();
-    // Repeated dismissal is harmless: Quartz ignores an id it no longer tracks.
+  release(id: string): void {
+    this.messages.delete(id);
+    this.contents.delete(id);
+  }
+
+  held(): Iterable<string> {
+    return new Set([...this.messages.keys(), ...this.contents.keys()]);
+  }
+
+  private refFor(id: string): VoltToastRef {
+    // Repeated dismissal is harmless: Quartz ignores an id it no longer tracks, and the container
+    // starts one exit per notification.
     return { dismiss: () => Promise.resolve(this.dismiss(id)) };
   }
 
+  /**
+   * The layer and its six live regions are in the page, rendered and empty, before the first
+   * notification is added to one of them: a region created together with its content may not be
+   * announced.
+   */
   private ensureContainer(): void {
     if (this.container) return;
     const host = this.document.createElement('volt-toast-container');
@@ -257,6 +274,7 @@ export class VoltToastService implements VoltToastHost {
     });
     ref.setInput('owner', this);
     this.appRef.attachView(ref.hostView);
+    ref.changeDetectorRef.detectChanges();
     this.container = ref;
   }
 }
