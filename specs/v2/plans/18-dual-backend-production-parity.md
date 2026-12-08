@@ -193,11 +193,11 @@ Two intermittent failures were seen and are not explained away:
 
 - **Combobox inside a dialog (the transient failure Plan 17 reported in Firefox).** Seen once here in Chromium, on Angular
   22 against the packed package: after typing, `ArrowDown` and `Enter` left the typed text in the input. The test sent
-  the arrow without waiting for the filtered option and tolerated a missing active option with an `if`. It now waits
-  for the option and requires `aria-activedescendant` before `Enter`, so a lost key and a lost commit fail on different
-  lines. 150 of 150 in three browsers after the change, and 580 of 582 runs of that one test before it; the two
-  failures of that series were not captured. Keyboard handling is ng-primitives' own, so if it returns, the failing
-  line says where to look.
+  the arrow without waiting for the filtered option and tolerated a missing active option with an `if`. With the wait
+  alone it still failed twice in 655 runs (both in the first 75, in Chromium; their output was not captured), so the
+  wait is not the whole story. It now also requires `aria-activedescendant` before `Enter`, so a lost key and a lost
+  commit fail on different lines: 150 of 150 in three browsers, and 165 of 165 on the repeated Angular 22 check.
+  Keyboard handling is ng-primitives' own; root cause not found, and if it returns the failing line says where to look.
 - **axe scans in `e2e/quartz-consumer` (the "Quartz axe timeouts").** Seen once on Angular 21: four Chromium tests used
   their whole 30 s, three of them on a click after the scan and with **ng-primitives** consumers among them; every
   other axe test of the same run took under 6 s. The same command passed 604 of 604 when repeated alone. It is a hang
