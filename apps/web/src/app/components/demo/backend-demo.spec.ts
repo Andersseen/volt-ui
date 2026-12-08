@@ -36,10 +36,15 @@ describe('app-backend-demo', () => {
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
 
     TestBed.inject(BackendStore).set('quartz');
-    await waitFor(() => {
-      fixture.detectChanges();
-      expect(demo(container)).toHaveAttribute('data-demo-engine', 'quartz');
-    });
+    // The Quartz host is fetched with `import()` the first time: the wait is a module load, which
+    // takes longer than waitFor's default second on a runner that instruments for coverage.
+    await waitFor(
+      () => {
+        fixture.detectChanges();
+        expect(demo(container)).toHaveAttribute('data-demo-engine', 'quartz');
+      },
+      { timeout: 10_000 }
+    );
 
     // One host at a time: the previous engine's is gone, with everything it owned.
     expect(container.querySelector('app-switch-live-demo')).toBeNull();
@@ -54,7 +59,7 @@ describe('app-backend-demo', () => {
     expect(demo(container)).toHaveAttribute('data-demo-engine', 'ng-primitives');
     expect(container.querySelector('app-switch-live-demo-quartz')).toBeNull();
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
-  });
+  }, 15_000);
 
   it('says so when a demo only uses engine-free families, whatever is selected', async () => {
     const { container, fixture } = await render(Page, {
