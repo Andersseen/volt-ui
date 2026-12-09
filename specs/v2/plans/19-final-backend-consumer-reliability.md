@@ -171,8 +171,69 @@ positioned (it was not); a keyboard-opened menu focuses its own first item.
 
 ## Verification
 
-_Filled in at the end of the run._
+Run locally on macOS (Darwin 27), 2026-12-09. Not run locally: Linux runners, the `deploy-*` jobs, manual assistive
+technology.
+
+| Check                                                                                     | Result                                                                                            |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `pnpm lint`, `pnpm typecheck`, `typecheck:storybook`                                      | pass (the 6 lint warnings are untracked `.wrangler/tmp` files)                                    |
+| `pnpm test:run`                                                                           | 240 files, 3177 passed, 4 skipped                                                                 |
+| `check:generated`, `check:ai-docs`, `check:dogfood`, `check:storybook`, `check:workflows` | pass                                                                                              |
+| `check:visual-parity`                                                                     | 44 of 45 families have a fixture; 19 known differences (22 before: the three toast ones are gone) |
+| `e2e/contracts`, all projects (Chromium, Firefox, WebKit)                                 | 858 passed, 12 skipped                                                                            |
+| `two-engine-{anchor,tooltip-arrow,dropdown,toast}` repeated (3, 5 and 3 times)            | 288 of 288 toast, 330 of 330 dropdown, 90 of 90 anchor and arrow                                  |
+| `pnpm test:e2e:parity` (three browsers, 132 cases)                                        | 130 passed, **2 failed: `sidebar` and `tabs` in WebKit on this machine** (below)                  |
+| `check:quartz-consumer 22` (packed tarballs, strict AOT, SSR, hydration, 3 browsers)      | 604 passed, 14 skipped; Quartz peers need `--legacy-peer-deps`, as reported                       |
+| `check:quartz-consumer 21`                                                                | 604 passed, 14 skipped; Angular 21.2.27, strict peers                                             |
+| `check:consumer` (package and CLI copy, catalog, local theme, CLI-only, Angular 21.2.0)   | pass                                                                                              |
+| `release:readiness`                                                                       | `bump-required` for the three packages, as expected with no bump                                  |
+| MCP benchmark                                                                             | the existing floors hold; the new blind set is reported (above)                                   |
+
+**The two parity failures are not from this branch.** `sidebar` and `tabs` fail in WebKit with the same 36 differences on
+`bc8e3fd8`'s library source (run with the entry state restored): the `<button voltButton>` of the default engine does not
+take the non-default presets there. The Backend visual parity job of the `main` run 48101288672 passed in WebKit on
+Linux, so this is the macOS WebKit of this machine (the memory of the local WebKit status says it has been unreliable
+before). Not hidden by a known difference, because one that is not observed in the other browsers would fail them; the
+pull request's CI is the check.
+
+One defect found by this verification, and fixed: a component `styles` string that declares `@layer components` can fix
+the layer order before the application's own declaration, so the button host rule moved to `themes/tokens.css`. The
+interim approach (an unscoped component style) also needed a change to the CLI copy transform, which renamed the
+selector but not the CSS; that change was reverted once the rule left the component.
+
+Not done: Linux WebKit and the CI jobs (they run on the pull request); no manual AT.
 
 ## Audit remediation ledger (Plans 14 to 19)
 
-_Filled in at the end of the run._
+| Plan | Finding                                                                   | State after Plan 19                                                                                |
+| ---- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 14   | Consumer integrity: Form Field parity, release fidelity                   | fixed; unchanged here; manual AT pending                                                           |
+| 14   | Quartz combobox in `manual` mode confirms the first option (intermittent) | fixed in Plan 15 (workstream E); no recurrence in the 604-test matrices run here                   |
+| 14   | `aria-label` on `volt-input-otp` stays on the host                        | open (naming), unchanged                                                                           |
+| 15   | Supply chain: pinned Actions, permissions, published-tree audit           | fixed; `check:workflows` passes                                                                    |
+| 16   | Intent search missed Combobox                                             | fixed for covered phrasings; **unseen: 22.2 % (Plan 16 round 2); 60.0 % on the Plan 19 blind set** |
+| 16   | Modal Tab escape (WebKit, macOS)                                          | documented, `test.fail`; report upstream, unchanged                                                |
+| 16   | Manual assistive technology, 28 rows                                      | **not tested**                                                                                     |
+| 17   | Controlled dialog could not be reopened from `closed`                     | fixed (Plan 18: three browsers, both engines)                                                      |
+| 17   | Visual parity between backends not proven                                 | proven for 44 of 45 families (Plan 18); toast difference removed (Plan 19); WebKit-on-macOS caveat |
+| 17   | `contract-exceptions.json` not audited                                    | audited and enforced (Plan 18); tooltip, dropdown-menu and toast entries narrowed (Plan 19)        |
+| 18   | Three missing adapters: tooltip arrow, dropdown `opened`/`closed`, toast  | closed (arrow, events, swipe, exit, stack); **one toast adapter remains** (hidden queue)           |
+| 18   | Combobox in a Dialog, intermittent                                        | not reproduced in 430 runs; probe kept; root cause **not found**                                   |
+| 18   | axe hangs in the Chromium consumer suite                                  | not reproduced in two matrices; root cause **not found**                                           |
+| 18   | Recipes previews do not say which engine they run on                      | **open**: needs a Glossa key; the credential is rejected (401)                                     |
+| 18   | Consumer matrix not extended; no upgrade scenario                         | **open**: the existing matrices were re-run; no new theme-dimension or upgrade scenario added      |
+| 18   | Library build reuse across CI jobs; narrow-PR measurements                | **open**: needs the CI run                                                                         |
+| 19   | Default toast: no gap, `maxToasts` ignored                                | fixed                                                                                              |
+| 19   | Quartz toast evicted-unrendered leak                                      | fixed, with a test that failed first                                                               |
+| 19   | Dropdown focused an application menubar item                              | fixed in three browsers                                                                            |
+| 19   | Overlays 1 to 5 px off on a `volt-button`                                 | fixed on both engines                                                                              |
+| 19   | ng-primitives accordion open at load breaks SSR                           | **fixed upstream in 0.132.0**; the consumer fixture still avoids it                                |
+| 19   | Quartz does not admit Angular 22                                          | unchanged (0.16.0 is the latest); consumer matrix green with `--legacy-peer-deps`                  |
+| 19   | Quartz stability                                                          | still experimental; six criteria left (section H)                                                  |
+
+## Open questions
+
+- Should Volt keep the hidden toast queue itself on Quartz (pass Quartz no limit) so the last toast adapter closes, or
+  accept eviction as the Quartz contract? Recorded as `missing-adapter` until decided.
+- Engine-neutral toast behaviour found, left unchanged: `start` / `end` are physical in a right-to-left page and a
+  centred stack is at most `50vw` wide. Changing either alters the default entry visibly.
