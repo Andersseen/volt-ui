@@ -130,7 +130,10 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       await open(page);
       await fromTheApplication(page, 'rapid-frames');
       // false, true, false, true across four frames: whatever each engine coalesces, the last
-      // write wins and no instance outlives its replacement.
+      // write wins and no instance outlives its replacement. The dialog is already open before the
+      // sequence, so `data-open="true"` says nothing until the last write has been made: wait for
+      // that, then for the replacement to settle.
+      await expect(state(page)).toHaveAttribute('data-sequence', 'done');
       await expect(state(page)).toHaveAttribute('data-open', 'true');
       await expectOneOpenDialog(page);
       const closes = Number(await state(page).getAttribute('data-closes'));
