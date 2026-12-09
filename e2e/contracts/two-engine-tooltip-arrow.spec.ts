@@ -120,7 +120,8 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       page,
     }) => {
       const g = await show(page, 'shift');
-      expect(g.tip.x + g.tip.width).toBeLessThanOrEqual(900);
+      // Sub-pixel layout: Firefox reports 900.0000152587891 for a box ending exactly at the edge.
+      expect(g.tip.x + g.tip.width).toBeLessThanOrEqual(900.5);
       expect(edgeOf(g)).toBe('bottom');
       expectPointsAtTrigger(g);
     });
