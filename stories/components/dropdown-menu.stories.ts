@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 import {
   VoltDropdownMenu,
@@ -90,4 +91,34 @@ export const Submenu: Story = {
         </volt-dropdown-menu>
       </ng-template>`,
   }),
+};
+
+export const LifecycleEvents: Story = {
+  name: 'Opened and closed events',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '(opened) and (closed) fire once per transition, on both headless engines: never for a disabled trigger, a submenu, or when the trigger is destroyed.',
+      },
+    },
+  },
+  render: () => {
+    const state = signal('closed');
+    return {
+      props: { state },
+      template: `
+        <div class="flex items-center gap-4">
+          <button voltButton variant="outline" type="button" [voltDropdownMenu]="menuTpl"
+            (opened)="state.set('open')" (closed)="state.set('closed')">Open menu</button>
+          <output class="text-sm text-muted-foreground">Menu is {{ state() }}</output>
+        </div>
+        <ng-template #menuTpl>
+          <volt-dropdown-menu>
+            <volt-dropdown-menu-item>Profile</volt-dropdown-menu-item>
+            <volt-dropdown-menu-item>Settings</volt-dropdown-menu-item>
+          </volt-dropdown-menu>
+        </ng-template>`,
+    };
+  },
 };

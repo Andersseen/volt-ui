@@ -1266,7 +1266,10 @@ export const DROPDOWN_MENU_API: ComponentApi = {
         { name: 'hideDelay', type: 'number', default: '0' },
         { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
       ],
-      outputs: [],
+      outputs: [
+        { name: 'opened', type: 'void' },
+        { name: 'closed', type: 'void' },
+      ],
     },
     {
       className: 'VoltDropdownMenu',
@@ -3370,6 +3373,14 @@ export const TOOLTIP_API: ComponentApi = {
     source: 'own',
     directives: [
       {
+        className: 'VoltTooltipArrow',
+        selector: 'volt-tooltip-arrow',
+        inputs: [
+          { name: 'hidden', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+        ],
+        outputs: [],
+      },
+      {
         className: 'VoltTooltipContent',
         selector: 'volt-tooltip-content',
         inputs: [{ name: 'class', type: 'string', default: "''" }],
@@ -3393,7 +3404,6 @@ export const TOOLTIP_API: ComponentApi = {
     omittedExports: [
       'NgpTooltipArrowProps',
       'NgpTooltipArrowState',
-      'VoltTooltipArrow',
       'injectTooltipArrowState',
       'injectTooltipContext',
       'provideTooltipArrowState',

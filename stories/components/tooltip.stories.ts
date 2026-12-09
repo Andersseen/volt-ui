@@ -1,10 +1,14 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { VoltNativeButton, VoltTooltip, VoltTooltipContent } from 'volt';
+import { VoltNativeButton, VoltTooltip, VoltTooltipArrow, VoltTooltipContent } from 'volt';
 
 const meta: Meta<VoltTooltip> = {
   title: 'Components/Overlays/Tooltip',
   component: VoltTooltip,
-  decorators: [moduleMetadata({ imports: [VoltTooltip, VoltTooltipContent, VoltNativeButton] })],
+  decorators: [
+    moduleMetadata({
+      imports: [VoltTooltip, VoltTooltipContent, VoltTooltipArrow, VoltNativeButton],
+    }),
+  ],
   argTypes: {
     placement: {
       control: 'select',
@@ -72,5 +76,25 @@ export const PlainText: Story = {
       <div class="flex justify-center py-16">
         <button voltButton variant="outline" type="button" voltTooltip="Copied to clipboard on click">Copy link</button>
       </div>`,
+  }),
+};
+
+export const WithArrow: Story = {
+  name: 'With an arrow',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'volt-tooltip-arrow inside the content points at the trigger and follows the placement, including a flip near the edge. It is decorative (aria-hidden).',
+      },
+    },
+  },
+  render: args => ({
+    props: args,
+    template: `
+      <div class="flex justify-center py-16">
+        <button voltButton variant="outline" type="button" [voltTooltip]="tooltipTpl" [placement]="placement" [delay]="delay" [closeDelay]="closeDelay">Hover or focus me</button>
+      </div>
+      <ng-template #tooltipTpl><volt-tooltip-content>Save your changes<volt-tooltip-arrow /></volt-tooltip-content></ng-template>`,
   }),
 };

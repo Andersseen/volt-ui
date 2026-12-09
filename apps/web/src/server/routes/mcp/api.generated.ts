@@ -1747,7 +1747,16 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             default: 'false',
           },
         ],
-        outputs: [],
+        outputs: [
+          {
+            name: 'opened',
+            type: 'void',
+          },
+          {
+            name: 'closed',
+            type: 'void',
+          },
+        ],
       },
       {
         className: 'VoltDropdownMenu',

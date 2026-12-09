@@ -420,7 +420,15 @@ import { VoltNativeButton } from '@voltui/components';
     VoltDropdownMenuSeparator,
   ],
   template: \`
-    <button voltButton variant="outline" [voltDropdownMenu]="menuTpl">Open Menu</button>
+    <button
+      voltButton
+      variant="outline"
+      [voltDropdownMenu]="menuTpl"
+      (opened)="menuOpen = true"
+      (closed)="menuOpen = false"
+    >
+      Open Menu
+    </button>
 
     <ng-template #menuTpl>
       <volt-dropdown-menu>
@@ -434,7 +442,10 @@ import { VoltNativeButton } from '@voltui/components';
     </ng-template>
   \`,
 })
-export class MyComponent {}`;
+export class MyComponent {
+  // (opened) and (closed) fire once per transition, on either headless engine.
+  menuOpen = false;
+}`;
 
 export const NAVIGATION_MENU_USAGE = `import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -696,19 +707,21 @@ export class MyComponent {
 }`;
 
 export const TOOLTIP_USAGE = `import { Component } from '@angular/core';
-import { VoltTooltip, VoltTooltipContent } from '@voltui/components';
-import { VoltButton } from '@voltui/components';
+import { VoltTooltip, VoltTooltipArrow, VoltTooltipContent } from '@voltui/components';
+import { VoltNativeButton } from '@voltui/components';
 
 @Component({
-  imports: [VoltButton, VoltTooltip, VoltTooltipContent],
+  imports: [VoltNativeButton, VoltTooltip, VoltTooltipContent, VoltTooltipArrow],
   template: \`
-    <button voltTooltip [voltTooltip]="tooltipTpl">
-      <volt-button variant="outline">Hover me</volt-button>
+    <button voltButton variant="outline" type="button" [voltTooltip]="tooltipTpl">
+      Hover me
     </button>
 
     <ng-template #tooltipTpl>
       <volt-tooltip-content>
         <p>This is a tooltip</p>
+        <!-- Optional: points at the trigger and follows the placement, flips included. -->
+        <volt-tooltip-arrow />
       </volt-tooltip-content>
     </ng-template>
   \`,
