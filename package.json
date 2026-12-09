@@ -193,7 +193,7 @@
     "h3": "1.15.11",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "ng-packagr": "^22.2.5",
     "playwright": "^1.65.1",
     "postcss": "^8.5.34",
