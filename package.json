@@ -172,7 +172,7 @@
     "@playwright/test": "^1.65.1",
     "@quartz-headless/core": "0.16.0",
     "@quartz-headless/primitives": "0.16.0",
-    "@storybook/addon-a11y": "10.6.6",
+    "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.6",
     "@storybook/angular-vite": "10.6.6",
     "@tailwindcss/postcss": "^4.3.5",
