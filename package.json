@@ -138,7 +138,7 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/platform-server": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@doqs/analog": "^0.15.0",
+    "@doqs/analog": "^0.16.0",
     "@etyma/analog": "1.0.0",
     "@etyma/angular": "1.1.0",
     "@etyma/core": "1.1.0",
