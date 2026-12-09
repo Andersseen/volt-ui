@@ -266,3 +266,17 @@
     background-color: var(--background);
   }
 }
+
+/*
+ * The host of a Volt button is the box an overlay directive on it (tooltip, popover, dropdown menu)
+ * measures. An inline host measures the line box, not the button, so an overlay sat 1 to 5 px off its
+ * offset. `inline-flex` makes the host exactly the button's box while it stays inline-level. In the
+ * `components` layer so a utility on the host (`hidden`, `block`, `w-full`) still wins; `ui-button`
+ * is the copy-and-own spelling of the same element.
+ */
+@layer components {
+  volt-button,
+  ui-button {
+    display: inline-flex;
+  }
+}

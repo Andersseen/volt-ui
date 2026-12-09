@@ -11,12 +11,14 @@ import { MenuItemDirective } from '@quartz-headless/primitives';
 import { injectVoltInteractions } from '../../interactions';
 import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
+import { closeRootOf } from './submenu-close';
 
 /*
  * Quartz-entry menu item. Quartz's `MenuItemDirective` owns `role="menuitem"`, the roving
  * `tabindex`, `aria-disabled` and closing the menu on selection. A click selects it; so do Enter and
  * Space, which Volt turns into a DOM `click` so a consumer's `(click)` handler runs for every
  * activation, as with the ng-primitives backend (Quartz alone would only emit its `selected`).
+ * In a submenu, the selection closes the whole menu (see `submenu-close.ts`).
  */
 @Component({
   selector: 'volt-dropdown-menu-item',
@@ -26,6 +28,7 @@ import { cn } from '../../utils';
     '[class]': 'classes()',
     '[attr.data-disabled]': "disabled() ? '' : null",
     '(keydown)': 'onKeydown($event)',
+    '(click)': 'onSelected()',
   },
   template: `<ng-content />`,
 })
@@ -51,6 +54,11 @@ export class VoltDropdownMenuItem {
       focusVisible: true,
       disabled: this.disabled,
     });
+  }
+
+  // Runs after Quartz's own click handler on this element has activated the item.
+  protected onSelected(): void {
+    if (!this.disabled()) closeRootOf(this.elementRef.nativeElement);
   }
 
   protected onKeydown(event: KeyboardEvent): void {

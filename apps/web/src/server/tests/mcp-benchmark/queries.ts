@@ -242,3 +242,62 @@ export const LATE_COMPONENT_QUERIES: readonly BenchmarkQuery[] = [
   late('drawing canvas', []),
   late('text to speech', []),
 ];
+
+/**
+ * Plan 19 blind set (frozen 2026-12-09). Written from the catalogue's component and composition
+ * names only, without reading `intent-vocabulary.ts` or the earlier sets, and scored once.
+ * REPORTED, NEVER ASSERTED, NEVER TUNED AGAINST: adding vocabulary to fix one of these turns it
+ * into a development query and the set stops measuring anything. Same author as the vocabulary
+ * and the ranker, so it is still not an independent evaluation.
+ */
+const blind = (query: string, expect: string[], accept?: string[]): BenchmarkQuery => ({
+  query,
+  expect,
+  accept,
+  split: 'holdout',
+});
+
+export const PLAN_19_BLIND_COMPONENT_QUERIES: readonly BenchmarkQuery[] = [
+  blind('let the user choose a date from a calendar popup', ['date-picker'], ['input']),
+  blind('show something is loading while the form submits', ['spinner'], ['progress', 'skeleton']),
+  blind('what to show when a search finds nothing', ['empty-state']),
+  blind('panel that slides in from the edge to edit a record', ['drawer'], ['dialog']),
+  blind('floating box with extra details next to a button', ['popover'], ['tooltip']),
+  blind('a strip of bold and italic buttons above a text area', ['toolbar'], ['toggle-group']),
+  blind('drag the divider between two side by side panes', ['resizable']),
+  blind('choose a minimum and maximum price', ['range-slider'], ['slider']),
+  blind('a banner telling the user their payment failed', ['alert'], ['toast']),
+  blind('drop several images to upload them', ['file-upload']),
+  blind('round photo of a person that shows initials when missing', ['avatar']),
+  blind('thin line between two sections of a page', ['separator']),
+  blind('box that groups a title with some content', ['card']),
+  blind('six boxes for the digits of a verification code', ['input-otp']),
+  blind('show where you are in the site hierarchy', ['breadcrumbs']),
+  blind('a sliding control to turn a setting on or off', ['switch'], ['toggle']),
+  blind('choose between list view and grid view', ['toggle-group'], ['tabs', 'radio']),
+  blind('a multi-line field for a longer comment', ['textarea']),
+  blind('previous and next links for pages of results', ['pagination']),
+  blind('how many of the five onboarding steps are done', ['progress'], ['meter']),
+  blind('rich text editor', []),
+  blind('spreadsheet with formulas', []),
+  blind('map with markers', []),
+  blind('colour picker', []),
+];
+
+export const PLAN_19_BLIND_COMPOSITION_QUERIES: readonly BenchmarkQuery[] = [
+  blind('a page where visitors enter email and password to get into their account', [
+    'layouts/login',
+    'blocks/login',
+  ]),
+  blind('register new people with a name, email and password', [
+    'layouts/sign-up',
+    'blocks/signup',
+  ]),
+  blind('cards on a board that you move between columns', ['layouts/kanban']),
+  blind('what customers say about us, with quotes', ['blocks/testimonials']),
+  blind('tiers and what each costs per month', ['blocks/pricing'], ['blocks/pricing-compare']),
+  blind('sticky list of links to the headings of a long page', ['recipes/section-nav']),
+  blind('live results from the server as someone types', ['recipes/async-search']),
+  blind('video call grid', []),
+  blind('shopping cart checkout', []),
+];

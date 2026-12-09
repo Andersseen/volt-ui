@@ -10,6 +10,7 @@ import {
   inject,
   input,
   Renderer2,
+  DOCUMENT,
   signal,
   TemplateRef,
   untracked,
@@ -21,6 +22,16 @@ import { VoltTooltipText } from './tooltip-text';
 
 /** Where the tooltip sits relative to its trigger. */
 export type VoltTooltipPlacement = OverlayPlacement;
+
+/** How far the arrow square sticks out of the surface: half of `h-2 w-2`, its centre on the edge. */
+const ARROW_PROTRUSION = '-4px';
+const ARROW_VARIABLES = [
+  '--volt-tooltip-arrow-top',
+  '--volt-tooltip-arrow-right',
+  '--volt-tooltip-arrow-bottom',
+  '--volt-tooltip-arrow-left',
+  '--volt-tooltip-arrow-display',
+] as const;
 
 /*
  * Quartz Headless backend for `[voltTooltip]`.
@@ -35,7 +46,11 @@ export type VoltTooltipPlacement = OverlayPlacement;
  * rather than being ignored: `flip` (Quartz always flips), `shift`, `container` (Quartz always uses
  * its body-level layer), `showOnOverflow`, `useTextContent`, `trackPosition`, `position`,
  * `scrollBehavior` (Quartz hides on scroll), `cooldown`; a component type as content; and the
- * `volt-tooltip-arrow` part.
+ * arrow's `padding` (fixed at 4 px; see `VoltTooltipArrow`).
+ *
+ * The arrow is real: Quartz measures its geometry (`tooltipArrowSize`) after every placement, flip
+ * and shift, and it is written on the tooltip surface as CSS custom properties that
+ * `volt-tooltip-arrow` reads, as the Quartz popover does.
  */
 @Directive({
   selector: '[voltTooltip]',
@@ -58,6 +73,7 @@ export class VoltTooltip {
   private readonly quartz = inject(TooltipDirective, { self: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
   private readonly text = createComponent(VoltTooltipText, {
     environmentInjector: inject(EnvironmentInjector),
   });
@@ -83,6 +99,16 @@ export class VoltTooltip {
     overrideQuartzInput(this.quartz, 'tooltipDelay', this.delay);
     overrideQuartzInput(this.quartz, 'tooltipHideDelay', this.closeDelay);
     overrideQuartzInput(this.quartz, 'tooltipDisabled', this.disabled);
+    // 8px square kept 4px from either end of the edge: what `volt-tooltip-arrow` draws. Geometry
+    // only; a tooltip without an arrow renders exactly as before.
+    overrideQuartzInput(this.quartz, 'tooltipArrowSize', signal(8));
+    overrideQuartzInput(this.quartz, 'tooltipArrowPadding', signal(4));
+
+    effect(() => {
+      const geometry = this.quartz.arrow();
+      const id = this.quartz.tooltipId();
+      untracked(() => this.writeArrow(id, geometry));
+    });
 
     effect(() => {
       const content = this.voltTooltip();
@@ -124,5 +150,21 @@ export class VoltTooltip {
     if (next instanceof Node && this.host.contains(next)) return;
     this.focusedDescendant.set(null);
     this.quartz.hide();
+  }
+
+  private writeArrow(id: string | null, geometry: ReturnType<TooltipDirective['arrow']>): void {
+    const surface = id ? this.document.getElementById(id) : null;
+    if (!surface) return;
+    for (const name of ARROW_VARIABLES) surface.style.removeProperty(name);
+    if (!geometry?.available || geometry.offset === null) {
+      surface.style.setProperty('--volt-tooltip-arrow-display', 'none');
+      return;
+    }
+    surface.setAttribute('data-side', geometry.side);
+    surface.style.setProperty(`--volt-tooltip-arrow-${geometry.edge}`, ARROW_PROTRUSION);
+    surface.style.setProperty(
+      geometry.axis === 'x' ? '--volt-tooltip-arrow-left' : '--volt-tooltip-arrow-top',
+      `${geometry.offset}px`
+    );
   }
 }

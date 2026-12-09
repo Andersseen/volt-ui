@@ -288,7 +288,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
     ],
     addedExports: ['VoltDropdownMenuPlacement'],
     reason:
-      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement. The Quartz trigger forwards Quartz's `opened` and `closed` outputs; the default trigger declares neither, so a template that listens to them compiles only against the Quartz entry (a gap on the default side, not a Quartz one).",
+      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
     omittedInputs: {
       voltDropdownMenu: [
         'shift',
@@ -301,9 +301,6 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
         'hideDelay',
       ],
       'volt-dropdown-menu-submenu-trigger': ['placement', 'offset'],
-    },
-    addedOutputs: {
-      voltDropdownMenu: ['opened', 'closed'],
     },
     retypedInputs: {
       voltDropdownMenu: {
@@ -321,7 +318,6 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
       omittedExports: 'intentional',
       addedExports: 'intentional',
       omittedInputs: 'upstream-limitation',
-      addedOutputs: 'missing-adapter',
       retypedInputs: 'upstream-limitation',
     },
   },
@@ -392,7 +388,6 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
   },
   tooltip: {
     omittedExports: [
-      'VoltTooltipArrow',
       'injectTooltipArrowState',
       'injectTooltipContext',
       'provideTooltipArrowState',
@@ -402,7 +397,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
     ],
     addedExports: ['VoltTooltipPlacement'],
     reason:
-      "Quartz 0.16 exposes the arrow only as geometry in a template context, not as a part a component can render, so volt-tooltip-arrow has no Quartz implementation; the rest are ng-primitives state and config APIs. The placement type is Volt's own (Quartz's OverlayPlacement values). The arrow is classified missing-adapter rather than an upstream limitation: the Quartz popover arrow is already drawn from that geometry, and the tooltip could be.",
+      "ng-primitives tooltip state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values). volt-tooltip-arrow is drawn from Quartz's measured arrow geometry (tooltipArrowSize), as the popover arrow is; its padding is fixed at 4px because Quartz 0.16 reads the arrow padding once per tooltip, when it renders the surface, before any arrow inside it exists.",
     omittedInputs: {
       voltTooltip: [
         'flip',
@@ -415,6 +410,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
         'scrollBehavior',
         'cooldown',
       ],
+      'volt-tooltip-arrow': ['padding'],
     },
     retypedInputs: {
       voltTooltip: {
@@ -426,7 +422,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
       },
     },
     classification: {
-      omittedExports: 'missing-adapter',
+      omittedExports: 'intentional',
       addedExports: 'intentional',
       omittedInputs: 'upstream-limitation',
       retypedInputs: 'upstream-limitation',
@@ -551,7 +547,7 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
   toast: {
     omittedExports: ['NgpToastManager', 'provideToastConfig'],
     reason:
-      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications. Differences: no swipe-to-dismiss, a notification past `maxToasts` is dropped (oldest first) instead of stacked behind, and an expired or dismissed toast leaves immediately (no exit animation). Volt renders the Quartz notifications, so swipe, the exit animation and the order and spacing of a stack of several are Volt's to add (missing-adapter), not Quartz limitations.",
+      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements, swipe-to-dismiss, the exit animation, focus handoff, F6 and the six live regions match the default entry (e2e/contracts/two-engine-toast.spec.ts). One difference remains: a notification past `maxToasts` is evicted (Quartz dismisses the oldest and its ref resolves) where ng-primitives keeps it hidden and shows it again once newer ones leave. Volt could keep that queue itself by not passing Quartz a limit, so it is classified missing-adapter, not an upstream limitation.",
     classification: {
       omittedExports: 'intentional',
       behaviour: 'missing-adapter',

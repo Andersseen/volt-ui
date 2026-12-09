@@ -34,6 +34,7 @@ const TEMPLATE = `
       [attr.data-armed-closed]="reopenOnClosed()"
       [attr.data-armed-change]="reopenOnChange()"
       [attr.data-stale]="staleCalls()"
+      [attr.data-sequence]="sequence()"
     >open {{ open() }} · closed {{ closes() }} time(s)</output>
 
     <ng-template
@@ -68,6 +69,8 @@ class DialogReopenState {
   /** How many of the next closes `(openChange)` answers with `reopen()`. */
   readonly reopenOnChange = signal(0);
   readonly staleCalls = signal(0);
+  /** `running` while `rapidAcrossFrames` is still writing `open`, so a test can wait for its last write. */
+  readonly sequence = signal<'idle' | 'running' | 'done'>('idle');
 
   /** The `close` of every dialog instance rendered so far, oldest first. */
   private readonly generations: Close[] = [];
@@ -104,9 +107,13 @@ class DialogReopenState {
   /** Close in one frame, open in the next, close and open again in the two after. */
   rapidAcrossFrames(): void {
     const values = [false, true, false, true];
+    this.sequence.set('running');
     const step = () => {
       const next = values.shift();
-      if (next === undefined) return;
+      if (next === undefined) {
+        this.sequence.set('done');
+        return;
+      }
       this.open.set(next);
       requestAnimationFrame(step);
     };

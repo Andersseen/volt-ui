@@ -3,11 +3,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
+  effect,
+  inject,
   input,
+  viewChild,
   type TemplateRef,
 } from '@angular/core';
-import { MenuItemDirective } from '@quartz-headless/primitives';
+import { MenuItemDirective, MenuService } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
+import { registerSubmenuPanel } from './submenu-close';
 import { cn } from '../../utils';
 
 /*
@@ -15,6 +20,12 @@ import { cn } from '../../utils';
  * first item focused; ArrowRight / Enter / Space open it, ArrowLeft / Escape close it). Quartz 0.16
  * always places a submenu at the inline end with a 4 px offset, so the ng-primitives `placement` and
  * `offset` inputs are not carried over.
+ *
+ * Choosing an item in the submenu closes the whole menu, as on ng-primitives, wherever the submenu's
+ * `<ng-template>` is declared. Quartz links a submenu to its root menu through the injector of the
+ * place the template is declared, so a template declared beside the root menu's (the usual layout)
+ * would close nothing; this trigger closes the root menu it belongs to instead (a no-op when Quartz
+ * already has).
  */
 @Component({
   selector: 'volt-dropdown-menu-submenu-trigger',
@@ -47,7 +58,18 @@ export class VoltDropdownMenuSubmenuTrigger {
     )
   );
 
+  private readonly item = viewChild.required(MenuItemDirective);
+  private readonly parentMenu = inject(MenuService, { optional: true });
+
   constructor() {
     forwardClassFromHost();
+    const document = inject(DOCUMENT);
+    effect(onCleanup => {
+      const id = this.item().submenuPanelId();
+      const panel = id ? document.getElementById(id) : null;
+      const parent = this.parentMenu;
+      if (!panel || !parent) return;
+      onCleanup(registerSubmenuPanel(panel, () => parent.closeAll(true)));
+    });
   }
 }
