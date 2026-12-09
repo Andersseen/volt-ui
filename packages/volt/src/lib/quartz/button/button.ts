@@ -6,7 +6,6 @@ import {
   input,
   booleanAttribute,
   viewChild,
-  ViewEncapsulation,
 } from '@angular/core';
 import { buttonVariants, type ButtonVariants } from '../../components/button/variants';
 import { forwardAttributesFromHost } from '../../host-forwarding';
@@ -76,12 +75,10 @@ const FORWARDED_ARIA = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The host is the box an overlay directive on it (tooltip, popover, dropdown menu) measures. An
   // inline host measures the line box, not the button: `inline-flex` makes it exactly the button's
-  // box while staying inline-level and keeping the button's baseline. In the `components` layer, so
-  // a utility on the host (`hidden`, `block`, `w-full`) still wins.
-  // No encapsulation: a scoped `:host` rule would add a per-component `_nghost-*` attribute, and
-  // the two engines' buttons must render the same attributes.
-  encapsulation: ViewEncapsulation.None,
-  styles: '@layer components { volt-button { display: inline-flex; } }',
+  // box while staying inline-level and keeping the button's baseline. The rule is in the theme
+  // stylesheet (`themes/tokens.css`, `components` layer), not here: a component style cannot know
+  // where the application's layer order is declared, and the two engines' buttons must render the
+  // same attributes. A utility on the host (`hidden`, `block`, `w-full`) still wins.
 })
 export class VoltButton {
   readonly variant = input<ButtonVariants['variant']>('solid');

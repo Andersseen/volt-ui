@@ -485,6 +485,22 @@ Each is worked around in Volt or recorded; none is patched upstream from here. M
    restores the typed text and caret (`coverage-contract.ts`, two tests).
 4. **Overlay width is measured at the first position.** A tooltip whose content is not `width: max-content` wraps to the
    width available before it is placed. Volt: `w-max` on the tooltip content.
+5. **Menu: a submenu is linked to its root through the injector where its `<ng-template>` is declared.** Declare the
+   submenu template beside the root menu's (the usual layout) and choosing a submenu item closes only the submenu; the
+   root `qzMenu` stays open. Volt: the submenu trigger registers its panel and an item of it closes the root menu
+   (`quartz/dropdown-menu/submenu-close.ts`).
+6. **Menu: `MenuItemDirective` calls `stopPropagation()` on click**, so a listener on an ancestor never sees the
+   selection. Volt: the item and the submenu trigger act on their own element instead of delegating.
+7. **Menu trigger: `closed` is emitted from `ngOnDestroy`**, so destroying a trigger whose menu is open reports a close
+   that is not a user transition. Volt: the wrapper forwards `closed` only while the trigger is still connected.
+8. **Toast: `maxVisible` evicts.** A notification past the limit is dismissed (oldest first), where ng-primitives keeps it
+   hidden until there is room. Volt: documented as the one remaining toast adapter; it could keep the queue itself by
+   not passing a limit.
+9. **Tooltip: the arrow padding is read once per tooltip**, when the surface is created and before an arrow inside it
+   exists, so Volt's `volt-tooltip-arrow` has no per-arrow `padding` (fixed at 4 px).
+
+Reviewed again on 2026-12-09 against the latest releases (`@quartz-headless/core` and `primitives` 0.16.0, peers
+`^21`; ng-primitives 0.132.0): items 1 to 4 reproduce as written, and no newer Quartz release exists.
 
 ## Resolved in the 1.4 contract verification
 
@@ -502,6 +518,11 @@ These were listed as backend differences or went unnoticed; each had a failing t
   survived next to `solid`'s `data-[selected]:bg-primary` (1.2:1 text contrast in light, 1.1:1 in dark).
 
 ## Upstream finding: ng-primitives Accordion and server rendering
+
+> **Fixed upstream in ng-primitives 0.132.0** (the version this repository pins): `fromMutationObserver` now returns
+> early when `MutationObserver` is undefined, so an accordion item open at load is server-rendered. Read from the
+> installed source on 2026-12-09; the consumer fixture still opens its accordions interactively and was not changed.
+> The paragraph below records what 0.131.2 did.
 
 With ng-primitives 0.131.2 an accordion item that is **open when the page is server-rendered** (`value="a"`, `[value]="['a']"`) throws
 `ReferenceError: MutationObserver is not defined` in Node's `platform-server`: `ngpCollapsibleContent` creates a `MutationObserver` for an open item
