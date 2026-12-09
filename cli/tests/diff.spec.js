@@ -645,6 +645,14 @@ describe('provenance schema helpers', () => {
     expect(provenance.hashContent('a\r\nb\n')).toBe(provenance.hashContent('a\nb\n'));
   });
 
+  it('renames the element selectors of an inline styles string, nothing else in it', () => {
+    const out = core.transformContent(
+      "@Component({ selector: 'volt-button', styles: '@layer components { volt-button { display: inline-flex; } .volt-x { color: red } }' })"
+    );
+    expect(out).toContain('ui-button { display: inline-flex; }');
+    expect(out).toContain('.volt-x');
+  });
+
   it('pins the copy transform: changing its output requires bumping TRANSFORM_VERSION', () => {
     const sample = [
       "import { cn } from '../../utils';",
@@ -657,7 +665,7 @@ describe('provenance schema helpers', () => {
     // If this fails because transformContent changed on purpose, bump TRANSFORM_VERSION in
     // cli/lib/core.js and update both values here.
     expect({ version: core.TRANSFORM_VERSION, hash }).toEqual({
-      version: 3,
+      version: 4,
       hash: 'fe7db224676dbe112c16a41cda6fbdc36fece2d04cb68b23a6571e4a5e4b99ff',
     });
   });
