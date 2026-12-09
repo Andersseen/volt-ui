@@ -12,6 +12,8 @@ import {
   COMPONENT_QUERIES,
   COMPOSITION_QUERIES,
   LATE_COMPONENT_QUERIES,
+  PLAN_19_BLIND_COMPONENT_QUERIES,
+  PLAN_19_BLIND_COMPOSITION_QUERIES,
   ROUND_TWO_QUERIES,
   type BenchmarkQuery,
 } from './queries';
@@ -57,6 +59,17 @@ describe('MCP discovery benchmark', () => {
     }
     report('components round 2 (dev)', evaluate(ROUND_TWO_QUERIES, components), verbose);
     report('components late', evaluate(LATE_COMPONENT_QUERIES, components), false);
+    // Plan 19 blind sets: reported, never asserted, never tuned against (see queries.ts).
+    report(
+      'components plan 19 blind',
+      evaluate(PLAN_19_BLIND_COMPONENT_QUERIES, components),
+      !!process.env['MCP_BENCH']
+    );
+    report(
+      'compositions plan 19 blind',
+      evaluate(PLAN_19_BLIND_COMPOSITION_QUERIES, compositions),
+      !!process.env['MCP_BENCH']
+    );
   });
 
   it('covers at least sixty distinct component queries', () => {
@@ -110,5 +123,22 @@ describe('MCP discovery benchmark', () => {
   it('has no duplicate query', () => {
     const all = [...COMPONENT_QUERIES, ...COMPOSITION_QUERIES].map(q => q.query.toLowerCase());
     expect(new Set(all).size).toBe(all.length);
+  });
+
+  it('keeps the Plan 19 blind sets distinct from every earlier query', () => {
+    const earlier = new Set(
+      [
+        ...COMPONENT_QUERIES,
+        ...COMPOSITION_QUERIES,
+        ...ROUND_TWO_QUERIES,
+        ...LATE_COMPONENT_QUERIES,
+      ].map(q => q.query.toLowerCase())
+    );
+    const blind = [...PLAN_19_BLIND_COMPONENT_QUERIES, ...PLAN_19_BLIND_COMPOSITION_QUERIES];
+    for (const q of blind) expect(earlier.has(q.query.toLowerCase()), q.query).toBe(false);
+    expect(new Set(blind.map(q => q.query)).size).toBe(blind.length);
+    // Frozen: a change to the size means a query was added or removed after scoring.
+    expect(PLAN_19_BLIND_COMPONENT_QUERIES).toHaveLength(24);
+    expect(PLAN_19_BLIND_COMPOSITION_QUERIES).toHaveLength(9);
   });
 });
