@@ -29,7 +29,8 @@ describe('app-api-reference', () => {
       tr.textContent?.includes('shift')
     );
     expect(row).toHaveTextContent('ng-primitives only');
-    expect(screen.getByTestId('api-not-in-quartz')).toHaveTextContent('VoltTooltipArrow');
+    // The arrow is on both entries since Plan 19; what Quartz lacks is ng-primitives' own API.
+    expect(screen.getByTestId('api-not-in-quartz')).toHaveTextContent('injectTooltipContext');
   });
 
   it('shows the Quartz entry point: its own inputs, never an ng-primitives only one', async () => {
@@ -43,7 +44,9 @@ describe('app-api-reference', () => {
       expect(names).not.toContain(missing);
     }
     expect(screen.getByTestId('api-not-in-quartz')).toHaveTextContent('[voltTooltip] [shift]');
-    expect(screen.queryByText('VoltTooltipArrow', { selector: 'h3' })).toBeNull();
+    // The arrow has its own section, without the `padding` input Quartz cannot carry over.
+    expect(screen.getByText('VoltTooltipArrow', { selector: 'h3' })).toBeInTheDocument();
+    expect(names).not.toContain('padding');
   });
 
   it('every row of the Quartz view exists in the generated Quartz API', async () => {

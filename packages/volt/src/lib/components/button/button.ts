@@ -4,6 +4,7 @@ import {
   computed,
   input,
   booleanAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 import { cn } from '../../utils';
 import { NgpButton } from 'ng-primitives/button';
@@ -70,7 +71,10 @@ const FORWARDED_ARIA = [
   // inline host measures the line box, not the button: `inline-flex` makes it exactly the button's
   // box while staying inline-level and keeping the button's baseline. In the `components` layer, so
   // a utility on the host (`hidden`, `block`, `w-full`) still wins.
-  styles: '@layer components { :host { display: inline-flex; } }',
+  // No encapsulation: a scoped `:host` rule would add a per-component `_nghost-*` attribute, and
+  // the two engines' buttons must render the same attributes.
+  encapsulation: ViewEncapsulation.None,
+  styles: '@layer components { volt-button { display: inline-flex; } }',
 })
 export class VoltButton {
   readonly variant = input<ButtonVariants['variant']>('solid');

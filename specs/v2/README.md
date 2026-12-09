@@ -44,28 +44,30 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | [16-product-quality-intelligent-adoption.md](plans/16-product-quality-intelligent-adoption.md) | Descubrimiento MCP, guía por backend y versión, onboarding, actualizaciones y Recipes                                    |
 | [17-first-class-dual-backend.md](plans/17-first-class-dual-backend.md)                         | Selección de backend y distribución, temas locales, CI por impacto (parcial)                                             |
 | [18-dual-backend-production-parity.md](plans/18-dual-backend-production-parity.md)             | Paridad visual y de comportamiento entre backends, demos y API por backend, auditoría de excepciones                     |
+| [19-final-backend-consumer-reliability.md](plans/19-final-backend-consumer-reliability.md)     | Flecha del tooltip, eventos del dropdown, pila de toasts en Quartz, anclajes, fiabilidad, matriz de consumidores         |
 
 ## Hoja de ruta
 
-| Orden | Entrega y resultado visible                                                 | Prioridad | Tamaño relativo | Dependencia          | Estado                                                                   |
-| ----- | --------------------------------------------------------------------------- | --------- | --------------- | -------------------- | ------------------------------------------------------------------------ |
-| 1     | `init` repetible y `add` coherente para varios componentes                  | P0        | S–M             | Ninguna              | Hecho: #249 (A/B), #260 (C)                                              |
-| 2     | Ejemplos utilizables y una sola declaración de cada API/estado              | P1        | M               | 1 para validar copia | Hecho: #260                                                              |
-| 3     | Un consumidor limpio instala, compila y funciona                            | P1        | M               | 1–2                  | Hecho: #260 (`pnpm check:consumer`)                                      |
-| 4     | Controles que se integran bien en formularios, enlaces y overlays           | P1        | M, por familia  | 3                    | Hecho: `feat/consumer-lifecycle-reliability`                             |
-| 5     | El consumidor puede revisar qué cambió sin perder su código                 | P2        | M               | 1–3                  | Hecho: `volt add --track`, `volt diff` (ídem)                            |
-| 6     | Ajustes, búsqueda asíncrona y tabla con estados completos                   | P2        | M, por receta   | 2–4                  | Hecho: recetas verificadas y corregidas (ídem)                           |
-| 7     | Lo que la web anuncia funciona con lo que npm sirve hoy                     | P1        | M               | 1–6                  | Hecho: plan 07 (publicación bloqueada en npm)                            |
-| 8     | Un tema diseñado en Theme Studio funciona igual en la app                   | P1        | M               | 1–7                  | Hecho: plan 08 (AT manual pendiente)                                     |
-| 9     | Una pantalla completa se instala con un comando y se mantiene               | P1        | M               | 1–8                  | Hecho: plan 09 (AT manual pendiente)                                     |
-| 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta             | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)                                     |
-| 11    | Todas las composiciones de Recipes se instalan con Quartz                   | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)                                     |
-| 13    | Con Quartz, Form Field conecta Checkbox, Switch y Select                    | P2        | S–M             | 11                   | Hecho: plan 13 (AT manual pendiente)                                     |
-| 14    | Paquete y copia conviven; lo publicado y lo anunciado coinciden             | P1        | M               | 13                   | Hecho: plan 14 (AT manual pendiente)                                     |
-| 15    | La CI no depende de Glossa; la cadena de publicación está fijada            | P1        | M               | 14                   | Hecho: plan 15 (AT manual pendiente)                                     |
-| 16    | El agente y el desarrollador eligen y actualizan con datos verificados      | P1        | M               | 15                   | Hecho: plan 16 (AT manual pendiente)                                     |
-| 17    | Se elige backend y distribución; una app copiada puede ser dueña del tema   | P1        | L               | 16                   | Parcial: plan 17 (ver registro)                                          |
-| 18    | Los dos backends se ven y se comportan igual, y lo que difiere está escrito | P1        | L               | 17                   | Hecho con pendientes: plan 18 (Quartz experimental, AT manual pendiente) |
+| Orden | Entrega y resultado visible                                                     | Prioridad | Tamaño relativo | Dependencia          | Estado                                                                   |
+| ----- | ------------------------------------------------------------------------------- | --------- | --------------- | -------------------- | ------------------------------------------------------------------------ |
+| 1     | `init` repetible y `add` coherente para varios componentes                      | P0        | S–M             | Ninguna              | Hecho: #249 (A/B), #260 (C)                                              |
+| 2     | Ejemplos utilizables y una sola declaración de cada API/estado                  | P1        | M               | 1 para validar copia | Hecho: #260                                                              |
+| 3     | Un consumidor limpio instala, compila y funciona                                | P1        | M               | 1–2                  | Hecho: #260 (`pnpm check:consumer`)                                      |
+| 4     | Controles que se integran bien en formularios, enlaces y overlays               | P1        | M, por familia  | 3                    | Hecho: `feat/consumer-lifecycle-reliability`                             |
+| 5     | El consumidor puede revisar qué cambió sin perder su código                     | P2        | M               | 1–3                  | Hecho: `volt add --track`, `volt diff` (ídem)                            |
+| 6     | Ajustes, búsqueda asíncrona y tabla con estados completos                       | P2        | M, por receta   | 2–4                  | Hecho: recetas verificadas y corregidas (ídem)                           |
+| 7     | Lo que la web anuncia funciona con lo que npm sirve hoy                         | P1        | M               | 1–6                  | Hecho: plan 07 (publicación bloqueada en npm)                            |
+| 8     | Un tema diseñado en Theme Studio funciona igual en la app                       | P1        | M               | 1–7                  | Hecho: plan 08 (AT manual pendiente)                                     |
+| 9     | Una pantalla completa se instala con un comando y se mantiene                   | P1        | M               | 1–8                  | Hecho: plan 09 (AT manual pendiente)                                     |
+| 10    | La misma aplicación se instala con Quartz, sabiendo qué soporta                 | P2        | M               | 9                    | Hecho: plan 10 (Quartz experimental)                                     |
+| 11    | Todas las composiciones de Recipes se instalan con Quartz                       | P2        | M               | 10                   | Hecho: plan 11 (Quartz experimental)                                     |
+| 13    | Con Quartz, Form Field conecta Checkbox, Switch y Select                        | P2        | S–M             | 11                   | Hecho: plan 13 (AT manual pendiente)                                     |
+| 14    | Paquete y copia conviven; lo publicado y lo anunciado coinciden                 | P1        | M               | 13                   | Hecho: plan 14 (AT manual pendiente)                                     |
+| 15    | La CI no depende de Glossa; la cadena de publicación está fijada                | P1        | M               | 14                   | Hecho: plan 15 (AT manual pendiente)                                     |
+| 16    | El agente y el desarrollador eligen y actualizan con datos verificados          | P1        | M               | 15                   | Hecho: plan 16 (AT manual pendiente)                                     |
+| 17    | Se elige backend y distribución; una app copiada puede ser dueña del tema       | P1        | L               | 16                   | Parcial: plan 17 (ver registro)                                          |
+| 18    | Los dos backends se ven y se comportan igual, y lo que difiere está escrito     | P1        | L               | 17                   | Hecho con pendientes: plan 18 (Quartz experimental, AT manual pendiente) |
+| 19    | Los adaptadores que faltaban existen y la fiabilidad del consumidor está medida | P1        | L               | 18                   | Hecho con pendientes: plan 19 (Quartz experimental, AT manual pendiente) |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar

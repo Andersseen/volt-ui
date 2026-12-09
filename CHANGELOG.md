@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Final backend and consumer reliability (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
+
+`specs/v2/plans/19-final-backend-consumer-reliability.md`.
+
+- Added: `VoltTooltipArrow` on the Quartz entry, placed from Quartz's arrow geometry and following the tooltip's
+  placement, flip and shift. Its `padding` input is not carried over (recorded in `contract-exceptions.json`).
+- Added: `(opened)` and `(closed)` on the default dropdown trigger, matching the Quartz one: one event per transition,
+  none for a disabled trigger, a submenu or a destroyed trigger.
+- Fixed: the default tooltip arrow was in flow (a 35 px tall tooltip) and is now placed per side; both arrows are
+  `aria-hidden`.
+- Fixed: a `volt-button` host is `inline-flex`, so a tooltip, menu or popover anchored to it sits exactly at its offset on
+  both backends (it was 1 to 5 px off).
+- Fixed: after a keyboard open the default dropdown focused the first visible menu item **in the document** (an
+  application menubar's item before the menu); the menu now focuses its own first or last item. Escape on the trigger
+  cancels an opening not yet run, so Enter then Escape never leaves a menu that appears later. On Quartz, choosing an
+  item of a submenu closes the whole menu wherever the submenu template is declared.
+- Fixed: the default toast stack applies the configured `gap` and hides notifications past `maxToasts`; swipe follows
+  the pointer. The Quartz stack is laid out like it in all six placements (right-to-left and 360 px too) and gains swipe,
+  an exit that waits for animations, focus handoff, F6 / Escape and six live regions from the first render. A Quartz
+  notification shown and evicted between two renders no longer leaks its message and content.
+- Remaining Quartz toast difference: a notification past `maxToasts` is evicted where the default backend keeps it hidden.
+- Verification (repository only): `e2e/contracts/two-engine-{anchor,tooltip-arrow,dropdown,toast}.spec.ts` in three
+  browsers; the toast's visual-parity known differences are removed; a new frozen blind MCP benchmark set, reported and
+  not asserted (components 60.0 % top-1, compositions 57.1 %).
+
 ### Backend parity (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
 
 `specs/v2/plans/18-dual-backend-production-parity.md`.
