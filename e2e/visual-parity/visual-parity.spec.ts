@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Page } from '@playwright/test';
+import type { APIResponse, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 import {
   capture,
@@ -92,6 +92,23 @@ const BACKENDS = ['ng-primitives', 'quartz'] as const;
  */
 const EDGE_BLOCKS = 4;
 const EVIDENCE = fileURLToPath(new URL('../../test-results/visual-parity', import.meta.url));
+
+async function reuseFonts(page: Page): Promise<void> {
+  const responses = new Map<string, Promise<APIResponse | null>>();
+  // The catalog route disables the browser's HTTP cache. Keep one result for each Google Fonts
+  // URL across both engines so a transient response cannot give only one engine the web font.
+  await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, async route => {
+    const url = route.request().url();
+    let response = responses.get(url);
+    if (!response) {
+      response = route.fetch({ timeout: 5000 }).catch(() => null);
+      responses.set(url, response);
+    }
+    const cached = await response;
+    if (cached?.ok()) await route.fulfill({ response: cached });
+    else await route.abort();
+  });
+}
 
 async function open(page: Page, family: Family, backend: string): Promise<string> {
   // A pointer left where the last state put it would hover the same spot of the next page without
@@ -259,6 +276,7 @@ test.describe('visual parity: ng-primitives against Quartz', () => {
       test.setTimeout(240_000);
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(String(error)));
+      await reuseFonts(page);
 
       // The first page a browser context paints rasterises its text before the web font is in
       // the glyph cache, and a screenshot of it differs from every later one by antialiasing
