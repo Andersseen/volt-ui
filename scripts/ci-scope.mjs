@@ -43,9 +43,10 @@ export const RULES = [
   // Snippets and usage examples are compiled by the packages job.
   ['site snippets', /^apps\/web\/src\/app\/lib\//, ['web', 'packages']],
   // The parity suite reads the live demos of the component pages, so a demo change can move it.
+  // The parity job also runs the Quartz demo-loading recovery in each of its browsers.
   [
     'visual parity',
-    /^(e2e\/visual-parity\/|playwright\.parity\.config\.ts$|apps\/web\/src\/app\/(pages\/\(components-docs\)|components\/demo)\/)/,
+    /^(e2e\/visual-parity\/|e2e\/backend-loading\.spec\.ts$|playwright\.parity\.config\.ts$|apps\/web\/src\/app\/(pages\/\(components-docs\)|components\/demo)\/)/,
     ['web', 'parity'],
   ],
   [

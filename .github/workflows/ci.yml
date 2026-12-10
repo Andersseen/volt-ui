@@ -515,6 +515,15 @@ jobs:
           E2E_SERVER: preview
           E2E_PORT: 5176
 
+      # The Quartz demo chunk failing, slow or recovering: how a browser retries a failed module
+      # import differs per engine, so it runs in each browser of this matrix (the web job is Chromium
+      # only). No retries: a recovery that only passes on a second attempt is a failure.
+      - name: Quartz demo loading and recovery
+        run: pnpm exec playwright test e2e/backend-loading.spec.ts --project=${{ matrix.browser }} --retries=0
+        env:
+          E2E_SERVER: preview
+          E2E_PORT: 5177
+
       - name: Upload the parity report and the differing screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
