@@ -77,6 +77,10 @@ import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
       />
       @if (backend() === 'quartz') {
         <app-prose class="block text-sm text-muted-foreground" [text]="t('gallery.cli.quartz')" />
+        <!-- The preview above is compiled once, with ng-primitives: the choice changes the command. -->
+        <p class="text-sm text-muted-foreground" data-testid="preview-engine-note">
+          {{ t('gallery.cli.previewEngine') }}
+        </p>
       }
       <app-prose
         class="block text-sm text-muted-foreground"

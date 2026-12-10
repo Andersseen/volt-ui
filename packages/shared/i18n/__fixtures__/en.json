@@ -726,6 +726,7 @@
       "backendQuartz": "Quartz (experimental)",
       "destination": "Files go to `src/app/<folder>/` and copied components to `src/app/ui/`; choose others with `--path` and `--ui`. Add `--dry-run` to see every file first.",
       "id": "Stable id `{$id}`. One command writes every file below and, in CLI-copy mode, the components it imports; components you customised are kept as they are.",
+      "previewEngine": "The live preview on this page always runs on ng-primitives. Choosing Quartz changes the files the command installs, not the preview.",
       "quartz": "Quartz is experimental. In package mode the files import `@voltui/components/quartz` and need `@quartz-headless/core` and `@quartz-headless/primitives`; on Angular 22, npm needs `--legacy-peer-deps` until Quartz widens its peer ranges. Themes, Theme Studio exports and classes are the same with both backends.",
       "quartzUnsupported": "Installs with ng-primitives only: Quartz has no implementation of `{$components}` yet.",
       "selection": "Mode `{$mode}` · backend `{$backend}` · needs `@voltui/cli` `{$version}` or later.",
@@ -2021,8 +2022,13 @@
     },
     "demo": {
       "engineDefault": "Running on ng-primitives",
+      "engineFailed": "Quartz Headless could not be loaded, so this preview runs on ng-primitives. Try again, or reload the page if the site has just been updated.",
+      "engineFallback": "Running on ng-primitives (Quartz Headless did not load)",
+      "engineLoading": "Loading Quartz Headless… showing ng-primitives until it arrives",
       "engineQuartz": "Running on Quartz Headless",
-      "engineShared": "Shared implementation: no headless engine, identical with both backends"
+      "engineShared": "Shared implementation: no headless engine, identical with both backends",
+      "reload": "Reload page",
+      "retry": "Try again"
     },
     "docs": {
       "breadcrumb": "Breadcrumb",

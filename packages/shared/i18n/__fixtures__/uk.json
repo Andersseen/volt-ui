@@ -726,6 +726,7 @@
       "backendQuartz": "Quartz (експериментальний)",
       "destination": "Файли потрапляють до `src/app/<тека>/`, а скопійовані компоненти — до `src/app/ui/`; інші теки задайте через `--path` і `--ui`. Додайте `--dry-run`, щоб спершу побачити кожен файл.",
       "id": "Стабільний id `{$id}`. Одна команда записує всі файли нижче, а в режимі копіювання CLI — і компоненти, які вони імпортують; змінені вами компоненти залишаються як є.",
+      "previewEngine": "Живий попередній перегляд на цій сторінці завжди працює на ng-primitives. Вибір Quartz змінює файли, які встановлює команда, а не попередній перегляд.",
       "quartz": "Quartz експериментальний. У режимі пакета файли імпортують `@voltui/components/quartz` і потребують `@quartz-headless/core` та `@quartz-headless/primitives`; з Angular 22 npm потребує `--legacy-peer-deps`, доки Quartz не розширить діапазони peer-залежностей. Теми, експорти Theme Studio і класи однакові з обома бекендами.",
       "quartzUnsupported": "Встановлюється лише з ng-primitives: у Quartz ще немає реалізації `{$components}`.",
       "selection": "Режим `{$mode}` · бекенд `{$backend}` · потрібен `@voltui/cli` `{$version}` або новіший.",
@@ -2021,8 +2022,13 @@
     },
     "demo": {
       "engineDefault": "Працює на ng-primitives",
+      "engineFailed": "Не вдалося завантажити Quartz Headless, тому цей попередній перегляд працює на ng-primitives. Спробуйте ще раз або перезавантажте сторінку, якщо сайт щойно оновився.",
+      "engineFallback": "Працює на ng-primitives (Quartz Headless не завантажився)",
+      "engineLoading": "Завантаження Quartz Headless… доти показано ng-primitives",
       "engineQuartz": "Працює на Quartz Headless",
-      "engineShared": "Спільна реалізація: без headless-рушія, однакова з обома бекендами"
+      "engineShared": "Спільна реалізація: без headless-рушія, однакова з обома бекендами",
+      "reload": "Перезавантажити сторінку",
+      "retry": "Спробувати ще раз"
     },
     "docs": {
       "breadcrumb": "Навігаційний ланцюжок",

@@ -726,6 +726,7 @@
       "backendQuartz": "Quartz (experimental)",
       "destination": "Los archivos van a `src/app/<carpeta>/` y los componentes copiados a `src/app/ui/`; elige otras carpetas con `--path` y `--ui`. Añade `--dry-run` para ver antes cada archivo.",
       "id": "Id estable `{$id}`. Un solo comando escribe todos los archivos de abajo y, en modo copia del CLI, los componentes que importa; los componentes que hayas personalizado se conservan tal cual.",
+      "previewEngine": "La vista previa en vivo de esta página siempre funciona con ng-primitives. Elegir Quartz cambia los archivos que instala el comando, no la vista previa.",
       "quartz": "Quartz es experimental. En modo paquete los archivos importan `@voltui/components/quartz` y necesitan `@quartz-headless/core` y `@quartz-headless/primitives`; con Angular 22, npm necesita `--legacy-peer-deps` hasta que Quartz amplíe sus rangos de peers. Los temas, los exports de Theme Studio y las clases son los mismos con ambos backends.",
       "quartzUnsupported": "Solo se instala con ng-primitives: Quartz aún no tiene implementación de `{$components}`.",
       "selection": "Modo `{$mode}` · backend `{$backend}` · necesita `@voltui/cli` `{$version}` o posterior.",
@@ -2021,8 +2022,13 @@
     },
     "demo": {
       "engineDefault": "Ejecutándose con ng-primitives",
+      "engineFailed": "No se pudo cargar Quartz Headless, así que esta vista previa funciona con ng-primitives. Inténtalo de nuevo o recarga la página si el sitio se acaba de actualizar.",
+      "engineFallback": "Funciona con ng-primitives (Quartz Headless no se cargó)",
+      "engineLoading": "Cargando Quartz Headless… se muestra ng-primitives hasta que llegue",
       "engineQuartz": "Ejecutándose con Quartz Headless",
-      "engineShared": "Implementación compartida: sin motor headless, idéntica con ambos backends"
+      "engineShared": "Implementación compartida: sin motor headless, idéntica con ambos backends",
+      "reload": "Recargar la página",
+      "retry": "Reintentar"
     },
     "docs": {
       "breadcrumb": "Ruta de navegación",

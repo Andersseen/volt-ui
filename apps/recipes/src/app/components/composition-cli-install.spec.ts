@@ -44,6 +44,15 @@ describe('CompositionCliInstall', () => {
       screen.getByText('npx @voltui/cli starter add admin --mode=package --base=quartz')
     ).toBeInTheDocument();
     expect(screen.getAllByText('@voltui/components/quartz').length).toBeGreaterThan(0);
+    // The preview is not switched by this choice, and the panel says so.
+    expect(screen.getByTestId('preview-engine-note')).toHaveTextContent(
+      'The live preview on this page always runs on ng-primitives.'
+    );
+  });
+
+  it('does not show the preview-engine note for the default backend', async () => {
+    await render(CompositionCliInstall, { inputs: { id: 'starters/admin' } });
+    expect(screen.queryByTestId('preview-engine-note')).toBeNull();
   });
 
   it.each(['recipes/async-search', 'layouts/top-nav', 'blocks/contact'])(
