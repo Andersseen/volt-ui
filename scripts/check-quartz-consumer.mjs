@@ -25,6 +25,10 @@
  *   node scripts/check-quartz-consumer.mjs 22 --keep      keep the temp project
  *   --no-build        reuse dist/volt        --project=chromium   pass-through to Playwright
  *   --quartz=0.16.0   the published Quartz version to install (default: the one this repo pins)
+ *   --theme=local     every app imports a theme copied by the installed `volt theme add all`
+ *                     instead of `@voltui/components/themes.css` (default: --theme=package); the
+ *                     copy apps then use no package CSS at all. Run once per mode for the matrix
+ *                     (mode × theme × engine; see specs/v2/plans/20-…, workstream F).
  *
  * Quartz 0.16.0 declares `@angular/*: ^21.0.0` peers. On Angular 22 the install therefore needs
  * `--legacy-peer-deps`; the script tries a strict install first and reports the peer gap rather
@@ -54,6 +58,11 @@ const version = args.find(a => /^\d+(\.\d+){0,2}$/.test(a));
 const keep = args.includes('--keep');
 const noBuild = args.includes('--no-build');
 const strictPeers = args.includes('--strict-peers');
+const themeMode = args.find(a => a.startsWith('--theme='))?.slice(8) ?? 'package';
+if (!['package', 'local'].includes(themeMode)) {
+  console.error(`--theme must be package or local, not "${themeMode}"`);
+  process.exit(2);
+}
 const passThrough = args.filter(
   a => a.startsWith('--project') || a.startsWith('--grep') || a.startsWith('--repeat-each')
 );
@@ -367,6 +376,44 @@ for (const name of MIXED) {
   projects[name] = JSON.parse(JSON.stringify(projects[reference]).replaceAll(reference, name));
 }
 const APPS = [...Object.keys(BACKENDS), ...MIXED];
+
+// The theme dimension. `local`: the installed CLI copies every palette and style into the app and
+// the stylesheet imports that copy; only an app that also imports the package scans its bundle.
+const PACKAGE_THEME_IMPORTS = /^@import '@voltui\/components\/themes[^']*';\n/gm;
+if (themeMode === 'local') {
+  const cli = join(app, 'node_modules/@voltui/cli/bin/volt');
+  for (const name of APPS) {
+    const src = join(app, `src-${name}`);
+    const themeDir = join(src, 'theme');
+    run(
+      `volt theme add all --track (${name})`,
+      'node',
+      [cli, 'theme', 'add', 'all', `--path=${themeDir}`, '--track'],
+      { cwd: app }
+    );
+    run(
+      `volt theme diff all (${name}): the copy equals the CLI source`,
+      'node',
+      [cli, 'theme', 'diff', 'all', `--path=${themeDir}`],
+      { cwd: app }
+    );
+    const usesPackage = !name.endsWith('-copy');
+    const styles = readFileSync(join(src, 'styles.css'), 'utf8');
+    const local =
+      `@import './theme/all.css';\n` +
+      (usesPackage ? `@source '../node_modules/@voltui/components/fesm2022';\n` : '');
+    const rewritten = styles
+      .replace(PACKAGE_THEME_IMPORTS, '')
+      .replace("@source './**/*.{html,ts}';\n", `@source './**/*.{html,ts}';\n${local}`);
+    if (rewritten.includes('@voltui/components/themes') || !rewritten.includes(local)) {
+      fail(`${name}: could not switch styles.css to the local theme`);
+    }
+    writeFileSync(join(src, 'styles.css'), rewritten);
+  }
+  console.log(
+    `  ✔ theme: ${APPS.length} apps import a CLI-copied theme (copy apps: no package CSS)`
+  );
+}
 // Negative compilation: the public API must be strict. Each engine gets an app whose template
 // breaks the Volt contract (a string where `value` is a string[]; a number for a radio value; a
 // radio item without its required value); the build has to FAIL, naming the problem.
@@ -566,7 +613,7 @@ writeFileSync(
 const evidenceDir = process.env.EVIDENCE_DIR
   ? join(
       process.env.EVIDENCE_DIR,
-      `quartz-consumer-${process.env.EVIDENCE_LABEL ?? `angular-${major}`}`
+      `quartz-consumer-${process.env.EVIDENCE_LABEL ?? `angular-${major}${themeMode === 'local' ? '-local-theme' : ''}`}`
     )
   : null;
 if (evidenceDir) {
@@ -581,6 +628,7 @@ if (evidenceDir) {
         quartzCore: installed('@quartz-headless/core'),
         quartzPrimitives: installed('@quartz-headless/primitives'),
         ngPrimitives: installed('ng-primitives'),
+        theme: themeMode,
         strictPeerResolution: peerGap ? 'FAIL' : 'PASS',
         installedWith: peerGap ? 'npm install --legacy-peer-deps' : 'npm install (strict)',
         peerGap,
@@ -652,7 +700,7 @@ else console.log(`\n  kept ${work}`);
 if (playwright.status !== 0)
   fail(`Angular ${version}: the browser contract failed against the packed package.`);
 console.log(
-  `\n✔ Angular ${angularVersion}: install, strict AOT, SSR prerender, hydration, isolation and browser contract pass` +
+  `\n✔ Angular ${angularVersion} (${themeMode} theme): install, strict AOT, SSR prerender, hydration, isolation and browser contract pass` +
     (peerGap ? ' (WITH --legacy-peer-deps: Quartz peers do not admit this Angular major)' : '') +
     '.'
 );
