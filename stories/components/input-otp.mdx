@@ -62,7 +62,7 @@ export class MyComponent {
 ## Accessibility
 
 - Typing, paste and the `pattern` filter are covered by tests.
-- The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby` (default “One-time password”); localise it. The cells are not focusable fields.
+- The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby`, or by a `<label for>` that reaches its `id` (default “One-time password”); localise it. The cells are not focusable fields.
 
 <table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"typing/paste/pattern covered"}</td></tr><tr><td>Focus and overlays</td><td>{"per-slot active and caret covered"}</td></tr><tr><td>Forms</td><td>{"full CVA contract"}</td></tr></tbody></table>
 
