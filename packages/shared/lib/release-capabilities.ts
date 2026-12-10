@@ -400,7 +400,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     since: '1.5.0',
     components: ['input-otp'],
     summary:
-      '`aria-label`, `aria-labelledby`, `aria-describedby`, `id` and the invalid state reach the one real input of Input OTP.',
+      '`aria-label`, `aria-labelledby`, `aria-describedby`, `id` and the invalid state reach the one real input of Input OTP, and a `<label for>` pointing at that `id` names it.',
     probe: {
       kind: 'package-file',
       file: 'fesm2022/voltui-components.mjs',
