@@ -10,13 +10,15 @@ type Placement = primitives.VoltToastPlacement;
  * dismissal path is a button; the counters in `data-testid="toast-state"` are what the page did.
  */
 const TEMPLATE = `
-  <section class="flex flex-wrap gap-2">
+  <!-- Narrower than the space left of a top-end stack, so no control sits under a notification. -->
+  <section class="flex flex-wrap gap-2" style="max-width: 720px">
     <button type="button" data-testid="show-three" (click)="showThree()">Show three</button>
     <button type="button" data-testid="show-one" (click)="showOne()">Show one</button>
     <button type="button" data-testid="show-sticky" (click)="showSticky()">Show sticky</button>
     <button type="button" data-testid="show-fixed" (click)="showFixed()">Show not dismissible</button>
     <button type="button" data-testid="dismiss-first" (click)="dismissFirst()">Dismiss the first</button>
     <button type="button" data-testid="dismiss-twice" (click)="dismissTwice()">Dismiss the first twice</button>
+    <button type="button" data-testid="dismiss-newest" (click)="dismissNewest()">Dismiss the newest</button>
     <button type="button" data-testid="dismiss-all" (click)="dismissAll()">Dismiss all</button>
     <output data-testid="toast-state" [attr.data-shown]="shown()" [attr.data-resolved]="resolved()">
       shown {{ shown() }} · dismiss resolved {{ resolved() }}
@@ -67,6 +69,11 @@ abstract class ToastState {
 
   async dismissFirst(): Promise<void> {
     await this.refs.shift()?.dismiss();
+    this.resolved.update(count => count + 1);
+  }
+
+  async dismissNewest(): Promise<void> {
+    await this.refs.pop()?.dismiss();
     this.resolved.update(count => count + 1);
   }
 

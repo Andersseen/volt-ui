@@ -61,6 +61,13 @@ interface VoltToastMessageData {
 
 const NOOP_REF: VoltToastRef = { dismiss: () => Promise.resolve() };
 
+/**
+ * The limit Volt gives Quartz: none it can reach. Quartz evicts the oldest notification past its
+ * `maxVisible`; Volt keeps it, hidden, and the container shows the newest `maxToasts` (the
+ * ng-primitives contract). `Infinity` would fall back to Quartz's default limit.
+ */
+const NO_EVICTION = Number.MAX_SAFE_INTEGER;
+
 /** What each Volt variant is to Quartz, which has no `default`. */
 const QUARTZ_TYPE: Record<VoltToastVariant, ToastType> = {
   default: 'info',
@@ -101,8 +108,8 @@ export class VoltToastMessage {
 
 /**
  * Shows Volt toasts (Quartz entry; same contract as the ng-primitives one). Quartz's `ToastService`
- * keeps the queue, the durations, pause on hover and the per-placement limit; Volt renders the
- * notifications. No setup is required; add `provideVoltToast()` only to change defaults.
+ * keeps the queue, the durations and the timers; Volt renders the notifications and applies
+ * `maxToasts` itself, so a notification past the limit waits hidden instead of being evicted. No setup is required; add `provideVoltToast()` only to change defaults.
  *
  * Call it from event handlers, not from `effect()` or on the server: toasts render into the
  * document body, so on the server every call is a no-op that returns an inert ref.
@@ -158,7 +165,7 @@ export class VoltToastService implements VoltToastHost {
       // Pausing is Volt's (hover and focus on the rendered toast); Quartz's own toast is not used.
       pauseOnHover: false,
       showProgress: false,
-      maxVisible: this.config.maxToasts,
+      maxVisible: NO_EVICTION,
     });
     this.messages.set(id, {
       title: options.title ?? '',
@@ -204,7 +211,7 @@ export class VoltToastService implements VoltToastHost {
       position: QUARTZ_POSITION[options.placement ?? this.config.placement],
       pauseOnHover: false,
       showProgress: false,
-      maxVisible: this.config.maxToasts,
+      maxVisible: NO_EVICTION,
     });
     this.contents.set(id, content);
     return this.refFor(id);
