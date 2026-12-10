@@ -1,0 +1,132 @@
+✔ Compiling with Angular sources in partial compilation mode.
+✔ Writing FESM and DTS bundles
+✔ Copying assets
+✔ Writing package manifest
+✔ Built @voltui/components
+✔ Compiling with Angular sources in partial compilation mode.
+✔ Writing FESM and DTS bundles
+✔ Built @voltui/components/quartz
+  ✔ the consumer has its own lockfile
+  ✔ every package resolves from the consumer’s own node_modules
+  ✔ volt is the binary from the CLI tarball
+  ✔ help documents --path
+  ✔ volt list --json lists the 45 components
+  ✔ an unknown component fails before any write
+  ✔ an unknown option is an error
+  ✔ --dry-run writes nothing
+  ✔ volt init creates src/app/ui/index.ts
+  ✔ a second init keeps the edited barrel byte for byte
+  ✔ add from a nested directory writes to the project’s src/app/ui
+  ✔ a repeated add reuses identical files
+  ✔ tooltip+sidebar and sidebar+tooltip copy the same files (--path=, --path <dir>)
+  ✔ list --base=quartz lists the Quartz components
+  ✔ a Quartz copy needs Quartz, not ng-primitives
+  ✔ add --track --dry-run writes nothing, no record
+  ✔ .volt-ui.json: schema 1, shared helper owned by both components, no absolute paths
+  ✔ volt diff on an untouched tracked copy: exit 0, every file unchanged (offline)
+  ✔ a local edit: exit 1, local-changed
+  ✔ the target tree is identical after volt diff
+  ✔ a newer CLI: reference-changed and local-changed told apart by the record
+  ✔ text mode prints the unified local → reference diff
+  ✔ still identical after the newer CLI compared it
+  ✔ add without --track writes no record
+  ✔ an untracked copy compares with unknown origin
+  ✔ a corrupt record: exit 2, JSON error, nothing changed
+  ✔ add refuses a corrupt record before writing
+  ✔ --install declared ng-primitives (^0.132.0)
+  ✔ --install declared class-variance-authority (^0.7.1)
+  ✔ --install declared clsx (^2.1.1)
+  ✔ --install declared tailwind-merge (^3.7.3)
+  ✔ --install declared @floating-ui/dom (^1.8.0)
+  ✔ the default catalog never asks for Quartz
+  ✔ the barrel keeps its own export after adding the catalog
+  ✔ a second --install keeps what is installed
+  ✔ pkg: server-rendered HTML with hydration annotations
+  ✔ copy: server-rendered HTML with hydration annotations
+  ✔ package: 127 examples and the 155-directive catalog compile (strict templates)
+  ✔ copy: 127 examples and the 155-directive catalog compile (strict templates)
+  ✔ offline: volt composition list --json lists 63 compositions and 2 starters
+  ✔ offline: volt composition info keeps the stable id recipes/settings-form (URL under /patterns)
+  ✔ an unknown id fails with a suggestion, before any write
+  ✔ --dry-run of all compositions writes nothing
+  ✔ package: the CLI wrote exactly the source the Recipes pages show ()
+  ✔ copy: the CLI wrote exactly the source the Recipes pages show ()
+  ✔ a repeated install of every composition changes nothing
+  ✔ volt composition diff: tracked and unchanged
+  ✔ before installing lumen-icons (what the pages list) the compositions do not compile
+  ✔ package: all 63 blocks, layouts and patterns compile (strict templates)
+  ✔ copy: all 63 blocks, layouts and patterns compile (strict templates)
+  ✔ custom --path/--ui: imports point from each file to the real UI folder
+  ✔ custom destinations compile
+  ✔ customised the copied Button (ui/button/variants.ts)
+  ✔ volt diff reports exactly the customised file as local-changed
+  ✔ onb-pkg: server-rendered with hydration annotations
+  ✔ onb-copy: server-rendered with hydration annotations
+  ✔ volt starter add wrote no app.routes.ts / app.config.ts: integration stays explicit
+  ✔ a customised Button is kept by a repeated starter install
+  ✔ an edited starter file is a conflict: nothing is written
+  ✔ volt starter diff reports the edit as local-changed and writes nothing
+  ✔ starters-pkg: / prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-pkg: /admin prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-pkg: /admin/settings prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-pkg: /admin/invoices prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-copy: / prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-copy: /admin prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-copy: /admin/settings prerendered with hydration annotations and the Theme Studio palette
+  ✔ starters-copy: /admin/invoices prerendered with hydration annotations and the Theme Studio palette
+  ✔ volt composition list --base=quartz lists the 63 compositions the registry derives for Quartz
+  ✔ all 11 compositions of the two starters support Quartz
+  ✔ every composition supports Quartz (63 of 63)
+  ✔ every component family (45) has a Quartz version or is engine-free
+  ✔ the nine families Plan 12 added are accepted with --base=quartz (autofill, date-picker, drawer, file-upload, input-otp, popover, range-slider, toast, toolbar)
+  ✔ package: the CLI wrote the canonical Quartz source ()
+  ✔ copy: the CLI wrote the canonical Quartz source ()
+  ✔ no Quartz composition or copied component imports ng-primitives; package mode imports only @voltui/components/quartz
+  ✔ volt composition diff compares with the Quartz reference: tracked and unchanged
+  ✔ package: all 63 Quartz compositions compile (strict templates)
+  ✔ copy: all 63 Quartz compositions compile (strict templates)
+  ✔ the composition record says the starters were installed with Quartz
+  ✔ switching an installed starter to the other engine is refused (never rewritten in place)
+  ✔ onb-qz-pkg: server-rendered with hydration annotations and no Quartz module-counter id
+  ✔ onb-qz-copy: server-rendered with hydration annotations and no Quartz module-counter id
+  ✔ qs-pkg: / prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-pkg: / server HTML carries no Quartz module-counter id
+  ✔ qs-pkg: /admin prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-pkg: /admin server HTML carries no Quartz module-counter id
+  ✔ qs-pkg: /admin/settings prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-pkg: /admin/settings server HTML carries no Quartz module-counter id
+  ✔ qs-pkg: /admin/invoices prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-pkg: /admin/invoices server HTML carries no Quartz module-counter id
+  ✔ qs-pkg: the browser bundle contains Quartz and no ng-primitives code
+  ✔ qs-copy: / prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-copy: / server HTML carries no Quartz module-counter id
+  ✔ qs-copy: /admin prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-copy: /admin server HTML carries no Quartz module-counter id
+  ✔ qs-copy: /admin/settings prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-copy: /admin/settings server HTML carries no Quartz module-counter id
+  ✔ qs-copy: /admin/invoices prerendered with hydration annotations and the Theme Studio palette
+  ✔ qs-copy: /admin/invoices server HTML carries no Quartz module-counter id
+  ✔ qs-copy: the browser bundle contains Quartz and no ng-primitives code
+  ✔ without --install the build FAILS on the missing clsx/tailwind-merge: nothing leaks in from the workspace
+  ✔ --install added exactly what card imports: clsx, tailwind-merge (^2.1.1, ^3.7.3)
+  ✔ no unrelated declaration was rewritten (Angular untouched)
+  ✔ with the installed dependencies the isolated project builds
+  ✔ the agent installs the distribution skill, which documents --path
+  10 passed (2.0s)
+  14 passed (10.4s)
+  ✔ only-ng-primitives: the stylesheet loads the local theme
+  ✔ only-ng-primitives: @voltui/components is nowhere in the dependency tree
+  ✔ only-ng-primitives: the production CSS keeps .bg-primary
+  ✔ only-ng-primitives: the production CSS keeps .text-muted-foreground
+  ✔ only-ng-primitives: the production CSS keeps .h-control-md
+  ✔ only-ng-primitives: the production CSS keeps acme
+  ✔ only-ng-primitives: /admin prerendered with hydration annotations and the Theme Studio palette
+  ✔ only-quartz: the stylesheet loads the local theme
+  ✔ only-quartz: @voltui/components is nowhere in the dependency tree
+  ✔ only-quartz: the production CSS keeps .bg-primary
+  ✔ only-quartz: the production CSS keeps .text-muted-foreground
+  ✔ only-quartz: the production CSS keeps .h-control-md
+  ✔ only-quartz: the production CSS keeps acme
+  ✔ only-quartz: /admin prerendered with hydration annotations and the Theme Studio palette
+  54 passed (10.5s)
+✔ Angular 21.2.0: packed tarballs install, the installed CLI copies, both modes build strictly with SSR and hydration, examples compile, isolation holds, browsers pass.

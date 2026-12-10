@@ -1,0 +1,30 @@
+=== node v20.19.0, npm 10.8.2
+install ok
+init exit 0
+add exit 0
+theme add exit 0
+diff unchanged exit 0 (0 = same)
+diff edited exit 1 (1 = differs)
+add over edit exit 1 (non-zero = conflict refused)
+edit kept: 1
+composition add exit 0
+list exit 0
+agent install exit 0
+skills: 7
+doctor offline exit 0
+uninstall exit 0; .mcp.json left: none
+=== node v24.22.3, npm 11.19.1
+install ok
+init exit 0
+add exit 0
+theme add exit 0
+diff unchanged exit 0 (0 = same)
+diff edited exit 1 (1 = differs)
+add over edit exit 1 (non-zero = conflict refused)
+edit kept: 1
+composition add exit 0
+list exit 0
+agent install exit 0
+skills: 7
+doctor offline exit 0
+uninstall exit 0; .mcp.json left: none

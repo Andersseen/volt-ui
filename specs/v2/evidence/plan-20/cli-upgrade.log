@@ -1,0 +1,16 @@
+ok   installed @voltui/cli@1.4.0 from npm
+ok   1.4.0: init + add button card dialog --track
+     to:   1.5.0 (voltui-cli-1.5.0.tgz)
+ok   candidate installed over 1.4.0
+ok   candidate package has README and LICENSE
+ok   help pins no version
+ok   diff after upgrade reports a difference (exit 1)
+ok   diff names the consumer edit in button
+ok   diff changed no file
+ok   add over the edited button is refused without --force (exit 1)
+ok   the edit is kept
+ok   the refusal says why
+ok   theme add (new in the candidate) writes the theme
+ok   theme diff right after add: same (exit 0)
+workdir: <scratch>/upgrade-150
+PASS
