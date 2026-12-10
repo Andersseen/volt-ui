@@ -159,6 +159,11 @@ jobs:
       - name: Tarballs carry the LICENSE
         run: pnpm check:licenses
 
+      # The README npm shows and the help the packed CLI prints: exports, commands and flags that
+      # exist, no pinned version a candidate cannot know is published.
+      - name: Tarballs carry accurate README files and help
+        run: pnpm check:package-docs
+
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
 

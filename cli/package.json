@@ -40,6 +40,9 @@
     "ng-primitives",
     "scaffolding"
   ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "author": "Andersseen",
   "license": "MIT"
 }
