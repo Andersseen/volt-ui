@@ -105,8 +105,7 @@ composition and every name its files import from the entry point. `pnpm generate
 what blocks the rest. Today every Recipes composition (63 of 63) and both starters support Quartz. That is **not** every
 Volt component _difference_: since Plan 12 every family has a Quartz implementation or is engine-free (45 of 45, none
 "ng-primitives only"), so `volt add <family> --base=quartz` is accepted for all of them. The remaining differences are
-behaviour, not availability, and live in `contract-exceptions.json`: the Toast evicts its oldest notification past
-`maxToasts` (the default entry keeps it hidden until there is room); Autofill does not emit an initial `false`; Input OTP's `complete` is
+behaviour, not availability, and live in `contract-exceptions.json`: Autofill does not emit an initial `false`; Input OTP's `complete` is
 de-duplicated; the Date Picker has its own row/cell render directives (`*voltDatePickerRowRender`,
 `*voltDatePickerCellRender`) instead of `*ngpDatePicker…Render`, emits dates at 12:00 and refuses ranges containing a
 blocked day; the Popover and Tooltip arrow padding is fixed.
@@ -461,10 +460,10 @@ The classes: **intentional** (one contract spelled two ways, or an engine-specif
   cleared by typing; Volt restores the typed text (upstream, see below).
 - **Toast**: the two stacks are laid out the same in the six placements, right to left and at 360 px (oldest first, the
   configured gap, one width; `e2e/contracts/two-engine-toast.spec.ts`), with swipe-to-dismiss, an exit that waits for a
-  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Past `maxToasts`, Quartz evicts the oldest
-  notification (its ref resolves); the default entry hides it and shows it again when there is room. On both entries
-  `start` / `end` are physical (left / right) in a right-to-left page, and a centred stack is at most `50vw` wide (180 px
-  on a 360 px screen): engine-neutral, recorded in the Plan 19 audit ledger.
+  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Since Plan 20 both keep a notification
+  past `maxToasts` hidden (its timer runs) and show it when there is room; hovering a placement pauses all of its
+  notifications. On both entries `start` / `end` are logical in a right-to-left page (start is the right edge), and a
+  centred stack keeps its offsets on a narrow screen (312 px wide on a 360 px one with the default 24 px offsets).
 - **Trigger under its overlay**: ng-primitives keeps `data-hover` on a trigger its own overlay covers; Quartz clears it.
 
 - Engine-owned attributes differ (`data-qz-*`, `--qz-*` custom properties, `ngp*`). They are not part of Volt's contract; do not style them.
@@ -493,13 +492,16 @@ Each is worked around in Volt or recorded; none is patched upstream from here. M
 7. **Menu trigger: `closed` is emitted from `ngOnDestroy`**, so destroying a trigger whose menu is open reports a close
    that is not a user transition. Volt: the wrapper forwards `closed` only while the trigger is still connected.
 8. **Toast: `maxVisible` evicts.** A notification past the limit is dismissed (oldest first), where ng-primitives keeps it
-   hidden until there is room. Volt: documented as the one remaining toast adapter; it could keep the queue itself by
-   not passing a limit.
+   hidden until there is room; `Infinity` falls back to the default limit. Volt (Plan 20): passes
+   `Number.MAX_SAFE_INTEGER`, keeps the queue itself and hides all but the newest `maxToasts` per placement
+   (`quartz/toast/toast-container.ts`).
 9. **Tooltip: the arrow padding is read once per tooltip**, when the surface is created and before an arrow inside it
    exists, so Volt's `volt-tooltip-arrow` has no per-arrow `padding` (fixed at 4 px).
 
 Reviewed again on 2026-12-09 against the latest releases (`@quartz-headless/core` and `primitives` 0.16.0, peers
-`^21`; ng-primitives 0.132.0): items 1 to 4 reproduce as written, and no newer Quartz release exists.
+`^21`; ng-primitives 0.132.0): items 1 to 4 reproduce as written, and no newer Quartz release exists. Checked again on
+2026-12-10 (Plan 20, npm registry metadata): `latest` is still 0.16.0 for both packages, published 2026-10-29, peers
+`@angular/core ^21.0.0`.
 
 ## Resolved in the 1.4 contract verification
 
@@ -577,8 +579,8 @@ above and real-browser evidence for controlled dialog reopening. What is left be
 1. A Quartz release whose peers include Angular 22 (0.16.0 declares `^21`, so a strict install fails there).
 2. A manual assistive-technology pass of the Quartz overlay and composite families. Not performed.
 3. ~~The three missing adapters~~ closed in Plan 19: the tooltip arrow, the dropdown trigger's `opened` / `closed`
-   outputs on the default entry, and the Quartz toast's swipe, exit animation and stack layout. One toast adapter
-   remains (the hidden queue past `maxToasts`).
+   outputs on the default entry, and the Quartz toast's swipe, exit animation and stack layout. The last toast adapter
+   (the hidden queue past `maxToasts`) closed in Plan 20.
 4. ~~The toast stack difference~~ resolved in Plan 19 (no known visual-parity difference left for the toast).
 5. The parity job green on `main` in three browsers over consecutive full runs.
 6. An upstream statement of API stability (Quartz is 0.x).

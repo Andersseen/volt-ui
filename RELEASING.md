@@ -202,6 +202,16 @@ npm install --ignore-scripts @voltui/components@<version> --legacy-peer-deps && 
    has not gone out yet), it bumps nothing and says so: add the changes to that version's CHANGELOG entry
    instead of skipping a number. Label features that are not production-ready (experimental) in the changelog
    and docs.
+
+   Before merging, prove what the tarballs say about themselves. `pnpm check:package-docs` (also in the CI
+   `packages` job) packs the three packages and fails on a README or help example the packed package does not export
+   or parse, a missing README or LICENSE, or a pinned version. The upgrade check moves a copy-and-own project from the
+   CLI npm serves to the candidate tarball, outside the repository, and fails if anything the consumer wrote changes:
+
+   ```bash
+   specs/v2/evidence/plan-20/cli-upgrade.sh <npm latest> <candidate.tgz>
+   ```
+
 2. Merge to `main`. CI runs; when it succeeds on the tip of `main`, **Release** publishes the bumped package(s),
    verifies them on npm and creates the GitHub Releases.
 3. The website follows on its own (above).

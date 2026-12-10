@@ -81,8 +81,12 @@ Setup and interaction steps and the expected speech are the row's own columns be
 | --- | --------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | 28  | Input OTP | Tab to "Code"; type digits; Backspace; paste a full code; reset a form | One text field named "Code" (never one per cell); typed digits are read; autofill of a one-time code is offered on a phone |
 
-Automated support (not a substitute): `describeInputOtpContract` on both backends and
-`e2e/quartz-consumer/remaining.spec.ts`.
+Automated support (not a substitute): `describeInputOtpContract` on both backends,
+`e2e/quartz-consumer/remaining.spec.ts` and, since Plan 20, `e2e/contracts/two-engine-otp-name.spec.ts`, which reads the
+browser's accessibility tree (one text field per OTP; names from `aria-label`, `ariaLabel`, `aria-labelledby`, a
+`<label for>` and the default) in Chromium, Firefox and WebKit. That is what the browser computes, not what a screen
+reader speaks: row 28 stays NOT TESTED until a line with an assistive-technology version and a tester is added above.
+Also check a `<label for>` that points at the OTP's `id` (fixed in Plan 20: the default name used to override it).
 
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 
