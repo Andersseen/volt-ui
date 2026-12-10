@@ -1,0 +1,68 @@
+{
+  "chromium-1": {
+    "workers": 2,
+    "durationSec": 191,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "159.0.8154.6",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  },
+  "chromium-2": {
+    "workers": 1,
+    "durationSec": 410,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "159.0.8154.6",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  },
+  "chromium-3": {
+    "workers": 2,
+    "durationSec": 241,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "159.0.8154.6",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  },
+  "webkit-1": {
+    "workers": 2,
+    "durationSec": 224,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "27.2",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  },
+  "firefox-2": {
+    "workers": 2,
+    "durationSec": 328,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "159.0",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  },
+  "firefox-3": {
+    "workers": 1,
+    "durationSec": 442,
+    "expected": 44,
+    "unexpected": 0,
+    "flaky": 0,
+    "browserVersion": "159.0",
+    "families": 44,
+    "fontMismatchBetweenEngines": 0,
+    "bodyFamilies": ["Inter"]
+  }
+}

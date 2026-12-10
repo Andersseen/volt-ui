@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { APIResponse, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 import {
   capture,
@@ -93,22 +93,63 @@ const BACKENDS = ['ng-primitives', 'quartz'] as const;
 const EDGE_BLOCKS = 4;
 const EVIDENCE = fileURLToPath(new URL('../../test-results/visual-parity', import.meta.url));
 
-async function reuseFonts(page: Page): Promise<void> {
-  const responses = new Map<string, Promise<APIResponse | null>>();
-  // The catalog route disables the browser's HTTP cache. Keep one result for each Google Fonts
-  // URL across both engines so a transient response cannot give only one engine the web font.
+/**
+ * The site's web font, Inter, from a pinned local copy (`@fontsource-variable/inter`, OFL-1.1)
+ * instead of Google Fonts, for both engines. Before Plan 20 the two captures depended on an external
+ * service answering during the run; `b946a770` shared one response between the captures, which
+ * removed the asymmetry but not the dependency. Now no font request leaves the machine: the Google
+ * Fonts stylesheet is answered with this copy's `@font-face` rules under the family name the site
+ * asks for, and every other font request is refused. `usedFonts` then proves what each capture got.
+ * The production site still loads Google Fonts; `e2e/fonts.spec.ts` checks that separately.
+ */
+const FONT_DIR = fileURLToPath(
+  new URL('../../node_modules/@fontsource-variable/inter/', import.meta.url)
+);
+const FIXTURE_ORIGIN = 'https://fonts.gstatic.com/volt-fixture/';
+const FIXTURE_CSS = readFileSync(`${FONT_DIR}index.css`, 'utf8')
+  .replace(/font-family: 'Inter Variable'/g, "font-family: 'Inter'")
+  .replace(/url\(\.\/files\/([^)]+)\)/g, `url(${FIXTURE_ORIGIN}$1)`);
+
+async function fixtureFonts(page: Page): Promise<void> {
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, async route => {
     const url = route.request().url();
-    let response = responses.get(url);
-    if (!response) {
-      response = route.fetch({ timeout: 5000 }).catch(() => null);
-      responses.set(url, response);
+    if (url.startsWith('https://fonts.googleapis.com/css')) {
+      await route.fulfill({ contentType: 'text/css', body: FIXTURE_CSS });
+    } else if (url.startsWith(FIXTURE_ORIGIN)) {
+      const file = url.slice(FIXTURE_ORIGIN.length).replace(/[^\w.-]/g, '');
+      await route.fulfill({
+        contentType: 'font/woff2',
+        headers: { 'access-control-allow-origin': '*' },
+        body: readFileSync(`${FONT_DIR}files/${file}`),
+      });
+    } else {
+      await route.abort();
     }
-    const cached = await response;
-    if (cached?.ok()) await route.fulfill({ response: cached });
-    else await route.abort();
   });
 }
+
+/**
+ * The faces a capture actually rendered with: the loaded Inter faces (weight range, style and the
+ * start of their unicode range) and the family the body resolves to. Resource Timing does not list
+ * responses served by `page.route`, so the files themselves are not recorded.
+ */
+interface UsedFonts {
+  readonly inter: readonly string[];
+  readonly bodyFamily: string;
+}
+
+const usedFonts = (page: Page): Promise<UsedFonts> =>
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    const inter = [...document.fonts]
+      .filter(face => face.family.replace(/["']/g, '') === 'Inter' && face.status === 'loaded')
+      .map(face => `${face.weight} ${face.style} ${face.unicodeRange.slice(0, 12)}`)
+      .sort();
+    return {
+      inter: [...new Set(inter)],
+      bodyFamily: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, ''),
+    };
+  });
 
 async function open(page: Page, family: Family, backend: string): Promise<string> {
   // A pointer left where the last state put it would hover the same spot of the next page without
@@ -246,6 +287,8 @@ async function collect(page: Page, family: Family, backend: string) {
       image: theme === THEMES[0] ? await shoot(page) : undefined,
     });
   }
+  // Read after every theme has been laid out, so each weight a theme uses has been requested.
+  const fonts = await usedFonts(page);
 
   await applyTheme(page, THEMES[0]);
   await page.setViewportSize({ width: 360, height: 800 });
@@ -265,7 +308,7 @@ async function collect(page: Page, family: Family, backend: string) {
       });
     }
   }
-  return { engine, shots };
+  return { engine, shots, fonts };
 }
 
 test.describe('visual parity: ng-primitives against Quartz', () => {
@@ -276,7 +319,7 @@ test.describe('visual parity: ng-primitives against Quartz', () => {
       test.setTimeout(240_000);
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(String(error)));
-      await reuseFonts(page);
+      await fixtureFonts(page);
 
       // The first page a browser context paints rasterises its text before the web font is in
       // the glyph cache, and a screenshot of it differs from every later one by antialiasing
@@ -335,7 +378,9 @@ test.describe('visual parity: ng-primitives against Quartz', () => {
       const summary = {
         family: name,
         browser: info.project.name,
+        browserVersion: page.context().browser()?.version() ?? 'unknown',
         engines: [primary.engine, quartz.engine],
+        fonts: { [BACKENDS[0]]: primary.fonts, [BACKENDS[1]]: quartz.fonts },
         states: Object.keys(report).length,
         elementsCompared: compared,
         known: known.map(k => ({ ...k, observed: matched.has(k) })),
@@ -352,6 +397,12 @@ test.describe('visual parity: ng-primitives against Quartz', () => {
         contentType: 'application/json',
       });
 
+      // Both captures rendered with the same, local, Inter: not a fallback face in one of them.
+      for (const fonts of [primary.fonts, quartz.fonts]) {
+        expect(fonts.bodyFamily, 'the page asks for Inter').toBe('Inter');
+        expect(fonts.inter.length, 'Inter is loaded from the fixture').toBeGreaterThan(0);
+      }
+      expect(quartz.fonts, 'the two engines used the same font faces').toEqual(primary.fonts);
       expect(errors, 'runtime errors').toEqual([]);
       expect(unexpected, 'differences that are not recorded as known').toEqual([]);
       // A separate implementation must really have been compared with the other engine.
