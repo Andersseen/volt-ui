@@ -2,7 +2,7 @@
 
 **Entry:** `a2e1e719` (`main`, merge of the Dependabot batch #300–#309).
 **Branch:** `feat/release-trust-production-assurance`.
-**Status:** in progress.
+**Status:** done with open items (see "Open questions"); pull request open, not merged, not published, not deployed.
 
 Source: the Kimi 3.1 Pro independent audit of 2026-12-10 (score 6.1/10, PARTIAL, medium confidence; audited commit
 `3f40a120`, follow-up evidence `b946a770`). The score is capped by missing evidence; it is not a list of proven defects.
@@ -21,13 +21,13 @@ package.
 
 ## Audit findings
 
-| Finding                                     | Disposition            | Evidence (this branch)                                                                                                                                                                                                                                                                                                                                                                                            | Remaining                                                                                                                          |
-| ------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| VOLT-AUD-001 Quartz strict install on ng 22 | **blocked upstream**   | npm metadata re-read 2026-12-10: `@quartz-headless/core` and `primitives` `latest` = 0.16.0 (2026-10-29), peers `@angular/core ^21.0.0`. No newer release. Not widened, no override. Strict install on Angular 21 passes; on 22 it needs `--legacy-peer-deps`, classified **unsupported** in the generated README table                                                                                           | A Quartz release whose peers admit Angular 22 (upstream)                                                                           |
-| VOLT-AUD-002 Silent backend-loading failure | **fixed**              | `backend-demo.ts`: idle / loading / ready / failed, the label names the mounted engine (never Quartz while the fallback shows), one automatic retry, "Try again" and "Reload page", stale-request ownership. 21 unit tests; `e2e/backend-loading.spec.ts` 54/54 (3 browsers × 6 tests × 3 repeats) against the production build; CI runs it in each parity browser with `--retries=0`                             | Deployed only when the site is deployed (not done here)                                                                            |
-| VOLT-AUD-003 Incomplete backend equivalence | **fixed (Volt-owned)** | Toast hidden queue past `maxToasts` on Quartz (8 unit tests that fail on the entry source; 108 contract tests in 3 browsers); RTL logical start/end and centred width on both engines; Input OTP `<label for>` naming on both engines (found here, browser contract 48/48). `contract-exceptions.json`: toast has no behavioural difference left; 41 audited differences (24 intentional, 17 upstream-limitation) | The 17 upstream limitations (`docs/headless-backends.md`); Quartz stays experimental                                               |
-| VOLT-AUD-004 Published onboarding mismatch  | **fixed in candidate** | Components README generated from the backend classification and exceptions (45 families, Angular table, 41 differences); CLI README (new, in the tarball) and LICENSE; agent README options generated from its help; `volt help` pins no version; `pnpm check:package-docs` gates all three tarballs in CI; `engines` accurate                                                                                    | npm still serves the old READMEs (CLI 1.4.0 has none) until the release                                                            |
-| VOLT-AUD-005 Assurance gaps                 | **partly closed**      | Deterministic parity fonts and repeat runs; consumer theme dimension and isolated upgrade from npm's CLI; Node floor executed; stress measurements; MCP suites; OTP naming reproduced in a browser                                                                                                                                                                                                                | Manual assistive technology (28 + rows NOT TESTED); a model session over the MCP (not run); Combobox-in-Dialog and axe root causes |
+| Finding                                     | Disposition            | Evidence (this branch)                                                                                                                                                                                                                                                                                                                                                                                            | Remaining                                                                                                                                                                      |
+| ------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| VOLT-AUD-001 Quartz strict install on ng 22 | **blocked upstream**   | npm metadata re-read 2026-12-10: `@quartz-headless/core` and `primitives` `latest` = 0.16.0 (2026-10-29), peers `@angular/core ^21.0.0`. No newer release. Not widened, no override. Strict install on Angular 21 passes; on 22 it needs `--legacy-peer-deps`, classified **unsupported** in the generated README table                                                                                           | A Quartz release whose peers admit Angular 22 (upstream)                                                                                                                       |
+| VOLT-AUD-002 Silent backend-loading failure | **fixed**              | `backend-demo.ts`: idle / loading / ready / failed, the label names the mounted engine (never Quartz while the fallback shows), one automatic retry, "Try again" and "Reload page", stale-request ownership. 21 unit tests; `e2e/backend-loading.spec.ts` 54/54 (3 browsers × 6 tests × 3 repeats) against the production build; CI runs it in each parity browser with `--retries=0`                             | Deployed only when the site is deployed (not done here)                                                                                                                        |
+| VOLT-AUD-003 Incomplete backend equivalence | **fixed (Volt-owned)** | Toast hidden queue past `maxToasts` on Quartz (8 unit tests that fail on the entry source; 108 contract tests in 3 browsers); RTL logical start/end and centred width on both engines; Input OTP `<label for>` naming on both engines (found here, browser contract 48/48). `contract-exceptions.json`: toast has no behavioural difference left; 41 audited differences (24 intentional, 17 upstream-limitation) | The 17 upstream limitations (`docs/headless-backends.md`); Quartz stays experimental                                                                                           |
+| VOLT-AUD-004 Published onboarding mismatch  | **fixed in candidate** | Components README generated from the backend classification and exceptions (45 families, Angular table, 41 differences); CLI README (new, in the tarball) and LICENSE; agent README options generated from its help; `volt help` pins no version; `pnpm check:package-docs` gates all three tarballs in CI; `engines` accurate                                                                                    | npm still serves the old READMEs (CLI 1.4.0 has none) until the release                                                                                                        |
+| VOLT-AUD-005 Assurance gaps                 | **partly closed**      | Deterministic parity fonts and 6 repeat runs (C); six-app consumer matrix with package and local themes, isolated upgrade from npm's CLI 1.4.0 (F); Node floor executed (E); stress in 3 browsers (G); MCP suites (H); OTP naming reproduced in a browser (I)                                                                                                                                                     | Manual assistive technology (28 + rows NOT TESTED); a model session over the MCP (not run); Combobox-in-Dialog and axe root causes; ng-primitives toast heap in production (G) |
 
 ## A. Quartz demo loading (VOLT-AUD-002)
 
@@ -207,6 +207,32 @@ of npm: `components.input-otp-naming` is `since: 1.5.0`, so 1.4.1 still has the 
 Manual assistive technology: not available in this session. `docs/quality/manual-a11y-checklist.md` keeps every row
 NOT TESTED; row 28 now names the browser evidence as automated support only and asks for the `<label for>` case.
 
+## J. Remediation ledger (Plans 14 to 20)
+
+Supersedes the Plan 19 table (whose Input OTP row is corrected there). "Source" is this branch; "npm" is what
+`latest` serves on 2026-12-10 (components 1.4.1, CLI 1.4.0, agent 0.6.1).
+
+| Plan | Finding                                                 | Source (this branch)                                                           | npm                  |
+| ---- | ------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------- |
+| 14   | Form Field parity, release fidelity                     | fixed                                                                          | fixed                |
+| 14   | `aria-label` on `volt-input-otp` stays on the host      | fixed (Plan 15); `<label for>` naming fixed here                               | **open** until 1.5.0 |
+| 14   | Quartz combobox `manual` mode confirms the first option | fixed (Plan 15); no recurrence                                                 | fixed                |
+| 15   | Supply chain: pinned Actions, permissions               | fixed; `check:workflows` passes                                                | n/a                  |
+| 16   | Intent search: unseen phrasings                         | 60.0 % top-1 / 75.0 % recall@3 on the Plan 19 blind set, unchanged             | n/a (hosted MCP)     |
+| 16   | Modal Tab escape (WebKit, macOS)                        | documented, `test.fail`, upstream                                              | same                 |
+| 16   | Manual assistive technology (28 rows)                   | **not tested**                                                                 | —                    |
+| 17   | Controlled dialog reopen                                | fixed                                                                          | fixed                |
+| 17   | Visual parity not proven                                | 44 of 45 families, deterministic fonts, 6 repeat runs in 3 browsers            | n/a                  |
+| 18   | Toast hidden queue on Quartz (last adapter)             | **fixed here**                                                                 | open until 1.5.0     |
+| 18   | Combobox in a Dialog, intermittent                      | not reproduced (150/150 here); root cause **not found**                        | —                    |
+| 18   | axe hang, Chromium consumer suite                       | not reproduced (2 consumer runs here); root cause **not found**                | —                    |
+| 20   | VOLT-AUD-001 Quartz strict install on Angular 22        | **blocked upstream** (Quartz 0.16.0 peers `^21`)                               | same                 |
+| 20   | VOLT-AUD-002 silent backend-loading failure             | fixed                                                                          | site: deploy pending |
+| 20   | VOLT-AUD-003 backend equivalence, Volt-owned            | fixed; 41 recorded differences (17 upstream)                                   | open until 1.5.0     |
+| 20   | VOLT-AUD-004 published onboarding                       | fixed in candidate, gated by `check:package-docs`                              | open until 1.5.0     |
+| 20   | VOLT-AUD-005 assurance gaps                             | executed and recorded (C, E, F, G, H, I); manual AT and model sessions not run | —                    |
+| 20   | ng-primitives toast heap growth in the dev server       | **new**, traced to Angular dev-mode DI debug data; production not measured     | —                    |
+
 ## K. CI
 
 - `parity` job: after the engine comparison, `e2e/backend-loading.spec.ts` runs in the same browser (Chromium, Firefox,
@@ -229,3 +255,31 @@ changes the CHANGELOG already marks minor (Plan 19 "Final backend and consumer r
 
 Not published and not deployed. Merging the pull request into `main` triggers the automated release workflow, which
 publishes all three.
+
+## Verification (2026-12-10, macOS, Node 22.23.1)
+
+| Check                                                                  | Result                                                             |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `pnpm lint`                                                            | pass                                                               |
+| `pnpm typecheck:all` (web, recipes) and `pnpm typecheck:storybook`     | pass                                                               |
+| `pnpm test:run`                                                        | 3201 passed, 4 skipped (241 files)                                 |
+| `pnpm build:lib`, `build`, `build:recipes`, `build:storybook`          | pass                                                               |
+| `check:generated`, `check:ai-docs`, `check:dogfood`, `check:workflows` | pass                                                               |
+| `check:licenses`, `check:package-docs`, `check:storybook`              | pass                                                               |
+| `pnpm test:e2e:contracts` (Chromium, Firefox, WebKit)                  | 918 passed, 12 skipped (declared `test.skip`s), no retries locally |
+| `pnpm release:readiness`                                               | nothing blocks a release                                           |
+
+The first `test:run` failed one test: `mcp-context.spec.ts` passed the _source_ version and expected a capability the
+source has to be missing, which held only while source and npm both said 1.4.1. The behaviour was right (a 1.5.0
+project has the 1.5.0 capability); the test now uses fixed versions (1.4.1 without, 1.5.0 with). Not run here: Linux
+browsers and the CI jobs (they run on the pull request).
+
+## Open questions
+
+- **Toast heap in production.** The retained views on the ng-primitives toast path hang off Angular's development-mode
+  debug data in the dev server. Measure the same cycle in a production build (the fixture needs to be served as a linked
+  production app, as `check-quartz-consumer` builds them) before calling it dev-only.
+- **Quartz on Angular 22.** Waiting on a Quartz release whose peers admit Angular 22; until then the README table and the
+  CLI say `--legacy-peer-deps`, unsupported.
+- **Manual assistive technology.** 28 + rows NOT TESTED; needs a person with VoiceOver/NVDA.
+- **Model sessions over the MCP.** No coding-agent run, so no success rate or token figure.
