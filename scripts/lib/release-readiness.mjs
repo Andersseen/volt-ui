@@ -14,7 +14,9 @@ export const LEVELS = ['patch', 'minor', 'major'];
 /** Which source paths belong to which package (changes outside them release nothing). */
 export const PACKAGE_PATHS = {
   '@voltui/components': ['packages/volt/'],
-  '@voltui/cli': ['cli/'],
+  // The CLI tarball's registry/ is a copy of the component source, the themes and the manifest
+  // (cli/prepare-package.js): a fix there reaches `volt add` users only through a new CLI.
+  '@voltui/cli': ['cli/', 'packages/volt/src/lib/', 'packages/volt/src/themes/', 'apps/web/public/manifest.json'],
   '@voltui/agent': ['cli/agent/'],
 };
 

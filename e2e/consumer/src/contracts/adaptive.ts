@@ -154,7 +154,11 @@ import {
     </div>
 
     <ng-template #form>
-      <form class="grid gap-4" (submit)="$event.preventDefault()" data-region="form">
+      <form
+        class="grid grid-cols-[minmax(0,1fr)] gap-4"
+        (submit)="$event.preventDefault()"
+        data-region="form"
+      >
         <volt-form-field>
           <volt-label
             >Dirección de correo electrónico para las notificaciones de facturación</volt-label

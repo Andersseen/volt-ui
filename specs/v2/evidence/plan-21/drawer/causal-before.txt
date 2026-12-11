@@ -1,0 +1,27 @@
+chromium ng-primitives auto normal {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+chromium ng-primitives auto wide {"track":"257.719px","formOverflow":3,"maxRight":323,"panelRight":320}
+chromium ng-primitives minmax normal {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+chromium ng-primitives minmax wide {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+chromium quartz auto normal {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+chromium quartz auto wide {"track":"257.719px","formOverflow":3,"maxRight":323,"panelRight":320}
+chromium quartz minmax normal {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+chromium quartz minmax wide {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+firefox ng-primitives auto normal {"track":"252.667px","formOverflow":0,"maxRight":318,"panelRight":320}
+firefox ng-primitives auto wide {"track":"278.333px","formOverflow":23,"maxRight":343,"panelRight":320}
+firefox ng-primitives minmax normal {"track":"239px","formOverflow":0,"maxRight":317,"panelRight":320}
+firefox ng-primitives minmax wide {"track":"239px","formOverflow":22,"maxRight":342,"panelRight":320}
+firefox quartz auto normal {"track":"252.667px","formOverflow":0,"maxRight":318,"panelRight":320}
+firefox quartz auto wide {"track":"278.333px","formOverflow":23,"maxRight":343,"panelRight":320}
+firefox quartz minmax normal {"track":"239px","formOverflow":0,"maxRight":317,"panelRight":320}
+firefox quartz minmax wide {"track":"239px","formOverflow":22,"maxRight":342,"panelRight":320}
+webkit ng-primitives auto normal {"track":"239px","formOverflow":0,"maxRight":304,"panelRight":320}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: AbortError: The operation was aborted.
+    at /private/tmp/claude-501/s/707427883422/scratchpad/drawer/causal.mjs:12:13 {
+  log: []
+}
+
+Node.js v22.23.1

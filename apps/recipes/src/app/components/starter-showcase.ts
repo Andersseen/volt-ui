@@ -9,6 +9,7 @@ import { CATALOG } from '../lib/catalog';
 import type { StarterMetadata } from '../lib/starters-metadata';
 import { STARTER_FILES, STARTER_INTEGRATION } from '../lib/snippets/starters';
 import { CompositionSource } from './composition-source';
+import { PreviewEngine } from './preview-engine';
 
 import { SampleContentNote } from './sample-content-note';
 /**
@@ -22,6 +23,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-starter-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    PreviewEngine,
     SampleContentNote,
     CodePanel,
     CompositionSource,
@@ -47,6 +49,7 @@ import { SampleContentNote } from './sample-content-note';
         <div class="overflow-clip rounded-xl border border-border" data-starter-preview>
           <ng-content />
         </div>
+        <app-preview-engine />
       </section>
 
       <div class="grid gap-4 md:grid-cols-2">

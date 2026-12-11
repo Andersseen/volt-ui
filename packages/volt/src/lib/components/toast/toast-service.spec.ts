@@ -1,6 +1,6 @@
 import { ApplicationRef, Component, inject, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { provideVoltToast, VoltToastService } from './toast-service';
@@ -81,6 +81,55 @@ describe('VoltToastService', () => {
     await screen.findByText('Ref toast');
     await ref.dismiss();
     await waitFor(() => expect(screen.queryByText('Ref toast')).toBeNull());
+  });
+
+  // Plan 21 (production heap): ng-primitives starts each toast's auto-dismiss timer and never stops
+  // it when the toast leaves, so a dismissed toast's view stayed reachable from a pending timeout
+  // until its whole duration had elapsed (+11.7 MB over 300 show-three/dismiss-all cycles with a
+  // 60 s duration, production build). Every way out must clear the timer it started.
+  it('clears the auto-dismiss timer of every toast that leaves', async () => {
+    await renderHost();
+    const started = new Set<unknown>();
+    const cleared = new Set<unknown>();
+    const realSet = globalThis.setTimeout;
+    const realClear = globalThis.clearTimeout;
+    const setSpy = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((
+      handler: () => void,
+      ms?: number,
+      ...rest: unknown[]
+    ) => {
+      const id = realSet(handler, ms, ...rest);
+      if (ms === 60_000) started.add(id);
+      return id;
+    }) as typeof setTimeout);
+    const clearSpy = vi.spyOn(globalThis, 'clearTimeout').mockImplementation(((id?: number) => {
+      cleared.add(id);
+      return realClear(id);
+    }) as typeof clearTimeout);
+    try {
+      const service = TestBed.inject(VoltToastService);
+      const one = service.info('Through its ref');
+      service.info('Dismissed with the rest');
+      service.info('Closed by its button');
+      await waitFor(() => expect(document.querySelectorAll('volt-toast')).toHaveLength(3));
+      expect(started.size).toBe(3);
+
+      await one.dismiss();
+      const close = within(
+        [...document.querySelectorAll<HTMLElement>('volt-toast')].find(el =>
+          el.textContent?.includes('Closed by its button')
+        )!
+      ).getByRole('button', { name: 'Close' });
+      await userEvent.setup().click(close);
+      await waitFor(() => expect(document.querySelectorAll('volt-toast')).toHaveLength(1));
+      await service.dismissAll();
+      await waitFor(() => expect(document.querySelectorAll('volt-toast')).toHaveLength(0));
+
+      expect([...started].filter(id => !cleared.has(id))).toEqual([]);
+    } finally {
+      setSpy.mockRestore();
+      clearSpy.mockRestore();
+    }
   });
 
   it('is a no-op on the server', () => {

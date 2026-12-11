@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { evidenceOutputDir, htmlReporter } from './e2e/utils/evidence';
 
 /**
  * Visual parity between the two headless engines (`e2e/visual-parity/`), in its own run: it loads
@@ -20,7 +21,10 @@ export default defineConfig({
   // A parity difference is deterministic; a retry would only hide a flaky fixture.
   retries: 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: process.env.CI ? [['line'], ['html', { open: 'never' }]] : 'line',
+  // `test-results/visual-parity` (the comparison evidence CI uploads) is written by the spec
+  // itself, beside this suite's own Playwright output, never inside another suite's.
+  outputDir: evidenceOutputDir('parity'),
+  reporter: process.env.CI ? [['line'], htmlReporter('parity')] : 'line',
   use: { baseURL, trace: 'retain-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

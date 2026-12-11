@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodePanel } from '@shared/components/code-panel';
+import { Prose } from '@shared/components/prose';
 import { ApiReference } from '../../../../components/api-reference';
 import { DRAWER_USAGE } from '../../../../lib/snippets/usage';
 import { DRAWER_API } from '../../../../lib/api-reference.generated';
@@ -11,7 +12,7 @@ import { DrawerDemo } from '../../../../demos/drawer.demo';
 @Component({
   selector: 'app-drawer-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo, Prose],
   templateUrl: './drawer.component.html',
 })
 export default class DrawerPage {

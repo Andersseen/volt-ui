@@ -4,7 +4,12 @@
  * works on it. Nothing the consumer wrote may change without --force, a refusal must say why, and the
  * resulting mix of old and new copies must still compile.
  *
- *   pnpm check:upgrade      (needs the npm registry and a built workspace)
+ *   pnpm check:upgrade                 the CLI npm serves as latest (needs the registry and a built workspace)
+ *   pnpm check:upgrade --from=1.4.0    an older published CLI
+ *
+ * A project made by a CLI whose shared helper (volt-ids.ts) differs from the source's must refuse an
+ * `add` that needs the newer helper; one whose helper is the same must simply accept it. Which case
+ * applies is read from the published package, never assumed: CI runs both latest and 1.4.0.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -25,10 +30,12 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 // Inside the repository, so the copies resolve Angular and ng-primitives from its node_modules.
 const OUT = join(ROOT, 'dist/check-upgrade');
 const tools = mkdtempSync(join(tmpdir(), 'volt-published-cli-'));
+const FROM =
+  process.argv.find(arg => arg.startsWith('--from='))?.slice('--from='.length) || 'latest';
 
 execFileSync(
   'npm',
-  ['install', '--prefix', tools, '--no-audit', '--no-fund', '@voltui/cli@latest'],
+  ['install', '--prefix', tools, '--no-audit', '--no-fund', `@voltui/cli@${FROM}`],
   {
     stdio: 'ignore',
   }
@@ -39,7 +46,14 @@ execFileSync('node', [join(ROOT, 'cli/generate-manifest.js')], { stdio: 'ignore'
 const published = JSON.parse(
   readFileSync(join(tools, 'node_modules/@voltui/cli/package.json'), 'utf8')
 ).version;
-console.log(`published @voltui/cli ${published} → the CLI in this repository`);
+const helperPath = 'src/lib/volt-ids.ts';
+const newerHelper =
+  readFileSync(join(tools, 'node_modules/@voltui/cli/registry', helperPath), 'utf8') !==
+  readFileSync(join(ROOT, 'packages/volt', helperPath), 'utf8');
+console.log(
+  `published @voltui/cli ${published} → the CLI in this repository` +
+    ` (shared helper ${newerHelper ? 'changed since' : 'unchanged'})`
+);
 
 function volt(bin, dir, args, expected = 0) {
   const result = spawnSync('node', [bin, ...args], { cwd: dir, encoding: 'utf8' });
@@ -105,17 +119,33 @@ try {
   volt(NEW, tracked.dir, ['diff', 'button', 'input', 'select', 'card'], 1);
   check(same(before, tree(tracked.ui)), 'volt diff changes no file');
 
-  let out = volt(NEW, tracked.dir, ['add', 'radio', 'combobox'], 1);
-  check(
-    same(before, tree(tracked.ui)),
-    'adding components that need a newer helper writes nothing'
-  );
-  check(
-    /volt-ids\.ts[^\n]*not edited since @voltui\/cli/.test(out) && out.includes('volt diff'),
-    'the refusal names the untouched helper, the CLI that copied it and the read-only diff'
-  );
-
-  volt(NEW, tracked.dir, ['add', 'radio', 'combobox', '--force']);
+  let out;
+  if (newerHelper) {
+    out = volt(NEW, tracked.dir, ['add', 'radio', 'combobox'], 1);
+    check(
+      same(before, tree(tracked.ui)),
+      'adding components that need a newer helper writes nothing'
+    );
+    check(
+      /volt-ids\.ts[^\n]*not edited since @voltui\/cli/.test(out) && out.includes('volt diff'),
+      'the refusal names the untouched helper, the CLI that copied it and the read-only diff'
+    );
+    volt(NEW, tracked.dir, ['add', 'radio', 'combobox', '--force']);
+  } else {
+    volt(NEW, tracked.dir, ['add', 'radio', 'combobox']);
+    const added = tree(tracked.ui);
+    // The provenance record and the barrel are what `add` is for; every copied source stays as it was.
+    const bookkeeping = ['.volt-ui.json', 'index.ts'];
+    check(
+      Object.keys(before)
+        .filter(file => !bookkeeping.includes(file))
+        .every(file => added[file] === before[file]) &&
+        /radio/.test(added['index.ts']) &&
+        /combobox/.test(added['index.ts']) &&
+        /combobox/.test(added['.volt-ui.json']),
+      'with the same helper, adding components needs no --force and rewrites no existing copy'
+    );
+  }
   let after = tree(tracked.ui);
   check(
     after['button/button.ts'] === before['button/button.ts'] &&
@@ -151,11 +181,23 @@ try {
   console.log('\n▶ untracked project');
   const untracked = oldProject('untracked', { track: false });
   before = tree(untracked.ui);
-  out = volt(NEW, untracked.dir, ['add', 'radio'], 1);
-  check(
-    same(before, tree(untracked.ui)) && !out.includes('not edited since'),
-    'without a record nothing is assumed about who changed a file'
-  );
+  if (newerHelper) {
+    out = volt(NEW, untracked.dir, ['add', 'radio'], 1);
+    check(
+      same(before, tree(untracked.ui)) && !out.includes('not edited since'),
+      'without a record nothing is assumed about who changed a file'
+    );
+  } else {
+    out = volt(NEW, untracked.dir, ['add', 'radio']);
+    const added = tree(untracked.ui);
+    check(
+      / 0 replaced/.test(out) &&
+        Object.keys(before)
+          .filter(file => file !== 'index.ts')
+          .every(file => added[file] === before[file]),
+      'without a record, identical files are reused and none is replaced'
+    );
+  }
   out = volt(NEW, untracked.dir, ['diff', 'button'], 1);
   check(out.includes('unknown-origin'), 'volt diff reports an unknown origin');
   check(!existsSync(join(untracked.ui, '.volt-ui.json')), 'no provenance record is invented');

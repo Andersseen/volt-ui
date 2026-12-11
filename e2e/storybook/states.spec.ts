@@ -32,9 +32,11 @@ test.beforeAll(async ({ request }) => {
 async function open(page: Page, component: string, name: string, globals = ''): Promise<void> {
   const entry = index.find(e => e.title.endsWith(`/${component}`) && e.name === name);
   if (!entry) throw new Error(`No story "${component} / ${name}" in the index`);
-  await page.goto(
-    `/iframe.html?id=${entry.id}&viewMode=story${globals ? `&globals=${globals}` : ''}`
-  );
+  // `a11y.manual:!true`: the accessibility addon does not scan the story on its own. The scans in
+  // this file are the only ones in the iframe (VOLT-AUD-013); the addon keeps scanning in the
+  // interactive Storybook, where nobody else runs axe.
+  const all = ['a11y.manual:!true', globals].filter(Boolean).join(';');
+  await page.goto(`/iframe.html?id=${entry.id}&viewMode=story&globals=${all}`);
   await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount);
   await expect(page.locator('body')).not.toHaveClass(/sb-show-errordisplay/);
 }
@@ -142,6 +144,61 @@ interface AxeResult {
   violations: { id: string; impact: string; nodes: { target: string[]; html: string }[] }[];
 }
 
+/**
+ * Counts every `axe.run` in the page and the most that ran at once. Both the addon (through its
+ * `axe-core` import) and the script this file injects publish themselves as `window.axe`; wrapping
+ * `run` on whichever object lands there sees both.
+ */
+async function countAxeRuns(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const stats = { total: 0, active: 0, maxActive: 0 };
+    (window as unknown as { __axeRuns: typeof stats }).__axeRuns = stats;
+    interface Axe {
+      run: (...args: unknown[]) => Promise<unknown>;
+      __counted?: boolean;
+    }
+    let current: Axe | undefined;
+    // axe publishes itself before `run` exists, so wrap on first read.
+    const counted = (axe: Axe | undefined) => {
+      if (!axe || axe.__counted || typeof axe.run !== 'function') return axe;
+      const run = axe.run.bind(axe);
+      axe.run = async (...args: unknown[]) => {
+        stats.total++;
+        stats.maxActive = Math.max(stats.maxActive, ++stats.active);
+        try {
+          return await run(...args);
+        } finally {
+          stats.active--;
+        }
+      };
+      axe.__counted = true;
+      return axe;
+    };
+    Object.defineProperty(window, 'axe', {
+      configurable: true,
+      get: () => counted(current),
+      set: (axe: Axe) => {
+        current = axe;
+      },
+    });
+  });
+}
+
+const axeRuns = (page: Page) =>
+  page.evaluate(
+    () => (window as unknown as { __axeRuns: { total: number; maxActive: number } }).__axeRuns
+  );
+
+/** Serious and critical violations in the story root, from this test's own scan. */
+const scan = (page: Page) =>
+  page.evaluate(async () => {
+    const axe = (window as unknown as { axe: { run: (c: Element) => Promise<AxeResult> } }).axe;
+    const result = await axe.run(document.querySelector('#storybook-root')!);
+    return result.violations
+      .filter(v => v.impact === 'serious' || v.impact === 'critical')
+      .map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`);
+  });
+
 test.describe('accessibility scan', () => {
   const stories: [string, string][] = [
     ['Button', 'Default'],
@@ -160,16 +217,42 @@ test.describe('accessibility scan', () => {
 
   for (const [component, name] of stories) {
     test(`${component} / ${name} has no serious or critical axe violations`, async ({ page }) => {
+      await countAxeRuns(page);
       await open(page, component, name);
+      // Nothing else in the iframe has loaded axe: the addon's automatic scan is off.
+      expect(
+        await page.evaluate(() => 'axe' in window && window['axe' as never] !== undefined)
+      ).toBe(false);
       await page.addScriptTag({ path: AXE });
-      const violations = await page.evaluate(async () => {
-        const axe = (window as unknown as { axe: { run: (c: Element) => Promise<AxeResult> } }).axe;
-        const result = await axe.run(document.querySelector('#storybook-root')!);
-        return result.violations
-          .filter(v => v.impact === 'serious' || v.impact === 'critical')
-          .map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`);
-      });
-      expect(violations).toEqual([]);
+      expect(await scan(page)).toEqual([]);
+      // One scanner owns the iframe: this test's scan is the only one, never two at once.
+      expect(await axeRuns(page)).toMatchObject({ total: 1, maxActive: 1 });
     });
   }
+
+  test('negative control: a button with no accessible name is reported', async ({ page }) => {
+    await countAxeRuns(page);
+    await open(page, 'Button', 'Default');
+    await page.evaluate(() => {
+      const unnamed = document.createElement('button');
+      unnamed.id = 'unnamed';
+      document.querySelector('#storybook-root')!.append(unnamed);
+    });
+    await page.addScriptTag({ path: AXE });
+    expect(await scan(page)).toContainEqual(expect.stringMatching(/^button-name: .*#unnamed/));
+  });
+
+  test('ownership: without the manual global the addon scans the story by itself', async ({
+    page,
+  }) => {
+    // Why the scans above pass `a11y.manual:!true`: the addon's own afterEach runs axe on the same
+    // document, which is the run a second `axe.run` collided with ("Axe is already running").
+    const entry = index.find(e => e.title.endsWith('/Radio') && e.name === 'Default')!;
+    await page.goto(`/iframe.html?id=${entry.id}&viewMode=story`);
+    await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount);
+    // The addon imports axe-core for its afterEach scan, which publishes `window.axe`.
+    await expect
+      .poll(() => page.evaluate(() => typeof (window as unknown as { axe?: unknown }).axe))
+      .toBe('object');
+  });
 });

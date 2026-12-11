@@ -318,6 +318,7 @@ export const COMPONENT_GUIDES = {
     when: ['Mobile navigation, filters and detail panels that should not leave the page.'],
     a11y: [
       'Same dialog behaviour as the Dialog: focus trap and return, Escape and outside click (covered by e2e tests). Include a title.',
+      'The panel scrolls vertically when its content is taller than the screen. Lay a form out as a single-column grid with a `minmax(0, 1fr)` track (`grid grid-cols-[minmax(0,1fr)]`): a plain `grid` sizes its column to the widest native control and can push fields past a 320 px panel (reflow, covered by e2e tests on both engines).',
     ],
   },
   popover: {

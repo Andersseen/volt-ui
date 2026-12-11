@@ -14,6 +14,8 @@ import {
   LATE_COMPONENT_QUERIES,
   PLAN_19_BLIND_COMPONENT_QUERIES,
   PLAN_19_BLIND_COMPOSITION_QUERIES,
+  PLAN_21_AUDIT_QUERIES,
+  PLAN_21_HELDOUT_QUERIES,
   ROUND_TWO_QUERIES,
   type BenchmarkQuery,
 } from './queries';
@@ -70,6 +72,13 @@ describe('MCP discovery benchmark', () => {
       evaluate(PLAN_19_BLIND_COMPOSITION_QUERIES, compositions),
       !!process.env['MCP_BENCH']
     );
+    // Plan 21: the audit's hosted queries (development) and the frozen ambiguity set (reported only).
+    report('components plan 21 audit', evaluate(PLAN_21_AUDIT_QUERIES, components), true);
+    report(
+      'components plan 21 held-out',
+      evaluate(PLAN_21_HELDOUT_QUERIES, components),
+      !!process.env['MCP_BENCH']
+    );
   });
 
   it('covers at least sixty distinct component queries', () => {
@@ -94,6 +103,21 @@ describe('MCP discovery benchmark', () => {
       key: 'combobox',
       confidence: 'high',
     });
+  });
+
+  // Plan 21 (VOLT-AUD-009): the audit's hosted queries are development queries, so they are asserted.
+  it('answers every audit query first, with intent words over a homonym', () => {
+    for (const q of PLAN_21_AUDIT_QUERIES) {
+      expect(findComponents(q.query)[0]?.key, q.query).toBe(q.expect[0]);
+    }
+  });
+
+  it('reads a negated cue as a negation, not as its remaining word', () => {
+    // "no results" is an Empty State cue; "results" alone must not claim the query.
+    expect(findComponents('Choose someone from asynchronous server results')[0]?.key).toBe(
+      'combobox'
+    );
+    expect(findComponents('what to show for a search with no results')[0]?.key).toBe('empty-state');
   });
 
   it('puts every component first for its own key and title', () => {

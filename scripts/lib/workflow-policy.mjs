@@ -11,6 +11,14 @@ const WRITERS = {
   [`${RELEASE}#release`]: ['contents', 'id-token'],
   [`${RELEASE}#refresh-site`]: ['actions'],
 };
+/**
+ * The runner image every browser job uses. `ubuntu-latest` moves between images mid-rollout (on
+ * 2026-12-10 one SSR shard landed on an ubuntu-26.04 image whose apt sources lacked the Ubuntu
+ * archive, so `playwright install-deps` failed with exit 100 before any assertion ran;
+ * VOLT-AUD-004). Ubuntu 24.04 is an operating system Playwright supports; one image for every
+ * browser job keeps the installed OS packages and the cached browser consistent across shards.
+ */
+export const BROWSER_RUNNER = 'ubuntu-24.04';
 const DEPLOYERS = [
   '.github/workflows/ci.yml#deploy',
   '.github/workflows/ci.yml#deploy-recipes',
@@ -97,6 +105,9 @@ function jobProblems(path, name, job, workflow) {
     }
   }
   const text = JSON.stringify(job);
+  if (/setup-playwright|playwright install/.test(text) && job['runs-on'] !== BROWSER_RUNNER) {
+    problems.push(`${where}: installs a Playwright browser, so runs-on must be ${BROWSER_RUNNER}`);
+  }
   if (/\bsecrets\./.test(text) && !DEPLOYERS.includes(where)) {
     problems.push(`${where}: only the deploy jobs may read secrets`);
   }

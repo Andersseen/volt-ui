@@ -7,3 +7,20 @@
 packages:
   - apps/*
   - packages/*
+
+# Build-toolchain advisories (Plan 21, VOLT-AUD-015). Each override picks a release inside the
+# range its parents already declare, so it is the lockfile refresh pnpm will not do for a
+# transitive dependency, not a version any parent did not ask for:
+#   nitropack 2.13 declares @vercel/nft ^1.11.0  -> 1.11.22 brings glob ^14.0.7 (GHSA-qxr8, -c6wh)
+#                                                    and with it minimatch >=11.0.8 (GHSA-g3hv, -c859)
+#   beasties 0.5 declares css-what ^8.0.0        -> 8.1.0 (GHSA-4x64, -2xp8, -9j36)
+#   eslint, @eslint/config-array, glob 14, typescript-estree declare minimatch ^11.0.x
+#                                                -> 11.0.12 (GHSA-3924); a 11.x release only
+# Left as they are (no fixed release inside a declared range): tar <8 under
+# @mapbox/node-pre-gyp 2.0.3 (latest, declares tar ^7.4.0), minimatch 10.2.6 under
+# nitropack>archiver>readdir-glob 3 (declares ^10.2.2; 10.2.6 is the last 10.x) and esbuild 0.27
+# under @analogjs/vite-plugin-nitro 2.9.x (declares ^0.27.3). See specs/v2/plans/21-*.md, "E".
+overrides:
+  'nitropack>@vercel/nft': 1.11.22
+  'beasties>css-what': ^8.1.0
+  'minimatch@>=11.0.1 <11.0.10': ^11.0.12

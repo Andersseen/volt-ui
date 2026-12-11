@@ -513,6 +513,8 @@
     },
     "drawer": {
       "description": "A panel that slides in from the edge of the screen. Built on top of Dialog primitives.",
+      "layoutBody": "The panel scrolls vertically when its content is taller than the screen, and keeps the focused control in view. For a form inside it, use `grid grid-cols-[minmax(0,1fr)]` rather than a bare `grid`: a plain grid track grows to its widest word, so long Spanish or Ukrainian labels can push fields past a 320 px panel.",
+      "layoutTitle": "Long content and narrow screens",
       "title": "Drawer"
     },
     "dropdownMenu": {
@@ -752,6 +754,7 @@
     "patterns": {
       "title": "Patterns"
     },
+    "previewEngineMarker": "Live preview: ng-primitives",
     "sampleBadge": "Sample data",
     "sampleContent": "Sample content: the figures, names, quotes, ratings and prices in this preview are invented. Replace them with your own before you publish.",
     "sections": "Gallery sections",

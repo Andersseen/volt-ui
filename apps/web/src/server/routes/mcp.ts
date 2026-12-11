@@ -418,7 +418,7 @@ const versionInput = {
     .string()
     .optional()
     .describe(
-      'The @voltui/components version installed in the project (package.json, e.g. "1.3.3"). Capabilities newer than it are reported as unavailable.'
+      'The @voltui/components version installed in the project (package.json, e.g. "1.3.3"). Capabilities newer than it are reported as unavailable, and get_usage_example withholds an example that needs one (versionGate says what to use instead).'
     ),
 };
 
@@ -510,6 +510,22 @@ function forQuartz(key: string, comp: ComponentMeta): ComponentMeta {
   };
 }
 
+/**
+ * Capabilities of this component that the consumer's installed version predates, with how a usage
+ * example would rely on them. Empty when no plain version was given: the answer then describes the
+ * source, as before, and `availability` says what npm serves.
+ */
+function missingForInstalled(key: string, componentsVersion?: string) {
+  if (!isPlainVersion(componentsVersion)) return [];
+  return RELEASE_CAPABILITIES.filter(
+    c =>
+      c.package === '@voltui/components' &&
+      c.usage &&
+      capabilityComponents(c).includes(key) &&
+      capabilityReport(c, { components: componentsVersion }).installed === 'unavailable'
+  ).map(c => ({ capability: c, pattern: new RegExp(c.usage!.pattern) }));
+}
+
 function getUsageExample(
   key: string,
   mode?: DistributionMode,
@@ -530,7 +546,14 @@ function getUsageExample(
   const usage = USAGE_SOURCES[key];
   // A complete example that relies on something Quartz lacks is withheld, never served half-true.
   const withheld = quartz && !!usage && usesMissingApi(key, usage);
-  const source = withheld ? undefined : usage;
+  // So is one that relies on a capability the installed version predates (VOLT-AUD-008): it would
+  // compile and render, and quietly not do what it shows.
+  const missing = missingForInstalled(key, componentsVersion);
+  const reliesOnMissing = (text: string) => missing.filter(m => m.pattern.test(text));
+  const sourceNeeds = usage ? reliesOnMissing(usage) : [];
+  const withheldForVersion = sourceNeeds.length > 0;
+  const source = withheld || withheldForVersion ? undefined : usage;
+  const forInstalled = (text: string) => reliesOnMissing(text).length === 0;
   const asPackage = (text: string) => (quartz ? toQuartzText(key, text) : text);
   const asCopy = (text: string) => {
     const copied = distribution.toCopyMode(text);
@@ -549,8 +572,8 @@ function getUsageExample(
     imports:
       mode === 'package' ? { npm: imports.npm } : mode === 'copy' ? { cli: imports.cli } : imports,
     // Template fragments, compiled inside a documented host (scripts/check-examples.mjs).
-    examples: inMode(comp.examples),
-    ...(comp.code ? { code: inMode(comp.code) } : {}),
+    examples: inMode(comp.examples.filter(forInstalled)),
+    ...(comp.code ? { code: inMode(comp.code.filter(c => forInstalled(c.source))) } : {}),
     // The complete standalone component shown on voltui.dev, compiled in both modes.
     ...(source
       ? mode === 'package'
@@ -562,9 +585,32 @@ function getUsageExample(
               cli: addCommand(source),
             }
       : {}),
-    ...(withheld
+    ...(withheld || withheldForVersion
       ? {
-          note: 'The complete example uses API the Quartz backend does not have, so it is not served: use the fragments and see quartz.differences.',
+          note: [
+            withheld
+              ? 'The complete example uses API the Quartz backend does not have, so it is not served: use the fragments and see quartz.differences.'
+              : '',
+            withheldForVersion
+              ? `The complete example relies on what @voltui/components ${componentsVersion} does not have, so it is not served: see versionGate.`
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' '),
+        }
+      : {}),
+    ...(withheldForVersion
+      ? {
+          versionGate: {
+            installedVersion: componentsVersion,
+            sourceWithheld: true,
+            requires: sourceNeeds.map(({ capability: c }) => ({
+              id: c.id,
+              since: c.since,
+              summary: c.summary,
+              instead: c.usage!.instead,
+            })),
+          },
         }
       : {}),
     ...(quartz ? { quartz: quartzContext(key, componentsVersion) } : {}),

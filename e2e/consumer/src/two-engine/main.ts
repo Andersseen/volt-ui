@@ -9,6 +9,7 @@ import {
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AnchorPrimitives, AnchorQuartz } from './anchor';
 import { ArrowPrimitives, ArrowQuartz } from './arrow';
+import { DrawerFormPrimitives, DrawerFormQuartz } from './drawer-form';
 import { DropdownPrimitives, DropdownQuartz } from './dropdown';
 import { OtpPrimitives, OtpQuartz } from './otp';
 import { ToastPrimitives, ToastQuartz } from './toast';
@@ -23,6 +24,7 @@ import '../styles.css';
 const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>>> = {
   anchor: { 'ng-primitives': AnchorPrimitives, quartz: AnchorQuartz },
   arrow: { 'ng-primitives': ArrowPrimitives, quartz: ArrowQuartz },
+  'drawer-form': { 'ng-primitives': DrawerFormPrimitives, quartz: DrawerFormQuartz },
   dropdown: { 'ng-primitives': DropdownPrimitives, quartz: DropdownQuartz },
   otp: { 'ng-primitives': OtpPrimitives, quartz: OtpQuartz },
   toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
@@ -44,7 +46,8 @@ const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>
 })
 class TwoEngineHost {
   protected readonly engine = location.hash.slice(1).split('/')[0] as 'ng-primitives' | 'quartz';
-  protected readonly scenario = location.hash.slice(1).split('/')[1] ?? '';
+  // `?…` after the scenario carries per-scenario options (see drawer-form.ts).
+  protected readonly scenario = (location.hash.slice(1).split('/')[1] ?? '').split('?')[0];
   protected readonly fixture = SCENARIOS[this.scenario]?.[this.engine] ?? null;
 }
 

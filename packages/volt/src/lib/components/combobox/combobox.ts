@@ -85,7 +85,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
         (focus)="onInputFocus(combobox)"
         (input)="onFilterChange($event, combobox)"
         (blur)="onTouched()"
-        class="h-full flex-1 border-0 bg-transparent px-inset-sm py-1 text-sm text-foreground outline-hidden placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
+        class="h-full min-w-0 flex-1 border-0 bg-transparent px-inset-sm py-1 text-sm text-foreground outline-hidden placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
       />
 
       <button
@@ -302,9 +302,20 @@ export class VoltCombobox implements ControlValueAccessor {
     });
   }
 
-  protected onInputFocus(combobox: NgpCombobox): void {
+  protected async onInputFocus(combobox: NgpCombobox): Promise<void> {
     if (this.focusFromLabel) return;
-    void combobox.openDropdown();
+    await combobox.openDropdown();
+    // ng-primitives 0.132 opens asynchronously, and a blur that arrives before the list is open
+    // closes nothing: tabbing straight past the field left the list open (and aria-expanded="true")
+    // beside the control that now has focus, so the next Escape went to the stray list.
+    const input = this.inputRef()?.nativeElement;
+    if (!input) return;
+    const active = input.ownerDocument.activeElement;
+    const listId = input.getAttribute('aria-controls');
+    const list = listId ? input.ownerDocument.getElementById(listId) : null;
+    if (active && !input.parentElement?.contains(active) && !list?.contains(active)) {
+      combobox.closeDropdown();
+    }
   }
 
   protected onFilterChange(event: Event, combobox: NgpCombobox): void {

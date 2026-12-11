@@ -57,7 +57,8 @@ pnpm release:readiness --json   # the same facts as JSON
 Per package: source version, npm `latest`, whether the source version is on npm, the action the Release workflow would
 take (`publish`, `none`, `bump-required`, `refused`, `unknown`), the `[Unreleased]` classification from `CHANGELOG.md`
 (`### … (`@voltui/cli`, minor)`), how many **published** files changed since the commit npm recorded for the latest
-version, and what blocks a release: a published version whose files changed (bump it), a pending version smaller than the
+version (for `@voltui/cli` that includes `packages/volt/src/lib`, the themes and the manifest, which its `registry/`
+copies), and what blocks a release: a published version whose files changed (bump it), a pending version smaller than the
 changelog says it must be, a dependency that cannot go first, an unreachable registry. It also warns about a dated
 changelog section for a version npm does not have; such sections are marked `(not published to npm)`. Nothing is written
 or published; exit 0 ready, 1 blocked, 2 registry unreadable. CI and the Release job print it in their summaries.

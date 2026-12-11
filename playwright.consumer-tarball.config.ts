@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { evidenceOutputDir } from './e2e/utils/evidence';
 
 /**
  * The apps are built and served by scripts/check-consumer.mjs (outside the repository, from the
@@ -9,6 +10,7 @@ export default defineConfig({
   testMatch: /consumer\.spec\.ts/,
   fullyParallel: true,
   retries: 0,
+  outputDir: evidenceOutputDir('consumer-tarball'),
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: { trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [

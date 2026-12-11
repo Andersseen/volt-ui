@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+} from '@angular/core';
 import { NgpToast } from 'ng-primitives/toast';
 import { toastVariants, type ToastVariants } from './variants';
 import { cn } from '../../utils';
@@ -25,6 +32,15 @@ import { cn } from '../../utils';
 })
 export class VoltToast {
   readonly variant = input<ToastVariants['variant']>('default');
+
+  constructor() {
+    // ng-primitives 0.132 starts the auto-dismiss timer and never stops it when the toast leaves:
+    // the pending timeout kept the dismissed toast's view (and everything it references) alive until
+    // its full duration had elapsed. Making the toast persistent stops the timer without restarting
+    // it. Plan 21, workstream J; remove once ng-primitives stops the timer on destroy.
+    const toast = inject(NgpToast);
+    inject(DestroyRef).onDestroy(() => toast.restart({ persistent: true }));
+  }
 
   readonly class = input<string>('');
 

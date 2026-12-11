@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgpDialogRef } from 'ng-primitives/dialog';
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/angular';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/angular';
 import { VoltDrawer } from './drawer';
 import { VoltDrawerClose } from './drawer-close';
 import { VoltDrawerContent } from './drawer-content';
@@ -59,5 +59,28 @@ describe('VoltDrawer', () => {
     });
 
     expect(screen.getByRole('button', { name: 'Cerrar' })).toBeInTheDocument();
+  });
+
+  it('scrolls its own content when the content is taller than the panel (VOLT-AUD-001)', async () => {
+    await render(DrawerTestWrapper);
+    screen.getByRole('button', { name: 'Open Drawer' }).click();
+    const panel = await screen.findByRole('dialog');
+    expect(panel).toHaveClass('overflow-y-auto', 'scroll-py-4');
+  });
+
+  it('brings a control that receives focus into the visible part of the panel', async () => {
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      await render(DrawerTestWrapper);
+      screen.getByRole('button', { name: 'Open Drawer' }).click();
+      const panel = await screen.findByRole('dialog');
+      const close = within(panel).getByRole('button', { name: 'Close' });
+      close.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 });

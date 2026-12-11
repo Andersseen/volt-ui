@@ -4,6 +4,7 @@ import {
   evidenceOutputDir,
   evidenceReporters,
   evidenceUse,
+  htmlReporter,
 } from './e2e/utils/evidence';
 
 /**
@@ -38,7 +39,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: evidenceReporters(
     `contracts-${process.env['EVIDENCE_LABEL'] ?? 'local'}`,
-    process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list'
+    process.env.CI ? [['github'], htmlReporter('contracts')] : 'list'
   ),
   use: {
     baseURL,

@@ -105,4 +105,51 @@ describe('Reveal', () => {
     expect(container.querySelector('p')!.style.opacity).toBe('');
     expect(observe).not.toHaveBeenCalled();
   });
+
+  it('cancels a reveal still running when its host is destroyed (VOLT-AUD-014)', async () => {
+    stubViewport({ reducedMotion: false, rect: { top: 5000, bottom: 5200 } });
+    const cancel = vi.fn();
+    let finish!: () => void;
+    const finished = new Promise<void>(resolve => (finish = resolve));
+    vi.spyOn(MoveAnimator.prototype, 'animate').mockReturnValue({
+      play: vi.fn(),
+      pause: vi.fn(),
+      cancel: vi.fn(() => {
+        cancel();
+        finish();
+      }),
+      currentTime: 0,
+      finished,
+    });
+
+    const { fixture } = await renderHost();
+    lastCallback([{ isIntersecting: true, boundingClientRect: { bottom: 5200 } as DOMRect }]);
+    fixture.destroy();
+
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not cancel a reveal that already finished, nor play after destruction', async () => {
+    stubViewport({ reducedMotion: false, rect: { top: 5000, bottom: 5200 } });
+    const cancel = vi.fn();
+    const animate = vi.spyOn(MoveAnimator.prototype, 'animate').mockReturnValue({
+      play: vi.fn(),
+      pause: vi.fn(),
+      cancel,
+      currentTime: 0,
+      finished: Promise.resolve(),
+    });
+
+    const { fixture } = await renderHost();
+    const callback = lastCallback;
+    callback([{ isIntersecting: true, boundingClientRect: { bottom: 5200 } as DOMRect }]);
+    await Promise.resolve();
+    await Promise.resolve();
+    fixture.destroy();
+    expect(cancel).not.toHaveBeenCalled();
+
+    // A stale observer callback after destruction starts nothing.
+    callback([{ isIntersecting: true, boundingClientRect: { bottom: 5200 } as DOMRect }]);
+    expect(animate).toHaveBeenCalledTimes(1);
+  });
 });

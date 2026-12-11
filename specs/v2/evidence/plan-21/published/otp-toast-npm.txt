@@ -1,0 +1,48 @@
+# e2e/contracts/two-engine-otp-name.spec.ts + two-engine-toast.spec.ts against npm tarballs
+# VOLT_PACKAGE_DIR=<unpacked npm pack @voltui/components@<v>> pnpm exec playwright test -c playwright.contracts.config.ts <specs> --retries=0 (2026-12-11, macOS, Chromium/Firefox/WebKit)
+
+## 1.5.0 (npm latest)
+  1 failed
+  155 passed (43.6s)
+first run: 1 failure, chromium 'a centred stack at 360 px': fixture never rendered (cold Vite dependency cache on a new package path); rerun of that test --repeat-each=5: 15 passed
+
+## 1.4.1 (previous latest)
+  102 failed
+  54 passed (2.3m)
+failures per browser (identical set in chromium, firefox, webkit):
+  1) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › the accessibility tree lists six named fields and no slot fields 
+  10) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › the accessibility tree lists six named fields and no slot fields 
+  11) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › top-start: order, gap, width and offsets 
+  12) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › top-center: order, gap, width and offsets 
+  13) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › top-end: order, gap, width and offsets 
+  14) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › bottom-start: order, gap, width and offsets 
+  15) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › bottom-center: order, gap, width and offsets 
+  16) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › bottom-end: order, gap, width and offsets 
+  17) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › a 360 px viewport: every notification inside it 
+  18) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › right-to-left: start and end follow the page direction on both engines 
+  19) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast stack: the same on both engines › a centred stack at 360 px uses the width between the offsets, not half the viewport 
+  2) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › otp-for is one text field named "Recovery code" 
+  20) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast queue past maxToasts: the same on both engines › ng-primitives: hidden notifications wait and show again as newer ones leave 
+  21) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast queue past maxToasts: the same on both engines › quartz: hidden notifications wait and show again as newer ones leave 
+  22) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast queue past maxToasts: the same on both engines › both engines promote into the same boxes 
+  23) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (ng-primitives) › at most maxToasts (3) show at once 
+  24) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › dismissing one notification twice resolves both calls and removes one 
+  25) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › at most maxToasts (3) show at once 
+  26) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › closing one from the keyboard moves focus to another notification 
+  27) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › a swipe past the threshold dismisses; a short one snaps back 
+  28) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › a typed code reaches the named field 
+  29) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › an exit animation runs to its end before the notification is removed 
+  3) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › otp-attr is one text field named "Code" 
+  30) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › F6 moves focus to the notifications, F6 again brings it back 
+  31) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › after F6, Escape brings focus back and dismisses nothing 
+  32) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › six live regions exist before any notification is shown 
+  34) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › a typed code reaches the named field 
+  35) [chromium] › e2e/contracts/two-engine-toast.spec.ts › toast lifecycle (quartz) › showing and dismissing fifty notifications leaves nothing behind 
+  4) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › otp-both is one text field named "First" 
+  5) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (ng-primitives) › otp-labelledby is one text field named "Sign-in code" 
+  6) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › otp-labelledby is one text field named "Sign-in code" 
+  7) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › otp-both is one text field named "First" 
+  8) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › otp-attr is one text field named "Code" 
+  9) [chromium] › e2e/contracts/two-engine-otp-name.spec.ts › input otp name (quartz) › otp-for is one text field named "Recovery code" 
+
+sample: otp-attr expected accessible name "Code", received "One-time password" (name stays on the host)

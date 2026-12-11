@@ -1026,6 +1026,30 @@ describe('release readiness report', () => {
     expect(filesForPackage('@voltui/agent', changed)).toEqual(['cli/agent/setup-agent.js']);
   });
 
+  // Plan 21: `volt add` copies components from the registry the CLI tarball carries
+  // (cli/prepare-package.js), so a component fix ships to copy-mode users only with a new CLI.
+  it('counts the component source, themes and manifest the CLI registry carries', () => {
+    const changed = [
+      'packages/volt/src/lib/components/toast/toast.ts',
+      'packages/volt/src/lib/components/toast/toast-service.spec.ts',
+      'packages/volt/src/themes/core.css',
+      'apps/web/public/manifest.json',
+      'packages/volt/package.json',
+      'packages/volt/src/public-api.ts',
+    ];
+    expect(filesForPackage('@voltui/cli', changed)).toEqual([
+      'packages/volt/src/lib/components/toast/toast.ts',
+      'packages/volt/src/themes/core.css',
+      'apps/web/public/manifest.json',
+    ]);
+    expect(filesForPackage('@voltui/components', changed)).toEqual([
+      'packages/volt/src/lib/components/toast/toast.ts',
+      'packages/volt/src/themes/core.css',
+      'packages/volt/package.json',
+      'packages/volt/src/public-api.ts',
+    ]);
+  });
+
   it('reports pending versions, a required agent bump and its dependency on the CLI', () => {
     const report = releaseReadiness(input());
     const [components, cli, agent] = report.packages;

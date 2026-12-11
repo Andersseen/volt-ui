@@ -39,7 +39,7 @@ jobs:
     name: A · default backend contracts (${{ matrix.browser }})
     # Pinned: Playwright's WebKit does not launch on ubuntu-26.04, which ubuntu-latest started rolling
     # out to on 2026-11-07 (every launch fails with "Target page, context or browser has been closed").
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -82,7 +82,7 @@ jobs:
     name: B · dual backend (Angular ${{ matrix.angular }}, ${{ matrix.browser }})
     # Pinned: Playwright's WebKit does not launch on ubuntu-26.04, which ubuntu-latest started rolling
     # out to on 2026-11-07 (every launch fails with "Target page, context or browser has been closed").
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -125,7 +125,7 @@ jobs:
   # fixtures (catalog included) from the packed tarball with each major, then the contracts in Chromium.
   compatibility:
     name: C · packed package on Angular ${{ matrix.angular }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false

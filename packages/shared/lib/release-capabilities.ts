@@ -52,6 +52,13 @@ export interface ReleaseCapability {
    */
   readonly components?: readonly string[];
   readonly probe: CapabilityProbe;
+  /**
+   * How a usage example relies on it: a regular expression over the package-mode source. When the
+   * consumer's installed version predates `since`, the MCP server withholds an example that
+   * matches, and says what to do instead, rather than serving code that compiles but does not do
+   * what it shows (VOLT-AUD-008).
+   */
+  readonly usage?: { readonly pattern: string; readonly instead: string };
 }
 
 export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
@@ -406,6 +413,13 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       file: 'fesm2022/voltui-components.mjs',
       // Only Input OTP moves these three from its host; `ariaLabelAttribute` exists in other components.
       includes: 'forwardAttributesFromHost("id", "aria-label", "aria-labelledby")',
+    },
+    usage: {
+      // A name or description put on the host, or a <label for> aimed at it.
+      pattern:
+        '<volt-input-otp(?=[\\s/>])[^>]*\\s\\[?(?:attr\\.)?(?:aria-label|aria-labelledby|aria-describedby|id)\\b|<label\\b[^>]*\\bfor=',
+      instead:
+        'Before 1.5.0 a name or description on <volt-input-otp> stays on the host and never reaches its input, so the code field is announced without its label. Upgrade @voltui/components to 1.5.0 or later; the template fragments in `examples` stay valid on the installed version.',
     },
   },
   {

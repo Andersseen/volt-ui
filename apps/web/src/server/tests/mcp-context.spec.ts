@@ -122,4 +122,75 @@ describe('MCP consumer context', () => {
     expect(old.isError).toBe(true);
     expect(old.text).toContain('1.4.0');
   });
+
+  // VOLT-AUD-008: the warning and the code must agree. Input OTP's complete example names the code
+  // field with `aria-label`, which reaches the input from 1.5.0 (`components.input-otp-naming`).
+  describe('usage examples for the installed version', () => {
+    const otp = async (args: Record<string, unknown>) =>
+      (await call('get_usage_example', { component: 'input-otp', ...args })).body();
+    const served = (answer: { source?: unknown }) => JSON.stringify(answer.source ?? null);
+
+    for (const backend of ['ng-primitives', 'quartz'] as const) {
+      for (const mode of ['package', 'copy', undefined] as const) {
+        it(`withholds the complete example from 1.4.1 (${backend}, ${mode ?? 'both modes'})`, async () => {
+          const answer = await otp({ backend, mode, componentsVersion: '1.4.1' });
+          expect(answer.source).toBeUndefined();
+          expect(answer.cli).toBeUndefined();
+          expect(answer.versionGate).toMatchObject({
+            installedVersion: '1.4.1',
+            sourceWithheld: true,
+            requires: [{ id: 'components.input-otp-naming', since: '1.5.0' }],
+          });
+          expect(answer.versionGate.requires[0].instead).toContain('1.5.0');
+          expect(answer.note).toContain('versionGate');
+          // What is served still works there: the fragment carries no host name.
+          expect(JSON.stringify(answer.examples)).not.toMatch(/aria-label|<label/);
+          expect(answer.examples.length).toBeGreaterThan(0);
+          // The machine-readable availability stays as it was.
+          expect(
+            answer.availability.notInInstalledVersion.map((c: { id: string }) => c.id)
+          ).toContain('components.input-otp-naming');
+        });
+
+        it(`serves it from 1.5.0 (${backend}, ${mode ?? 'both modes'})`, async () => {
+          const answer = await otp({ backend, mode, componentsVersion: '1.5.0' });
+          expect(served(answer)).toContain('aria-label=\\"Verification code\\"');
+          expect(answer.versionGate).toBeUndefined();
+        });
+      }
+    }
+
+    it('withholds it from an older version, next to the Quartz upgrade notice', async () => {
+      const answer = await otp({ backend: 'quartz', mode: 'package', componentsVersion: '1.3.3' });
+      expect(answer.source).toBeUndefined();
+      expect(answer.versionGate.installedVersion).toBe('1.3.3');
+      expect(answer.quartz.upgradeRequired).toContain('1.4.1');
+    });
+
+    it('serves it to a future version', async () => {
+      const answer = await otp({ mode: 'package', componentsVersion: '2.0.0' });
+      expect(served(answer)).toContain('aria-label');
+      expect(answer.versionGate).toBeUndefined();
+    });
+
+    it('describes the source when the version is missing or not a plain version', async () => {
+      for (const componentsVersion of [undefined, 'latest', '^1.4.1', 'banana']) {
+        const answer = await otp({ mode: 'package', componentsVersion });
+        expect(served(answer)).toContain('aria-label');
+        expect(answer.versionGate).toBeUndefined();
+      }
+    });
+
+    it('leaves components with no version-dependent example alone', async () => {
+      const answer = (
+        await call('get_usage_example', {
+          component: 'tabs',
+          mode: 'package',
+          componentsVersion: '1.4.1',
+        })
+      ).body();
+      expect(answer.source).toBeTruthy();
+      expect(answer.versionGate).toBeUndefined();
+    });
+  });
 });

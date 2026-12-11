@@ -2,7 +2,7 @@ import { ApplicationRef, Component, inject, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, screen, waitFor, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 /*
  * The observable Volt contract of the overlay families Plan 12 added to the Quartz entry — Drawer,
@@ -63,6 +63,28 @@ export function describeDrawerContract(label: string, imports: Imports): void {
       await screen.findByRole('dialog');
       await user.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    });
+
+    // Plan 21: the panel scrolls when its form is taller than the screen. A control that the
+    // keyboard reaches while only partly visible is not scrolled by the browser (Quartz's focus trap
+    // left a textarea clipped on CI's Linux fonts), so the content brings it into view itself.
+    it('brings a control that receives focus into the visible part of the panel', async () => {
+      const scrollIntoView = vi.fn();
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = scrollIntoView;
+      try {
+        const user = userEvent.setup();
+        await mount(tpl);
+        await user.click(screen.getByRole('button', { name: 'Open drawer' }));
+        const dialog = await screen.findByRole('dialog');
+        scrollIntoView.mockClear();
+        within(dialog)
+          .getByRole('textbox', { name: 'Name' })
+          .dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+        expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+      } finally {
+        Element.prototype.scrollIntoView = original;
+      }
     });
 
     it('the close control is named and takes a translated label', async () => {

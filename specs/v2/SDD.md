@@ -233,15 +233,16 @@ alterar versiones o publicar automáticamente al terminar una fase.
 
 ## 7. Riesgos y decisiones pendientes
 
-| Riesgo                                    | Respuesta acotada                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------ |
-| Generar todo crea otro framework          | Solo datos técnicos repetidos; scripts existentes; mantener prosa manual |
-| La validación externa encarece CI         | Una matriz pequeña, fixtures desechables y separación de smoke/release   |
-| Mejorar wrappers rompe CSS del consumidor | Caracterización de clase/DOM primero; API aditiva o major explícito      |
-| El diff parece un actualizador completo   | Solo lectura y documentación del origen exacto; sin merges               |
-| Recetas se convierten en producto         | Tres casos, datos locales, sin servicios compartidos de negocio          |
-| Los starters se vuelven un framework      | Dos planos declarativos; el CLI nunca edita rutas, config ni estilos     |
-| Confundir aspiración y bug                | Usar IDs de AUDIT; reproducir H antes de atribuir un fallo               |
+| Riesgo                                      | Respuesta acotada                                                                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Generar todo crea otro framework            | Solo datos técnicos repetidos; scripts existentes; mantener prosa manual                                                        |
+| La validación externa encarece CI           | Una matriz pequeña, fixtures desechables y separación de smoke/release                                                          |
+| Mejorar wrappers rompe CSS del consumidor   | Caracterización de clase/DOM primero; API aditiva o major explícito                                                             |
+| El diff parece un actualizador completo     | Solo lectura y documentación del origen exacto; sin merges                                                                      |
+| Recetas se convierten en producto           | Tres casos, datos locales, sin servicios compartidos de negocio                                                                 |
+| Los starters se vuelven un framework        | Dos planos declarativos; el CLI nunca edita rutas, config ni estilos                                                            |
+| Confundir aspiración y bug                  | Usar IDs de AUDIT; reproducir H antes de atribuir un fallo                                                                      |
+| Un parche de Volt sobre un defecto upstream | Test que falla sin él, comentario con la versión y retirada en cuanto upstream lo corrija (plan 21: temporizador de `NgpToast`) |
 
 Resuelto al ejecutar: nombre accesible y ARIA de Button (entrada de 1.x, ya presente) y
 `aria-describedby` de Input/Textarea (plan 04); baseline de bundles (`specs/v2/bundle-baseline.json`,

@@ -1,0 +1,36 @@
+# node specs/v2/evidence/plan-21/toast-heap/measure.mjs against a vite production build of e2e/consumer/toast-heap.html (ngDevMode off, no window.ng), Chromium, 2026-12-11
+## before (VoltToast does not stop ng-primitives' timer)
+ng-primitives {"devMode":false,"rows":[{"cycles":0,"usedMB":4.24,"nodes":19},{"cycles":30,"usedMB":5.64,"nodes":19},{"cycles":60,"usedMB":6.89,"nodes":19},{"cycles":300,"usedMB":15.94,"nodes":19}],"growthMB":11.7,"perCycleKB":39.9,"errors":[]}
+quartz {"devMode":false,"rows":[{"cycles":0,"usedMB":3.99,"nodes":21},{"cycles":30,"usedMB":4.36,"nodes":21},{"cycles":60,"usedMB":4.5,"nodes":21},{"cycles":300,"usedMB":4.94,"nodes":21}],"growthMB":0.95,"perCycleKB":3.2,"errors":[]}
+
+## after (VoltToast stops it on destroy)
+ng-primitives {"devMode":false,"rows":[{"cycles":0,"usedMB":4.06,"nodes":19},{"cycles":30,"usedMB":4.37,"nodes":19},{"cycles":60,"usedMB":4.52,"nodes":19},{"cycles":300,"usedMB":4.87,"nodes":19}],"growthMB":0.81,"perCycleKB":2.8,"errors":[]}
+quartz {"devMode":false,"rows":[{"cycles":0,"usedMB":4,"nodes":21},{"cycles":30,"usedMB":4.36,"nodes":21},{"cycles":60,"usedMB":4.5,"nodes":21},{"cycles":300,"usedMB":4.93,"nodes":21}],"growthMB":0.93,"perCycleKB":3.2,"errors":[]}
+
+## retaining path before the fix (retainers.mjs, unminified production build)
+target object:Set
+synthetic: --element:1-->
+  synthetic:(GC roots) --element:10-->
+  synthetic:(Global handles) --internal:1 / blink::ScriptStateProtectingContext::context_-->
+  native:system / NativeContext / http://127.0.0.1:5212 --internal:global_proxy_object-->
+  native:Window / http://127.0.0.1:5212 --element:34-->
+  native:blink::HeapHashTableBacking<blink::HashTable<const char *, blink::KeyV --element:1-->
+  native:blink::(anonymous namespace)::DOMTimerCoordinator --element:1-->
+  native:blink::HeapHashTableBacking<blink::HashTable<int, blink::KeyValuePair< --element:204-->
+  native:DOMTimer --element:1-->
+  native:ScheduledAction --element:2-->
+  native:V8Function --element:1-->
+  closure: --internal:context-->
+  object:system / Context / scope @104823 --context:this-->
+  object:NgpToastTimer --property:callback-->
+  closure: --internal:context-->
+  object:system / Context / scope @110095 --context:this-->
+  object:NgpToast --property:injector-->
+  object:NodeInjector --property:_lView-->
+  object:Array --element:9-->
+  object:ChainedInjector --property:injector-->
+  object:R3Injector --property:_ngOnDestroyHooks-->
+  object:Set
+-----
+
+## timer hypothesis (100 cycles, 60 s duration): start 2.09 MB, after 100 cycles 8.24 MB, 62 s later (timers fired) 4.61 MB

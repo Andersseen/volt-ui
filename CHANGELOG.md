@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-11
+
+### Production reliability (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
+
+- **Drawer** (VOLT-AUD-001): a drawer's content scrolls instead of pushing its form past the viewport
+  (`overflow-y-auto overscroll-contain`), and on ng-primitives a field that receives focus scrolls into view; the
+  Combobox input can shrink (`min-w-0`), so a combobox in a narrow drawer no longer widens it. Proved at 320–1280 px in
+  Chromium, Firefox and WebKit on both engines (`e2e/contracts/two-engine-drawer-reflow.spec.ts`). Both engines scroll a
+  control that the keyboard reaches while only partly visible fully into view (the Quartz drawer did not).
+- **Combobox** (ng-primitives engine): focus opens the list asynchronously, and tabbing past the field before it had
+  opened left it open (with `aria-expanded="true"`) beside the next focused control, so the next Escape closed that
+  stray list instead of the surrounding dialog or drawer. The list now closes when focus has already moved on.
+- **Toast** (ng-primitives engine): a dismissed toast no longer stays in memory until its auto-dismiss duration has
+  elapsed. ng-primitives 0.132 never stops the timer it starts; `volt-toast` now stops it when it leaves. Measured in a
+  production build: +11.7 MB → +0.81 MB over 300 show-three/dismiss-all cycles (Quartz: +0.93 MB).
+
+### Site and MCP (deployed, no package)
+
+- `get_usage_example` takes the installed version into account: for `@voltui/components` older than a capability the
+  example needs (the Input OTP naming of 1.5.0), it withholds that example and says what to use instead
+  (`versionGate`) (VOLT-AUD-008).
+- `find_components` reads "no", "not" and "without" in a query, and maps "async" and "pane"; a new 21-query held-out set
+  is reported beside the audit's queries (VOLT-AUD-009).
+- Recipes says which engine a live preview runs on (VOLT-AUD-006); the Drawer page documents its layout; the scroll
+  reveal animation no longer throws `commitStyles` errors across locale and route changes (angular-movement 1.7,
+  VOLT-AUD-014); `docs/headless-backends.md` lists, compiled, what changes when switching to Quartz (VOLT-AUD-010);
+  COMPONENT_STATUS says how families are counted (VOLT-AUD-011).
+
+### Verification and CI (repository only, no package)
+
+- Browser jobs pin `ubuntu-24.04`, the Playwright cache is keyed on the browser revision and each suite writes its own
+  output (VOLT-AUD-004, -007); Storybook runs axe on every story it renders (VOLT-AUD-013); a recipe's timer test no
+  longer depends on the machine's motion setting (VOLT-AUD-016); build-time advisories reduced from 31 to 25 with
+  scoped overrides (VOLT-AUD-015); `pnpm check:backend-migration`; `release:readiness` counts the component source the
+  CLI registry carries.
+
+### Known limitations (no package)
+
+- Quartz Headless 0.16.0 still declares Angular 21 peers only: `@voltui/components/quartz` stays Angular 21.2+
+  (VOLT-AUD-003). No assistive-technology session has been run (VOLT-AUD-012, rows 29–31 added, NOT TESTED).
+
 ## [1.5.0] - 2026-12-10
 
 ### Release trust and production assurance (`@voltui/components`, patch; `@voltui/cli`, patch; `@voltui/agent`, patch)

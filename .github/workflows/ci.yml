@@ -120,7 +120,7 @@ jobs:
     name: Library, CLI and agent packages · consumer e2e
     needs: changes
     if: needs.changes.outputs.packages == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -146,6 +146,11 @@ jobs:
 
       - name: Compile what the MCP server hands an agent (both modes, both backends)
         run: pnpm check:mcp-examples
+
+      # Every input the Quartz entry does not carry over compiles on the default entry and is a
+      # template error with Quartz, as the generated migration list says (VOLT-AUD-010).
+      - name: Compile the backend migration list against both entries
+        run: pnpm check:backend-migration
 
       - name: Check CLI package
         run: pnpm pack:cli
@@ -206,6 +211,11 @@ jobs:
       - name: Upgrade a project made by the published CLI with the source CLI
         run: pnpm check:upgrade
 
+      # npm's latest CLI may already copy the source's shared helper; 1.4.0 does not, so the refusal
+      # to overwrite an untouched older helper keeps being exercised.
+      - name: Upgrade a project made by CLI 1.4.0 with the source CLI
+        run: pnpm check:upgrade --from=1.4.0
+
       - name: Upload the published report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -220,7 +230,7 @@ jobs:
     if: needs.changes.outputs.contracts == 'true'
     # Pinned: Playwright's WebKit does not launch on ubuntu-26.04, which ubuntu-latest started rolling
     # out to on 2026-11-07 (every launch fails with "Target page, context or browser has been closed").
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     strategy:
@@ -250,7 +260,7 @@ jobs:
     name: Packed package on Angular ${{ matrix.angular }}
     needs: changes
     if: needs.changes.outputs.compat == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     strategy:
@@ -436,7 +446,7 @@ jobs:
   e2e:
     name: Docs e2e (${{ matrix.shard }}/2)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -480,7 +490,7 @@ jobs:
     needs: [changes, build]
     if: needs.changes.outputs.parity == 'true'
     # Pinned for WebKit: see the contracts job.
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
@@ -524,6 +534,14 @@ jobs:
           E2E_SERVER: preview
           E2E_PORT: 5177
 
+      # Leaving a route or switching locale while scroll reveals run (VOLT-AUD-014): each engine threw
+      # its own InvalidStateError, so this too runs in every browser, without retries.
+      - name: Animation lifecycle across navigation
+        run: pnpm exec playwright test e2e/motion-lifecycle.spec.ts --project=${{ matrix.browser }} --retries=0
+        env:
+          E2E_SERVER: preview
+          E2E_PORT: 5178
+
       - name: Upload the parity report and the differing screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -536,7 +554,7 @@ jobs:
   ssr:
     name: Server render and hydration (${{ matrix.shard }}/4)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -600,7 +618,7 @@ jobs:
   recipes:
     name: Recipes · server render · hydration · e2e · SEO (${{ matrix.shard }}/4)
     needs: build-recipes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -655,7 +673,7 @@ jobs:
     name: Storybook · typecheck · coverage · build · smoke
     needs: changes
     if: needs.changes.outputs.storybook == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

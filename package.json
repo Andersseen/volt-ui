@@ -1,6 +1,6 @@
 {
   "name": "volt-ui",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "type": "module",
   "bin": {
     "volt": "./cli/bin/volt",
@@ -101,6 +101,7 @@
     "check:examples": "node scripts/check-examples.mjs",
     "check:upgrade": "node scripts/check-upgrade.mjs",
     "check:mcp-examples": "node scripts/check-mcp-examples.mjs",
+    "check:backend-migration": "node scripts/check-backend-migration.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
     "check:published": "node scripts/check-published.mjs",
     "generate:compositions": "node scripts/generate-compositions.mjs",
@@ -146,7 +147,7 @@
     "@etyma/core": "1.1.0",
     "@floating-ui/dom": "^1.6.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "angular-movement": "^1.2.0",
+    "angular-movement": "^1.7.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lumen-icons": "^0.3.1",

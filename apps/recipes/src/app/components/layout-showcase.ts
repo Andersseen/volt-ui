@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import type { LayoutMetadata } from '../lib/layouts-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
+import { PreviewEngine } from './preview-engine';
 import { VoltAlert, VoltAlertDescription, VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 
@@ -19,6 +20,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-layout-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    PreviewEngine,
     SampleContentNote,
     RouterLink,
     CompositionSource,
@@ -36,8 +38,11 @@ import { SampleContentNote } from './sample-content-note';
 
       <app-sample-content-note [entryId]="'layouts/' + layout().slug" />
 
-      <div class="overflow-hidden rounded-xl border border-border">
-        <ng-content />
+      <div class="space-y-2">
+        <div class="overflow-hidden rounded-xl border border-border">
+          <ng-content />
+        </div>
+        <app-preview-engine />
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">

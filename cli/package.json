@@ -1,6 +1,6 @@
 {
   "name": "@voltui/cli",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "CLI that copies accessible Volt UI Angular components into your project (shadcn-style copy-and-own, built on ng-primitives and Tailwind CSS v4).",
   "homepage": "https://voltui.dev",
   "repository": {

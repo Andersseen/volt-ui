@@ -3,8 +3,8 @@
 **Status: NOT TESTED with assistive technology.** No screen-reader session has been run for the 1.4
 verification or for plan 08 (2026-11-27): no VoiceOver, NVDA or TalkBack session was available to the
 agent that implemented it, and simulated output is not evidence. Plan 13 (2026-12-03) added rows 19–21;
-no session was run for them either, nor for rows 22–27 (plan 14) or 28 (plan 15, 2026-12-04). **All 28 rows are
-open.** Rows are numbered by identity, not by position. Automated
+no session was run for them either, nor for rows 22–27 (plan 14), 28 (plan 15, 2026-12-04) or 29–31 (plan 21,
+2026-12-11). **All 31 rows are open.** Rows are numbered by identity, not by position. Automated
 evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is in
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
 
@@ -87,6 +87,20 @@ browser's accessibility tree (one text field per OTP; names from `aria-label`, `
 `<label for>` and the default) in Chromium, Firefox and WebKit. That is what the browser computes, not what a screen
 reader speaks: row 28 stays NOT TESTED until a line with an assistive-technology version and a tester is added above.
 Also check a `<label for>` that points at the OTP's `id` (fixed in Plan 20: the default name used to override it).
+
+## Plan 21 additions (audit VOLT-AUD-012) — NOT TESTED
+
+The December 2026 audit asked for a priority pack on a real phone and a desktop screen reader. No assistive-technology
+session was available for Plan 21 either; these rows are the pack, not results. Run them before the Priority-1 rows above.
+
+| #   | Component          | Steps                                                                                                                                                                                                      | Expected announcement / behaviour                                                                                                                      |
+| --- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 29  | Drawer with a form | Phone (TalkBack + Chrome, VoiceOver + iOS Safari) at 320–375 px: open the drawer form (fixtures `two-engine.html#<engine>/drawer-form`), swipe through every field, open the soft keyboard on the last one | Dialog role and title on open; every field reachable and read; the focused field scrolls into view above the keyboard; nothing read outside the drawer |
+| 30  | Input OTP name     | Desktop and phone: a field labelled "Code" through `<label for>`, then through `aria-labelledby`                                                                                                           | One field named "Code" in both cases, never "One-time password"; the hint is the description                                                           |
+| 31  | Toast queue        | Show three toasts, dismiss the first with its Close button, then dismiss all                                                                                                                               | Each toast announced once, politely (error: assertively); dismissing one never re-announces the others; focus returns to the page                      |
+
+Automated support (not a substitute): `e2e/contracts/two-engine-drawer-reflow.spec.ts`, `two-engine-otp-name.spec.ts` and
+`two-engine-toast.spec.ts` in Chromium, Firefox and WebKit.
 
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 
