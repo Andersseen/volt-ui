@@ -10,7 +10,7 @@ describe('official landing page', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('runs the five sections in order and presents the primary journeys', async () => {
-    // Reduced motion: the stats show their real values instead of waiting to count up on scroll.
+    // Reduced motion: every section renders its final state at once.
     vi.spyOn(window, 'matchMedia').mockImplementation(
       query =>
         ({
@@ -26,14 +26,17 @@ describe('official landing page', () => {
     // one landmark from each of the five, top to bottom.
     expect(
       screen.getByRole('heading', {
-        name: 'Ship Angular interfaces from components you can own.',
+        name: 'Angular UI components you can install or own.',
       })
     ).toBeInTheDocument();
     // Asserted against the generated stats rather than literals, so the page and the
-    // repo can never disagree the way hand-written numbers did.
-    expect(screen.getAllByText(`${SITE_STATS.components}`).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(`${SITE_STATS.tests}`).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(`${SITE_STATS.themeCombos}`).length).toBeGreaterThanOrEqual(1);
+    // repo can never disagree the way hand-written numbers did. Static: no count-up animation
+    // shows a wrong number on the way to the right one.
+    const proof = (id: string) => document.querySelector(`[data-proof="${id}"]`);
+    expect(proof('components')).toHaveTextContent(`${SITE_STATS.components}`);
+    expect(proof('themes')).toHaveTextContent(`${SITE_STATS.themeCombos}`);
+    expect(proof('license')).toHaveTextContent('MIT');
+    expect(document.querySelector('app-count-up')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Own the source' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
@@ -42,17 +45,18 @@ describe('official landing page', () => {
     ).toBeInTheDocument();
     // Navigation is a link, and the link is the only tab stop: no focusable host around it
     // (audit 20261211 H-02, six empty `volt-button[tabindex=0]` hosts from `routerLink`).
-    expect(screen.getByRole('link', { name: 'Start building' })).toHaveAttribute('href');
+    expect(screen.getByRole('link', { name: 'Quickstart' })).toHaveAttribute(
+      'href',
+      '/docs/quickstart'
+    );
     expect(screen.getAllByText('Browse components').length).toBeGreaterThanOrEqual(1);
     expect(
       document.querySelectorAll('volt-button[tabindex], volt-button[routerlink]')
     ).toHaveLength(0);
   });
 
-  it('routes the secondary hero call to action to the theme studio', async () => {
+  it('leads with the Quickstart and the catalog, and keeps Theme Studio a click away', async () => {
     const { fixture } = await render(Home, { providers: [provideRouter([])] });
-
-    expect(screen.getByRole('link', { name: 'Try the theme studio' })).toBeInTheDocument();
 
     /*
      * Read from the directive rather than from a `routerlink` attribute. The link is a
@@ -64,7 +68,25 @@ describe('official landing page', () => {
       .queryAll(By.directive(RouterLink))
       .map(link => link.injector.get(RouterLink).urlTree?.toString());
 
+    expect(targets).toContain('/docs/quickstart');
+    expect(targets).toContain('/docs/components');
+    // Theme Studio moved out of the hero into the playground section, next to what it customises.
     expect(targets).toContain('/create-theme');
+  });
+
+  it('names the facts an evaluator checks: license, stability policy and release notes', async () => {
+    await render(Home, { providers: [provideRouter([])] });
+    const facts = screen.getByRole('list', { name: 'Project facts' });
+
+    expect(facts).toHaveTextContent('MIT license');
+    expect(screen.getByRole('link', { name: /stability policy/ })).toHaveAttribute(
+      'href',
+      '/docs/versioning'
+    );
+    expect(screen.getByRole('link', { name: /What's new in/ })).toHaveAttribute(
+      'href',
+      `https://github.com/Andersseen/volt-ui/releases/tag/components-v${SITE_STATS.publishedVersion}`
+    );
   });
 
   it("carries the reader's language into the hero links", async () => {
@@ -80,6 +102,6 @@ describe('official landing page', () => {
       .queryAll(By.directive(RouterLink))
       .map(link => link.injector.get(RouterLink).urlTree?.toString());
 
-    expect(targets).toContain('/es/create-theme');
+    expect(targets).toContain('/es/docs/quickstart');
   });
 });

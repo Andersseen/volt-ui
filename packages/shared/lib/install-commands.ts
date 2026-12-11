@@ -17,6 +17,7 @@ export function installCommandFor(
     const add = `npx @voltui/cli add ${components.join(' ')}`;
     return backend === 'quartz' ? `${add} --base=quartz` : add;
   }
-  const install = 'npm install @voltui/components';
+  // `@angular/cdk` is a required peer of the package, and a fresh `ng new` app does not have it.
+  const install = 'npm install @voltui/components @angular/cdk';
   return backend === 'quartz' ? `${install} ${QUARTZ_PACKAGES}` : install;
 }

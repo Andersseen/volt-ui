@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ComponentPreview } from '../../../../components/component-preview';
 import { MOTION } from '@shared/lib/motion';
@@ -7,11 +7,21 @@ import {
   type ComponentMetadata,
   type ComponentStability,
 } from '../../../../lib/component-metadata';
+import { Prose } from '@shared/components/prose';
 import { Reveal } from '@shared/components/reveal';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { STORYBOOK_URL } from '@shared/lib/storybook';
+import { filterComponentGroups } from '../../../../lib/component-search';
+import { recipesUrl } from '../../../../lib/recipes-site';
 import {
   VoltBadge,
+  VoltButton,
+  VoltEmptyState,
+  VoltEmptyStateDescription,
+  VoltEmptyStateTitle,
+  VoltFormField,
+  VoltInput,
+  VoltLabel,
   VoltCard,
   VoltCardContent,
   VoltCardDescription,
@@ -26,8 +36,16 @@ import {
   imports: [
     RouterLink,
     ComponentPreview,
+    Prose,
     Reveal,
     VoltBadge,
+    VoltButton,
+    VoltEmptyState,
+    VoltEmptyStateDescription,
+    VoltEmptyStateTitle,
+    VoltFormField,
+    VoltInput,
+    VoltLabel,
     VoltCard,
     VoltCardHeader,
     VoltCardTitle,
@@ -42,49 +60,50 @@ import {
         <p class="text-lg text-muted-foreground mt-2">{{ t('components.index.description') }}</p>
       </div>
 
-      <div class="grid gap-3 sm:grid-cols-2">
-        <div class="rounded-lg border border-border bg-muted/20 p-4">
-          <div class="text-sm font-medium text-success">{{ t('catalog.stable') }}</div>
-          <p class="mt-1 text-xs text-muted-foreground">{{ t('catalog.stableBody') }}</p>
+      <!-- Find first: a newcomer arrives with a need ("a modal"), not with Volt's vocabulary. -->
+      <div class="space-y-3">
+        <volt-form-field>
+          <volt-label>{{ t('components.index.searchLabel') }}</volt-label>
+          <volt-input
+            type="search"
+            autocomplete="off"
+            [value]="query()"
+            (valueChange)="query.set($event)"
+            [placeholder]="t('components.index.searchPlaceholder')"
+          />
+        </volt-form-field>
+        <div class="flex min-h-8 flex-wrap items-center justify-between gap-2">
+          <p class="text-sm text-muted-foreground" aria-live="polite" data-testid="component-count">
+            {{ t('components.index.showing', { shown: shownCount(), total: totalCount }) }}
+          </p>
+          @if (query()) {
+            <volt-button variant="ghost" size="sm" (click)="query.set('')">
+              {{ t('components.index.clear') }}
+            </volt-button>
+          }
         </div>
-        <div class="rounded-lg border border-border bg-muted/20 p-4">
-          <div class="text-sm font-medium text-info">{{ t('catalog.beta') }}</div>
-          <p class="mt-1 text-xs text-muted-foreground">{{ t('catalog.betaBody') }}</p>
-        </div>
+        <app-prose
+          class="block text-sm text-muted-foreground"
+          [text]="t('components.index.maturity', { versioning: path('/docs/versioning') })"
+        />
       </div>
 
-      <div class="w-full h-px bg-border"></div>
-
-      <div class="p-4 rounded-lg border border-border bg-muted/30">
-        <p class="text-sm">
-          <span class="font-medium">{{ t('catalog.quickInstall') }}</span>
-          <code class="px-1.5 py-0.5 bg-muted rounded mx-1"
-            >npx &#64;voltui/cli add [component]</code
-          >
-          {{ t('catalog.orBrowse') }}
-          <a
-            routerLink="/docs/introduction"
-            class="ml-1 text-primary underline underline-offset-4"
-            >{{ t('catalog.learnMore') }}</a
-          >
-        </p>
-      </div>
-
-      <volt-card>
-        <volt-card-header>
-          <volt-card-title>{{ t('components.index.storybookTitle') }}</volt-card-title>
-          <volt-card-description>{{ t('components.index.storybookBody') }}</volt-card-description>
-        </volt-card-header>
-        <volt-card-content>
-          <a voltButton variant="outline" [href]="storybookUrl" target="_blank" rel="noopener">
-            {{ t('components.index.storybookCta') }}
-            <span class="sr-only">{{ t('nav.externalLink') }}</span>
-          </a>
-        </volt-card-content>
-      </volt-card>
+      @if (shownCount() === 0) {
+        <volt-empty-state class="rounded-xl border border-dashed border-border py-12">
+          <volt-empty-state-title>
+            {{ t('components.index.emptyTitle', { query: query() }) }}
+          </volt-empty-state-title>
+          <volt-empty-state-description>
+            {{ t('components.index.emptyBody') }}
+          </volt-empty-state-description>
+          <volt-button variant="outline" size="sm" class="mt-4" (click)="query.set('')">
+            {{ t('components.index.clear') }}
+          </volt-button>
+        </volt-empty-state>
+      }
 
       <div class="space-y-8">
-        @for (group of groups; track group.titleKey) {
+        @for (group of shownGroups(); track group.titleKey) {
           <section class="space-y-4">
             <h2 class="text-lg font-semibold">{{ t(group.titleKey) }}</h2>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -112,7 +131,7 @@ import {
                       <div class="flex items-center justify-between gap-2">
                         <h3 class="font-medium group-hover:text-primary">
                           <a
-                            [routerLink]="item.path"
+                            [routerLink]="path(item.path)"
                             class="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
                             >{{ itemLabel(item) }}</a
                           >
@@ -132,6 +151,39 @@ import {
           </section>
         }
       </div>
+
+      <!--
+        Where to go for the jobs this catalog does not do, labelled by the job: whole sections on
+        Recipes, isolated states on Storybook. Below the grid, so they never push it off screen.
+      -->
+      <div class="grid gap-4 border-t border-border pt-8 md:grid-cols-2">
+        <volt-card>
+          <volt-card-header>
+            <volt-card-title>{{ t('components.index.recipesTitle') }}</volt-card-title>
+            <volt-card-description>{{ t('components.index.recipesBody') }}</volt-card-description>
+          </volt-card-header>
+          <volt-card-content>
+            <a voltButton variant="outline" [href]="recipesHref()" target="_blank" rel="noopener">
+              {{ t('components.index.recipesCta') }}
+              <span class="sr-only">{{ t('nav.externalLink') }}</span>
+            </a>
+          </volt-card-content>
+        </volt-card>
+        <volt-card>
+          <volt-card-header>
+            <volt-card-title>{{ t('components.index.storybookTitle') }}</volt-card-title>
+            <volt-card-description>{{
+              t('components.index.storybookStates')
+            }}</volt-card-description>
+          </volt-card-header>
+          <volt-card-content>
+            <a voltButton variant="outline" [href]="storybookUrl" target="_blank" rel="noopener">
+              {{ t('components.index.storybookCta') }}
+              <span class="sr-only">{{ t('nav.externalLink') }}</span>
+            </a>
+          </volt-card-content>
+        </volt-card>
+      </div>
     </div>
   `,
 })
@@ -139,8 +191,31 @@ export default class ComponentsIndexPage {
   private readonly translations = injectAppI18n();
 
   protected readonly t = this.translations.t;
+  protected readonly path = this.translations.path;
 
   readonly groups = COMPONENT_GROUPS;
+
+  /** What the visitor typed. Local state: the catalog is short enough to filter as they type. */
+  readonly query = signal('');
+
+  protected readonly totalCount = COMPONENT_GROUPS.reduce(
+    (sum, group) => sum + group.components.length,
+    0
+  );
+
+  protected readonly shownGroups = computed(() =>
+    filterComponentGroups(this.groups, this.query(), (component, group) => ({
+      name: this.itemLabel(component),
+      description: component.descriptionKey ? this.t(component.descriptionKey) : '',
+      group: this.t(group.titleKey),
+    }))
+  );
+
+  protected readonly shownCount = computed(() =>
+    this.shownGroups().reduce((sum, group) => sum + group.components.length, 0)
+  );
+
+  protected readonly recipesHref = computed(() => recipesUrl(this.translations.locale()));
 
   protected readonly storybookUrl = STORYBOOK_URL;
 

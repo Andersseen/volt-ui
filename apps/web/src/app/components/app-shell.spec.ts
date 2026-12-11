@@ -26,11 +26,18 @@ describe('application shell', () => {
       'href',
       '/create-theme'
     );
-    // Blocks, layouts and recipes are their own site now: the landing and the footer link to it,
-    // the primary navigation stays about the library.
-    expect(screen.queryByRole('link', { name: /Gallery|Recipes/ })).not.toBeInTheDocument();
+    // Whole sections and layouts are their own site. The navigation names that job directly
+    // (website audit 2026-12-11: no nav entry led there), as one link rather than its catalogs.
+    expect(screen.getByRole('link', { name: 'Recipes' })).toHaveAttribute(
+      'href',
+      'https://recipes.voltui.dev/'
+    );
     expect(screen.queryByRole('link', { name: 'Layouts' })).not.toBeInTheDocument();
-    expect(screen.getByText(`v${SITE_STATS.publishedVersion}`)).toBeInTheDocument();
+    // The release badge opens the notes of the release it names.
+    expect(screen.getByText(`v${SITE_STATS.publishedVersion}`).closest('a')).toHaveAttribute(
+      'href',
+      `https://github.com/Andersseen/volt-ui/releases/tag/components-v${SITE_STATS.publishedVersion}`
+    );
   });
 
   it('renders useful footer navigation and repository metadata', async () => {

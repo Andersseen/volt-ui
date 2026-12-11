@@ -72,12 +72,32 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
             </span>
           </a>
           @if (badge()) {
-            <volt-badge
-              variant="secondary"
-              class="hidden border-none font-mono text-xs shadow-sm ring-1 ring-border/50 lg:inline-flex"
-            >
-              {{ badge() }}
-            </volt-badge>
+            @if (badgeHref()) {
+              <a
+                voltButton
+                variant="ghost"
+                size="sm"
+                [href]="badgeHref()"
+                target="_blank"
+                rel="noreferrer"
+                class="hidden h-auto px-1 py-0.5 lg:inline-flex"
+              >
+                <volt-badge
+                  variant="secondary"
+                  class="border-none font-mono text-xs shadow-sm ring-1 ring-border/50 hover:ring-primary/50"
+                >
+                  {{ badge() }}
+                </volt-badge>
+                <span class="sr-only">{{ t('nav.releaseNotes') }} {{ t('nav.externalLink') }}</span>
+              </a>
+            } @else {
+              <volt-badge
+                variant="secondary"
+                class="hidden border-none font-mono text-xs shadow-sm ring-1 ring-border/50 lg:inline-flex"
+              >
+                {{ badge() }}
+              </volt-badge>
+            }
           }
         </div>
 
@@ -148,6 +168,8 @@ export class SiteHeader {
   /** Shown beside the mark: "Volt UI", "Volt UI". The badge says which site this is. */
   readonly name = input.required<string>();
   readonly badge = input<string>('');
+  /** Where the badge leads (the release notes of the version it names), or nothing. */
+  readonly badgeHref = input<string>('');
   /** The localized root of this site. */
   readonly home = input.required<string>();
   readonly links = input.required<readonly SiteNavLink[]>();

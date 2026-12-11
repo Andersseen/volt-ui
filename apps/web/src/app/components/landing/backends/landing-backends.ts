@@ -68,7 +68,7 @@ const QUARTZ = 'Quartz Headless';
               />
               <app-choice-card
                 [name]="t('landing.backends.copyLabel')"
-                [body]="t('landing.backends.copyBody')"
+                [body]="t('landing.backends.copyOwnBody')"
                 [selected]="mode() === 'copy'"
               />
             </div>

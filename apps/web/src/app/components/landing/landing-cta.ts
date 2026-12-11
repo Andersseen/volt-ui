@@ -8,7 +8,10 @@ import { SITE_STATS } from '../../lib/generated/site-stats';
 import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
 import { Reveal } from '@shared/components/reveal';
 
-/** Closing call to action. */
+/**
+ * Closing call to action: the catalog, and the source an evaluator reads before adopting a
+ * library. Starring the repository is something to do after, not an adoption step.
+ */
 @Component({
   selector: 'app-landing-cta',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -66,7 +69,8 @@ import { Reveal } from '@shared/components/reveal';
             [moveWhileTap]="press"
           >
             <lmn-github [size]="16" />
-            {{ t('landing.cta.star') }}
+            {{ t('landing.cta.source') }}
+            <span class="sr-only">{{ t('nav.externalLink') }}</span>
           </a>
         </div>
       </volt-card>

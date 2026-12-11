@@ -10,21 +10,29 @@ export interface Step {
   readonly code: string;
 }
 
-/** From install to an agent that writes Volt for you. Code samples are exhibits, not copy. */
+/**
+ * From install to an agent that writes Volt for you. Code samples are exhibits, not copy.
+ *
+ * One distribution mode from start to finish: the copy-and-own story imports only local files
+ * (`./ui/*`, the theme CSS `volt theme add` wrote), never `@voltui/components`.
+ */
 export const STEPS: readonly Step[] = [
   {
     id: 'install',
     labelKey: 'landing.steps.install.label',
     titleKey: 'landing.steps.install.title',
-    bodyKey: 'landing.steps.install.body',
+    bodyKey: 'landing.steps.install.bodyCopy',
     file: 'terminal',
     code: [
       '$ npx @voltui/cli init',
-      '$ npx @voltui/cli add dialog form-field',
+      '$ npx @voltui/cli add dialog form-field theme',
+      '$ npx @voltui/cli theme add ember-soft',
       '',
       '✓ dialog       src/app/ui/dialog',
       '✓ form-field   src/app/ui/form-field',
+      '✓ theme        src/app/ui/theme',
       '✓ button       src/app/ui/button   (dependency)',
+      '✓ ember-soft   src/styles/volt     (theme CSS)',
     ].join('\n'),
   },
   {
@@ -47,10 +55,11 @@ export const STEPS: readonly Step[] = [
     id: 'theme',
     labelKey: 'landing.steps.theme.label',
     titleKey: 'landing.steps.theme.title',
-    bodyKey: 'landing.steps.theme.body',
+    bodyKey: 'landing.steps.theme.bodyCopy',
     file: 'app.config.ts',
     code: [
-      "import { provideVoltTheme } from '@voltui/components';",
+      "// styles.css: @import './styles/volt/presets/ember-soft.css';",
+      "import { provideVoltTheme } from './ui/theme';",
       '',
       'export const appConfig: ApplicationConfig = {',
       '  providers: [',

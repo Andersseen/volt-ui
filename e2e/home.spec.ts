@@ -7,12 +7,15 @@ test.describe('Official landing page', () => {
 
   test('communicates the product and exposes the primary journeys', async ({ page }) => {
     await expect(
-      page.getByRole('heading', { name: 'Ship Angular interfaces from components you can own.' })
+      page.getByRole('heading', { name: 'Angular UI components you can install or own.' })
     ).toBeVisible();
     await expect(page.getByText('npx @voltui/cli add button dialog form-field')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Start building' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Try the theme studio' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Quickstart' }).first()).toHaveAttribute(
+      'href',
+      '/docs/quickstart'
+    );
     await expect(page.getByRole('link', { name: 'Browse components' }).first()).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Project facts' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Own the source' })).toBeVisible();
   });
 
@@ -21,7 +24,7 @@ test.describe('Official landing page', () => {
 
     // The card's point is that the code and the rendered component are the same thing, so
     // change the attribute and assert on both, not on decorative copy.
-    await expect(card.locator('pre')).toContainText('<volt-button variant="solid">');
+    await expect(card.locator('pre')).toContainText('<ui-button variant="solid">');
     await expect(card.locator('.stage volt-button')).toBeVisible();
 
     await card.getByRole('radio', { name: 'outline' }).click();
@@ -52,9 +55,9 @@ test.describe('Official landing page', () => {
     await page.reload();
 
     await expect(
-      page.getByRole('heading', { name: 'Ship Angular interfaces from components you can own.' })
+      page.getByRole('heading', { name: 'Angular UI components you can install or own.' })
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Start building' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Quickstart' }).first()).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth

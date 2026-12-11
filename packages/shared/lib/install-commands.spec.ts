@@ -11,10 +11,12 @@ describe('installCommandFor', () => {
     );
   });
 
-  it('installs the package, with the Quartz engine packages when Quartz is the backend', () => {
-    expect(installCommandFor('ng-primitives', 'package')).toBe('npm install @voltui/components');
+  it('installs the package and its required CDK peer, with the Quartz engine packages when Quartz is the backend', () => {
+    expect(installCommandFor('ng-primitives', 'package')).toBe(
+      'npm install @voltui/components @angular/cdk'
+    );
     expect(installCommandFor('quartz', 'package')).toBe(
-      'npm install @voltui/components @quartz-headless/core @quartz-headless/primitives'
+      'npm install @voltui/components @angular/cdk @quartz-headless/core @quartz-headless/primitives'
     );
   });
 });

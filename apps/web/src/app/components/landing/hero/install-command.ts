@@ -29,7 +29,8 @@ export const INSTALL_COMMAND = installCommandFor('ng-primitives', 'copy');
       class="flex max-w-xl items-center gap-2 bg-background/70 p-2 pl-4 text-left shadow-xl shadow-black/5 backdrop-blur"
     >
       <lmn-terminal [size]="16" class="shrink-0 text-primary" />
-      <code class="min-w-0 flex-1 truncate font-mono text-xs sm:text-sm">{{ shown() }}</code>
+      <!-- Wraps rather than truncates: on a phone an ellipsis hid the end of the command. -->
+      <code class="min-w-0 flex-1 break-words font-mono text-xs sm:text-sm">{{ shown() }}</code>
       <volt-button
         variant="ghost"
         size="icon"
@@ -46,6 +47,24 @@ export const INSTALL_COMMAND = installCommandFor('ng-primitives', 'copy');
       </volt-button>
     </volt-card>
     <span class="sr-only" role="status">{{ copied() ? t('landing.hero.copied') : '' }}</span>
+    @if (!command()) {
+      <!--
+        The visitor's backend choice persists across visits, so the hero says which one this
+        command is for, and offers the recommended setup back when it is not the default.
+      -->
+      <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+        <span data-testid="hero-backend">{{
+          backend() === 'quartz'
+            ? t('landing.hero.backendQuartz')
+            : t('landing.hero.backendDefault')
+        }}</span>
+        @if (backend() === 'quartz') {
+          <volt-button variant="link" size="sm" class="h-auto p-0 text-xs" (click)="useDefault()">
+            {{ t('landing.hero.useDefault') }}
+          </volt-button>
+        }
+      </p>
+    }
   `,
 })
 export class InstallCommand {
@@ -55,12 +74,17 @@ export class InstallCommand {
    * backend the visitor picked (`--base=quartz` is part of what they would run).
    */
   readonly command = input<string>('');
-  private readonly backend = inject(BackendStore).backend;
+  private readonly backends = inject(BackendStore);
+  protected readonly backend = this.backends.backend;
   protected readonly shown = computed(
     () => this.command() || installCommandFor(this.backend(), 'copy')
   );
   protected readonly press = TAP_PRESS;
   readonly copied = signal(false);
+
+  protected useDefault(): void {
+    this.backends.set('ng-primitives');
+  }
 
   async copy(): Promise<void> {
     await navigator.clipboard.writeText(this.shown());
