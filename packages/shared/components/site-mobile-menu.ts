@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LmnMenuIcon, LmnXIcon } from 'lumen-icons';
+import { LmnGithubIcon, LmnMenuIcon, LmnXIcon } from 'lumen-icons';
 import { MoveEnterDirective } from 'angular-movement';
 import {
   VoltDrawer,
@@ -29,6 +29,7 @@ import type { SiteNavCollapse, SiteNavLink } from './site-nav';
     VoltDrawerTitle,
     VoltDrawerDescription,
     VoltDrawerClose,
+    LmnGithubIcon,
     LmnMenuIcon,
     LmnXIcon,
     MoveEnterDirective,
@@ -92,6 +93,22 @@ import type { SiteNavCollapse, SiteNavLink } from './site-nav';
             }
           }
         </nav>
+        @if (github()) {
+          <!-- The header shows its own GitHub link from sm up; below that, this is the only one. -->
+          <div class="border-t border-border p-4 sm:hidden">
+            <a
+              voltButton
+              variant="ghost"
+              [href]="github()"
+              target="_blank"
+              rel="noreferrer"
+              class="h-11 w-full justify-start gap-3 px-3 text-base font-medium text-muted-foreground"
+            >
+              <lmn-github [size]="20" />
+              {{ t('nav.github') }}
+            </a>
+          </div>
+        }
       </div>
     </ng-template>
   `,
@@ -99,6 +116,8 @@ import type { SiteNavCollapse, SiteNavLink } from './site-nav';
 export class SiteMobileMenu {
   readonly links = input.required<readonly SiteNavLink[]>();
   readonly collapse = input<SiteNavCollapse>('md');
+  /** The repository link the header hides below `sm`, to keep the row inside 320px. */
+  readonly github = input<string>('');
 
   protected readonly t = injectAppI18n().t;
   /** Links stagger in behind the drawer, so the panel reads as arriving rather than appearing. */

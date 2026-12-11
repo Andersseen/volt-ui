@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LmnGithubIcon } from 'lumen-icons';
 import { VoltBadge, VoltNativeButton } from 'volt';
@@ -30,6 +30,17 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
     ThemeSwitcher,
   ],
   template: `
+    <!--
+      Skip link: the first stop on every page, visible once focused. It focuses <main> itself
+      rather than following "#main-content", which <base href="/"> would turn into the home page.
+    -->
+    <a
+      voltButton
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60]"
+      (click)="skipToContent($event)"
+      >{{ t('nav.skipToContent') }}</a
+    >
     <header class="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-xl">
       <div
         class="mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 lg:px-8"
@@ -108,10 +119,16 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
             }
           </nav>
 
+          <!--
+            Below sm the GitHub link moves into the menu drawer: at 320px the row was 329px wide and
+            cut the menu button off (audit 20261211 H-05, I-01, C-03, CT-04). display:none removes
+            this copy from the tab order and the accessibility tree, so only one is ever reachable.
+          -->
           <a
             voltButton
             variant="outline"
             size="icon"
+            class="hidden sm:inline-flex"
             [href]="github()"
             target="_blank"
             rel="noreferrer"
@@ -121,7 +138,7 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
           </a>
           <app-language-switcher />
           <app-theme-switcher />
-          <app-site-mobile-menu [links]="links()" [collapse]="collapse()" />
+          <app-site-mobile-menu [links]="links()" [collapse]="collapse()" [github]="github()" />
         </div>
       </div>
     </header>
@@ -138,7 +155,15 @@ export class SiteHeader {
   readonly collapse = input<SiteNavCollapse>('md');
 
   protected readonly t = injectAppI18n().t;
+  private readonly document = inject(DOCUMENT);
   protected readonly active = ACTIVE;
+
+  protected skipToContent(event: Event): void {
+    const main = this.document.getElementById('main-content');
+    if (!main) return;
+    event.preventDefault();
+    main.focus();
+  }
   protected readonly navClasses = {
     md: 'hidden items-center gap-1 md:flex',
     xl: 'hidden items-center gap-1 xl:flex',

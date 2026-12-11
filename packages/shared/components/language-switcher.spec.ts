@@ -22,6 +22,26 @@ async function renderNavigated() {
 }
 
 describe('LanguageSwitcher', () => {
+  it('starts its name with the visible code and marks each language name with its language', async () => {
+    const user = userEvent.setup();
+    await renderNavigated();
+    const trigger = screen.getByTestId('language-trigger');
+    // Label in Name (WCAG 2.5.3, audit 20261211 H-10): the button shows EN, so its name starts with EN.
+    expect(trigger).toHaveTextContent('EN');
+    expect(trigger.getAttribute('aria-label')).toMatch(/^EN\b/);
+
+    await user.click(trigger);
+    // Language of Parts (WCAG 3.1.2, H-09): each option's name is in its own language.
+    for (const [locale, name] of [
+      ['en', 'English'],
+      ['es', 'Español'],
+      ['uk', 'Українська'],
+    ]) {
+      const option = await screen.findByTestId(`language-option-${locale}`);
+      expect(option.querySelector(`[lang="${locale}"]`)).toHaveTextContent(name);
+    }
+  });
+
   it('shows a loading state while the catalog is in flight, and clears it once resolved', async () => {
     const user = userEvent.setup();
     const { fixture } = await renderNavigated();

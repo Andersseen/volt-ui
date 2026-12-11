@@ -112,7 +112,8 @@ const DENSITIES = [
         type="button"
         class="shrink-0"
         (click)="toggleDark()"
-        [attr.aria-label]="t('nav.toggleDark')"
+        [attr.aria-label]="t('nav.darkMode')"
+        [attr.aria-pressed]="isDark()"
       >
         @if (isDark()) {
           <lmn-moon [size]="20" />
