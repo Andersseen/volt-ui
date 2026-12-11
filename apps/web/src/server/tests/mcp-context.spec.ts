@@ -3,7 +3,6 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createMcpServer } from '../routes/mcp';
 import { COMPONENT_API } from '../routes/mcp/api.generated';
-import { RELEASES } from '../../../../../packages/shared/lib/release-availability.generated';
 import EXCEPTIONS from '../../../../../packages/volt/src/lib/quartz/contract-exceptions.json';
 
 /** Backend- and version-aware answers (plan 16, workstream B), through the MCP protocol. */
@@ -93,16 +92,15 @@ describe('MCP consumer context', () => {
     expect(answer.quartz.upgradeRequired).toContain('1.4.1');
   });
 
-  it('reports what the source has and npm does not, whatever the version number says', async () => {
-    const answer = (
-      await call('get_component', {
-        name: 'input-otp',
-        componentsVersion: RELEASES['@voltui/components'].source,
-      })
-    ).body();
-    expect(answer.availability.notInInstalledVersion.map((c: { id: string }) => c.id)).toContain(
-      'components.input-otp-naming'
-    );
+  it('reports a capability the installed version lacks, and not once it has it', async () => {
+    // `components.input-otp-naming` is `since: 1.5.0`; npm's 1.4.1 shipped without it. Fixed
+    // versions, not RELEASES: the answer depends on the installed version, not on what the source is.
+    const naming = async (componentsVersion: string) =>
+      (await call('get_component', { name: 'input-otp', componentsVersion }))
+        .body()
+        .availability.notInInstalledVersion.map((c: { id: string }) => c.id);
+    expect(await naming('1.4.1')).toContain('components.input-otp-naming');
+    expect(await naming('1.5.0')).not.toContain('components.input-otp-naming');
   });
 
   it('generates --base for the CLI and refuses it for a CLI without it', async () => {

@@ -30,6 +30,8 @@ describe('CI scope of a pull request', () => {
       ['web', 'parity'],
     ],
     ['the parity inventory', ['e2e/visual-parity/inventory.json'], ['web', 'parity']],
+    // Its Firefox and WebKit runs live in the parity job's browser matrix.
+    ['the Quartz demo-loading recovery', ['e2e/backend-loading.spec.ts'], ['web', 'parity']],
     ['a unit spec only', ['packages/volt/src/lib/components/button/button.spec.ts'], []],
   ])('%s', (_, files, expected) => {
     expect(selected(files)).toEqual(expected);

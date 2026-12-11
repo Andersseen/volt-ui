@@ -45,6 +45,13 @@ export default defineConfig({
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
+    {
+      // Only the backend-loading recovery runs in WebKit: how a browser treats a failed module
+      // import differs between engines, and that is the point of the test.
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+      testMatch: /backend-loading\.spec\.ts/,
+    },
   ],
   webServer: {
     command: webServerCommand,

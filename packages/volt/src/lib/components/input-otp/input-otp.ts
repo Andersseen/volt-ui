@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -47,7 +48,7 @@ import { cn } from '../../utils';
       ngpInputOtpInput
       [disabled]="isDisabled()"
       [attr.id]="id() || null"
-      [attr.aria-label]="name()"
+      [attr.aria-label]="name() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
       class="sr-only"
@@ -85,10 +86,18 @@ export class VoltInputOtp implements ControlValueAccessor {
   readonly ariaDescribedby = input<string | null | undefined>(undefined, {
     alias: 'aria-describedby',
   });
-  /** `id` of the real input, so a `<label for>` reaches it. */
+  /**
+   * `id` of the real input, so a `<label for>` reaches it. A label found there after render names
+   * the input in place of the default "One-time password" (a label added later is not noticed).
+   */
   readonly id = input<string>('');
+  /** Whether a `<label for>` reaches the input; read after render, so false on the server. */
+  private readonly labelled = signal(false);
   protected readonly name = computed(
-    () => this.ariaLabel() || this.ariaLabelAttribute() || 'One-time password'
+    () =>
+      this.ariaLabel() ||
+      this.ariaLabelAttribute() ||
+      (this.labelled() ? null : 'One-time password')
   );
   readonly placeholder = input<string>('○');
   private readonly controlDisabled = signal(false);
@@ -106,6 +115,12 @@ export class VoltInputOtp implements ControlValueAccessor {
       () => this.control().nativeElement,
       () => null
     );
+    afterRenderEffect({
+      read: () => {
+        this.id();
+        this.labelled.set((this.control().nativeElement.labels?.length ?? 0) > 0);
+      },
+    });
     // Driven through the primitive's function form rather than the NgpInputOtp host directive:
     // upstream state is read-only and fed by inputs, so a host directive can only receive what
     // a consumer binds — never Volt's own defaults ('○' placeholder, numeric input mode).

@@ -20,7 +20,7 @@ export const ANGULAR_SUPPORT = '21 and 22';
  * The `@voltui/components` version these facts describe. An installed package older than this can lack
  * an input listed here, so answers carry it and consumers can compare.
  */
-export const LIBRARY_VERSION = '1.4.1';
+export const LIBRARY_VERSION = '1.5.0';
 
 export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = {
   button: {

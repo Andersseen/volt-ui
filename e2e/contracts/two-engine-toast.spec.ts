@@ -5,7 +5,9 @@ import { expect, test, type Browser, type Locator, type Page } from '@playwright
  * `e2e/consumer/src/two-engine/toast.ts`): where each notification is, how many show, how they
  * leave (button, swipe, exit animation) and where focus goes when one leaves. The geometry tests
  * load the same page with each engine and compare the boxes; before Plan 19 the default stack had
- * no gap and ignored `maxToasts`, and the Quartz one had a wider gap and the newest on top.
+ * no gap and ignored `maxToasts`, and the Quartz one had a wider gap and the newest on top. Plan 20:
+ * the Quartz entry keeps the notifications past `maxToasts` hidden instead of evicting them, start /
+ * end follow the page direction and a centred stack is no longer capped at half the viewport.
  */
 type Engine = 'ng-primitives' | 'quartz';
 const ENGINES: readonly Engine[] = ['ng-primitives', 'quartz'];
@@ -123,20 +125,110 @@ test.describe('toast stack: the same on both engines', () => {
     }
   });
 
-  test('right-to-left: both engines place the stack the same way', async ({ browser }) => {
+  test('right-to-left: start and end follow the page direction on both engines', async ({
+    browser,
+  }) => {
+    const viewport = { width: 1280, height: 800 };
     const rtl = async (page: Page) => {
       await page.evaluate(() => {
         document.documentElement.dir = 'rtl';
       });
     };
-    for (const placement of ['top-start', 'bottom-end'] as const) {
+    for (const placement of ['top-start', 'bottom-end', 'top-center'] as const) {
       const [primitives, quartz] = await Promise.all(
-        ENGINES.map(engine =>
-          measure(browser, engine, placement, { width: 1280, height: 800 }, rtl)
-        )
+        ENGINES.map(engine => measure(browser, engine, placement, viewport, rtl))
       );
       expect(quartz).toEqual(primitives);
+      expectInside(primitives, viewport);
+      const box = primitives[0];
+      // The configured 24 px offsets, measured from the logical edge (Plan 19 found them physical).
+      if (placement.endsWith('start')) expect(viewport.width - (box.x + box.width)).toBe(24);
+      if (placement.endsWith('end')) expect(box.x).toBe(24);
+      if (placement.endsWith('center')) {
+        expect(Math.abs(box.x - (viewport.width - (box.x + box.width)))).toBeLessThanOrEqual(1);
+      }
     }
+  });
+
+  test('a centred stack at 360 px uses the width between the offsets, not half the viewport', async ({
+    browser,
+  }) => {
+    const viewport = { width: 360, height: 740 };
+    for (const placement of ['top-center', 'bottom-center'] as const) {
+      const [primitives, quartz] = await Promise.all(
+        ENGINES.map(engine => measure(browser, engine, placement, viewport))
+      );
+      expect(quartz).toEqual(primitives);
+      expectInside(primitives, viewport);
+      for (const box of primitives) {
+        // 360 − 24 − 24: Plan 19 measured 180 (a `left: 50%` box is at most 50vw wide).
+        expect(box.width).toBe(312);
+        expect(box.x).toBe(24);
+      }
+    }
+  });
+});
+
+test.describe('toast queue past maxToasts: the same on both engines', () => {
+  async function titles(page: Page): Promise<string[]> {
+    const boxes = await stack(page, await toasts(page).count());
+    return boxes.map(box => box.title);
+  }
+
+  for (const engine of ENGINES) {
+    test(`${engine}: hidden notifications wait and show again as newer ones leave`, async ({
+      page,
+    }) => {
+      await open(page, engine);
+      await page.getByTestId('show-three').click();
+      await page.getByTestId('show-three').click();
+      await expect(toasts(page)).toHaveCount(3);
+      expect(await titles(page)).toEqual(['Toast 4', 'Toast 5', 'Toast 6']);
+      // Six in the page: three shown, three waiting, none evicted.
+      await expect(page.locator('volt-toast')).toHaveCount(6);
+      await expect(page.getByTestId('toast-state')).toHaveAttribute('data-resolved', '0');
+
+      // A visible one leaves: the newest waiting one takes its place.
+      await page.getByTestId('dismiss-newest').click();
+      await expect(page.getByTestId('toast-state')).toHaveAttribute('data-resolved', '1');
+      await expect(toasts(page).locator('volt-toast-title')).toHaveText([
+        'Toast 3',
+        'Toast 4',
+        'Toast 5',
+      ]);
+
+      // A waiting one is dismissed: it never shows.
+      await page.getByTestId('dismiss-first').click();
+      await expect(page.getByTestId('toast-state')).toHaveAttribute('data-resolved', '2');
+      await expect(page.locator('volt-toast')).toHaveCount(4);
+      for (let i = 0; i < 3; i++) await page.getByTestId('dismiss-newest').click();
+      await expect(page.getByTestId('toast-state')).toHaveAttribute('data-resolved', '5');
+      await expect(toasts(page).locator('volt-toast-title')).toHaveText(['Toast 2']);
+
+      await page.getByTestId('dismiss-all').click();
+      await expect(page.locator('volt-toast')).toHaveCount(0);
+      await expect(page.locator('[role="status"][aria-live="polite"]:not(output)')).toHaveCount(6);
+    });
+  }
+
+  test('both engines promote into the same boxes', async ({ browser }) => {
+    const promoted = await Promise.all(
+      ENGINES.map(async engine => {
+        const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+        try {
+          await open(page, engine);
+          await page.getByTestId('show-three').click();
+          await page.getByTestId('show-three').click();
+          await page.getByTestId('dismiss-newest').click();
+          await expect(page.getByTestId('toast-state')).toHaveAttribute('data-resolved', '1');
+          return await stack(page, 3);
+        } finally {
+          await page.close();
+        }
+      })
+    );
+    expect(promoted[1]).toEqual(promoted[0]);
+    expect(promoted[0].map(box => box.title)).toEqual(['Toast 3', 'Toast 4', 'Toast 5']);
   });
 });
 

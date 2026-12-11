@@ -280,3 +280,29 @@
     display: inline-flex;
   }
 }
+
+/*
+ * The ng-primitives toast layer places each placement's `<section>` with inline physical styles:
+ * `start` / `end` were left / right in a right-to-left page too, and a centred stack (`left: 50%`)
+ * could only grow to half the viewport (180 px at 360 px). These rules make start / end follow the
+ * page's direction and let a centred stack use the width between the two offsets, keeping the
+ * configured offsets (`--ngp-toast-offset-*`). `!important` because the section's styles are
+ * inline. The Quartz layer renders the same boxes itself.
+ */
+[data-ngp-toast-container$='-start']:dir(rtl) {
+  left: auto !important;
+  right: var(--ngp-toast-offset-right) !important;
+}
+
+[data-ngp-toast-container$='-end']:dir(rtl) {
+  right: auto !important;
+  left: var(--ngp-toast-offset-left) !important;
+}
+
+[data-ngp-toast-container$='-center'] {
+  left: var(--ngp-toast-offset-left) !important;
+  right: var(--ngp-toast-offset-right) !important;
+  transform: none !important;
+  margin-inline: auto;
+  width: fit-content;
+}

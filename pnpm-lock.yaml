@@ -129,6 +129,9 @@ importers:
       '@etyma/tooling':
         specifier: 1.0.0
         version: 1.0.0(@angular/compiler@22.3.2)
+      '@fontsource-variable/inter':
+        specifier: 5.3.1
+        version: 5.3.1
       '@ng-primitives/mcp':
         specifier: ^0.132.0
         version: 0.132.0
@@ -1253,6 +1256,9 @@ packages:
 
   '@flowview/runtime@0.2.0':
     resolution: {integrity: sha512-vz0Kr4EHnEPgsaoiSiksb0IMrMOfHr4PmpPjPUuSsb9g4Mi3Ba+pwaXOgmueoGGx1KWVap+2muw/smlG8QR2ew==}
+
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -7750,6 +7756,8 @@ snapshots:
   '@floating-ui/utils@0.2.12': {}
 
   '@flowview/runtime@0.2.0': {}
+
+  '@fontsource-variable/inter@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

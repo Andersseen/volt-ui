@@ -10,6 +10,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { AnchorPrimitives, AnchorQuartz } from './anchor';
 import { ArrowPrimitives, ArrowQuartz } from './arrow';
 import { DropdownPrimitives, DropdownQuartz } from './dropdown';
+import { OtpPrimitives, OtpQuartz } from './otp';
 import { ToastPrimitives, ToastQuartz } from './toast';
 import '../styles.css';
 
@@ -23,6 +24,7 @@ const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>
   anchor: { 'ng-primitives': AnchorPrimitives, quartz: AnchorQuartz },
   arrow: { 'ng-primitives': ArrowPrimitives, quartz: ArrowQuartz },
   dropdown: { 'ng-primitives': DropdownPrimitives, quartz: DropdownQuartz },
+  otp: { 'ng-primitives': OtpPrimitives, quartz: OtpQuartz },
   toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
 };
 

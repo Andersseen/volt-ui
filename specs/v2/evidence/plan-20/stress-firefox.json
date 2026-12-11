@@ -1,0 +1,135 @@
+{
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "cycles": 60,
+  "node": "v22.23.1",
+  "date": "2026-12-10T15:50:59.414Z",
+  "runs": {
+    "ng-primitives:dropdown": {
+      "cycleMs": {
+        "n": 60,
+        "median": 38.5,
+        "p90": 41.4,
+        "min": 28.5,
+        "max": 45.4
+      },
+      "before": {
+        "nodes": 23,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 23,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    },
+    "ng-primitives:popover": {
+      "cycleMs": {
+        "n": 60,
+        "median": 30.7,
+        "p90": 39.1,
+        "min": 27.5,
+        "max": 44.2
+      },
+      "before": {
+        "nodes": 21,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 21,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    },
+    "ng-primitives:toast": {
+      "cycleMs": {
+        "n": 60,
+        "median": 69.1,
+        "p90": 82,
+        "min": 58.4,
+        "max": 209.5
+      },
+      "before": {
+        "nodes": 29,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 29,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    },
+    "quartz:dropdown": {
+      "cycleMs": {
+        "n": 60,
+        "median": 48.3,
+        "p90": 62.9,
+        "min": 34.1,
+        "max": 84.1
+      },
+      "before": {
+        "nodes": 24,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 24,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    },
+    "quartz:popover": {
+      "cycleMs": {
+        "n": 60,
+        "median": 46.2,
+        "p90": 66.8,
+        "min": 36.4,
+        "max": 110.4
+      },
+      "before": {
+        "nodes": 22,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 22,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    },
+    "quartz:toast": {
+      "cycleMs": {
+        "n": 60,
+        "median": 60.3,
+        "p90": 78,
+        "min": 58.8,
+        "max": 110.6
+      },
+      "before": {
+        "nodes": 31,
+        "heapMB": null
+      },
+      "after": {
+        "nodes": 31,
+        "heapMB": null
+      },
+      "nodeDelta": 0,
+      "heapDeltaMB": null,
+      "errors": [],
+      "failure": null
+    }
+  }
+}

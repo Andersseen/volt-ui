@@ -12,7 +12,13 @@ import { VoltToastService } from './toast-service';
 interface Inspectable {
   container: {
     instance: {
-      resources(): { rendered: number; injectors: number; exits: number; swipes: number };
+      resources(): {
+        rendered: number;
+        injectors: number;
+        exits: number;
+        swipes: number;
+        paused: number;
+      };
     };
   } | null;
   messages: Map<string, unknown>;
@@ -24,7 +30,7 @@ describe('Quartz toast resources', () => {
     await TestBed.inject(VoltToastService).dismissAll();
   });
 
-  it('releases every notification after dismiss, dismissAll, expiry and eviction', async () => {
+  it('releases every notification after dismiss, dismissAll, expiry and a wait past maxToasts', async () => {
     const service = TestBed.inject(VoltToastService);
     const inspect = service as unknown as Inspectable;
     TestBed.inject(ApplicationRef).tick();
@@ -40,7 +46,7 @@ describe('Quartz toast resources', () => {
       await ref.dismiss();
       await settle();
     }
-    for (let i = 0; i < 5; i++) service.show({ title: `Evicted ${i}`, duration: 60_000 });
+    for (let i = 0; i < 5; i++) service.show({ title: `Queued ${i}`, duration: 60_000 });
     service.show({ title: 'Brief', duration: 30 });
     await new Promise(r => setTimeout(r, 100));
     await settle();
@@ -53,6 +59,7 @@ describe('Quartz toast resources', () => {
         injectors: 0,
         exits: 0,
         swipes: 0,
+        paused: 0,
       });
       expect([...inspect.messages.keys()]).toEqual([]);
       expect(inspect.contents.size).toBe(0);

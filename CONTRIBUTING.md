@@ -6,7 +6,7 @@ tests and documentation are always welcome.
 ## Setup
 
 1. Fork and clone the repository.
-2. Install Node 22 and pnpm 10.
+2. Install Node 22.22.3+ (or 24.15+) and pnpm 10: the root `engines` range.
 3. Run `pnpm install`.
 4. Run `pnpm dev` for the docs application, or `pnpm storybook` for the component reference (stories, controls and the accessibility panel; theme and viewport switches are in the toolbar).
 

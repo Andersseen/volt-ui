@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-10
+
+### Release trust and production assurance (`@voltui/components`, patch; `@voltui/cli`, patch; `@voltui/agent`, patch)
+
+`specs/v2/plans/20-release-trust-production-assurance.md`. No component family, engine or public export is added.
+
+- Fixed: on Quartz, a notification past `maxToasts` is kept and hidden, as on the default backend, instead of evicted;
+  it is promoted when a visible one leaves and its timer keeps running. Hovering a placement pauses every notification
+  in it, hidden ones included; focus pauses the focused one. The last toast difference between the engines is gone.
+- Fixed: in a right-to-left document `*-start` and `*-end` toast placements are logical on both engines (start is the
+  right edge); a centred placement keeps its offsets and is never wider than the viewport minus them.
+- Fixed: a `<label for>` that reaches `volt-input-otp`'s `id` names its input on both engines; the default name
+  "One-time password" no longer overrides it. An `id` with no label keeps the default.
+- CLI: the packed tarball has a README and a LICENSE (1.4.0 had neither); `volt help` no longer pins a future version in
+  its example; `engines.node` is `>=20.19.0`, proven by installing and running the packed CLI on Node 20.19.0.
+- Components and agent: the npm READMEs are accurate for the version they ship: the backend coverage, the Angular strict
+  install table and the API differences are generated from the source; the agent's options are generated from its help.
+- Site (deployed, no package): a Quartz demo that cannot load says so, retries once, and offers "Try again" and "Reload";
+  the engine label never names an engine that is not mounted. Recipes says a preview runs on the default engine when
+  the install command uses Quartz.
+- Verification (repository only): `pnpm check:package-docs` packs the three packages and checks every README and help
+  example against what the tarball actually exports and parses; the visual-parity harness serves Inter from a pinned
+  package and asserts which font each capture used; `check-quartz-consumer --theme=local` adds the theme dimension to
+  the consumer matrix; `e2e/contracts/two-engine-otp-name.spec.ts` reads the OTP name from the accessibility tree.
+
 ### Final backend and consumer reliability (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
 
 `specs/v2/plans/19-final-backend-consumer-reliability.md`.

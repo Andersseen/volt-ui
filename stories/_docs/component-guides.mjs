@@ -169,7 +169,7 @@ export const COMPONENT_GUIDES = {
     when: ['Entering verification codes of a fixed length.'],
     a11y: [
       'Typing, paste and the `pattern` filter are covered by tests.',
-      'The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby` (default “One-time password”); localise it. The cells are not focusable fields.',
+      'The one real input is named by `aria-label` / `ariaLabel` / `aria-labelledby`, or by a `<label for>` that reaches its `id` (default “One-time password”); localise it. The cells are not focusable fields.',
     ],
   },
   'file-upload': {

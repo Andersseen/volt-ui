@@ -19,6 +19,8 @@
  *                          COMPONENT_STATUS.md: which families work with Quartz (pnpm generate:backend-support)
  *   shared/lib/release-availability.generated.ts  source and npm versions of the three packages
  *                                                                              (pnpm stats)
+ *   cli/README.md, cli/agent/README.md  the command lists, from each executable's help
+ *                                                                              (pnpm generate:package-readmes)
  *   apps/web/src/app/demos/quartz/  the Quartz twin of every live demo          (pnpm generate:quartz-demos)
  *   stories/components/*.mdx   Storybook component pages                      (pnpm generate:storybook-docs)
  *   specs/dogfood-inventory.md  where the site itself uses each atom           (pnpm generate:dogfood)
@@ -40,6 +42,7 @@ const CHECKS = [
   ['scripts/generate-seo-files.mjs', 'pnpm generate:seo-files'],
   ['scripts/generate-compositions.mjs', 'pnpm generate:compositions'],
   ['scripts/generate-backend-support.mjs', 'pnpm generate:backend-support'],
+  ['scripts/generate-package-readmes.mjs', 'pnpm generate:package-readmes'],
   ['scripts/generate-quartz-demos.mjs', 'pnpm generate:quartz-demos'],
   ['scripts/check-dogfood.mjs', 'pnpm generate:dogfood'],
 ];

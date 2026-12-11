@@ -61,7 +61,7 @@ const DEFAULT_PATTERN = '[0-9]';
       [pattern]="expression()"
       [inputMode]="inputMode()"
       [disabled]="isDisabled()"
-      [ariaLabel]="name()"
+      [ariaLabel]="name() ?? ''"
       [labelledBy]="ariaLabelledby() ?? ''"
       [value]="value()"
       (valueChange)="onValue($event)"
@@ -103,10 +103,18 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
   readonly ariaDescribedby = input<string | null | undefined>(undefined, {
     alias: 'aria-describedby',
   });
-  /** `id` of the real input, so a `<label for>` reaches it. */
+  /**
+   * `id` of the real input, so a `<label for>` reaches it. A label found there after render names
+   * the input in place of the default "One-time password" (a label added later is not noticed).
+   */
   readonly id = input<string>('');
+  /** Whether a `<label for>` reaches the input; read after render, so false on the server. */
+  private readonly labelled = signal(false);
   protected readonly name = computed(
-    () => this.ariaLabel() || this.ariaLabelAttribute() || 'One-time password'
+    () =>
+      this.ariaLabel() ||
+      this.ariaLabelAttribute() ||
+      (this.labelled() ? null : 'One-time password')
   );
   readonly placeholder = input<string>('○');
 
@@ -155,6 +163,9 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
         if (!input) return;
         if (id) renderer.setAttribute(input, 'id', id);
         else renderer.removeAttribute(input, 'id');
+        // Quartz writes the name it is given; with none, the label must not compete with "".
+        if (!this.name()) renderer.removeAttribute(input, 'aria-label');
+        this.labelled.set((input.labels?.length ?? 0) > 0);
         if (invalid) renderer.setAttribute(input, 'aria-invalid', 'true');
         else renderer.removeAttribute(input, 'aria-invalid');
       },

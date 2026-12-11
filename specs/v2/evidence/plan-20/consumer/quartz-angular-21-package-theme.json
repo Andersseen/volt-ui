@@ -1,0 +1,31 @@
+{
+  "requestedAngular": "21",
+  "angular": "21.2.27",
+  "voltComponents": "1.5.0",
+  "quartzCore": "0.16.0",
+  "quartzPrimitives": "0.16.0",
+  "ngPrimitives": "0.132.0",
+  "theme": "package",
+  "strictPeerResolution": "PASS",
+  "installedWith": "npm install (strict)",
+  "peerGap": null,
+  "isolation": "PASS",
+  "sizes": {
+    "primitives": {
+      "raw": 1212599,
+      "gzip": 328692
+    },
+    "quartz": {
+      "raw": 1127724,
+      "gzip": 299373
+    },
+    "primitives-copy": {
+      "raw": 1216374,
+      "gzip": 332801
+    },
+    "quartz-copy": {
+      "raw": 1133627,
+      "gzip": 301499
+    }
+  }
+}

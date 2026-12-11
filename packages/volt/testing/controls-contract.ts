@@ -385,6 +385,28 @@ export function describeInputOtpContract(label: string, imports: Imports): void 
       expect(screen.getAllByRole('textbox')).toHaveLength(1);
     });
 
+    it('lets a <label for> that reaches the forwarded id name the input', async () => {
+      await render(
+        `<label for="recovery">Recovery code</label><volt-input-otp id="recovery" [length]="4" />
+         <volt-input-otp id="unlabelled" [length]="4" />`,
+        { imports }
+      );
+      await waitFor(() =>
+        expect(screen.getByRole('textbox', { name: 'Recovery code' })).toHaveAttribute(
+          'id',
+          'recovery'
+        )
+      );
+      expect(screen.getByRole('textbox', { name: 'Recovery code' })).not.toHaveAttribute(
+        'aria-label'
+      );
+      // An id with no label pointing at it keeps the default name.
+      expect(screen.getByRole('textbox', { name: 'One-time password' })).toHaveAttribute(
+        'id',
+        'unlabelled'
+      );
+    });
+
     it('applies labelledby, describedby and id to the input, and follows changes', async () => {
       const name = signal('Code');
       const { container, fixture } = await render(

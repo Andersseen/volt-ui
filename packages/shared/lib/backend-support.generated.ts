@@ -547,10 +547,9 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
   toast: {
     omittedExports: ['NgpToastManager', 'provideToastConfig'],
     reason:
-      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements, swipe-to-dismiss, the exit animation, focus handoff, F6 and the six live regions match the default entry (e2e/contracts/two-engine-toast.spec.ts). One difference remains: a notification past `maxToasts` is evicted (Quartz dismisses the oldest and its ref resolves) where ng-primitives keeps it hidden and shows it again once newer ones leave. Volt could keep that queue itself by not passing Quartz a limit, so it is classified missing-adapter, not an upstream limitation.",
+      "ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements (logical start / end in a right-to-left page), swipe-to-dismiss, the exit animation, focus handoff, F6, the six live regions and, since Plan 20, the queue past `maxToasts` (Volt gives Quartz no limit and hides all but the newest `maxToasts`, so a notification waits instead of being evicted) match the default entry (e2e/contracts/two-engine-toast.spec.ts). No behavioural difference remains.",
     classification: {
       omittedExports: 'intentional',
-      behaviour: 'missing-adapter',
     },
   },
   accordion: {

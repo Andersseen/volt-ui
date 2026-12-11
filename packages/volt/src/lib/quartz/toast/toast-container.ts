@@ -82,7 +82,15 @@ interface Swipe {
  * with Volt's toast and owns what Volt owns, to the same contract as the ng-primitives backend:
  *
  * - **Stack.** Oldest first in every placement, `gap` px apart, as wide as the widest notification up
- *   to the toast's own `max-w-sm`. Start / end are physical (left / right), as on ng-primitives.
+ *   to the toast's own `max-w-sm`. Start / end follow the page's direction (`themes/tokens.css`
+ *   gives the ng-primitives layer the same rule); a centred stack may use the width between the
+ *   two offsets, not half the viewport.
+ * - **Queue.** Quartz is given no limit, so it never evicts: past `maxToasts` the older notifications
+ *   of a placement stay rendered, `data-visible="false"` and hidden, with their timers running, and
+ *   show again when newer ones leave — ng-primitives' rule (the newest `maxToasts`, counting the
+ *   ones still playing their exit). A hidden notification can be dismissed and expires as usual.
+ * - **Pause.** The pointer over a placement pauses every notification in it, hidden ones included
+ *   (ng-primitives' `expanded`); focus inside a notification pauses that one.
  * - **Live regions.** One polite region per placement, all six in the page before the first
  *   notification, so the first one is announced too.
  * - **Swipe.** A notification the user may dismiss follows the pointer in its locked axis and is
@@ -117,13 +125,15 @@ interface Swipe {
             style="pointer-events: auto"
             [attr.data-volt-toast]="toast.id"
             [attr.data-leaving]="toast.leaving ? '' : null"
+            [attr.data-visible]="hidden().has(toast.id) ? 'false' : 'true'"
+            [style.display]="hidden().has(toast.id) ? 'none' : null"
             [attr.data-swiping]="swiping() === toast.id ? 'true' : 'false'"
             [style.translate]="offset(toast.id)"
             [style.transition]="swiping() === toast.id ? 'none' : null"
-            (mouseenter)="pause(toast)"
-            (mouseleave)="resume(toast)"
-            (focusin)="pause(toast)"
-            (focusout)="resume(toast)"
+            (mouseenter)="hover(toast.position, true)"
+            (mouseleave)="hover(toast.position, false)"
+            (focusin)="focusWithin(toast.id, true)"
+            (focusout)="focusWithin(toast.id, false)"
             (pointerdown)="onPointerDown($event, toast)"
             (pointermove)="onPointerMove($event, toast)"
             (pointerup)="onPointerUp($event, toast)"
@@ -151,6 +161,17 @@ interface Swipe {
     [data-volt-toast] {
       transition: translate 200ms ease-out;
     }
+    /* Start / end are logical: in a right-to-left page a start stack sits at the right edge. */
+    [data-volt-toast-container$='-left']:dir(rtl) {
+      left: auto !important;
+      right: var(--volt-toast-offset-right) !important;
+      max-width: min(24rem, calc(100vw - var(--volt-toast-offset-right))) !important;
+    }
+    [data-volt-toast-container$='-right']:dir(rtl) {
+      right: auto !important;
+      left: var(--volt-toast-offset-left) !important;
+      max-width: min(24rem, calc(100vw - var(--volt-toast-offset-left))) !important;
+    }
     @media (prefers-reduced-motion: reduce) {
       [data-volt-toast] {
         transition: none;
@@ -176,6 +197,26 @@ export class VoltToastContainer {
   /** Whether F6 moved focus to the notifications, so that F6 again or Escape takes it back. */
   private enteredWithF6 = false;
   private destroyed = false;
+  /** Placements under the pointer, and the notification holding focus: what pauses timers. */
+  private readonly hovered = new Set<ToastPosition>();
+  private focused: string | null = null;
+  /** Notifications this layer has paused in Quartz, so each pause is matched by one resume. */
+  private readonly paused = new Set<string>();
+
+  /**
+   * Notifications past `maxToasts` in their placement: every one but the newest `maxToasts`,
+   * counting those still playing their exit, as ng-primitives counts them.
+   */
+  protected readonly hidden = computed(() => {
+    const max = Math.max(1, this.owner().config.maxToasts);
+    const rendered = this.rendered();
+    const hidden = new Set<string>();
+    for (const position of POSITIONS) {
+      const stack = rendered.filter(toast => toast.position === position);
+      for (const toast of stack.slice(0, Math.max(0, stack.length - max))) hidden.add(toast.id);
+    }
+    return hidden;
+  });
 
   protected readonly groups = computed(() => {
     const { config } = this.owner();
@@ -200,6 +241,8 @@ export class VoltToastContainer {
       this.exits.clear();
       this.injectors.clear();
       this.swipes.clear();
+      this.hovered.clear();
+      this.paused.clear();
     });
   }
 
@@ -207,12 +250,19 @@ export class VoltToastContainer {
    * How many notifications are on screen (live or leaving) and the per-notification resources this
    * layer holds. @internal For the resource-lifecycle regression test only.
    */
-  resources(): { rendered: number; injectors: number; exits: number; swipes: number } {
+  resources(): {
+    rendered: number;
+    injectors: number;
+    exits: number;
+    swipes: number;
+    paused: number;
+  } {
     return {
       rendered: this.rendered().length,
       injectors: this.injectors.size,
       exits: this.exits.size,
       swipes: this.swipes.size,
+      paused: this.paused.size,
     };
   }
 
@@ -224,12 +274,32 @@ export class VoltToastContainer {
     return this.offsets().get(id) ?? null;
   }
 
-  protected pause(toast: Rendered): void {
-    if (!toast.leaving) this.owner().pause(toast.id);
+  protected hover(position: ToastPosition, inside: boolean): void {
+    if (inside) this.hovered.add(position);
+    else this.hovered.delete(position);
+    this.applyPause();
   }
 
-  protected resume(toast: Rendered): void {
-    if (!toast.leaving) this.owner().resume(toast.id);
+  protected focusWithin(id: string, inside: boolean): void {
+    if (inside) this.focused = id;
+    else if (this.focused === id) this.focused = null;
+    this.applyPause();
+  }
+
+  /** Pauses what the pointer or focus holds and resumes the rest, once per change. */
+  private applyPause(): void {
+    if (this.destroyed) return;
+    for (const toast of this.rendered()) {
+      if (toast.leaving) continue;
+      const hold = this.hovered.has(toast.position) || this.focused === toast.id;
+      if (hold && !this.paused.has(toast.id)) {
+        this.paused.add(toast.id);
+        this.owner().pause(toast.id);
+      } else if (!hold && this.paused.has(toast.id)) {
+        this.paused.delete(toast.id);
+        this.owner().resume(toast.id);
+      }
+    }
   }
 
   protected injectorFor(id: string): Injector {
@@ -377,10 +447,13 @@ export class VoltToastContainer {
     }
     this.rendered.set(next);
     for (const toast of next) {
+      if (toast.leaving) this.paused.delete(toast.id);
       if (toast.leaving && !this.exits.has(toast.id)) this.leave(toast);
     }
-    // Shown and dropped between two renders (several shown at once past `maxToasts`): never on
-    // screen, so no exit will release it.
+    // A notification added under the pointer is paused like its neighbours.
+    this.applyPause();
+    // Shown and dropped between two renders (shown and dismissed in one task): never on screen, so
+    // no exit will release it.
     const rendered = new Set(next.map(toast => toast.id));
     for (const id of [...this.owner().held()]) {
       if (!liveIds.has(id) && !rendered.has(id)) this.owner().release(id);
@@ -430,6 +503,8 @@ export class VoltToastContainer {
     this.injectors.delete(id);
     this.swipes.delete(id);
     this.swipedOut.delete(id);
+    this.paused.delete(id);
+    if (this.focused === id) this.focused = null;
     if (this.offsets().has(id)) {
       this.offsets.update(map => {
         const next = new Map(map);
@@ -464,7 +539,9 @@ export class VoltToastContainer {
     const siblings = this.rendered().filter(other => other.position === toast.position);
     const index = siblings.findIndex(other => other.id === toast.id);
     const candidates = [...siblings.slice(0, index).reverse(), ...siblings.slice(index + 1)];
-    const next = candidates.find(other => !other.leaving);
+    // A hidden notification (past `maxToasts`) cannot take focus.
+    const hidden = this.hidden();
+    const next = candidates.find(other => !other.leaving && !hidden.has(other.id));
     const element = next ? this.wrapperOf(next.id)?.querySelector('volt-toast') : null;
     return element instanceof HTMLElement ? element : null;
   }
@@ -559,12 +636,18 @@ function containerStyle(position: ToastPosition, config: VoltToastConfig): Recor
     width: 'fit-content',
     'max-width': `min(24rem, ${maxWidth(position, config)})`,
     'pointer-events': 'none',
+    // Read by the right-to-left rule in the component styles, which moves start / end.
+    '--volt-toast-offset-left': `${config.offsetLeft}px`,
+    '--volt-toast-offset-right': `${config.offsetRight}px`,
   };
   const [vertical, horizontal] = position.split('-');
   style[vertical] = `${vertical === 'top' ? config.offsetTop : config.offsetBottom}px`;
   if (horizontal === 'center') {
-    style['left'] = '50%';
-    style['transform'] = 'translateX(-50%)';
+    // Between the two offsets, centred by its margins: the stack may use the whole width the
+    // offsets leave (a `left: 50%` box can only grow to half the viewport).
+    style['left'] = `${config.offsetLeft}px`;
+    style['right'] = `${config.offsetRight}px`;
+    style['margin-inline'] = 'auto';
   } else {
     style[horizontal] = `${horizontal === 'left' ? config.offsetLeft : config.offsetRight}px`;
   }
@@ -572,9 +655,11 @@ function containerStyle(position: ToastPosition, config: VoltToastConfig): Recor
 }
 
 function maxWidth(position: ToastPosition, config: VoltToastConfig): string {
-  if (position.endsWith('left')) return `calc(100vw - ${config.offsetLeft}px)`;
-  if (position.endsWith('right')) return `calc(100vw - ${config.offsetRight}px)`;
-  return '50vw';
+  if (position.endsWith('center')) {
+    return `calc(100vw - ${config.offsetLeft + config.offsetRight}px)`;
+  }
+  // The right-to-left rule in the component styles swaps this with the other edge's offset.
+  return `calc(100vw - ${position.endsWith('left') ? config.offsetLeft : config.offsetRight}px)`;
 }
 
 function isInfinite(animation: Animation): boolean {

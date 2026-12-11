@@ -1,0 +1,480 @@
+{
+  "command": "E2E_SERVER=preview npx playwright test e2e/backend-loading.spec.ts --repeat-each=3",
+  "date": "2026-12-10",
+  "stats": {
+    "expected": 54,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "project": "chromium",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2801,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2621,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2555,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2969,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2987,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 3076,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2836,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2745,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that cannot be fetched is shown as a failure, with the fallback named",
+      "status": "passed",
+      "ms": 2614,
+      "annotations": [
+        {
+          "type": "requests before giving up",
+          "description": "2"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2813,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2581,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2520,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 3052,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 3088,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "firefox",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 3235,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2839,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2855,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "webkit",
+      "test": "Try again, or else a reload, mounts the real Quartz host",
+      "status": "passed",
+      "ms": 2656,
+      "annotations": [
+        {
+          "type": "recovered by",
+          "description": "Try again (the browser fetched the chunk again)"
+        }
+      ]
+    },
+    {
+      "project": "chromium",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 3046,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 2834,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 2735,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 3297,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 3459,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 3426,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 2924,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 2984,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a chunk that no longer exists (404 after a deployment) recovers with a reload",
+      "status": "passed",
+      "ms": 2753,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2717,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2436,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2372,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 3129,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 3065,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 3149,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2633,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2501,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "a slow chunk is shown as loading, then replaced by Quartz",
+      "status": "passed",
+      "ms": 2487,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2691,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2492,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2263,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 3054,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 3003,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 3222,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2569,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2412,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "rapid switching while the chunk is slow ends on the last choice, with one host",
+      "status": "passed",
+      "ms": 2550,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3132,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3064,
+      "annotations": []
+    },
+    {
+      "project": "chromium",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3126,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3428,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3299,
+      "annotations": []
+    },
+    {
+      "project": "firefox",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3347,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3277,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3297,
+      "annotations": []
+    },
+    {
+      "project": "webkit",
+      "test": "navigating away while the chunk is pending leaves no error behind",
+      "status": "passed",
+      "ms": 3338,
+      "annotations": []
+    }
+  ]
+}

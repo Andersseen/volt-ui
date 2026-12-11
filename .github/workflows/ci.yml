@@ -159,6 +159,11 @@ jobs:
       - name: Tarballs carry the LICENSE
         run: pnpm check:licenses
 
+      # The README npm shows and the help the packed CLI prints: exports, commands and flags that
+      # exist, no pinned version a candidate cannot know is published.
+      - name: Tarballs carry accurate README files and help
+        run: pnpm check:package-docs
+
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
 
@@ -509,6 +514,15 @@ jobs:
         env:
           E2E_SERVER: preview
           E2E_PORT: 5176
+
+      # The Quartz demo chunk failing, slow or recovering: how a browser retries a failed module
+      # import differs per engine, so it runs in each browser of this matrix (the web job is Chromium
+      # only). No retries: a recovery that only passes on a second attempt is a failure.
+      - name: Quartz demo loading and recovery
+        run: pnpm exec playwright test e2e/backend-loading.spec.ts --project=${{ matrix.browser }} --retries=0
+        env:
+          E2E_SERVER: preview
+          E2E_PORT: 5177
 
       - name: Upload the parity report and the differing screenshots
         if: always()
