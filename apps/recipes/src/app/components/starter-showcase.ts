@@ -6,12 +6,18 @@ import { Prose } from '@shared/components/prose';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { STARTERS as STARTER_MANIFEST } from '@shared/lib/compositions.generated';
 import { CATALOG } from '../lib/catalog';
-import type { StarterMetadata } from '../lib/starters-metadata';
+import { STARTERS_PATH, type StarterMetadata } from '../lib/starters-metadata';
 import { STARTER_FILES, STARTER_INTEGRATION } from '../lib/snippets/starters';
 import { CompositionSource } from './composition-source';
 import { PreviewEngine } from './preview-engine';
 
 import { SampleContentNote } from './sample-content-note';
+import {
+  SHOWCASE_PREVIEW_ID,
+  SHOWCASE_USE_ID,
+  ShowcaseHeader,
+  type ShowcaseTrailStep,
+} from './showcase-header';
 /**
  * The frame of a starter page: what it is, the starter running, the compositions it assembles
  * (each a link to its own page), how to install and connect it, what stays with the application,
@@ -23,6 +29,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-starter-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ShowcaseHeader,
     PreviewEngine,
     SampleContentNote,
     CodePanel,
@@ -34,17 +41,16 @@ import { SampleContentNote } from './sample-content-note';
   ],
   template: `
     <div class="space-y-8">
-      <div>
-        <p class="text-xs font-medium uppercase tracking-wider text-primary">
-          {{ t('starters.title') }}
-        </p>
-        <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(starter().labelKey) }}</h1>
-        <p class="mt-2 text-lg text-muted-foreground">{{ t(starter().taglineKey) }}</p>
-      </div>
+      <app-showcase-header
+        [title]="t(starter().labelKey)"
+        [tagline]="t(starter().taglineKey)"
+        [trail]="trail()"
+        [useLabel]="t('gallery.use.starter')"
+      />
 
       <app-sample-content-note [entryId]="'starters/' + starter().slug" />
 
-      <section aria-labelledby="starter-preview" class="space-y-3">
+      <section [id]="previewId" aria-labelledby="starter-preview" class="scroll-mt-24 space-y-3">
         <h2 id="starter-preview" class="text-lg font-semibold">{{ t('starters.preview') }}</h2>
         <div class="overflow-clip rounded-xl border border-border" data-starter-preview>
           <ng-content />
@@ -107,6 +113,8 @@ import { SampleContentNote } from './sample-content-note';
       </section>
 
       <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
         [entryId]="'starters/' + starter().slug"
         [title]="t('starters.source')"
         [code]="files()[0].code"
@@ -123,9 +131,15 @@ import { SampleContentNote } from './sample-content-note';
 export class StarterShowcase {
   private readonly translations = injectAppI18n();
   protected readonly t = this.translations.t;
+  protected readonly previewId = SHOWCASE_PREVIEW_ID;
+  protected readonly useId = SHOWCASE_USE_ID;
   protected readonly path = this.translations.path;
 
   readonly starter = input.required<StarterMetadata>();
+
+  protected readonly trail = computed((): ShowcaseTrailStep[] => [
+    { label: this.t('starters.title'), path: STARTERS_PATH },
+  ]);
 
   protected readonly files = computed(() => STARTER_FILES[this.starter().slug]);
   protected readonly integration = computed(() => STARTER_INTEGRATION[this.starter().slug]);

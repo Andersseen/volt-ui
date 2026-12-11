@@ -9,6 +9,12 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 export type BlockFile = CompositionFile;
 
 import { SampleContentNote } from './sample-content-note';
+import {
+  SHOWCASE_PREVIEW_ID,
+  SHOWCASE_USE_ID,
+  ShowcaseHeader,
+  type ShowcaseTrailStep,
+} from './showcase-header';
 /**
  * The frame every block page shares: heading, live section, what moves, and the source.
  *
@@ -24,6 +30,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-block-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ShowcaseHeader,
     PreviewEngine,
     SampleContentNote,
     CompositionSource,
@@ -34,19 +41,18 @@ import { SampleContentNote } from './sample-content-note';
   ],
   template: `
     <div class="space-y-8">
-      <div>
-        <p class="text-xs font-medium uppercase tracking-wider text-primary">
-          {{ t(category().labelKey) }}
-        </p>
-        <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(block().labelKey) }}</h1>
-        <p class="mt-2 text-lg text-muted-foreground">{{ t(block().taglineKey) }}</p>
-      </div>
+      <app-showcase-header
+        [title]="t(block().labelKey)"
+        [tagline]="t(block().taglineKey)"
+        [trail]="trail()"
+        [useLabel]="t('gallery.use.block')"
+      />
 
       <app-sample-content-note [entryId]="'blocks/' + block().slug" />
 
       <!-- overflow-clip, not hidden: hidden makes a scroll container, which stops a block's
              position: sticky (scroll-story) from sticking to the page. -->
-      <div class="space-y-2">
+      <div [id]="previewId" class="scroll-mt-24 space-y-2">
         <div class="overflow-clip rounded-xl border border-border">
           <ng-content />
         </div>
@@ -65,6 +71,8 @@ import { SampleContentNote } from './sample-content-note';
       </div>
 
       <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
         [entryId]="'blocks/' + block().slug"
         [title]="t('gallery.blockSource')"
         [code]="code()"
@@ -93,4 +101,16 @@ export class BlockShowcase {
 
   /** Names the category above the title, so a block page says where it sits in the set. */
   protected readonly category = computed(() => categoryFor(this.block()));
+
+  /** Blocks › the block's category, filtered — the way back to what the visitor was comparing. */
+  protected readonly trail = computed((): ShowcaseTrailStep[] => [
+    { label: this.t('gallery.blocks.title'), path: '/blocks' },
+    {
+      label: this.t(this.category().labelKey),
+      path: '/blocks',
+      queryParams: { category: this.category().id },
+    },
+  ]);
+  protected readonly previewId = SHOWCASE_PREVIEW_ID;
+  protected readonly useId = SHOWCASE_USE_ID;
 }

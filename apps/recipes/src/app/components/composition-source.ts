@@ -36,6 +36,7 @@ export interface CompositionFile {
       [code]="code()"
       [cliCommand]="packageCommand()"
       [description]="description()"
+      [copyLabel]="t('ui.copy.source')"
       [installPackages]="packages()"
       uiDir="../ui"
       distribution
@@ -54,6 +55,7 @@ export interface CompositionFile {
         [code]="file.code"
         uiDir="../ui"
         distribution
+        [copyLabel]="t('ui.copy.source')"
         [showModeToggle]="false"
       />
     }

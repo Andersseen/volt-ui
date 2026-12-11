@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { LayoutMetadata } from '../lib/layouts-metadata';
+import { LAYOUT_CATEGORIES, type LayoutMetadata } from '../lib/layouts-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
 import { PreviewEngine } from './preview-engine';
@@ -8,6 +8,12 @@ import { VoltAlert, VoltAlertDescription, VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 
 import { SampleContentNote } from './sample-content-note';
+import {
+  SHOWCASE_PREVIEW_ID,
+  SHOWCASE_USE_ID,
+  ShowcaseHeader,
+  type ShowcaseTrailStep,
+} from './showcase-header';
 /**
  * The frame every layout page shares.
  *
@@ -20,6 +26,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-layout-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ShowcaseHeader,
     PreviewEngine,
     SampleContentNote,
     RouterLink,
@@ -31,14 +38,16 @@ import { SampleContentNote } from './sample-content-note';
   ],
   template: `
     <div class="space-y-8">
-      <div>
-        <h1 class="text-3xl font-bold tracking-tight">{{ t(layout().labelKey) }}</h1>
-        <p class="mt-2 text-lg text-muted-foreground">{{ t(layout().taglineKey) }}</p>
-      </div>
+      <app-showcase-header
+        [title]="t(layout().labelKey)"
+        [tagline]="t(layout().taglineKey)"
+        [trail]="trail()"
+        [useLabel]="t('gallery.use.layout')"
+      />
 
       <app-sample-content-note [entryId]="'layouts/' + layout().slug" />
 
-      <div class="space-y-2">
+      <div [id]="previewId" class="scroll-mt-24 space-y-2">
         <div class="overflow-hidden rounded-xl border border-border">
           <ng-content />
         </div>
@@ -57,6 +66,8 @@ import { SampleContentNote } from './sample-content-note';
       </div>
 
       <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
         [entryId]="'layouts/' + layout().slug"
         [title]="t('gallery.layoutSource')"
         [code]="code()"
@@ -83,4 +94,23 @@ export class LayoutShowcase {
 
   readonly layout = input.required<LayoutMetadata>();
   readonly code = input.required<string>();
+
+  /** Layouts › the layout's category, filtered. */
+  protected readonly trail = computed((): ShowcaseTrailStep[] => {
+    const category = LAYOUT_CATEGORIES.find(entry => entry.id === this.layout().category);
+    return [
+      { label: this.t('gallery.layouts.title'), path: '/layouts' },
+      ...(category
+        ? [
+            {
+              label: this.t(category.labelKey),
+              path: '/layouts',
+              queryParams: { category: category.id },
+            },
+          ]
+        : []),
+    ];
+  });
+  protected readonly previewId = SHOWCASE_PREVIEW_ID;
+  protected readonly useId = SHOWCASE_USE_ID;
 }

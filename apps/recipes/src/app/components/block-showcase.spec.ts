@@ -33,6 +33,35 @@ describe('BlockShowcase', () => {
     expect(screen.getByTestId('projected')).toBeInTheDocument();
   });
 
+  it('puts the way back and the two actions under the title, before the live demo', async () => {
+    await renderHost();
+    const trail = screen.getByRole('navigation', { name: 'Breadcrumb' });
+    const category = screen.getByRole('link', { name: 'Hero' });
+
+    expect(trail).toContainElement(screen.getByRole('link', { name: 'Blocks' }));
+    expect(screen.getByRole('link', { name: 'Blocks' })).toHaveAttribute('href', '/blocks');
+    expect(category).toHaveAttribute('href', '/blocks?category=hero');
+
+    const preview = screen.getByRole('link', { name: 'Preview' });
+    const use = screen.getByRole('link', { name: 'Use this block' });
+    expect(preview.getAttribute('href')).toMatch(/#preview$/);
+    expect(use.getAttribute('href')).toMatch(/#use$/);
+    // The targets exist, and the actions come before the demo in reading order.
+    expect(document.getElementById('preview')).toContainElement(screen.getByTestId('projected'));
+    expect(document.getElementById('use')).not.toBeNull();
+    expect(
+      use.compareDocumentPosition(screen.getByTestId('projected')) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
+  it('labels each copy button with what it copies', async () => {
+    await renderHost();
+
+    expect(screen.getByRole('button', { name: 'Copy command' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy source' })).toBeInTheDocument();
+  });
+
   it('explains what moves, rather than leaving the visitor to hover and guess', async () => {
     await renderHost();
 

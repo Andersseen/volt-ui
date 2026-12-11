@@ -50,6 +50,20 @@ describe('CatalogBrowser', () => {
     expect(status()).toHaveTextContent(`Showing ${backgrounds.length} of`);
   });
 
+  it('offers every category in one labelled control for a phone, with its count', async () => {
+    const { router, fixture } = await listing('blocks', '/?category=features');
+    const select = screen.getByRole('combobox', { name: 'Category' }) as HTMLSelectElement;
+    const features = entriesOf('blocks').filter(entry => entry.groupId === 'features');
+
+    // Nothing is hidden past the edge: all, then every category, each with its count.
+    expect(select.options).toHaveLength(groupsOf('blocks').length + 1);
+    expect(select.selectedOptions[0]).toHaveTextContent(`(${features.length})`);
+
+    await userEvent.selectOptions(select, 'pricing');
+    await fixture.whenStable();
+    expect(router.url).toBe('/?category=pricing');
+  });
+
   it('renders a shared link to a filtered view as filtered, flat and labelled', async () => {
     const { container } = await listing('blocks', '/?category=backgrounds');
 
@@ -101,6 +115,7 @@ describe('CatalogBrowser', () => {
     await listing('patterns');
 
     expect(screen.queryByRole('radio', { name: /^All/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Category' })).not.toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: 'A–Z' })).not.toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Search the catalog' })).toBeInTheDocument();
   });

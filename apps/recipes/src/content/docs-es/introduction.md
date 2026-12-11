@@ -13,9 +13,10 @@ Cada entrada tiene una vista previa en vivo, su código completo, los paquetes q
 
 - Los **bloques** son secciones terminadas de una página: un hero, precios, un pie de página.
 - Los **layouts** son el armazón de una aplicación: panel, ajustes, chat. Sin marca a propósito.
-- Las **recetas** son composiciones que enseñan comportamiento en el tiempo: validación, búsqueda asíncrona, tablas.
+- Los **patrones** son interacciones que funcionan, para conectar a tu lógica: validación, búsqueda asíncrona, tablas.
+- Las **plantillas de inicio** son aplicaciones y sitios completos: varias rutas y contenido de ejemplo para adaptar.
 
-Lee [Bloques, layouts y recetas](/es/docs/blocks-layouts-recipes) para ver la diferencia y [Copiar una receta](/es/docs/copying-a-recipe) para usar una.
+Lee [Bloques, layouts, patrones y plantillas de inicio](/es/docs/blocks-layouts-recipes) para ver la diferencia y [Copiar una receta](/es/docs/copying-a-recipe) para usar una.
 
 ## No es una segunda librería
 

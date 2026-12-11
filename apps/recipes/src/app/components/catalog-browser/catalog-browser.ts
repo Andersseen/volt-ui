@@ -7,6 +7,8 @@ import {
   VoltEmptyStateDescription,
   VoltEmptyStateTitle,
   VoltInput,
+  VoltLabel,
+  VoltNativeSelect,
   VoltSearch,
   VoltToggleGroup,
   VoltToggleGroupItem,
@@ -31,9 +33,9 @@ import {
  *
  * A single long scroll stops working once a catalog has more than a handful of entries: the
  * visitor arrives with a need ("a pricing table", "something with a switch") and should get to
- * it without reading every card. So the listing answers three questions in order — which
- * catalog do I want, what kind of thing, which one — with the kinds explainer, the category
- * chips and a search that also matches the Volt atoms an entry is built from.
+ * it without reading every card. So the listing leads with a search that also matches the Volt
+ * atoms an entry is built from and the categories (chips, or a labelled select on a phone), and
+ * keeps the "which catalog do I want" explainer below the results.
  *
  * The query lives in the URL, not in component state: a filtered view can be shared, survives
  * a reload, works with the back button and is rendered by the server exactly as the browser will
@@ -54,6 +56,8 @@ import {
     VoltEmptyStateDescription,
     VoltEmptyStateTitle,
     VoltInput,
+    VoltLabel,
+    VoltNativeSelect,
     VoltSearch,
     VoltToggleGroup,
     VoltToggleGroupItem,
@@ -65,8 +69,6 @@ import {
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{{ t(titleKey()) }}</h1>
         <p class="mt-4 text-lg leading-8 text-muted-foreground">{{ t(ledeKey()) }}</p>
       </header>
-
-      <app-catalog-kinds [current]="kind()" />
 
       <div class="space-y-4">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -105,13 +107,40 @@ import {
         </div>
 
         @if (groups().length) {
+          <!--
+            On a phone the chips scrolled sideways and hid most categories (Features started past
+            the edge, with nothing saying more were there). A labelled native select shows the
+            current category and its count, and lists every other one in the platform's picker.
+          -->
+          <div class="space-y-1.5 sm:hidden">
+            <volt-label htmlFor="catalog-category">{{
+              t('recipes.browser.categoryLabel')
+            }}</volt-label>
+            <select
+              id="catalog-category"
+              voltNativeSelect
+              data-testid="catalog-category-select"
+              [value]="query().group || 'all'"
+              (change)="filterBy([$any($event.target).value])"
+            >
+              <option value="all" [selected]="!query().group">
+                {{ t('recipes.browser.all') }} ({{ entries().length }})
+              </option>
+              @for (group of groups(); track group.id) {
+                <option [value]="group.id" [selected]="query().group === group.id">
+                  {{ t(group.labelKey) }} ({{ counts()[group.id] }})
+                </option>
+              }
+            </select>
+          </div>
+
           <volt-toggle-group
             type="single"
             [allowDeselection]="false"
             [value]="[query().group || 'all']"
             (valueChange)="filterBy($event)"
             [attr.aria-label]="t('recipes.browser.categories')"
-            class="-mx-4 flex justify-start gap-1.5 overflow-x-auto border-0 bg-transparent px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            class="hidden justify-start gap-1.5 border-0 bg-transparent pb-1 sm:flex sm:flex-wrap"
           >
             <volt-toggle-group-item value="all" size="sm" class="shrink-0" [buttonClass]="chip">
               {{ t('recipes.browser.all') }}
@@ -184,6 +213,13 @@ import {
         </div>
       }
 
+      <!--
+        The blocks / layouts / patterns explainer comes after the results: it answers "is this the
+        right catalog?", which matters once the visitor has looked, and it used to push the search
+        and the categories below the first screen.
+      -->
+      <app-catalog-kinds [current]="kind()" />
+
       <ng-content />
     </div>
   `,
@@ -254,6 +290,8 @@ export class CatalogBrowser {
       queryParams: toParams({ ...this.query(), ...change }),
       // Typing should not leave one history entry per keystroke.
       replaceUrl: change.text !== undefined,
+      // A filter changes the results, not the page: stay where the visitor is.
+      scroll: 'manual',
     });
   }
 
