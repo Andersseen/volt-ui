@@ -123,6 +123,20 @@ describe('component inventory', () => {
     }
   });
 
+  it('counts families one way: manifest keys = status rows minus sub-capabilities (VOLT-AUD-011)', () => {
+    execFileSync('node', ['cli/generate-manifest.js'], { cwd: ROOT, stdio: 'ignore' });
+    const families = Object.keys(
+      (JSON.parse(read('apps/web/public/manifest.json')) as { components: object }).components
+    ).sort();
+    // Rows of the status table that are part of another family (COMPONENT_STATUS.md "How Volt counts").
+    const subCapabilities = new Set(['native-select']);
+    const rows = Object.keys(status).filter(name => !subCapabilities.has(name));
+    expect(rows.sort()).toEqual(families);
+    expect(read('COMPONENT_STATUS.md')).toContain(`the same ${families.length} names`);
+    // A sub-capability lives in a family's folder, so `volt add <family>` installs it.
+    expect(read('packages/volt/src/lib/components/select/index.ts')).toMatch(/native-select/);
+  });
+
   it('the docs catalog agrees with the status table', () => {
     const catalog = COMPONENT_GROUPS.flatMap(group => group.components);
     expect(catalog.length).toBeGreaterThan(0);
