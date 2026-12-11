@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { COLOR_PRESETS, STYLE_PRESETS } from '@shared/lib/theme-presets';
-import { contrastRatio, hexToLinearSrgb } from '@shared/lib/contrast';
+import {
+  composite,
+  contrastRatio,
+  hexToLinearSrgb,
+  hexToOklch,
+  hoverFill,
+  oklchToLinearSrgb,
+} from '@shared/lib/contrast';
 import { DraftHistory } from './draft-history';
 import { shippedStyle } from './shipped-palettes';
 import { clonePreset } from './theme-draft';
@@ -11,10 +18,10 @@ const knobs = shippedStyle('sharp').knobs;
 describe('Live contrast evaluation', () => {
   it('checks both modes with every pair check:contrast uses for one style', () => {
     const results = evaluateContrast(clonePreset('volt'), knobs);
-    // 37 palette pairs + 5 style pairs + 4 alert tints, per mode.
-    expect(results).toHaveLength(2 * (37 + 5 + 4));
+    // 39 palette pairs (two of them hover states) + 5 style pairs + 4 alert tints, per mode.
+    expect(results).toHaveLength(2 * (39 + 5 + 4));
     expect(new Set(results.map(r => r.id)).size).toBe(results.length);
-    expect(results.filter(r => r.mode === 'dark')).toHaveLength(46);
+    expect(results.filter(r => r.mode === 'dark')).toHaveLength(48);
   });
 
   it.each(COLOR_PRESETS.flatMap(color => STYLE_PRESETS.map(style => [color, style] as const)))(
@@ -119,5 +126,43 @@ describe('DraftHistory', () => {
     expect(state).toBe(2);
     history.record(state);
     expect(history.canRedo).toBe(false);
+  });
+});
+
+describe('hovered solid fills', () => {
+  const white = hexToOklch('#ffffff')!;
+  const audited = hexToOklch('#3061eb')!;
+
+  it('reproduces the audited failure of an opacity hover, and clears it', () => {
+    // 1.5.0 painted `bg-primary/90`: the page shows through and white text falls under 4.5:1.
+    const page = hexToLinearSrgb('#fafafb')!;
+    const opacityHover = composite(hexToLinearSrgb('#3061eb')!, 0.9, page);
+    expect(contrastRatio(hexToLinearSrgb('#ffffff')!, opacityHover)).toBeLessThan(4.5);
+
+    const hovered = oklchToLinearSrgb(hoverFill(audited, white));
+    expect(contrastRatio(hexToLinearSrgb('#ffffff')!, hovered)).toBeGreaterThan(5.2);
+  });
+
+  it('moves away from the text colour, whichever side of it the fill is on', () => {
+    const dark = hexToOklch('#111111')!;
+    const light = hexToOklch('#7aa2ff')!;
+    // Dark text on a light fill: hover lightens.
+    expect(hoverFill(light, dark).l).toBeGreaterThan(light.l);
+    // White text on a dark fill: hover darkens.
+    expect(hoverFill(audited, white).l).toBeLessThan(audited.l);
+  });
+
+  it('reports a hover failure in a user palette without changing the palette', () => {
+    const draft = clonePreset('volt');
+    // Illegible at rest: hover leans away from the text but cannot rescue it, and must say so.
+    draft.light.primary = '#a0a0a0';
+    draft.light.primaryForeground = '#ffffff';
+    const before = JSON.stringify(draft);
+    const hover = evaluateContrast(draft, knobs).find(
+      r => r.id === 'light:primary-foreground|primary-hover'
+    )!;
+    expect(hover.status).toBe('fail');
+    expect(hover.target).toBe('primaryForeground');
+    expect(JSON.stringify(draft)).toBe(before);
   });
 });

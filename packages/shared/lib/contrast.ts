@@ -116,6 +116,35 @@ export function mixOklch(a: Oklch, b: Oklch, weightA: number): Oklch {
   };
 }
 
+/**
+ * How far a hovered solid fill moves, as a `color-mix()` weight. Volt's Button paints
+ * `color-mix(in oklab, <fill> 90%, oklch(from <foreground> calc(1 - l) 0 none))` on hover: the fill
+ * leans towards the *opposite* of its own text colour (black under white text, a light grey under
+ * dark text), so hovering never brings the text and the fill closer together, whatever the palette.
+ * An opacity step (`bg-primary/90`) lightens a fill on a light page and darkens it on a dark one,
+ * which is exactly what lowered white-on-primary from 5.20:1 to 4.35:1 (audit 2026-12-11, H-01).
+ */
+export const HOVER_SHIFT = 0.1;
+
+/** The hovered fill of a solid control, as `tokens.css`'s `bg-*-hover` utilities paint it. */
+export function hoverFill(fill: Oklch, foreground: Oklch): Oklch {
+  const toLab = ({ l, c, h }: Oklch): [number, number, number] => [
+    l,
+    c * Math.cos((h * Math.PI) / 180),
+    c * Math.sin((h * Math.PI) / 180),
+  ];
+  const [l1, a1, b1] = toLab(fill);
+  // The opposite grey has no chroma, so only its lightness enters the mix.
+  const [l2, a2, b2] = [1 - foreground.l, 0, 0];
+  const w = 1 - HOVER_SHIFT;
+  const [l, a, b] = [l1 * w + l2 * (1 - w), a1 * w + a2 * (1 - w), b1 * w + b2 * (1 - w)];
+  return {
+    l,
+    c: Math.sqrt(a * a + b * b),
+    h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360,
+  };
+}
+
 /** `overlay` at `alpha` painted over `base`: browsers composite in encoded sRGB. */
 export function composite(overlay: LinearRgb, alpha: number, base: LinearRgb): LinearRgb {
   return overlay.map((channel, i) =>
@@ -138,7 +167,10 @@ export function contrastRatio(a: LinearRgb, b: LinearRgb): number {
 export type ContrastKind = 'text' | 'non-text';
 
 export interface ContrastPair {
-  /** Token names without `--`. Derived names: `surface-elevated`, `track`, `card`, `painted-input`. */
+  /**
+   * Token names without `--`. Derived names: `surface-elevated`, `track`, `card`, `painted-input`,
+   * `primary-hover`, `destructive-hover` (see `hoverFill`).
+   */
   readonly fg: string;
   readonly bg: string;
   readonly min: number;
@@ -218,6 +250,10 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   ui('success', 'surface', 'success icon/border on card'),
   ui('info', 'surface', 'info icon on card'),
   ui('error', 'surface', 'error border on card'),
+  // Interaction states: a hovered solid Button keeps its text readable (SC 1.4.3 has no exemption
+  // for hover). Focus and press do not repaint the fill; disabled controls are exempt.
+  text('primary-foreground', 'primary-hover', 'text on hovered primary button', 'fg'),
+  text('destructive-foreground', 'destructive-hover', 'text on hovered destructive button', 'fg'),
 ];
 
 /** Alert: text stays `text-foreground` on a 10% status tint of the page. */

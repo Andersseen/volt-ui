@@ -116,6 +116,45 @@
   --spacing-thumb: var(--volt-thumb-size);
 }
 
+/*
+ * Hovered solid fills (Button's `solid` and `destructive`). The fill leans 10% towards the opposite of
+ * its own text colour — black under white text, a light grey under dark text — so hovering never
+ * brings text and fill closer, in any palette or mode. An opacity step (`bg-primary/90`) did: it lets
+ * the page through, lightening the fill under white text (5.20:1 → 4.35:1 in the default palette).
+ * `packages/shared/lib/contrast.ts` (`hoverFill`) computes the same colour for `pnpm check:contrast`
+ * and Theme Studio. Set `--volt-primary-hover` / `--volt-destructive-hover` to choose your own.
+ * A browser without relative colour syntax keeps the resting fill, which already passes.
+ */
+@utility bg-primary-hover {
+  background-color: var(--volt-primary-hover, var(--primary));
+
+  @supports (color: oklch(from red calc(1 - l) 0 none)) {
+    background-color: var(
+      --volt-primary-hover,
+      color-mix(
+        in oklab,
+        var(--primary) 90%,
+        oklch(from var(--primary-foreground) calc(1 - l) 0 none)
+      )
+    );
+  }
+}
+
+@utility bg-destructive-hover {
+  background-color: var(--volt-destructive-hover, var(--destructive));
+
+  @supports (color: oklch(from red calc(1 - l) 0 none)) {
+    background-color: var(
+      --volt-destructive-hover,
+      color-mix(
+        in oklab,
+        var(--destructive) 90%,
+        oklch(from var(--destructive-foreground) calc(1 - l) 0 none)
+      )
+    );
+  }
+}
+
 /* The Volt palette, and the defaults every custom palette starts from. */
 :root,
 :root[data-color='volt'],

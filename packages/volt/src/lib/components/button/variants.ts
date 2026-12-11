@@ -6,9 +6,9 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         solid:
-          'border-(color:--volt-control-solid-border) bg-primary text-primary-foreground shadow-sm data-[hover]:bg-primary/90 data-[press]:scale-(--volt-press-scale) data-[press]:translate-x-(--volt-press-x) data-[press]:translate-y-(--volt-press-y) data-[press]:shadow-none',
+          'border-(color:--volt-control-solid-border) bg-primary text-primary-foreground shadow-sm data-[hover]:bg-primary-hover data-[press]:scale-(--volt-press-scale) data-[press]:translate-x-(--volt-press-x) data-[press]:translate-y-(--volt-press-y) data-[press]:shadow-none',
         destructive:
-          'border-(color:--volt-control-solid-border) bg-destructive text-destructive-foreground shadow-sm data-[hover]:bg-destructive/90 data-[press]:scale-(--volt-press-scale) data-[press]:translate-x-(--volt-press-x) data-[press]:translate-y-(--volt-press-y) data-[press]:shadow-none',
+          'border-(color:--volt-control-solid-border) bg-destructive text-destructive-foreground shadow-sm data-[hover]:bg-destructive-hover data-[press]:scale-(--volt-press-scale) data-[press]:translate-x-(--volt-press-x) data-[press]:translate-y-(--volt-press-y) data-[press]:shadow-none',
         outline:
           'border-input bg-background shadow-sm data-[hover]:bg-accent data-[hover]:text-accent-foreground data-[press]:scale-(--volt-press-scale) data-[press]:translate-x-(--volt-press-x) data-[press]:translate-y-(--volt-press-y) data-[press]:shadow-none',
         // `bg-transparent` is explicit so the variant does not depend on Tailwind's preflight:

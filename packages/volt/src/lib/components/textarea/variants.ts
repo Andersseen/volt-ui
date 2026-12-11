@@ -6,7 +6,7 @@ export const textareaVariants = cva(
     variants: {
       variant: {
         default:
-          'border-(length:--volt-control-border-width) border-border bg-background focus-visible:ring-ring',
+          'border-(length:--volt-control-border-width) border-input bg-background focus-visible:ring-ring',
         filled: 'bg-muted border-transparent focus-visible:ring-ring focus-visible:bg-background',
         ghost: 'bg-transparent border-transparent focus-visible:ring-ring focus-visible:bg-muted',
       },
