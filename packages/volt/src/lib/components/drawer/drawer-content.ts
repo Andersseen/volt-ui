@@ -16,6 +16,7 @@ export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
   ],
   host: {
     '[class]': 'computedClass()',
+    '(focusin)': 'revealFocused($event)',
   },
 })
 export class VoltDrawerContent {
@@ -27,7 +28,7 @@ export class VoltDrawerContent {
     // and keeps the element mounted until the exit animation finishes. It never sets
     // `data-state`, so keying animations off that attribute leaves them dead.
     const baseStyles =
-      'fixed z-50 bg-popover text-popover-foreground shadow-xl animate-in data-[exit]:animate-out duration-300 ease-out';
+      'fixed z-50 overflow-y-auto overscroll-contain scroll-py-4 bg-popover text-popover-foreground shadow-xl animate-in data-[exit]:animate-out duration-300 ease-out';
 
     const sideStyles: Record<DrawerSide, string> = {
       left: 'inset-y-0 left-0 h-full w-[300px] max-w-[85vw] border-r-(length:--border-width) border-border slide-in-from-left data-[exit]:slide-out-to-left',
@@ -40,4 +41,17 @@ export class VoltDrawerContent {
 
     return cn(baseStyles, sideStyles[this.side()], this.class());
   });
+
+  /**
+   * The panel scrolls when its content is taller than the screen, and ng-primitives' focus trap
+   * moves focus with `preventScroll` when Tab wraps from the last control to the first: without
+   * this the focused control can sit outside the visible part of the panel. `nearest` is a no-op
+   * for a control already in view and honours the panel's `scroll-padding`.
+   */
+  protected revealFocused(event: FocusEvent): void {
+    const target = event.target;
+    if (target instanceof HTMLElement && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
 }

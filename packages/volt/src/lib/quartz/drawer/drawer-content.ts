@@ -33,7 +33,7 @@ export class VoltDrawerContent {
 
   protected computedClass = computed(() => {
     const baseStyles =
-      'fixed z-50 bg-popover text-popover-foreground shadow-xl animate-in data-[exit]:animate-out duration-300 ease-out';
+      'fixed z-50 overflow-y-auto overscroll-contain scroll-py-4 bg-popover text-popover-foreground shadow-xl animate-in data-[exit]:animate-out duration-300 ease-out';
 
     const sideStyles: Record<DrawerSide, string> = {
       left: 'inset-y-0 left-0 h-full w-[300px] max-w-[85vw] border-r-(length:--border-width) border-border slide-in-from-left data-[exit]:slide-out-to-left',

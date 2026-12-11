@@ -92,8 +92,9 @@ export class MyComponent {}
 ## Accessibility
 
 - Same dialog behaviour as the Dialog: focus trap and return, Escape and outside click (covered by e2e tests). Include a title.
+- The panel scrolls vertically when its content is taller than the screen. Lay a form out as a single-column grid with a `minmax(0, 1fr)` track (`grid grid-cols-[minmax(0,1fr)]`): a plain `grid` sizes its column to the widest native control and can push fields past a 320 px panel (reflow, covered by e2e tests on both engines).
 
-<table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"Escape covered in e2e"}</td></tr><tr><td>Focus and overlays</td><td>{"focus trap/return, outside click covered"}</td></tr><tr><td>Forms</td><td>{"n/a"}</td></tr></tbody></table>
+<table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"Escape covered in e2e"}</td></tr><tr><td>Focus and overlays</td><td>{"focus trap/return, outside click, 320 px reflow + vertical scroll covered (both engines)"}</td></tr><tr><td>Forms</td><td>{"n/a"}</td></tr></tbody></table>
 
 The Accessibility panel under each story runs axe-core against that story. It is a development aid, not a conformance claim.
 

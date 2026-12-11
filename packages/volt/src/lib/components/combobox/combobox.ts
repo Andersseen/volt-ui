@@ -85,7 +85,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
         (focus)="onInputFocus(combobox)"
         (input)="onFilterChange($event, combobox)"
         (blur)="onTouched()"
-        class="h-full flex-1 border-0 bg-transparent px-inset-sm py-1 text-sm text-foreground outline-hidden placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
+        class="h-full min-w-0 flex-1 border-0 bg-transparent px-inset-sm py-1 text-sm text-foreground outline-hidden placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
       />
 
       <button
