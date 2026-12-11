@@ -14,6 +14,7 @@ import {
   signal,
   untracked,
   viewChild,
+  HostAttributeToken,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
@@ -51,6 +52,7 @@ import { injectVoltFormControl, statusAttributes } from '../form-field/form-fiel
   hostDirectives: [SliderDirective],
   host: {
     '[class]': 'classes()',
+    '[attr.aria-label]': 'null',
     '[attr.id]': 'hostId()',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-disabled]': 'disabledHook()',
@@ -86,7 +88,7 @@ import { injectVoltFormControl, statusAttributes } from '../form-field/form-fiel
       #thumb
       qzSliderThumb
       [attr.id]="thumbId"
-      [attr.aria-label]="ariaLabel()"
+      [attr.aria-label]="ariaLabel() ?? hostLabel"
       [attr.aria-labelledby]="thumbField.labelledBy()"
       [attr.aria-describedby]="describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
@@ -124,6 +126,8 @@ export class VoltSlider implements ControlValueAccessor, AfterViewChecked {
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   readonly ariaLabel = input<string>();
+  /** A plain `aria-label="…"` written on the host names the thumb too: the host has no role. */
+  protected readonly hostLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
   /**
    * Ids of elements that describe the control, applied to the thumb. Inside a `volt-form-field` they are
    * added to the hint and error descriptions, not replacing them.

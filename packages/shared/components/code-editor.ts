@@ -15,6 +15,31 @@ import {
 import { EditorLoaderService } from '../services/editor-loader.service';
 import { injectAppI18n } from '../i18n/i18n';
 
+/**
+ * CodeMirror's default light highlight style paints strings `#085` (4.21:1) and escapes `#e40`
+ * (3.58:1) on this surface (1.4.3). Their class names are generated, so the rules are found by the
+ * colour they declare.
+ */
+const LOW_CONTRAST_TOKENS = new Map([
+  ['rgb(0, 136, 85)', '#006b43'],
+  ['rgb(238, 68, 0)', '#b83300'],
+  ['rgb(255, 0, 0)', '#c00000'],
+]);
+
+function darkenLightTokens(root: ShadowRoot): void {
+  const sheets = [
+    ...(root.adoptedStyleSheets ?? []),
+    ...[...root.querySelectorAll('style')].map(style => style.sheet),
+  ];
+  for (const sheet of sheets) {
+    for (const rule of sheet?.cssRules ?? []) {
+      if (!(rule instanceof CSSStyleRule)) continue;
+      const darker = LOW_CONTRAST_TOKENS.get(rule.style.color);
+      if (darker) rule.style.color = darker;
+    }
+  }
+}
+
 export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 'json';
 
 /**
@@ -142,5 +167,6 @@ export class CodeEditor implements OnInit {
         ':host([theme="dark"]) :is(.cm-editor, .cm-gutters) { background-color: #1a1d23 !important; }';
       root.appendChild(style);
     }
+    if (root) darkenLightTokens(root);
   }
 }

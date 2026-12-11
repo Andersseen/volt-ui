@@ -465,8 +465,9 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 - **Combobox highlight**: Quartz 0.16 re-highlights the first option from an animation frame queued on each keystroke.
   Volt restores the option an arrow had moved to. Worth reporting upstream.
 - **Form Field**: Listbox, Toggle, Toggle Group and Input OTP are wired by neither backend. See "Form Field" below.
-- **Navigation Menu, pattern**: ng-primitives models the bar as a menubar (`role="menubar"`, a `menu` panel, `aria-haspopup="menu"`, roving
-  `tabindex`, `menuitem` content items); Quartz implements the disclosure navigation pattern (no menubar roles, every top-level link and
+- **Navigation Menu, pattern**: ng-primitives opens a `menu` panel (`aria-haspopup="menu"`, roving `tabindex`, `menuitem` content
+  items) from a plain list — Volt removes the primitive's `menubar` role, which links and buttons that are not menu items cannot
+  satisfy; Quartz implements the disclosure navigation pattern (no menu roles, every top-level link and
   trigger in the Tab order, the panel a `region` labelled by its trigger, arrow keys still move between top-level items). A disabled trigger is
   natively `disabled` with Quartz; both write `aria-disabled` and `data-disabled` and never open it. `trigger [content]` takes a template
   (not a component type), `wrap` is accepted and has no effect, and `cooldown` is not carried over (a template that sets it fails to compile).

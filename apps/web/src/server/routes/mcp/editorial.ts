@@ -85,7 +85,9 @@ export const EDITORIAL: Record<string, McpEditorial> = {
   },
   textarea: {
     description: 'Multi-line text input',
-    examples: ['<volt-textarea placeholder="Enter message" [rows]="5" class="font-mono" />'],
+    examples: [
+      '<volt-textarea aria-label="Message" placeholder="Enter message" [rows]="5" class="font-mono" />',
+    ],
   },
   checkbox: {
     description: 'Checkbox input with indeterminate state',
@@ -266,7 +268,7 @@ async confirmDelete() {
   },
   slider: {
     description: 'Range slider input with track and thumb',
-    examples: ['<volt-slider [min]="0" [max]="100" [(value)]="volume" />'],
+    examples: ['<volt-slider ariaLabel="Volume" [min]="0" [max]="100" [(value)]="volume" />'],
   },
   'range-slider': {
     description: 'Dual-thumb range slider for selecting a [low, high] value pair',
@@ -412,7 +414,7 @@ save() { this.toast.success('Changes saved', { description: 'Your workspace has 
   listbox: {
     description: 'Accessible single or multiple selection listbox',
     examples: [
-      `<volt-listbox [(value)]="selected">
+      `<volt-listbox aria-label="Frameworks" [(value)]="selected">
   <volt-listbox-option value="angular">Angular</volt-listbox-option>
   <volt-listbox-option value="react">React</volt-listbox-option>
 </volt-listbox>`,

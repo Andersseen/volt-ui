@@ -51,7 +51,7 @@ import { VoltSlider } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltSlider],
   template: `
-    <volt-slider [formControl]="volume" [min]="0" [max]="100" [step]="1" />
+    <volt-slider ariaLabel="Volume" [formControl]="volume" [min]="0" [max]="100" [step]="1" />
     <p>Volume: {{ volume.value }}</p>
   `,
 })

@@ -23,7 +23,7 @@ const FORM_FIELDS = '[aria-label="Form fields"]';
 
 async function axe(page: Page, state: string, only?: string) {
   await page.addScriptTag({ path: AXE });
-  const context = only ? { include: [[only]] } : { exclude: [['[role="menubar"]'], [FORM_FIELDS]] };
+  const context = only ? { include: [[only]] } : { exclude: [[FORM_FIELDS]] };
   const result = await page.evaluate(async scope => {
     const w = window as unknown as {
       axe: {
@@ -34,9 +34,6 @@ async function axe(page: Page, state: string, only?: string) {
       };
     };
     // WCAG 2.0/2.1/2.2 A + AA rules, plus axe's best practices.
-    // The ng-primitives navigation menu is a `menubar` whose children are links, not menu items
-    // (axe: aria-required-children). That is the default backend's existing markup, recorded in
-    // docs/headless-backends.md ("Known differences"); the Quartz one has no such role.
     return w.axe.run(scope, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
     });

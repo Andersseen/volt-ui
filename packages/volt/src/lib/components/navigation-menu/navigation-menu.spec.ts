@@ -327,3 +327,16 @@ describe('navigation menu presentation', () => {
     expect(screen.queryByRole('link', { name: 'Blog' })).not.toBeInTheDocument();
   });
 });
+
+describe('navigation menu roles', () => {
+  it('is a list inside the navigation landmark, not a menubar without menu items', async () => {
+    const { container } = await render(NavigationMenuFixture);
+    const list = container.querySelector('volt-navigation-menu-list')!;
+
+    await waitFor(() => expect(list).not.toHaveAttribute('role'));
+    expect(list).not.toHaveAttribute('aria-orientation');
+    expect(list).toHaveAttribute('data-orientation', 'horizontal');
+    expect(screen.queryByRole('menubar')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Documentation' })).toBeInTheDocument();
+  });
+});

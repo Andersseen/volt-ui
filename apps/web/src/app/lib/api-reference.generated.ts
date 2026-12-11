@@ -2483,6 +2483,7 @@ export const RESIZABLE_API: ComponentApi = {
       selector: 'volt-resizable-handle',
       inputs: [
         { name: 'class', type: 'string', default: "''" },
+        { name: 'aria-label', type: 'string', default: "'Resize'" },
         { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'" },
         { name: 'maxSize', type: 'number | undefined', default: 'undefined', transform: 'inline' },
       ],
