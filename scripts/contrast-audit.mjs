@@ -31,6 +31,7 @@ const {
   STYLE_PAIRS: STYLE_PAIR_LIST,
   composite,
   contrastRatio,
+  hoverFill,
   mixOklch,
   oklchToLinearSrgb,
 } = await import(
@@ -167,9 +168,22 @@ for (const color of COLORS) {
       });
     };
 
+    // Derived interaction fills (tokens.css `bg-primary-hover`, `bg-destructive-hover`).
+    const hover = (fill, text) => {
+      const [a, b] = [toOklch(tokens[`--${fill}`], tokens), toOklch(tokens[`--${text}`], tokens)];
+      return a && b
+        ? oklchToLinearSrgb(hoverFill({ l: a[0], c: a[1], h: a[2] }, { l: b[0], c: b[1], h: b[2] }))
+        : null;
+    };
+    const derived = {
+      'primary-hover': () => hover('primary', 'primary-foreground'),
+      'destructive-hover': () => hover('destructive', 'destructive-foreground'),
+    };
+    const resolve = name => derived[name]?.() ?? toRgb(tokens[`--${name}`], tokens);
+
     for (const [fgToken, bgToken, min, label] of PAIRS) {
-      const fg = toRgb(tokens[`--${fgToken}`], tokens);
-      const bg = toRgb(tokens[`--${bgToken}`], tokens);
+      const fg = resolve(fgToken);
+      const bg = resolve(bgToken);
       record(fg, bg, min, label, fgToken, bgToken);
     }
 
@@ -225,4 +239,5 @@ if (asJson) {
   }
 }
 
-process.exit(failures.length > 0 ? 1 : 0);
+// `exitCode`, not `exit()`: exiting at once truncates a piped `--json` report at 64 KiB.
+process.exitCode = failures.length > 0 ? 1 : 0;

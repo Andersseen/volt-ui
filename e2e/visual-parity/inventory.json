@@ -386,11 +386,6 @@
       "known": [
         {
           "kind": "role",
-          "element": "volt-navigation-menu-list",
-          "reason": "ng-primitives' navigation menu list is a `menubar`; Quartz's is a plain list inside the `navigation` landmark (docs/headless-backends.md, Known differences). Paint and geometry are the same."
-        },
-        {
-          "kind": "role",
           "element": "volt-navigation-menu-content",
           "reason": "ng-primitives' panel is a `menu` of `menuitem`s; Quartz's is a labelled `region` of links (docs/headless-backends.md, Known differences)."
         },

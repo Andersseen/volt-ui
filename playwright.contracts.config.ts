@@ -30,7 +30,7 @@ export default defineConfig({
   // and the two-engine pages (dialog-reopen, two-engine-*) need Quartz, which that project does not
   // install.
   testIgnore: external
-    ? /(theme-(matrix|scope|custom)|dialog-reopen|two-engine-[a-z-]+)\.spec\.ts/
+    ? /(theme-(matrix|scope|custom)|interactive-contrast|dialog-reopen|two-engine-[a-z-]+)\.spec\.ts/
     : undefined,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

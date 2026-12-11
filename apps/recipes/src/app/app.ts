@@ -12,7 +12,7 @@ import { Footer } from './components/footer';
       class="relative flex min-h-screen flex-col bg-background font-sans text-foreground transition-colors duration-200 selection:bg-primary/20"
     >
       <app-header />
-      <main class="flex-grow">
+      <main id="main-content" tabindex="-1" class="flex-grow outline-none">
         <router-outlet />
       </main>
       <app-footer />

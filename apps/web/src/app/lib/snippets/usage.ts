@@ -637,7 +637,7 @@ import { VoltSlider } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltSlider],
   template: \`
-    <volt-slider [formControl]="volume" [min]="0" [max]="100" [step]="1" />
+    <volt-slider ariaLabel="Volume" [formControl]="volume" [min]="0" [max]="100" [step]="1" />
     <p>Volume: {{ volume.value }}</p>
   \`,
 })
@@ -1065,7 +1065,7 @@ import { VoltListbox, VoltListboxOption } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltListbox, VoltListboxOption],
   template: \`
-    <volt-listbox [formControl]="selected">
+    <volt-listbox aria-label="Frameworks" [formControl]="selected">
       <volt-listbox-option value="angular">Angular</volt-listbox-option>
       <volt-listbox-option value="react">React</volt-listbox-option>
       <volt-listbox-option value="vue">Vue</volt-listbox-option>

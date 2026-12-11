@@ -100,7 +100,7 @@ test.describe('Theme preset cycling', () => {
     const light = await readTokens(page);
     expect(light.isDark).toBe(false);
 
-    await page.getByRole('button', { name: 'Toggle dark mode' }).click();
+    await page.getByRole('button', { name: 'Dark mode' }).click();
 
     const dark = await readTokens(page);
     expect(dark.isDark).toBe(true);

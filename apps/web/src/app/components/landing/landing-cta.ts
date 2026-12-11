@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MoveHoverDirective, MoveTapDirective } from 'angular-movement';
 import { LmnGithubIcon, LmnGridIcon } from 'lumen-icons';
-import { VoltButton, VoltCard, VoltNativeButton } from 'volt';
+import { VoltCard, VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { SITE_STATS } from '../../lib/generated/site-stats';
 import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
@@ -17,7 +17,6 @@ import { Reveal } from '@shared/components/reveal';
     Reveal,
     MoveHoverDirective,
     MoveTapDirective,
-    VoltButton,
     VoltCard,
     VoltNativeButton,
     LmnGithubIcon,
@@ -44,7 +43,8 @@ import { Reveal } from '@shared/components/reveal';
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <volt-button
+          <a
+            voltButton
             [routerLink]="path('/docs/components')"
             variant="outline"
             size="lg"
@@ -53,7 +53,7 @@ import { Reveal } from '@shared/components/reveal';
             [moveWhileTap]="press"
           >
             {{ t('landing.cta.browse') }}
-          </volt-button>
+          </a>
           <a
             voltButton
             variant="outline"

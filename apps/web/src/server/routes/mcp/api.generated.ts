@@ -3361,6 +3361,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             default: "''",
           },
           {
+            name: 'aria-label',
+            type: 'string',
+            default: "'Resize'",
+          },
+          {
             name: 'orientation',
             type: "'horizontal' | 'vertical'",
             default: "'horizontal'",

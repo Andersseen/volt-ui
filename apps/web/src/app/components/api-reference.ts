@@ -5,6 +5,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import { Prose } from '@shared/components/prose';
 import { QUARTZ_ENTRY_POINT } from '@shared/lib/backend-support.generated';
 import { BackendStore } from '@shared/services/backend-choice';
+import { ScrollRegion } from '@shared/components/scroll-region';
 
 /** A row that only one of the two entry points has. */
 type Only = 'default' | 'quartz' | null;
@@ -42,7 +43,7 @@ const names = (list: readonly { name: string }[] | undefined) =>
 @Component({
   selector: 'app-api-reference',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Prose, VoltBadge],
+  imports: [ScrollRegion, Prose, VoltBadge],
   host: { '[attr.data-api-backend]': 'shown()' },
   template: `
     <div class="space-y-6">
@@ -88,7 +89,10 @@ const names = (list: readonly { name: string }[] | undefined) =>
           }
 
           @if (directive.inputs.length > 0) {
-            <div class="rounded-lg border border-border bg-muted/30 overflow-x-auto">
+            <div
+              [appScrollRegion]="directive.className + ' ' + t('ui.api.input')"
+              class="rounded-lg border border-border bg-muted/30 overflow-x-auto"
+            >
               <table class="w-full text-sm">
                 <thead>
                   <tr class="text-left text-muted-foreground border-b border-border">
@@ -126,7 +130,10 @@ const names = (list: readonly { name: string }[] | undefined) =>
           }
 
           @if (directive.outputs.length > 0) {
-            <div class="rounded-lg border border-border bg-muted/30 overflow-x-auto">
+            <div
+              [appScrollRegion]="directive.className + ' ' + t('ui.api.output')"
+              class="rounded-lg border border-border bg-muted/30 overflow-x-auto"
+            >
               <table class="w-full text-sm">
                 <thead>
                   <tr class="text-left text-muted-foreground border-b border-border">
@@ -161,7 +168,10 @@ const names = (list: readonly { name: string }[] | undefined) =>
       @if (data().variants; as variants) {
         <div class="space-y-3">
           <h3 class="font-mono text-sm text-muted-foreground">{{ t('ui.api.variants') }}</h3>
-          <div class="rounded-lg border border-border bg-muted/30 overflow-x-auto">
+          <div
+            [appScrollRegion]="t('ui.api.variants')"
+            class="rounded-lg border border-border bg-muted/30 overflow-x-auto"
+          >
             <table class="w-full text-sm">
               <thead>
                 <tr class="text-left text-muted-foreground border-b border-border">

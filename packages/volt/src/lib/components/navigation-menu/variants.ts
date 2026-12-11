@@ -51,7 +51,7 @@ export const navigationMenuItemVariants = cva(
       variant: {
         subtle:
           'rounded-md bg-transparent hover:bg-accent hover:text-accent-foreground data-[active]:bg-accent/50',
-        pill: 'rounded-full bg-transparent hover:bg-accent hover:text-accent-foreground data-[active]:bg-primary data-[active]:text-primary-foreground data-[active]:shadow-sm data-[active]:hover:bg-primary/90 data-[active]:hover:text-primary-foreground',
+        pill: 'rounded-full bg-transparent hover:bg-accent hover:text-accent-foreground data-[active]:bg-primary data-[active]:text-primary-foreground data-[active]:shadow-sm data-[active]:hover:bg-primary-hover data-[active]:hover:text-primary-foreground',
         underline:
           'rounded-md bg-transparent text-muted-foreground after:pointer-events-none after:absolute after:inset-x-inset-md after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent after:transition-colors hover:text-foreground hover:after:bg-border data-[open]:text-foreground data-[active]:text-foreground data-[active]:after:bg-primary data-[active]:hover:after:bg-primary',
         outline:

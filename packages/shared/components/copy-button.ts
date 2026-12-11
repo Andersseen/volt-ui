@@ -28,6 +28,8 @@ import { injectAppI18n } from '../i18n/i18n';
         <span>{{ t('ui.copy.code') }}</span>
       }
     </button>
+    <!-- 4.1.3: the button's own text change is not reliably read, so the result is also said here. -->
+    <span class="sr-only" role="status">{{ copied() ? t('ui.copy.copied') : '' }}</span>
   `,
 })
 export class CopyButton {

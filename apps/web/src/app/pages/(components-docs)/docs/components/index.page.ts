@@ -11,6 +11,7 @@ import { Reveal } from '@shared/components/reveal';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { STORYBOOK_URL } from '@shared/lib/storybook';
 import {
+  VoltBadge,
   VoltCard,
   VoltCardContent,
   VoltCardDescription,
@@ -26,6 +27,7 @@ import {
     RouterLink,
     ComponentPreview,
     Reveal,
+    VoltBadge,
     VoltCard,
     VoltCardHeader,
     VoltCardTitle,
@@ -60,9 +62,11 @@ import {
             >npx &#64;voltui/cli add [component]</code
           >
           {{ t('catalog.orBrowse') }}
-          <a routerLink="/docs/introduction" class="text-primary hover:underline ml-1">{{
-            t('catalog.learnMore')
-          }}</a>
+          <a
+            routerLink="/docs/introduction"
+            class="ml-1 text-primary underline underline-offset-4"
+            >{{ t('catalog.learnMore') }}</a
+          >
         </p>
       </div>
 
@@ -85,13 +89,19 @@ import {
             <h2 class="text-lg font-semibold">{{ t(group.titleKey) }}</h2>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               @for (item of group.components; track item.path; let i = $index) {
-                <a
-                  [routerLink]="item.path"
+                <!--
+                  One link per card, on its title, stretched over the card by its ::after. The card
+                  used to be an <a> around everything, and a live preview can hold real links and
+                  buttons: links cannot nest, so the HTML parser split the Breadcrumbs card into five
+                  empty links and let its <nav> escape (audit 20261211 C-01, C-02, C-04). The preview
+                  now sits beside the link, never inside it.
+                -->
+                <div
                   [appReveal]="(i % 3) * stagger"
-                  class="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  class="group relative min-w-0 rounded-xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
                 >
                   <volt-card
-                    class="flex h-full flex-col overflow-hidden shadow-none transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/5"
+                    class="flex h-full min-w-0 flex-col overflow-hidden shadow-none transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/5"
                   >
                     <div
                       class="flex h-28 items-center justify-center overflow-hidden border-b border-border bg-muted/20 px-4 transition-colors group-hover:bg-muted/35"
@@ -100,20 +110,23 @@ import {
                     </div>
                     <div class="p-3">
                       <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-medium group-hover:text-primary">{{ itemLabel(item) }}</h3>
-                        <span
-                          class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium leading-none"
-                          [class]="stabilityClass(item.stability)"
-                        >
+                        <h3 class="font-medium group-hover:text-primary">
+                          <a
+                            [routerLink]="item.path"
+                            class="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                            >{{ itemLabel(item) }}</a
+                          >
+                        </h3>
+                        <volt-badge class="shrink-0" [variant]="stabilityVariant(item.stability)">
                           {{ stabilityLabel(item.stability) }}
-                        </span>
+                        </volt-badge>
                       </div>
                       @if (item.descriptionKey; as descriptionKey) {
                         <p class="text-xs text-muted-foreground">{{ t(descriptionKey) }}</p>
                       }
                     </div>
                   </volt-card>
-                </a>
+                </div>
               }
             </div>
           </section>
@@ -141,14 +154,19 @@ export default class ComponentsIndexPage {
     return this.t(`catalog.stability.${stability}`);
   }
 
-  protected stabilityClass(stability: ComponentStability): string {
+  /**
+   * Solid status badges: their text/fill pairs are the ones `pnpm check:contrast` proves at 4.5:1 in
+   * every palette. The tinted `text-success` on `bg-success/15` measured 4.57:1, and `text-warning`
+   * on a warning tint would not have reached 3:1.
+   */
+  protected stabilityVariant(stability: ComponentStability): 'success' | 'info' | 'warning' {
     switch (stability) {
       case 'stable':
-        return 'bg-success/15 text-success';
+        return 'success';
       case 'beta':
-        return 'bg-info/15 text-info';
+        return 'info';
       case 'experimental':
-        return 'bg-warning/20 text-warning';
+        return 'warning';
     }
   }
 }

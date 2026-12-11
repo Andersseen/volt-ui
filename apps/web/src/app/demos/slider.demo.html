@@ -3,6 +3,7 @@
 >
   <div class="w-full max-w-sm space-y-4">
     <volt-slider
+      ariaLabel="Volume"
       [value]="value()"
       (valueChange)="value.set($event)"
       [min]="0"

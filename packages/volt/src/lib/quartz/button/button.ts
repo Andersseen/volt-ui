@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { buttonVariants, type ButtonVariants } from '../../components/button/variants';
 import { forwardAttributesFromHost } from '../../host-forwarding';
+import { warnOnFocusableHost } from '../../focusable-host-warning';
 import { injectVoltInteractions } from '../../interactions';
 import { cn } from '../../utils';
 
@@ -122,6 +123,10 @@ export class VoltButton {
 
   constructor() {
     forwardAttributesFromHost(...FORWARDED_ARIA);
+    warnOnFocusableHost(
+      'volt-button',
+      'For navigation use <a voltButton routerLink="…">; otherwise remove tabindex from <volt-button>.'
+    );
     injectVoltInteractions({
       hover: true,
       press: true,

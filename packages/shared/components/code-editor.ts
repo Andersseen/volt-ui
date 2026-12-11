@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -14,6 +14,31 @@ import {
 } from '@angular/core';
 import { EditorLoaderService } from '../services/editor-loader.service';
 import { injectAppI18n } from '../i18n/i18n';
+
+/**
+ * CodeMirror's default light highlight style paints strings `#085` (4.21:1) and escapes `#e40`
+ * (3.58:1) on this surface (1.4.3). Their class names are generated, so the rules are found by the
+ * colour they declare.
+ */
+const LOW_CONTRAST_TOKENS = new Map([
+  ['rgb(0, 136, 85)', '#006b43'],
+  ['rgb(238, 68, 0)', '#b83300'],
+  ['rgb(255, 0, 0)', '#c00000'],
+]);
+
+function darkenLightTokens(root: ShadowRoot): void {
+  const sheets = [
+    ...(root.adoptedStyleSheets ?? []),
+    ...[...root.querySelectorAll('style')].map(style => style.sheet),
+  ];
+  for (const sheet of sheets) {
+    for (const rule of sheet?.cssRules ?? []) {
+      if (!(rule instanceof CSSStyleRule)) continue;
+      const darker = LOW_CONTRAST_TOKENS.get(rule.style.color);
+      if (darker) rule.style.color = darker;
+    }
+  }
+}
 
 export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 'json';
 
@@ -37,6 +62,7 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
         [attr.language]="language()"
         [attr.theme]="editorTheme()"
         [attr.line-numbers]="lineNumbers() ? 'true' : 'false'"
+        class="focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-ring"
         [style.display]="'block'"
         [style.height]="height()"
         [style.overflow]="'auto'"
@@ -66,6 +92,7 @@ export class CodeEditor implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly editorLoader = inject(EditorLoaderService);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly document = inject(DOCUMENT);
   private readonly readyListenerAttached = new WeakSet<HTMLElement>();
 
   private readonly syncEditorEffect = afterRenderEffect(() => {
@@ -116,9 +143,30 @@ export class CodeEditor implements OnInit {
     this.editorTheme.set(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   }
 
+  /**
+   * Names the editor's read-only textbox, and makes the element that owns the overflow a named tab
+   * stop. Vertex puts `tabindex="-1"` on it, so the code below the fold was unreachable by keyboard
+   * (CT-02). It is the scroller, not the textbox: WebKit does not scroll an ancestor from a focused,
+   * non-editable textbox, and CodeMirror would take the arrow keys for its own cursor.
+   */
   private setEditorAccessibleName(editor: HTMLElement, label: string): void {
-    editor.shadowRoot
+    const root = editor.shadowRoot;
+    root
       ?.querySelector<HTMLElement>('.cm-content[role="textbox"]')
       ?.setAttribute('aria-label', label);
+    const scroller = root?.querySelector<HTMLElement>('.cm-scroller');
+    scroller?.setAttribute('tabindex', '0');
+    scroller?.setAttribute('role', 'region');
+    scroller?.setAttribute('aria-label', label);
+    // Vertex's dark theme paints comments and line numbers #7d8799, 3.9:1 on its own background
+    // (1.4.3). A darker background lifts every token past 4.5:1 without restyling the syntax.
+    if (root && !root.querySelector('style[data-contrast]')) {
+      const style = this.document.createElement('style');
+      style.setAttribute('data-contrast', '');
+      style.textContent =
+        ':host([theme="dark"]) :is(.cm-editor, .cm-gutters) { background-color: #1a1d23 !important; }';
+      root.appendChild(style);
+    }
+    if (root) darkenLightTokens(root);
   }
 }

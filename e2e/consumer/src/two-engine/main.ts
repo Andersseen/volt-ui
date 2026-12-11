@@ -12,6 +12,7 @@ import { ArrowPrimitives, ArrowQuartz } from './arrow';
 import { DrawerFormPrimitives, DrawerFormQuartz } from './drawer-form';
 import { DropdownPrimitives, DropdownQuartz } from './dropdown';
 import { OtpPrimitives, OtpQuartz } from './otp';
+import { PointerPrimitives, PointerQuartz } from './pointer';
 import { ToastPrimitives, ToastQuartz } from './toast';
 import '../styles.css';
 
@@ -27,6 +28,7 @@ const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>
   'drawer-form': { 'ng-primitives': DrawerFormPrimitives, quartz: DrawerFormQuartz },
   dropdown: { 'ng-primitives': DropdownPrimitives, quartz: DropdownQuartz },
   otp: { 'ng-primitives': OtpPrimitives, quartz: OtpQuartz },
+  pointer: { 'ng-primitives': PointerPrimitives, quartz: PointerQuartz },
   toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
 };
 

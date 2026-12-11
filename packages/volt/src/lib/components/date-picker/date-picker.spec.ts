@@ -328,3 +328,13 @@ describe('VoltDatePicker month of an outside value', () => {
     expect(focused?.getMonth()).toBe(2);
   });
 });
+
+describe('date picker grid structure', () => {
+  it('makes the caller’s row element own its cells as a row', async () => {
+    await render(DatePickerFixture);
+
+    for (const cell of screen.getAllByRole('gridcell')) {
+      expect(cell.parentElement).toHaveAttribute('role', 'row');
+    }
+  });
+});

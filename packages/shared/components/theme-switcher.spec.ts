@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/angular';
+import { fireEvent, render, screen, waitFor } from '@testing-library/angular';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ThemeSwitcher } from './theme-switcher';
 
@@ -22,9 +22,14 @@ describe('ThemeSwitcher', () => {
     expect(document.documentElement).toHaveAttribute('data-style', 'soft');
     expect(document.documentElement).toHaveClass('dark');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle dark mode' }));
+    // A toggle with a fixed name exposes its state (audit 20261211 H-08): pressed means dark.
+    const dark = screen.getByRole('button', { name: 'Dark mode' });
+    expect(dark).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(dark);
     expect(document.documentElement).not.toHaveClass('dark');
     expect(localStorage.getItem('volt-dark')).toBe('false');
+    await waitFor(() => expect(dark).toHaveAttribute('aria-pressed', 'false'));
+    expect(dark).toHaveAccessibleName('Dark mode');
   });
 
   it('lets the shared cookie win over stale local values and writes the next choice back', async () => {
@@ -38,7 +43,7 @@ describe('ThemeSwitcher', () => {
     expect(document.documentElement).toHaveAttribute('data-density', 'spacious');
     expect(document.documentElement).toHaveClass('dark');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle dark mode' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dark mode' }));
     expect(document.cookie).toContain('volt-theme=1.sage.brutal.light.spacious');
   });
 

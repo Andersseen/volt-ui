@@ -50,10 +50,11 @@ export default defineConfig({
     {
       // Only the backend-loading recovery runs in WebKit: how a browser treats a failed module
       // import differs between engines, and that is the point of the test. The motion
-      // lifecycle regression (VOLT-AUD-014) runs here too: WebKit threw its own variant.
+      // lifecycle regression (VOLT-AUD-014) runs here too: WebKit threw its own variant. So does the
+      // accessibility spec: keyboard scrolling and focus differ most in this engine.
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-      testMatch: /(backend-loading|motion-lifecycle)\.spec\.ts/,
+      testMatch: /(a11y-site|backend-loading|motion-lifecycle)\.spec\.ts/,
     },
   ],
   webServer: {

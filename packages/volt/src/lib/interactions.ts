@@ -44,7 +44,7 @@ function isEditable(target: EventTarget | null): boolean {
 
 /**
  * The hover / press / focus-visible styling hooks (`data-hover`, `data-press`,
- * `data-focus-visible`) that Volt's classes key on — `voltButton`'s `data-[hover]:bg-primary/90`,
+ * `data-focus-visible`) that Volt's classes key on — `voltButton`'s `data-[hover]:bg-primary-hover`,
  * `data-[press]:scale-…`.
  *
  * Volt owns these hooks so components that need them do not depend on a particular headless

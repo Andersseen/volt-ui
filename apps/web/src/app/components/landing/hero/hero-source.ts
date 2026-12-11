@@ -7,6 +7,7 @@ import {
   VoltToggleGroup,
   VoltToggleGroupItem,
 } from 'volt';
+import { ScrollRegion } from '@shared/components/scroll-region';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { SOURCE_DEMOS, codeParts, type DemoId, type SourceDemo } from './source-demos';
 
@@ -21,7 +22,15 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
 @Component({
   selector: 'app-hero-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltBadge, VoltButton, VoltCard, VoltSwitch, VoltToggleGroup, VoltToggleGroupItem],
+  imports: [
+    ScrollRegion,
+    VoltBadge,
+    VoltButton,
+    VoltCard,
+    VoltSwitch,
+    VoltToggleGroup,
+    VoltToggleGroupItem,
+  ],
   host: { class: 'hero-source block min-w-0' },
   template: `
     <volt-card class="source-card overflow-hidden rounded-2xl bg-surface/70 p-0 backdrop-blur-xl">
@@ -35,6 +44,7 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
         <volt-toggle-group
           type="single"
           class="ml-auto h-auto border-0 bg-transparent p-0 shadow-none"
+          [attr.aria-label]="t('landing.hero.componentPicker')"
           [value]="[demo().id]"
           [allowDeselection]="false"
           (valueChange)="pick($event)"
@@ -50,14 +60,18 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
       <!-- The source -->
       <pre
         class="overflow-x-auto px-5 pt-5 pb-4 font-mono text-[13px] leading-6"
+        [appScrollRegion]="t('ui.codeWindow.unnamed')"
       ><code>{{ code()[0] }}<span class="value">{{ code()[1] }}</span>{{ code()[2] }}</code></pre>
 
       <!-- The one attribute to play with -->
       <div class="flex flex-wrap items-center gap-2 px-5 pb-5">
-        <span class="font-mono text-xs text-muted-foreground">{{ demo().attribute }}</span>
+        <span [id]="attributeId" class="font-mono text-xs text-muted-foreground">{{
+          demo().attribute
+        }}</span>
         <volt-toggle-group
           type="single"
           class="h-auto flex-wrap"
+          [attr.aria-labelledby]="attributeId"
           [value]="[value()]"
           [allowDeselection]="false"
           (valueChange)="choose($event)"
@@ -112,8 +126,12 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
     .value {
       border-radius: 4px;
       padding: 1px 3px;
-      color: var(--primary);
-      background: color-mix(in oklch, var(--primary) 14%, transparent);
+      /*
+       * Primary leaned towards the text colour, on a lighter tint: 4.2:1 before (audit 20261211 H-06,
+       * #3061eb on a 14% primary tint at 13px), at or above 4.5:1 in every palette and mode now.
+       */
+      color: color-mix(in oklch, var(--primary) 72%, var(--foreground));
+      background: color-mix(in oklch, var(--primary) 8%, transparent);
     }
 
     .stage {
@@ -146,6 +164,11 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
 })
 export class HeroSource {
   protected readonly t = injectAppI18n().t;
+  /**
+   * Names the attribute picker after the attribute it sets ("variant", "checked"). The hero renders
+   * once per page, and a fixed id is the same on the server and in the browser.
+   */
+  protected readonly attributeId = 'hero-source-attribute';
   protected readonly demos = SOURCE_DEMOS;
 
   private readonly demoId = signal<DemoId>('button');

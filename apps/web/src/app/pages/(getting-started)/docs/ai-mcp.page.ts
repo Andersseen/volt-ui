@@ -3,6 +3,7 @@ import { LmnCheckIcon, LmnExternalLinkIcon, LmnListIcon, LmnSparklesIcon } from 
 import { SITE_STATS } from '../../../lib/generated/site-stats';
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
+import { ScrollRegion } from '@shared/components/scroll-region';
 
 const MCP_URL = 'https://voltui.dev/api/mcp';
 
@@ -19,7 +20,7 @@ interface AgentCard {
 @Component({
   selector: 'app-ai-mcp-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Prose, LmnSparklesIcon, LmnCheckIcon, LmnExternalLinkIcon, LmnListIcon],
+  imports: [ScrollRegion, Prose, LmnSparklesIcon, LmnCheckIcon, LmnExternalLinkIcon, LmnListIcon],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -50,11 +51,15 @@ interface AgentCard {
           {{ t('guide.aiMcpPage.setupTitle') }}
         </h2>
         <p class="text-muted-foreground">{{ t('guide.aiMcpPage.setupLede') }}</p>
-        <div class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto">
+        <div
+          [appScrollRegion]="t('ui.codeWindow.named', { name: t('guide.aiMcpPage.setupTitle') })"
+          class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto"
+        >
           <code>npx @voltui/agent</code>
         </div>
         <p class="text-sm text-muted-foreground">{{ t('guide.aiMcpPage.setupNote') }}</p>
         <div
+          [appScrollRegion]="t('ui.codeWindow.unnamed')"
           class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto space-y-1"
         >
           <div>
@@ -96,7 +101,10 @@ interface AgentCard {
                 >
               </div>
               <p class="text-sm text-muted-foreground"><app-prose [key]="agent.body" /></p>
-              <div class="bg-[#1e1e1e] rounded p-2 font-mono text-xs text-zinc-300 overflow-x-auto">
+              <div
+                [appScrollRegion]="t('ui.codeWindow.named', { name: agent.id })"
+                class="bg-[#1e1e1e] rounded p-2 font-mono text-xs text-zinc-300 overflow-x-auto"
+              >
                 <code>npx @voltui/agent {{ agent.id }}</code>
               </div>
               <p class="text-xs text-muted-foreground"><app-prose [key]="agent.writes" /></p>
@@ -115,6 +123,7 @@ interface AgentCard {
         </h2>
         <p class="text-muted-foreground text-sm">{{ t('guide.aiMcpPage.manualLede') }}</p>
         <pre
+          [appScrollRegion]="t('ui.codeWindow.named', { name: t('guide.aiMcpPage.manualTitle') })"
           class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto"
         ><code>{{ manualConfig }}</code></pre>
       </div>

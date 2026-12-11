@@ -173,3 +173,14 @@ describe('VoltSlider', () => {
     });
   });
 });
+
+describe('slider name written on the host', () => {
+  it('names the thumb and leaves nothing on the role-less host', async () => {
+    const { container } = await render('<volt-slider aria-label="Volume" />', {
+      imports: [VoltSlider],
+    });
+
+    expect(screen.getByRole('slider', { name: 'Volume' })).toBeInTheDocument();
+    expect(container.querySelector('volt-slider')).not.toHaveAttribute('aria-label');
+  });
+});

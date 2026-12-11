@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  input,
   PLATFORM_ID,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
@@ -26,7 +27,12 @@ import { StageWindow } from './stage-window';
   selector: 'app-recipes-stage',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StageWindow, BlockMini, LayoutMini, RecipeMini],
-  host: { inert: '', 'aria-hidden': 'true', class: 'block select-none' },
+  host: {
+    inert: '',
+    'aria-hidden': 'true',
+    class: 'block select-none',
+    '[attr.data-paused]': "paused() ? '' : null",
+  },
   template: `
     <div class="stage">
       <div class="scene">
@@ -110,6 +116,11 @@ import { StageWindow } from './stage-window';
       }
     }
 
+    /* The panes and everything the miniatures loop, held where they are. */
+    :host([data-paused]) ::ng-deep * {
+      animation-play-state: paused !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .scene,
       .pane {
@@ -120,6 +131,9 @@ import { StageWindow } from './stage-window';
   `,
 })
 export class RecipesStage {
+  /** Freezes every loop in the stage and stops it following the pointer. */
+  readonly paused = input(false);
+
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
@@ -137,6 +151,7 @@ export class RecipesStage {
       if (!stage) return;
 
       const move = (event: PointerEvent) => {
+        if (this.paused()) return;
         const box = target.getBoundingClientRect();
         const x = (event.clientX - box.left) / box.width - 0.5;
         const y = (event.clientY - box.top) / box.height - 0.5;

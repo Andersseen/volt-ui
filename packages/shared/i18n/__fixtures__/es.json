@@ -1280,6 +1280,7 @@
     "hero": {
       "autoSync": "Sincronía automática",
       "badge": "Volt UI {$version} para Angular 21 y 22",
+      "componentPicker": "Componente",
       "copied": "Copiado",
       "copyCommand": "Copiar el comando de instalación",
       "live": "en vivo",
@@ -1319,6 +1320,8 @@
       "eyebrow": "Más allá de los componentes",
       "lede": "Los bloques, layouts y patrones hechos con componentes de Volt tienen su propio sitio, **Volt UI Recipes**: vista previa en vivo, el código completo y los componentes con los que está hecho cada uno.",
       "open": "Abrir Volt UI Recipes",
+      "pause": "Pausar la animación",
+      "play": "Reanudar la animación",
       "title": "Pantallas completas, listas para copiar."
     },
     "showcase": {
@@ -1374,7 +1377,8 @@
   },
   "language": {
     "current": "Idioma: {$name}",
-    "switch": "Cambiar idioma"
+    "switch": "Cambiar idioma",
+    "trigger": "{$code}, cambiar idioma"
   },
   "layouts": {
     "categories": {
@@ -1458,6 +1462,7 @@
     "closeMenu": "Cerrar menú",
     "components": "Componentes",
     "createTheme": "Crear tema",
+    "darkMode": "Modo oscuro",
     "density": "Densidad",
     "densityComfortable": "Cómoda",
     "densityCompact": "Compacta",
@@ -1475,6 +1480,7 @@
     "openMenu": "Abrir menú",
     "palette": "Paleta",
     "shape": "Forma",
+    "skipToContent": "Saltar al contenido",
     "storybook": "Storybook",
     "themeLabel": "Tema: paleta {$color}, forma {$style}",
     "toggleDark": "Cambiar a modo oscuro"
@@ -1710,6 +1716,8 @@
         "textOnDestructiveAlert": "Texto en alertas de error",
         "textOnDestructiveButton": "Texto de los botones destructivos",
         "textOnErrorSurface": "Texto sobre rellenos de error",
+        "textOnHoveredDestructiveButton": "Texto sobre botón destructivo al pasar el puntero",
+        "textOnHoveredPrimaryButton": "Texto sobre botón principal al pasar el puntero",
         "textOnInfoAlert": "Texto en alertas informativas",
         "textOnInfoSurface": "Texto sobre rellenos informativos",
         "textOnPopoverDialog": "Texto en menús, popovers y diálogos",
@@ -1951,6 +1959,9 @@
           "label": "Texto de aviso"
         }
       },
+      "hexEmpty": "Escribe un color con 6 dígitos hexadecimales, por ejemplo #1f6feb. El tema sigue usando {$current}.",
+      "hexError": "«{$value}» no es un color. Usa 6 dígitos hexadecimales, por ejemplo #1f6feb. El tema sigue usando {$current}.",
+      "hexHint": "Los campos hex aceptan 6 dígitos hexadecimales, con o sin #, por ejemplo #1f6feb.",
       "hexLabel": "Valor hexadecimal de {$token}",
       "lede": "Edita las paletas clara y oscura de forma independiente.",
       "light": "Claro",
@@ -2017,6 +2028,10 @@
       "modePackage": "Paquete npm",
       "preview": "Vista previa",
       "usage": "Uso"
+    },
+    "codeWindow": {
+      "named": "Ejemplo de código: {$name}",
+      "unnamed": "Ejemplo de código"
     },
     "copy": {
       "action": "Copiar",

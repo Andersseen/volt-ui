@@ -10,7 +10,7 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LmnArrowRightIcon } from 'lumen-icons';
-import { VoltButton } from 'volt';
+import { VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { LandingSectionHeader } from '@shared/components/section-header';
 import { StepItem } from './step-item';
@@ -26,7 +26,14 @@ import { StepsIndex } from './steps-index';
 @Component({
   selector: 'app-landing-steps',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, VoltButton, LmnArrowRightIcon, LandingSectionHeader, StepItem, StepsIndex],
+  imports: [
+    RouterLink,
+    VoltNativeButton,
+    LmnArrowRightIcon,
+    LandingSectionHeader,
+    StepItem,
+    StepsIndex,
+  ],
   template: `
     <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
       <app-landing-section-header
@@ -53,19 +60,16 @@ import { StepsIndex } from './steps-index';
       </div>
 
       <div class="mt-16 lg:pl-[17rem]">
-        <volt-button
+        <a
+          voltButton
           variant="outline"
           size="lg"
           class="group"
           [routerLink]="path('/docs/introduction')"
         >
           {{ t('landing.workflow.install') }}
-          <lmn-arrow-right
-            slot="trailing"
-            [size]="16"
-            class="transition-transform group-hover:translate-x-1"
-          />
-        </volt-button>
+          <lmn-arrow-right [size]="16" class="transition-transform group-hover:translate-x-1" />
+        </a>
       </div>
     </section>
   `,

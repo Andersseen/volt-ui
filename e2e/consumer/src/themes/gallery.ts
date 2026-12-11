@@ -149,9 +149,9 @@ import { ThemeScopeFixture } from './scope';
           <div class="flex flex-wrap items-center gap-2">
             <volt-button data-part="button-solid">Solid</volt-button>
             <volt-button data-part="button-outline" variant="outline">Outline</volt-button>
-            <volt-button variant="ghost">Ghost</volt-button>
-            <volt-button variant="destructive">Delete</volt-button>
-            <volt-button [disabled]="true">Disabled</volt-button>
+            <volt-button variant="ghost" data-part="button-ghost">Ghost</volt-button>
+            <volt-button variant="destructive" data-part="button-destructive">Delete</volt-button>
+            <volt-button [disabled]="true" data-part="button-disabled">Disabled</volt-button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <volt-button size="sm" data-part="button-sm">Small</volt-button>

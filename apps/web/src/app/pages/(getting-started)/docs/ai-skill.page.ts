@@ -23,11 +23,20 @@ function describeSkill(text: string): { name: string; description: string } {
 }
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
+import { ScrollRegion } from '@shared/components/scroll-region';
 
 @Component({
   selector: 'app-ai-skill-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Prose, RouterLink, VoltNativeButton, LmnCopyIcon, LmnCheckIcon, LmnDownloadIcon],
+  imports: [
+    ScrollRegion,
+    Prose,
+    RouterLink,
+    VoltNativeButton,
+    LmnCopyIcon,
+    LmnCheckIcon,
+    LmnDownloadIcon,
+  ],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -50,7 +59,12 @@ import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
           {{ t('guide.aiSkillPage.installTitle') }}
         </h2>
         <p class="text-muted-foreground">{{ t('guide.aiSkillPage.installBody') }}</p>
-        <div class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto">
+        <div
+          [appScrollRegion]="
+            t('ui.codeWindow.named', { name: t('guide.aiSkillPage.installTitle') })
+          "
+          class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto"
+        >
           <code>{{ installCommand }}</code>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -127,7 +141,12 @@ import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
         <h2 class="text-2xl font-semibold tracking-tight border-b border-border/50 pb-2">
           {{ t('guide.aiSkillPage.exampleTitle') }}
         </h2>
-        <div class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto">
+        <div
+          [appScrollRegion]="
+            t('ui.codeWindow.named', { name: t('guide.aiSkillPage.exampleTitle') })
+          "
+          class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto"
+        >
           <div>// Overlays are template-based</div>
           <div>&lt;button [uiDialog]="dialogTpl"&gt;Open&lt;/button&gt;</div>
           <div>&lt;ng-template #dialogTpl let-close="close"&gt;</div>

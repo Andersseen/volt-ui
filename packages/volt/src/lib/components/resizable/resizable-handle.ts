@@ -30,6 +30,7 @@ import { cn } from '../../utils';
     '[class.cursor-row-resize]': "resolvedOrientation() === 'vertical'",
     role: 'separator',
     tabindex: '0',
+    '[attr.aria-label]': 'ariaLabel()',
     '[attr.aria-orientation]': 'resolvedOrientation()',
     '[attr.aria-valuemin]': '0',
     '[attr.aria-valuemax]': 'ariaValueMax()',
@@ -45,6 +46,9 @@ import { cn } from '../../utils';
 })
 export class VoltResizableHandle implements AfterViewInit {
   readonly class = input<string>('');
+
+  /** A focusable separator is a control, so it has a name. Say what it resizes when that is not obvious. */
+  readonly ariaLabel = input<string>('Resize', { alias: 'aria-label' });
 
   protected readonly classes = computed(() =>
     cn(

@@ -10,6 +10,8 @@ import {
   numberAttribute,
   output,
   signal,
+  HostAttributeToken,
+  inject,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
@@ -53,6 +55,7 @@ import { injectVoltId } from '../../volt-ids';
   ],
   host: {
     '[class]': 'classes()',
+    '[attr.aria-label]': 'null',
     '(focusout)': 'onTouched()',
   },
   imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
@@ -69,7 +72,7 @@ import { injectVoltId } from '../../volt-ids';
     <div
       ngpSliderThumb
       [attr.id]="thumbId"
-      [attr.aria-label]="ariaLabel()"
+      [attr.aria-label]="ariaLabel() ?? hostLabel"
       [attr.aria-labelledby]="thumbField.labelledBy()"
       [attr.aria-describedby]="thumbField.describedBy()"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
@@ -102,6 +105,8 @@ export class VoltSlider implements ControlValueAccessor {
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly orientation = input<NgpOrientation>('horizontal');
   readonly ariaLabel = input<string>();
+  /** A plain `aria-label="…"` written on the host names the thumb too: the host has no role. */
+  protected readonly hostLabel = inject(new HostAttributeToken('aria-label'), { optional: true });
   /**
    * Ids of elements that describe the control, applied to the thumb. Inside a `volt-form-field` they are
    * added to the hint and error descriptions, not replacing them.

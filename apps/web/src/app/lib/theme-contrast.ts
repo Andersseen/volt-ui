@@ -6,6 +6,7 @@ import {
   contrastRatio,
   hexToLinearSrgb,
   hexToOklch,
+  hoverFill,
   mixOklch,
   oklchToLinearSrgb,
   STYLE_PAIRS,
@@ -55,6 +56,9 @@ export const DERIVED: Readonly<Record<string, string>> = {
   track: 'foreground mixed 12% into background',
   card: 'surface tinted towards muted by the style',
   'painted-input': 'input leaned towards foreground by the style',
+  'primary-hover': 'primary leaned 10% away from its text colour (hovered solid Button)',
+  'destructive-hover':
+    'destructive leaned 10% away from its text colour (hovered destructive Button)',
 };
 
 const TOKEN_FOR: Record<string, ColorToken> = {
@@ -87,6 +91,8 @@ const TOKEN_FOR: Record<string, ColorToken> = {
   track: 'foreground',
   card: 'surface',
   'painted-input': 'input',
+  'primary-hover': 'primary',
+  'destructive-hover': 'error',
 };
 
 /** The editable token behind a CSS token name, or `null`. */
@@ -121,6 +127,12 @@ function resolver(palette: ModePalette, mode: ThemeMode, knobs: StyleKnobs): Res
         return mix('surface', 'muted', 1 - knobs.surfaceTint / 100);
       case 'painted-input':
         return mix('input', 'foreground', 1 - knobs.borderEmphasis / 100);
+      case 'primary-hover':
+      case 'destructive-hover': {
+        const base = name.replace('-hover', '');
+        const [fill, text] = [lch(base), lch(`${base}-foreground`)];
+        return fill && text ? oklchToLinearSrgb(hoverFill(fill, text)) : null;
+      }
       default:
         return null;
     }

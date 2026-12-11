@@ -13,6 +13,9 @@
  *   primitive-bypass   a site file imports `ng-primitives/*` (Volt wraps every primitive it uses)
  *   raw-button         a `<button>` in a template without a Volt directive/component
  *   button-like-link   an `<a>` styled like a button (rounded + padding/background/border)
+ *   link-on-button-host  `routerLink`/`href` on `<volt-button>`: the host becomes a focusable,
+ *                      unnamed tab stop before the real button (audit 20261211 H-02); navigation
+ *                      is a link, `<a voltButton routerLink>`
  *   duplicated-atom    a hand-styled card: a `bg-card text-card-foreground` div, or an `<a>`
  *                      that is a bordered rounded tile (use `<a><volt-card>` instead)
  *
@@ -123,6 +126,16 @@ function check() {
     for (const t of tags(source, 'button')) {
       if (!VOLT_ATTR.test(t.text))
         add('raw-button', t.index, 'button without a Volt directive', t.text);
+    }
+    for (const t of tags(source, 'volt-button')) {
+      if (/\s\[?(routerLink|href)\]?=/.test(t.text)) {
+        add(
+          'link-on-button-host',
+          t.index,
+          'navigation on volt-button (use <a voltButton>)',
+          t.text
+        );
+      }
     }
     for (const t of tags(source, 'a')) {
       if (!VOLT_ATTR.test(t.text) && BUTTON_LIKE.test(t.text) && BOX.test(t.text)) {

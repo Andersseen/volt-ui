@@ -47,7 +47,7 @@ import { injectAppI18n, LOCALES, LOCALE_NAMES, LOCALE_SHORT, type Locale } from 
       [disabled]="pendingLocale() !== null"
       [attr.aria-disabled]="pendingLocale() !== null ? 'true' : null"
       class="h-9 shrink-0 gap-1.5 px-2.5 aria-disabled:cursor-wait aria-disabled:opacity-70"
-      [attr.aria-label]="t('language.current', { name: name(locale()) })"
+      [attr.aria-label]="t('language.trigger', { code: short(locale()) })"
       [attr.aria-busy]="pendingLocale() !== null"
     >
       @if (pendingLocale()) {
@@ -76,7 +76,8 @@ import { injectAppI18n, LOCALES, LOCALE_NAMES, LOCALE_SHORT, type Locale } from 
             [attr.data-testid]="'language-option-' + option"
             (click)="switchTo(option)"
           >
-            <span>{{ name(option) }}</span>
+            <!-- Each name is in its own language, so it is marked so (WCAG 3.1.2). -->
+            <span [attr.lang]="option">{{ name(option) }}</span>
             @if (pendingLocale() === option) {
               <lmn-loader [size]="14" class="animate-spin text-primary" />
             } @else if (option === locale()) {

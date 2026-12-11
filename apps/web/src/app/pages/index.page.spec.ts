@@ -40,14 +40,19 @@ describe('official landing page', () => {
         name: 'A workflow that ends in editable Angular, not vendor lock-in.',
       })
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Start building' })).toBeInTheDocument();
+    // Navigation is a link, and the link is the only tab stop: no focusable host around it
+    // (audit 20261211 H-02, six empty `volt-button[tabindex=0]` hosts from `routerLink`).
+    expect(screen.getByRole('link', { name: 'Start building' })).toHaveAttribute('href');
     expect(screen.getAllByText('Browse components').length).toBeGreaterThanOrEqual(1);
+    expect(
+      document.querySelectorAll('volt-button[tabindex], volt-button[routerlink]')
+    ).toHaveLength(0);
   });
 
   it('routes the secondary hero call to action to the theme studio', async () => {
     const { fixture } = await render(Home, { providers: [provideRouter([])] });
 
-    expect(screen.getByRole('button', { name: 'Try the theme studio' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Try the theme studio' })).toBeInTheDocument();
 
     /*
      * Read from the directive rather than from a `routerlink` attribute. The link is a

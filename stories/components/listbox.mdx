@@ -56,7 +56,7 @@ import { VoltListbox, VoltListboxOption } from '@voltui/components';
 @Component({
   imports: [ReactiveFormsModule, VoltListbox, VoltListboxOption],
   template: `
-    <volt-listbox [formControl]="selected">
+    <volt-listbox aria-label="Frameworks" [formControl]="selected">
       <volt-listbox-option value="angular">Angular</volt-listbox-option>
       <volt-listbox-option value="react">React</volt-listbox-option>
       <volt-listbox-option value="vue">Vue</volt-listbox-option>

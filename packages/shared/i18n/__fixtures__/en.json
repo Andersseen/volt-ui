@@ -1280,6 +1280,7 @@
     "hero": {
       "autoSync": "Auto-sync",
       "badge": "Volt UI {$version} for Angular 21 and 22",
+      "componentPicker": "Component",
       "copied": "Copied",
       "copyCommand": "Copy the install command",
       "live": "live",
@@ -1319,6 +1320,8 @@
       "eyebrow": "Beyond components",
       "lede": "Blocks, layouts and patterns assembled from Volt components live on their own site, **Volt UI Recipes**: a live preview, the complete source and the components each one is made of.",
       "open": "Open Volt UI Recipes",
+      "pause": "Pause the animation",
+      "play": "Resume the animation",
       "title": "Whole screens, ready to copy."
     },
     "showcase": {
@@ -1374,7 +1377,8 @@
   },
   "language": {
     "current": "Language: {$name}",
-    "switch": "Change language"
+    "switch": "Change language",
+    "trigger": "{$code}, change language"
   },
   "layouts": {
     "categories": {
@@ -1458,6 +1462,7 @@
     "closeMenu": "Close menu",
     "components": "Components",
     "createTheme": "Create Theme",
+    "darkMode": "Dark mode",
     "density": "Density",
     "densityComfortable": "Comfortable",
     "densityCompact": "Compact",
@@ -1475,6 +1480,7 @@
     "openMenu": "Open menu",
     "palette": "Palette",
     "shape": "Shape",
+    "skipToContent": "Skip to content",
     "storybook": "Storybook",
     "themeLabel": "Theme: {$color} palette, {$style} shape",
     "toggleDark": "Toggle dark mode"
@@ -1710,6 +1716,8 @@
         "textOnDestructiveAlert": "Text in error alerts",
         "textOnDestructiveButton": "Text on destructive buttons",
         "textOnErrorSurface": "Text on error fills",
+        "textOnHoveredDestructiveButton": "Text on hovered destructive button",
+        "textOnHoveredPrimaryButton": "Text on hovered primary button",
         "textOnInfoAlert": "Text in info alerts",
         "textOnInfoSurface": "Text on info fills",
         "textOnPopoverDialog": "Text in menus, popovers and dialogs",
@@ -1951,6 +1959,9 @@
           "label": "Warning text"
         }
       },
+      "hexEmpty": "Enter a colour as 6 hex digits, for example #1f6feb. The theme still uses {$current}.",
+      "hexError": "“{$value}” is not a colour. Use 6 hex digits, for example #1f6feb. The theme still uses {$current}.",
+      "hexHint": "Hex fields take 6 hex digits, with or without #, for example #1f6feb.",
       "hexLabel": "{$token} hex value",
       "lede": "Edit light and dark palettes independently.",
       "light": "Light",
@@ -2017,6 +2028,10 @@
       "modePackage": "npm package",
       "preview": "Preview",
       "usage": "Usage"
+    },
+    "codeWindow": {
+      "named": "Code sample: {$name}",
+      "unnamed": "Code sample"
     },
     "copy": {
       "action": "Copy",

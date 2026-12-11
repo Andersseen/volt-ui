@@ -152,8 +152,8 @@ const CASES: Record<string, Case> = {
       </volt-navigation-menu-list>
     </volt-navigation-menu>
     <ng-template #panel><volt-navigation-menu-content><a voltNavigationMenuLink href="/blog">Blog</a></volt-navigation-menu-content></ng-template>`,
-    // ng-primitives models the bar as a menubar (`role="menubar"`, `aria-haspopup="menu"`, a
-    // roving tabindex); Quartz implements the APG disclosure navigation pattern, where every
+    // ng-primitives models the panel as a menu (`aria-haspopup="menu"`, a roving tabindex; Volt
+    // removes the list's menubar role, which its links could not satisfy); Quartz implements the APG disclosure navigation pattern, where every
     // top-level link and trigger is in the Tab order and a trigger only reports aria-expanded.
     // Quartz also disables a disabled trigger natively (both announce it with aria-disabled).
     ignore: ['role', 'aria-haspopup', 'tabindex', 'aria-orientation', 'disabled'],

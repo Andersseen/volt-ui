@@ -10,7 +10,7 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LmnSparklesIcon } from 'lumen-icons';
-import { VoltButton } from 'volt';
+import { VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import {
   COLOR_PRESETS,
@@ -41,7 +41,7 @@ const TICK_MS = 50;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    VoltButton,
+    VoltNativeButton,
     LmnSparklesIcon,
     LandingSectionHeader,
     PalettePicker,
@@ -70,10 +70,10 @@ const TICK_MS = 50;
             />
             <app-shape-picker [selected]="shape()" (picked)="pickShape($event)" />
             <app-theme-snippet [color]="color()" [shape]="shape()" />
-            <volt-button variant="outline" [routerLink]="path('/create-theme')">
-              <lmn-sparkles slot="leading" [size]="16" class="text-primary" />
+            <a voltButton variant="outline" [routerLink]="path('/create-theme')">
+              <lmn-sparkles [size]="16" class="text-primary" />
               {{ t('landing.playground.cta') }}
-            </volt-button>
+            </a>
           </div>
 
           <app-theme-preview [color]="color()" [shape]="shape()" />
