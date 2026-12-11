@@ -263,6 +263,25 @@ for (const engine of ENGINES) {
       expect(state.visible, `focus ring clipped (${state.detail})`).toBe(true);
     });
 
+    test('Tab onto a control that is only partly visible scrolls it fully into view', async ({
+      page,
+      browserName,
+    }) => {
+      // Plan 21: browsers do not scroll a partly visible control when focus reaches it, and the
+      // Quartz drawer left the textarea clipped (CI's Linux fonts put it across the panel's edge).
+      // The panel here ends 40 px into the textarea on every platform.
+      const tab = browserName === TAB_SKIPS_BUTTONS ? 'Alt+Tab' : 'Tab';
+      const { drawer } = await openDrawer(page, engine, { keyboard: true });
+      const textarea = drawer.getByRole('textbox', { name: /Опис робочого простору/ });
+      const top = await textarea.evaluate(el => el.getBoundingClientRect().top);
+      await page.setViewportSize({ width: 320, height: Math.round(top + 40) });
+      await drawer.getByRole('textbox', { name: /Dirección de correo/ }).focus();
+      await page.keyboard.press(tab);
+      const state = await focusState(page);
+      expect(state.name).toContain('Опис робочого простору');
+      expect(state.visible, `focus ring clipped (${state.detail})`).toBe(true);
+    });
+
     test('select and combobox open inside the drawer, and the form submits', async ({ page }) => {
       const { drawer } = await openDrawer(page, engine, { height: 568 });
       await drawer.getByRole('textbox', { name: /Dirección de correo/ }).fill('ana@empresa.es');

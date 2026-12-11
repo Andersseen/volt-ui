@@ -125,6 +125,14 @@ Quartz: see the ledger. AT: `docs/quality/manual-a11y-checklist.md` rows 29–31
   too. It now reads from the published package whether the helper differs and asserts the matching behaviour (refusal,
   or reuse with nothing replaced); `--from=<version>` picks the baseline and CI runs both `latest` and `1.4.0`.
 
+- **Quartz Drawer left a partly visible control clipped** (pull request CI, all three browsers on Linux). Browsers do
+  not scroll a control that focus reaches while it is partly visible, and only the ng-primitives drawer brought it into
+  view; on macOS fonts the textarea fitted, so the local run passed. The Quartz drawer now does the same, the shared
+  drawer contract checks both engines, and a browser test puts the panel's edge 40 px into the textarea on every
+  platform (fails on Quartz without the fix in Chromium, Firefox and WebKit).
+- **Catalog snapshots not in canonical form.** The two Drawer keys were inserted by hand; `pnpm i18n:snapshots refresh`
+  rewrote them (same content, key order only). `check:i18n-snapshots` was not in the local run.
+
 ## Release
 
 `pnpm release:readiness` reported `@voltui/cli` as unchanged although its tarball's `registry/` copies

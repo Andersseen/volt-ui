@@ -19,6 +19,7 @@ export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
     '[class]': 'computedClass()',
     '[attr.data-exit]': "dialog?.exiting() ? '' : null",
     '[attr.role]': 'null',
+    '(focusin)': 'revealFocused($event)',
   },
 })
 export class VoltDrawerContent {
@@ -46,6 +47,19 @@ export class VoltDrawerContent {
 
     return cn(baseStyles, sideStyles[this.side()], this.class());
   });
+
+  /**
+   * The panel scrolls when its content is taller than the screen. A control reached from the
+   * keyboard while only partly visible is not scrolled into view by the browser, and Quartz's focus
+   * trap does not do it either. `nearest` is a no-op for a control already in view and honours the
+   * panel's `scroll-padding`. Same behaviour as the ng-primitives drawer.
+   */
+  protected revealFocused(event: FocusEvent): void {
+    const target = event.target;
+    if (target instanceof HTMLElement && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
