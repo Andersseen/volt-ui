@@ -45,6 +45,7 @@ export const INSTALL_COMMAND = installCommandFor('ng-primitives', 'copy');
         }
       </volt-button>
     </volt-card>
+    <span class="sr-only" role="status">{{ copied() ? t('landing.hero.copied') : '' }}</span>
   `,
 })
 export class InstallCommand {

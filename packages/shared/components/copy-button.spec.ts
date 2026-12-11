@@ -19,10 +19,13 @@ describe('CopyButton', () => {
     const { fixture } = await render(CopyButton, {
       componentInputs: { code: 'const value = 42;' },
     });
+    // The live region exists before there is anything to say, or the first message is lost.
+    expect(screen.getByRole('status').textContent).toBe('');
     await fixture.componentInstance.copyToClipboard();
     fixture.detectChanges();
     expect(writeText).toHaveBeenCalledWith('const value = 42;');
     expect(screen.getByRole('button', { name: 'Copied!' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Copied!');
 
     await vi.advanceTimersByTimeAsync(2000);
     fixture.detectChanges();

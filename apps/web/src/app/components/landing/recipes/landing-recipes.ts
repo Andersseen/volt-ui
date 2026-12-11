@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { MoveHoverDirective, MoveTapDirective } from 'angular-movement';
-import { LmnArrowRightIcon } from 'lumen-icons';
+import { LmnArrowRightIcon, LmnPauseIcon, LmnPlayIcon } from 'lumen-icons';
 import { VoltBadge, VoltCard, VoltNativeButton } from 'volt';
 import { Prose } from '@shared/components/prose';
 import { Reveal } from '@shared/components/reveal';
@@ -47,6 +47,8 @@ const SECTIONS: readonly RecipesSection[] = [
     MoveHoverDirective,
     MoveTapDirective,
     LmnArrowRightIcon,
+    LmnPauseIcon,
+    LmnPlayIcon,
     VoltBadge,
     VoltCard,
     VoltNativeButton,
@@ -120,7 +122,27 @@ const SECTIONS: readonly RecipesSection[] = [
           </ol>
         </div>
 
-        <app-recipes-stage appReveal class="mt-16 block" />
+        <div appReveal class="mt-16">
+          <!-- Outside the stage, which is inert: the control has to stay operable. Reduced motion
+               never starts the loops, so there it has nothing to pause. -->
+          <div class="mb-2 flex justify-end motion-reduce:hidden">
+            <button
+              voltButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              [attr.aria-label]="paused() ? t('landing.recipes.play') : t('landing.recipes.pause')"
+              (click)="paused.set(!paused())"
+            >
+              @if (paused()) {
+                <lmn-play [size]="16" />
+              } @else {
+                <lmn-pause [size]="16" />
+              }
+            </button>
+          </div>
+          <app-recipes-stage [paused]="paused()" />
+        </div>
       </div>
     </section>
   `,
@@ -182,6 +204,7 @@ export class LandingRecipes {
   protected readonly stagger = MOTION.stagger;
   protected readonly lift = HOVER_LIFT;
   protected readonly press = TAP_PRESS;
+  protected readonly paused = signal(false);
 
   protected readonly home = computed(() => recipesUrl(this.translations.locale()));
   protected readonly sections = computed(() =>
