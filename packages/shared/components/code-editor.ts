@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -67,6 +67,7 @@ export class CodeEditor implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly editorLoader = inject(EditorLoaderService);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly document = inject(DOCUMENT);
   private readonly readyListenerAttached = new WeakSet<HTMLElement>();
 
   private readonly syncEditorEffect = afterRenderEffect(() => {
@@ -132,5 +133,14 @@ export class CodeEditor implements OnInit {
     scroller?.setAttribute('tabindex', '0');
     scroller?.setAttribute('role', 'region');
     scroller?.setAttribute('aria-label', label);
+    // Vertex's dark theme paints comments and line numbers #7d8799, 3.9:1 on its own background
+    // (1.4.3). A darker background lifts every token past 4.5:1 without restyling the syntax.
+    if (root && !root.querySelector('style[data-contrast]')) {
+      const style = this.document.createElement('style');
+      style.setAttribute('data-contrast', '');
+      style.textContent =
+        ':host([theme="dark"]) :is(.cm-editor, .cm-gutters) { background-color: #1a1d23 !important; }';
+      root.appendChild(style);
+    }
   }
 }

@@ -80,7 +80,7 @@ export class Prose {
   readonly text = input<string>();
   readonly codeClass = input<string>('px-1.5 py-0.5 bg-muted rounded');
   readonly strongClass = input<string>('text-foreground font-medium');
-  readonly linkClass = input<string>('text-primary underline-offset-4 hover:underline');
+  readonly linkClass = input<string>('text-primary underline underline-offset-4');
 
   /** Site-relative links go through the router and keep the reader's language. */
   protected readonly path = this.translations.path;

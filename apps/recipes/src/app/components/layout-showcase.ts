@@ -66,7 +66,7 @@ import { SampleContentNote } from './sample-content-note';
       <volt-alert>
         <volt-alert-description>
           {{ t('gallery.layoutUnbrandedNote') }}
-          <a [routerLink]="path('/blocks')" class="text-primary underline-offset-4 hover:underline">
+          <a [routerLink]="path('/blocks')" class="text-primary underline underline-offset-4">
             {{ t('gallery.blocksGalleryLink') }}
           </a>
           {{ t('gallery.isTheOtherTab') }}

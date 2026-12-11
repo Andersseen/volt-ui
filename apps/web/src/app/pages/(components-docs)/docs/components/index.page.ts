@@ -62,9 +62,11 @@ import {
             >npx &#64;voltui/cli add [component]</code
           >
           {{ t('catalog.orBrowse') }}
-          <a routerLink="/docs/introduction" class="text-primary hover:underline ml-1">{{
-            t('catalog.learnMore')
-          }}</a>
+          <a
+            routerLink="/docs/introduction"
+            class="ml-1 text-primary underline underline-offset-4"
+            >{{ t('catalog.learnMore') }}</a
+          >
         </p>
       </div>
 
@@ -96,10 +98,10 @@ import {
                 -->
                 <div
                   [appReveal]="(i % 3) * stagger"
-                  class="group relative rounded-xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
+                  class="group relative min-w-0 rounded-xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
                 >
                   <volt-card
-                    class="flex h-full flex-col overflow-hidden shadow-none transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/5"
+                    class="flex h-full min-w-0 flex-col overflow-hidden shadow-none transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/5"
                   >
                     <div
                       class="flex h-28 items-center justify-center overflow-hidden border-b border-border bg-muted/20 px-4 transition-colors group-hover:bg-muted/35"
