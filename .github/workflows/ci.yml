@@ -147,6 +147,11 @@ jobs:
       - name: Compile what the MCP server hands an agent (both modes, both backends)
         run: pnpm check:mcp-examples
 
+      # Every input the Quartz entry does not carry over compiles on the default entry and is a
+      # template error with Quartz, as the generated migration list says (VOLT-AUD-010).
+      - name: Compile the backend migration list against both entries
+        run: pnpm check:backend-migration
+
       - name: Check CLI package
         run: pnpm pack:cli
 
@@ -523,6 +528,14 @@ jobs:
         env:
           E2E_SERVER: preview
           E2E_PORT: 5177
+
+      # Leaving a route or switching locale while scroll reveals run (VOLT-AUD-014): each engine threw
+      # its own InvalidStateError, so this too runs in every browser, without retries.
+      - name: Animation lifecycle across navigation
+        run: pnpm exec playwright test e2e/motion-lifecycle.spec.ts --project=${{ matrix.browser }} --retries=0
+        env:
+          E2E_SERVER: preview
+          E2E_PORT: 5178
 
       - name: Upload the parity report and the differing screenshots
         if: always()

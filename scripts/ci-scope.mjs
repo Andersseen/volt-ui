@@ -46,7 +46,7 @@ export const RULES = [
   // The parity job also runs the Quartz demo-loading recovery in each of its browsers.
   [
     'visual parity',
-    /^(e2e\/visual-parity\/|e2e\/backend-loading\.spec\.ts$|playwright\.parity\.config\.ts$|apps\/web\/src\/app\/(pages\/\(components-docs\)|components\/demo)\/)/,
+    /^(e2e\/visual-parity\/|e2e\/(backend-loading|motion-lifecycle)\.spec\.ts$|playwright\.parity\.config\.ts$|apps\/web\/src\/app\/(pages\/\(components-docs\)|components\/demo)\/)/,
     ['web', 'parity'],
   ],
   [
