@@ -418,7 +418,7 @@ const versionInput = {
     .string()
     .optional()
     .describe(
-      'The @voltui/components version installed in the project (package.json, e.g. "1.3.3"). Capabilities newer than it are reported as unavailable.'
+      'The @voltui/components version installed in the project (package.json, e.g. "1.3.3"). Capabilities newer than it are reported as unavailable, and get_usage_example withholds an example that needs one (versionGate says what to use instead).'
     ),
 };
 

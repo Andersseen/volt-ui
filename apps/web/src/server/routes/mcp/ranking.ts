@@ -145,7 +145,7 @@ export function tokenize(text: string, options: { negations?: boolean } = {}): s
     .map(word => stem(SYNONYMS[word] ?? word));
 }
 
-const CONTEXT_STEMS = new Set(CONTEXT.flatMap(tokenize));
+const CONTEXT_STEMS = new Set(CONTEXT.flatMap(text => tokenize(text)));
 
 export interface RankDocument {
   readonly id: string;
@@ -184,8 +184,8 @@ interface Prepared {
 export function createRanker(documents: readonly RankDocument[]) {
   const prepared: Prepared[] = documents.map(doc => ({
     doc,
-    names: doc.names.map(tokenize),
-    nameWords: new Set(doc.names.flatMap(tokenize)),
+    names: doc.names.map(name => tokenize(name)),
+    nameWords: new Set(doc.names.flatMap(name => tokenize(name))),
     summary: new Set(tokenize(doc.summary)),
     useWhen: new Set(tokenize(doc.useWhen)),
     cues: (doc.cues ?? []).map(text => ({ text, words: tokenize(text, { negations: true }) })),
