@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { PreviewEngine } from './preview-engine';
 import { categoryFor, type BlockMetadata } from '../lib/blocks-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource, type CompositionFile } from './composition-source';
@@ -23,6 +24,7 @@ import { SampleContentNote } from './sample-content-note';
   selector: 'app-block-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    PreviewEngine,
     SampleContentNote,
     CompositionSource,
     RelatedComponents,
@@ -44,8 +46,11 @@ import { SampleContentNote } from './sample-content-note';
 
       <!-- overflow-clip, not hidden: hidden makes a scroll container, which stops a block's
              position: sticky (scroll-story) from sticking to the page. -->
-      <div class="overflow-clip rounded-xl border border-border">
-        <ng-content />
+      <div class="space-y-2">
+        <div class="overflow-clip rounded-xl border border-border">
+          <ng-content />
+        </div>
+        <app-preview-engine />
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">

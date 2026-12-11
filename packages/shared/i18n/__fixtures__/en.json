@@ -758,7 +758,8 @@
     "sampleContent": "Sample content: the figures, names, quotes, ratings and prices in this preview are invented. Replace them with your own before you publish.",
     "sections": "Gallery sections",
     "soon": "Soon",
-    "whatMoves": "What moves"
+    "whatMoves": "What moves",
+    "previewEngineMarker": "Live preview: ng-primitives"
   },
   "guide": {
     "aiIntegration": "AI Integration",

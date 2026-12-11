@@ -4,6 +4,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import type { RecipeMetadata } from '../lib/recipes-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
+import { PreviewEngine } from './preview-engine';
 
 import { SampleContentNote } from './sample-content-note';
 /**
@@ -15,7 +16,7 @@ import { SampleContentNote } from './sample-content-note';
 @Component({
   selector: 'app-recipe-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SampleContentNote, CompositionSource, RelatedComponents, VoltCard],
+  imports: [PreviewEngine, SampleContentNote, CompositionSource, RelatedComponents, VoltCard],
   template: `
     <div class="space-y-8">
       <div>
@@ -27,8 +28,11 @@ import { SampleContentNote } from './sample-content-note';
 
       <app-sample-content-note [entryId]="'recipes/' + recipe().slug" />
 
-      <div class="rounded-xl border border-border bg-background/50 p-6 md:p-10">
-        <ng-content />
+      <div class="space-y-2">
+        <div class="rounded-xl border border-border bg-background/50 p-6 md:p-10">
+          <ng-content />
+        </div>
+        <app-preview-engine />
       </div>
 
       <volt-card class="p-4 shadow-none">
