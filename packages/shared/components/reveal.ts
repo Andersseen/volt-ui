@@ -9,7 +9,12 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { MOVE_PRESETS, MoveAnimator, type MovePreset } from 'angular-movement';
+import {
+  MOVE_PRESETS,
+  MoveAnimator,
+  type AnimationControls,
+  type MovePreset,
+} from 'angular-movement';
 import { MOTION } from '../lib/motion';
 
 /**
@@ -43,15 +48,27 @@ export class Reveal {
   readonly appRevealPreset = input<MovePreset>('fade-up');
 
   private observer: IntersectionObserver | null = null;
+  /** The reveal in flight, owned here so a route that leaves mid-animation can stop it. */
+  private animation: AnimationControls | null = null;
+  private destroyed = false;
 
   constructor() {
     // afterNextRender never runs on the server, so this is the browser-only branch.
     afterNextRender(() => this.arm());
-    inject(DestroyRef).onDestroy(() => this.observer?.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      // A locale switch or a route change removes the element while its reveal may still be
+      // running. Cancelling releases the animation now instead of letting it finish against a
+      // detached element (VOLT-AUD-014), and nothing below runs for a destroyed host.
+      this.destroyed = true;
+      this.observer?.disconnect();
+      this.observer = null;
+      this.animation?.cancel();
+      this.animation = null;
+    });
   }
 
   private arm(): void {
-    if (!this.isBrowser) {
+    if (!this.isBrowser || this.destroyed) {
       return;
     }
 
@@ -93,12 +110,20 @@ export class Reveal {
   }
 
   private play(): void {
+    if (this.destroyed) {
+      return;
+    }
     const element = this.host.nativeElement;
     // The inline opacity would otherwise win over the animation's own opacity track.
     element.style.removeProperty('opacity');
-    this.animator.animate(element, MOVE_PRESETS[this.appRevealPreset()].enter, {
+    const animation = this.animator.animate(element, MOVE_PRESETS[this.appRevealPreset()].enter, {
       duration: MOTION.revealDuration,
       delay: this.appReveal(),
+    });
+    this.animation = animation;
+    // `finished` settles once, on completion or cancellation; only the current reveal clears it.
+    void animation?.finished.then(() => {
+      if (this.animation === animation) this.animation = null;
     });
   }
 }

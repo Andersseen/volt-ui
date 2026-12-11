@@ -63,8 +63,8 @@ importers:
         specifier: ^1.32.1
         version: 1.32.2(zod@4.6.7)
       angular-movement:
-        specifier: ^1.2.0
-        version: 1.2.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+        specifier: ^1.7.0
+        version: 1.7.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -3714,8 +3714,8 @@ packages:
       typescript: '*'
       typescript-eslint: ^8.0.0
 
-  angular-movement@1.2.0:
-    resolution: {integrity: sha512-7cBnPMlkY61vGZXHdEpWRcBsS0p3pdu9WqxZ7kd8GaBDzbLTF4WMODa1pJTK4ifuY0Q7uO5YyDUhswcbn2gDJA==}
+  angular-movement@1.7.0:
+    resolution: {integrity: sha512-0T3YdfExhxbzwuq2gnpOxEHwbTG39AiKxNWg2iV4X3Xy12ewxh64QAScYKv+apJEAL6mL/+m6DVBV2kjPH5O7w==}
     peerDependencies:
       '@angular/common': ^21.2.0 || ^22.0.0
       '@angular/core': ^21.2.0 || ^22.0.0
@@ -9649,7 +9649,7 @@ snapshots:
       - chokidar
       - supports-color
 
-  angular-movement@1.2.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)):
+  angular-movement@1.7.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)):
     dependencies:
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)

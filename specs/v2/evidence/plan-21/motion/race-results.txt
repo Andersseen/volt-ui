@@ -1,0 +1,23 @@
+# entry build (angular-movement 1.2.0, Reveal without lifecycle ownership)
+chromium motion navigations 4 errors 153 ["console: ERROR InvalidStateError: Failed to execute 'commitStyles' on 'Animation': Target element is not rendered.\n    at e.addEventListener.once (http://127.0.0.1:5191/"]
+chromium reduced navigations 4 errors 0 []
+firefox motion navigations 4 errors 80 ["console: ERROR JSHandle@object"]
+firefox reduced navigations 4 errors 0 []
+webkit motion navigations 4 errors 87 ["console: ERROR InvalidStateError: The object is in an invalid state."]
+webkit reduced navigations 4 errors 0 []
+
+# angular-movement 1.7.0 only (Reveal unchanged)
+chromium motion navigations 4 errors 0 []
+chromium reduced navigations 4 errors 0 []
+firefox motion navigations 4 errors 0 []
+firefox reduced navigations 4 errors 0 []
+webkit motion navigations 4 errors 0 []
+webkit reduced navigations 4 errors 0 []
+
+# angular-movement 1.7.0 + Reveal cancels on destroy
+chromium motion navigations 4 errors 0 []
+chromium reduced navigations 4 errors 0 []
+firefox motion navigations 4 errors 0 []
+firefox reduced navigations 4 errors 0 []
+webkit motion navigations 4 errors 0 []
+webkit reduced navigations 4 errors 0 []
