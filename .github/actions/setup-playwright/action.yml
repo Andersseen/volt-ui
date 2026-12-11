@@ -30,6 +30,27 @@ runs:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ inputs.browser }}-${{ steps.playwright.outputs.revisions }}
 
+    # Playwright's OS packages come from the Ubuntu archive only. The image also ships third-party
+    # sources (packages.microsoft.com answered 403 on 2026-12-11), and `apt-get update` aborts the
+    # whole install when any source fails. If the index refresh fails, the sources that are not the
+    # Ubuntu archive are set aside, named in a warning, and the refresh is retried; a failing Ubuntu
+    # archive still fails the next step.
+    - name: Keep apt usable when a third-party source fails (infrastructure)
+      shell: bash
+      run: |
+        if sudo apt-get update -qq; then exit 0; fi
+        disabled=()
+        for file in /etc/apt/sources.list.d/*; do
+          [ -f "$file" ] || continue
+          case "$(basename "$file")" in
+            ubuntu.sources) continue ;;
+          esac
+          sudo mv "$file" "$file.disabled"
+          disabled+=("$(basename "$file")")
+        done
+        echo "::warning title=Third-party apt sources disabled (infrastructure)::apt-get update failed on ${ImageOS:-unknown} ${ImageVersion:-unknown}; set aside for this job: ${disabled[*]:-none}"
+        sudo apt-get update -qq || true
+
     # Infrastructure, not the application: a failure here is reported as provisioning, and it still
     # fails the job (a required check never passes without its browser).
     - name: Provision the browser and its OS packages (infrastructure)

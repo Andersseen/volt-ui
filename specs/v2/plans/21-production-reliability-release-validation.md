@@ -133,6 +133,12 @@ Quartz: see the ledger. AT: `docs/quality/manual-a11y-checklist.md` rows 29–31
 - **Catalog snapshots not in canonical form.** The two Drawer keys were inserted by hand; `pnpm i18n:snapshots refresh`
   rewrote them (same content, key order only). `check:i18n-snapshots` was not in the local run.
 
+- **A third-party apt source failed the SSR shard before any test** (pull request CI, run 48800966208):
+  `packages.microsoft.com` answered 403, so `apt-get update` and `playwright install-deps` exited 100 although the
+  Ubuntu archive answered. The setup-playwright action now refreshes the index first and, only if that fails, sets
+  aside the sources that are not the Ubuntu archive (named in a warning) and retries; a failing Ubuntu archive still
+  fails provisioning.
+
 ## Release
 
 `pnpm release:readiness` reported `@voltui/cli` as unchanged although its tarball's `registry/` copies
