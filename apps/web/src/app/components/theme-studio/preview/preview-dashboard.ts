@@ -68,7 +68,8 @@ import type { PreviewState } from './preview-state';
         </ul>
       </nav>
 
-      <main class="min-w-0 flex-1 space-y-4 p-4">
+      <!-- A div, not <main>: the page already has one, and the sample app is a preview (CT-06). -->
+      <div class="min-w-0 flex-1 space-y-4 p-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-lg font-semibold">{{ current() }}</h3>
           <div class="flex flex-wrap gap-2">
@@ -142,7 +143,7 @@ import type { PreviewState } from './preview-state';
             }
           </volt-card-content>
         </volt-card>
-      </main>
+      </div>
     </div>
   `,
 })

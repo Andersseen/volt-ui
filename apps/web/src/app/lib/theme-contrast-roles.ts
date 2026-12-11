@@ -42,6 +42,9 @@ export const CONTRAST_ROLE_KEYS: Readonly<Record<string, PlainTranslationKey>> =
   'success|surface': 'themeStudio.contrast.roles.successIconBorderOnCard',
   'info|surface': 'themeStudio.contrast.roles.infoIconOnCard',
   'error|surface': 'themeStudio.contrast.roles.errorBorderOnCard',
+  'primary-foreground|primary-hover': 'themeStudio.contrast.roles.textOnHoveredPrimaryButton',
+  'destructive-foreground|destructive-hover':
+    'themeStudio.contrast.roles.textOnHoveredDestructiveButton',
   'surface-foreground|card': 'themeStudio.contrast.roles.textOnStyledCard',
   'muted-foreground|card': 'themeStudio.contrast.roles.mutedTextOnStyledCard',
   'ring|card': 'themeStudio.contrast.roles.focusRingOnStyledCard',

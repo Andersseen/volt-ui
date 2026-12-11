@@ -47,7 +47,10 @@ import { injectAppI18n } from '@shared/i18n/i18n';
       class="border-border/70 bg-surface/80 shadow-sm backdrop-blur transition-colors duration-200 hover:border-primary/25"
     >
       <volt-card-header>
-        <volt-card-title>{{ t('themeStudio.setup.title') }}</volt-card-title>
+        <!-- A real heading inside the styled title: the six panels are the page's outline (CT-05). -->
+        <volt-card-title
+          ><h2>{{ t('themeStudio.setup.title') }}</h2></volt-card-title
+        >
         <volt-card-description>{{ t('themeStudio.setup.lede') }}</volt-card-description>
       </volt-card-header>
       <volt-card-content>
