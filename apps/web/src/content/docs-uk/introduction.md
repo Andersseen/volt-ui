@@ -6,21 +6,16 @@ group: 'Перші кроки'
 order: 1
 ---
 
+> [!TIP]
+> Уперше з Volt UI? [Швидкий старт](/uk/docs/quickstart) рендерить один Button за кілька команд — через CLI або пакет npm. Ця сторінка пояснює варіанти, що стоять за ним.
+
+::demo[availability-quartz]
+
 <!-- backend-coverage:start -->
 
 Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, `@voltui/components/quartz`, має версію на Quartz Headless для 45 із 45 родин компонентів: 34 з власною реалізацією та 11, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. Quartz Headless оголошує peer-залежності Angular 21, тому з Angular 22 npm потребує `--legacy-peer-deps`.
 
 <!-- backend-coverage:end -->
-
-::demo[availability-quartz]
-
-## Інструменти ШІ для користувачів
-
-Volt UI пропонує три взаємодоповнювальні способи дати ШІ-асистентам повний контекст про свої компоненти, селектори та домовленості.
-
-- [Skills для агентів](/uk/docs/ai-skill) — Короткі посібники для Claude Code, Codex і OpenCode: коли використовувати Volt, який компонент підходить і як його поєднувати.
-- [Сервер MCP](/uk/docs/ai-mcp) — Розміщені інструменти MCP для переліку компонентів, отримання прикладів і генерування команд CLI.
-- [Довідник промптів](/uk/docs/ai-prompt) — Промпт в одному файлі, який можна вставити в будь-який чат LLM, щоб отримати правильні селектори та приклади.
 
 ## Варіанти встановлення
 
@@ -31,7 +26,7 @@ Volt UI пропонує три взаємодоповнювальні спос�
 Встановіть бібліотеку напряму з npm та імпортуйте компоненти у своєму проєкті.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ```css
@@ -47,7 +42,8 @@ npm install @voltui/components
 
 ```bash
 npx @voltui/cli init
-npx @voltui/cli add button card input
+npx @voltui/cli add button card input --install
+npx @voltui/cli theme add volt-sharp
 ```
 
 Використовуйте `--dry-run`, щоб побачити файли наперед, і `--force`, щоб перезаписати вже змінені компоненти.
@@ -79,7 +75,7 @@ Volt UI використовує різні префікси для коду б�
 Залежності часу виконання додаються автоматично. Імпортуйте CSS теми один раз у глобальному файлі стилів.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ### CLI / копіювання — залежності часу виконання
@@ -88,11 +84,18 @@ npm install @voltui/components
 npm install ng-primitives class-variance-authority clsx tailwind-merge
 ```
 
-Скопійовані компоненти не містять CSS: дизайн-токени Volt постачаються лише в `@voltui/components`. Встановіть його заради таблиці стилів, навіть якщо не імпортуєте з нього TypeScript, та імпортуйте два рядки з розділу Tailwind CSS v4.
+Скопійовані компоненти не містять CSS. Скопіюйте тему як власні файли командою `volt theme add` (CLI 1.5.0+) — тоді застосунок, що лише копіює, не залежить від `@voltui/components`, — та імпортуйте її після Tailwind:
 
 ```bash
-npm install @voltui/components
+npx @voltui/cli theme add volt-sharp
 ```
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+Або встановіть `@voltui/components` лише заради таблиці стилів та імпортуйте два рядки з розділу Tailwind CSS v4.
 
 ### Tailwind CSS v4
 
@@ -193,8 +196,17 @@ Dialog, drawer, popover, tooltip і dropdown-menu використовують �
 
 ::demo[component-catalog]
 
+## Інструменти ШІ для користувачів
+
+Volt UI пропонує три взаємодоповнювальні способи дати ШІ-асистентам повний контекст про свої компоненти, селектори та домовленості.
+
+- [Skills для агентів](/uk/docs/ai-skill) — Короткі посібники для Claude Code, Codex і OpenCode: коли використовувати Volt, який компонент підходить і як його поєднувати.
+- [Сервер MCP](/uk/docs/ai-mcp) — Розміщені інструменти MCP для переліку компонентів, отримання прикладів і генерування команд CLI.
+- [Довідник промптів](/uk/docs/ai-prompt) — Промпт в одному файлі, який можна вставити в будь-який чат LLM, щоб отримати правильні селектори та приклади.
+
 ## Наступні кроки
 
+- [Швидкий старт](/uk/docs/quickstart) — Відрендерте перший компонент крок за кроком.
 - [Теми](/uk/docs/themes) — Дізнайтеся, як налаштувати кольори, типографіку та темний режим.
 - [Компоненти](/uk/docs/components) — Перегляньте всі доступні компоненти з прикладами та кодом.
 - [Інтеграція зі ШІ](/uk/docs/mcp) — Налаштуйте сервер MCP і сніпети IDE для Claude, Cursor, Copilot та інших.

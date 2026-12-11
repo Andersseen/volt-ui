@@ -13,6 +13,7 @@ Key facts:
 ## Start here
 
 - [Introduction](https://voltui.dev/docs/introduction): what Volt UI is and how to install it.
+- [Quickstart](https://voltui.dev/docs/quickstart): render one Button, by CLI copy or npm package.
 - [Components](https://voltui.dev/docs/components): the full component catalog.
 - [Themes](https://voltui.dev/docs/themes): colour presets, style presets and dark mode.
 - [Customization](https://voltui.dev/docs/customization): editing copied components, variants and `cn()`.

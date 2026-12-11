@@ -47,6 +47,12 @@ const PAGES: readonly SeoEntry[] = [
   },
   {
     kind: 'page',
+    path: '/docs/quickstart',
+    titleKey: 'seo.quickstart.title',
+    descriptionKey: 'seo.quickstart.description',
+  },
+  {
+    kind: 'page',
     path: '/docs/components',
     titleKey: 'seo.components.title',
     descriptionKey: 'seo.components.description',
