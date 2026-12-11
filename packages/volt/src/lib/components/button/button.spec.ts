@@ -376,3 +376,33 @@ describe('VoltNativeButton with aria-disabled', () => {
     expect(fixture.componentInstance.deleted).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('VoltButton focus ownership', () => {
+  @Component({
+    imports: [VoltButton, VoltNativeButton, RouterLink],
+    template: `
+      <volt-button>Plain</volt-button>
+      <volt-button routerLink="/docs">Docs host</volt-button>
+      <a voltButton routerLink="/docs">Docs link</a>
+    `,
+  })
+  class FocusOwnership {}
+
+  it('keeps the native button as the only tab stop, and warns when routerLink makes the host one', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { fixture } = await render(FocusOwnership, { providers: [provideRouter([])] });
+    await fixture.whenStable();
+
+    const [plain, routed] = Array.from(fixture.nativeElement.querySelectorAll('volt-button'));
+    expect(plain).not.toHaveAttribute('tabindex');
+    expect(screen.getByRole('button', { name: 'Plain' }).tagName).toBe('BUTTON');
+    // RouterLink on a non-anchor makes the host focusable: the defect the audit found (H-02).
+    expect(routed).toHaveAttribute('tabindex', '0');
+    expect(
+      warn.mock.calls.filter(([message]) => String(message).includes('[volt-button]'))
+    ).toHaveLength(1);
+    // The supported form is a single, named link.
+    expect(screen.getByRole('link', { name: 'Docs link' })).toHaveAttribute('href', '/docs');
+    warn.mockRestore();
+  });
+});

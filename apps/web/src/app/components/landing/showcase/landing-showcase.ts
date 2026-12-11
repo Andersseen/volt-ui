@@ -11,7 +11,7 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LmnArrowLeftIcon, LmnArrowRightIcon } from 'lumen-icons';
-import { VoltButton } from 'volt';
+import { VoltButton, VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { LandingSectionHeader } from '@shared/components/section-header';
 import { FEATURED_COMPONENTS } from './featured';
@@ -30,6 +30,7 @@ import { ShowcaseCard } from './showcase-card';
   imports: [
     RouterLink,
     VoltButton,
+    VoltNativeButton,
     LmnArrowLeftIcon,
     LmnArrowRightIcon,
     LandingSectionHeader,
@@ -85,9 +86,9 @@ import { ShowcaseCard } from './showcase-card';
       </div>
 
       <div class="mx-auto mt-6 max-w-7xl px-4 sm:px-6">
-        <volt-button variant="outline" [routerLink]="path('/docs/components')">
+        <a voltButton variant="outline" [routerLink]="path('/docs/components')">
           {{ t('catalog.browse') }}
-        </volt-button>
+        </a>
       </div>
     </section>
   `,

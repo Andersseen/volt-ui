@@ -10,9 +10,9 @@ test.describe('Official landing page', () => {
       page.getByRole('heading', { name: 'Ship Angular interfaces from components you can own.' })
     ).toBeVisible();
     await expect(page.getByText('npx @voltui/cli add button dialog form-field')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Start building' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Try the theme studio' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Browse components' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Start building' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Try the theme studio' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Browse components' }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Own the source' })).toBeVisible();
   });
 
@@ -54,7 +54,7 @@ test.describe('Official landing page', () => {
     await expect(
       page.getByRole('heading', { name: 'Ship Angular interfaces from components you can own.' })
     ).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Start building' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Start building' })).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth

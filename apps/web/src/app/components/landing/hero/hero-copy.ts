@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MoveHoverDirective, MoveLoopDirective, MoveTapDirective } from 'angular-movement';
 import { LmnArrowRightIcon, LmnSparklesIcon } from 'lumen-icons';
-import { VoltBadge, VoltButton } from 'volt';
+import { VoltBadge, VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { SITE_STATS } from '../../../lib/generated/site-stats';
 import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
@@ -18,7 +18,7 @@ import { InstallCommand } from './install-command';
     MoveLoopDirective,
     MoveTapDirective,
     VoltBadge,
-    VoltButton,
+    VoltNativeButton,
     LmnArrowRightIcon,
     LmnSparklesIcon,
     InstallCommand,
@@ -50,7 +50,8 @@ import { InstallCommand } from './install-command';
     </p>
 
     <div class="reveal-up reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row">
-      <volt-button
+      <a
+        voltButton
         [routerLink]="path('/docs/introduction')"
         size="lg"
         class="group w-full min-w-44 shadow-lg shadow-primary/30 sm:w-auto"
@@ -58,13 +59,10 @@ import { InstallCommand } from './install-command';
         [moveWhileTap]="press"
       >
         {{ t('landing.hero.start') }}
-        <lmn-arrow-right
-          slot="trailing"
-          [size]="16"
-          class="transition-transform group-hover:translate-x-1"
-        />
-      </volt-button>
-      <volt-button
+        <lmn-arrow-right [size]="16" class="transition-transform group-hover:translate-x-1" />
+      </a>
+      <a
+        voltButton
         [routerLink]="path('/create-theme')"
         size="lg"
         variant="outline"
@@ -72,9 +70,9 @@ import { InstallCommand } from './install-command';
         [moveWhileHover]="lift"
         [moveWhileTap]="press"
       >
-        <lmn-sparkles slot="leading" [size]="16" class="text-primary" />
+        <lmn-sparkles [size]="16" class="text-primary" />
         {{ t('landing.hero.studio') }}
-      </volt-button>
+      </a>
     </div>
 
     <app-install-command class="reveal-up reveal-delay-4 mt-7" />

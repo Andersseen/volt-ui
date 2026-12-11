@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { cn } from '../../utils';
 import { NgpButton } from 'ng-primitives/button';
-import { forwardAttributesFromHost } from '../../host-forwarding';
+import { forwardAttributesFromHost, warnOnFocusableHost } from '../../host-forwarding';
 import { buttonVariants, type ButtonVariants } from './variants';
 
 /** An ARIA state value: booleans become `"true"` / `"false"`, `null`/`undefined` omit the attribute. */
@@ -113,5 +113,9 @@ export class VoltButton {
 
   constructor() {
     forwardAttributesFromHost(...FORWARDED_ARIA);
+    warnOnFocusableHost(
+      'volt-button',
+      'For navigation use <a voltButton routerLink="…">; otherwise remove tabindex from <volt-button>.'
+    );
   }
 }
