@@ -19,6 +19,20 @@ const problems = (source, path = '.github/workflows/x.yml') =>
   workflowProblems([{ path, source }]).join('\n');
 
 describe('workflow policy', () => {
+  it('requires the pinned browser runner for a job that installs a Playwright browser (VOLT-AUD-004)', () => {
+    const steps = `${checkout}\n      - uses: ./.github/actions/setup-playwright`;
+    expect(problems(workflow({ steps }))).toContain('runs-on must be ubuntu-24.04');
+    const matrix = workflow({ steps }).replace(
+      'runs-on: ubuntu-latest',
+      "runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}"
+    );
+    expect(problems(matrix)).toContain('runs-on must be ubuntu-24.04');
+    const pinned = workflow({ steps }).replace('runs-on: ubuntu-latest', 'runs-on: ubuntu-24.04');
+    expect(problems(pinned)).toBe('');
+    // A job without browsers may stay on ubuntu-latest.
+    expect(problems(workflow({}))).toBe('');
+  });
+
   it('accepts a pinned, read-only workflow and local actions', () => {
     expect(
       problems(workflow({ steps: `${checkout}\n      - uses: ./.github/actions/setup` }))

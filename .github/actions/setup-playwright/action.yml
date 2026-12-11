@@ -1,5 +1,5 @@
 name: Setup Playwright browser
-description: Installs a Playwright browser (Chromium by default) and its OS packages, restoring the browser download from the cache when the Playwright version has not changed. Run after the setup action.
+description: Installs a Playwright browser (Chromium by default) and its OS packages, restoring the browser download from the cache when the runner image, architecture, Playwright version and browser revision have not changed. Run after the setup action, on the runner image the workflow policy names (`BROWSER_RUNNER` in scripts/lib/workflow-policy.mjs).
 
 inputs:
   browser:
@@ -9,25 +9,39 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Resolve the Playwright version
+    # The cache is only valid for the same image, architecture, Playwright release and browser
+    # build: a browser downloaded on one image can need OS libraries another image does not ship.
+    - name: Resolve the Playwright version and browser revision
       id: playwright
       shell: bash
-      run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      run: |
+        version="$(pnpm exec playwright --version | awk '{print $2}')"
+        revisions="$(pnpm exec playwright install --dry-run ${{ inputs.browser }} \
+          | sed -n 's/.*(playwright \([a-z_-]*\) v\([0-9]*\)).*/\1-\2/p' | sort | paste -sd+ -)"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "revisions=$revisions" >> "$GITHUB_OUTPUT"
+        echo "image=${ImageOS:-unknown}" >> "$GITHUB_OUTPUT"
+        echo "Playwright $version, ${{ inputs.browser }} ($revisions) on ${ImageOS:-unknown} ${ImageVersion:-unknown} ${RUNNER_ARCH}"
 
     - name: Cache the browser download
       id: cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/ms-playwright
-        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ inputs.browser }}
+        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.image }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ inputs.browser }}-${{ steps.playwright.outputs.revisions }}
 
-    - name: Download the browser and install its OS packages
-      if: steps.cache.outputs.cache-hit != 'true'
+    # Infrastructure, not the application: a failure here is reported as provisioning, and it still
+    # fails the job (a required check never passes without its browser).
+    - name: Provision the browser and its OS packages (infrastructure)
       shell: bash
-      run: pnpm exec playwright install --with-deps ${{ inputs.browser }}
-
-    # The browser is cached, the apt packages it needs are not.
-    - name: Install the browser's OS packages
-      if: steps.cache.outputs.cache-hit == 'true'
-      shell: bash
-      run: pnpm exec playwright install-deps ${{ inputs.browser }}
+      run: |
+        if [ "${{ steps.cache.outputs.cache-hit }}" = "true" ]; then
+          command=(pnpm exec playwright install-deps ${{ inputs.browser }})
+        else
+          command=(pnpm exec playwright install --with-deps ${{ inputs.browser }})
+        fi
+        if ! "${command[@]}"; then
+          echo "::error title=Browser provisioning failed (infrastructure)::'${command[*]}' failed on ${ImageOS:-unknown} ${ImageVersion:-unknown} (${RUNNER_ARCH}) before any test ran. Apt sources:"
+          grep -rhs '^[^#]' /etc/apt/sources.list /etc/apt/sources.list.d/ | sed 's/^/  /' || true
+          exit 1
+        fi

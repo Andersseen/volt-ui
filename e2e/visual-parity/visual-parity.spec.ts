@@ -414,3 +414,43 @@ test.describe('visual parity: ng-primitives against Quartz', () => {
     });
   }
 });
+
+/**
+ * Negative control for the comparator (VOLT-AUD-007). A hosted Chromium run once reported the Card
+ * demo's embedded buttons about 1 px apart between engines; whatever the cause, the comparator has
+ * to keep reporting a change of that size. Here the same engine is captured twice, once with one
+ * embedded button moved by 1 px: the untouched captures must match exactly, and the moved one must
+ * come back as a `rect` difference that the family's known list does not excuse. No tolerance is
+ * widened and nothing is masked to make the real comparison pass.
+ */
+test.describe('visual parity: the comparator still sees a 1 px alignment change', () => {
+  test.use({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+
+  test('card: a button moved by one pixel is reported', async ({ page }) => {
+    const family = INVENTORY.families['card'];
+    await fixtureFonts(page);
+    await open(page, family, BACKENDS[0]);
+    await applyTheme(page, THEMES[0]);
+    await settle(page);
+    const before = await capture(page, family.ignore);
+    const again = await capture(page, family.ignore);
+    expect(compare(before, again), 'two captures of one rendering are identical').toEqual([]);
+
+    const moved = await page.evaluate(() => {
+      const button = document.querySelector('app-backend-demo button') as HTMLElement | null;
+      if (!button) return false;
+      button.style.position = 'relative';
+      button.style.left = '1px';
+      return true;
+    });
+    expect(moved, 'the card demo has a button to move').toBe(true);
+    await settle(page);
+    const after = await capture(page, family.ignore);
+    const differences = compare(before, after);
+    const rects = differences.filter(difference => difference.kind === 'rect');
+    expect(rects.length, JSON.stringify(differences)).toBeGreaterThan(0);
+    expect(rects.every(difference => !isKnown(difference, family.known ?? [], 'initial'))).toBe(
+      true
+    );
+  });
+});

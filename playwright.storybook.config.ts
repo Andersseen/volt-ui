@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { evidenceOutputDir, htmlReporter } from './e2e/utils/evidence';
 
 /**
  * Smoke tests for the static Storybook (`pnpm build:storybook` first). `STORYBOOK_URL` points the
@@ -13,7 +14,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  outputDir: evidenceOutputDir('storybook'),
+  reporter: process.env.CI ? [['list'], htmlReporter('storybook')] : 'list',
   use: { baseURL, trace: 'on-first-retry' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: external

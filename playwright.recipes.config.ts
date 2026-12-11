@@ -1,3 +1,4 @@
+import { evidenceOutputDir, htmlReporter } from './e2e/utils/evidence';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -24,8 +25,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  outputDir: 'test-results/recipes',
+  reporter: [htmlReporter('recipes')],
+  outputDir: evidenceOutputDir('recipes'),
   use: {
     baseURL,
     trace: 'on-first-retry',

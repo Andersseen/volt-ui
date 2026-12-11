@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
+import { evidenceOutputDir, htmlReporter } from './e2e/utils/evidence';
 
-const port = Number(process.env['E2E_CONSUMER_CLI_PORT'] ?? 5185);
+const port = Number(process.env['E2E_CONSUMER_CLI_PORT'] ?? 5188);
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -10,7 +11,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: 1,
-  reporter: 'html',
+  outputDir: evidenceOutputDir('consumer-cli'),
+  reporter: [htmlReporter('consumer-cli')],
   use: {
     baseURL,
     trace: 'on-first-retry',

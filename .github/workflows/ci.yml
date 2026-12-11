@@ -120,7 +120,7 @@ jobs:
     name: Library, CLI and agent packages · consumer e2e
     needs: changes
     if: needs.changes.outputs.packages == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -220,7 +220,7 @@ jobs:
     if: needs.changes.outputs.contracts == 'true'
     # Pinned: Playwright's WebKit does not launch on ubuntu-26.04, which ubuntu-latest started rolling
     # out to on 2026-11-07 (every launch fails with "Target page, context or browser has been closed").
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     strategy:
@@ -250,7 +250,7 @@ jobs:
     name: Packed package on Angular ${{ matrix.angular }}
     needs: changes
     if: needs.changes.outputs.compat == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     strategy:
@@ -436,7 +436,7 @@ jobs:
   e2e:
     name: Docs e2e (${{ matrix.shard }}/2)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -480,7 +480,7 @@ jobs:
     needs: [changes, build]
     if: needs.changes.outputs.parity == 'true'
     # Pinned for WebKit: see the contracts job.
-    runs-on: ${{ matrix.browser == 'webkit' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
@@ -536,7 +536,7 @@ jobs:
   ssr:
     name: Server render and hydration (${{ matrix.shard }}/4)
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -600,7 +600,7 @@ jobs:
   recipes:
     name: Recipes · server render · hydration · e2e · SEO (${{ matrix.shard }}/4)
     needs: build-recipes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -655,7 +655,7 @@ jobs:
     name: Storybook · typecheck · coverage · build · smoke
     needs: changes
     if: needs.changes.outputs.storybook == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
