@@ -8,7 +8,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { buttonVariants, type ButtonVariants } from '../../components/button/variants';
-import { forwardAttributesFromHost, warnOnFocusableHost } from '../../host-forwarding';
+import { forwardAttributesFromHost } from '../../host-forwarding';
+import { warnOnFocusableHost } from '../../focusable-host-warning';
 import { injectVoltInteractions } from '../../interactions';
 import { cn } from '../../utils';
 

@@ -7,7 +7,8 @@ import {
 } from '@angular/core';
 import { cn } from '../../utils';
 import { NgpButton } from 'ng-primitives/button';
-import { forwardAttributesFromHost, warnOnFocusableHost } from '../../host-forwarding';
+import { forwardAttributesFromHost } from '../../host-forwarding';
+import { warnOnFocusableHost } from '../../focusable-host-warning';
 import { buttonVariants, type ButtonVariants } from './variants';
 
 /** An ARIA state value: booleans become `"true"` / `"false"`, `null`/`undefined` omit the attribute. */
