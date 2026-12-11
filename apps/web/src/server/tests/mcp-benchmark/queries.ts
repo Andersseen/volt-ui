@@ -301,3 +301,70 @@ export const PLAN_19_BLIND_COMPOSITION_QUERIES: readonly BenchmarkQuery[] = [
   blind('video call grid', []),
   blind('shopping cart checkout', []),
 ];
+
+/**
+ * Plan 21 (VOLT-AUD-009). Two sets, kept apart:
+ *
+ *  - `PLAN_21_AUDIT_QUERIES`: the eight hosted queries of the 2026-12-11 independent audit (§6E),
+ *    verbatim. Known before any change, so they are development queries: the two misses (a split
+ *    pane answered with Separator, settings panes answered with Switch) are what the change targets.
+ *  - `PLAN_21_HELDOUT_QUERIES`: written and frozen 2026-12-11 BEFORE the ranker or the vocabulary
+ *    was touched, and scored once before and once after. The class the audit found: an everyday
+ *    word that is also a component name ("switch", "line", "panel", "toggle", "slide") next to the
+ *    words that say what is meant. No query names its expected component, except the exact-name
+ *    rows at the end, which check that naming a component still wins. Neutral rows ("panel") have
+ *    several acceptable answers. REPORTED, NEVER TUNED AGAINST; same author as the ranker, so not an
+ *    independent evaluation.
+ */
+export const PLAN_21_AUDIT_QUERIES: readonly BenchmarkQuery[] = [
+  dev('Confirm workspace removal in a modal', ['dialog'], ['alert-dialog']),
+  dev('Choose someone from asynchronous server results', ['combobox']),
+  dev('Enter a six-digit verification code in cells', ['input-otp']),
+  dev('Temporary save notification with Undo', ['toast']),
+  dev('Draggable, keyboard-adjustable split pane', ['resizable']),
+  dev('Choose check-in and check-out dates', ['date-picker']),
+  dev('Switch between settings panes with arrow keys', ['tabs']),
+  dev('Semantic invoice rows and headers', ['table']),
+];
+
+const frozen = (query: string, expect: string[], accept?: string[]): BenchmarkQuery => ({
+  query,
+  expect,
+  accept,
+  split: 'holdout',
+});
+
+export const PLAN_21_HELDOUT_QUERIES: readonly BenchmarkQuery[] = [
+  // Peer views: "switch", "panel", "pane" are not Switch or a resizable pane here.
+  frozen('move between peer views of a profile with arrow keys', ['tabs'], ['toolbar']),
+  frozen('switch from the overview pane to the activity pane', ['tabs']),
+  frozen('flip between related panels without leaving the page', ['tabs'], ['accordion']),
+  frozen(
+    'switch between monthly and yearly pricing',
+    ['toggle-group', 'tabs'],
+    ['switch', 'radio']
+  ),
+  // Adjustable regions: "line", "edge", "divide" are not a Separator here.
+  frozen('a handle the user drags to give the editor more room than the preview', ['resizable']),
+  frozen('adjust the width of a side pane by dragging its edge', ['resizable'], ['sidebar']),
+  frozen('keyboard adjustable boundary between two regions', ['resizable'], ['separator']),
+  frozen('divide the screen into a code panel and a result panel the user can resize', [
+    'resizable',
+  ]),
+  // The homonym used in its own sense.
+  frozen('visual rule separating two groups of links', ['separator']),
+  frozen('a plain horizontal line between paragraphs', ['separator']),
+  frozen('switch a feature flag on immediately', ['switch'], ['toggle']),
+  frozen('on and off control for email alerts', ['switch'], ['checkbox', 'toggle']),
+  frozen('bold and italic buttons that stay pressed', ['toggle-group', 'toggle'], ['toolbar']),
+  frozen('slide to pick a brightness level', ['slider']),
+  // Neutral: several answers are right.
+  frozen('panel', ['card', 'sheet', 'drawer', 'resizable', 'tabs', 'accordion', 'collapsible']),
+  frozen('switch views', ['tabs', 'toggle-group'], ['switch']),
+  // Naming a component still answers with it.
+  frozen('separator', ['separator']),
+  frozen('switch', ['switch']),
+  frozen('tabs', ['tabs']),
+  frozen('resizable panels', ['resizable']),
+  frozen('toggle group', ['toggle-group']),
+];

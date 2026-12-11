@@ -63,6 +63,8 @@ const SYNONYMS: Readonly<Record<string, string>> = {
   briefly: 'temporary',
   remote: 'server',
   api: 'server',
+  asynchronous: 'server',
+  async: 'server',
   notify: 'notification',
   several: 'multiple',
   many: 'multiple',
@@ -77,6 +79,9 @@ const SYNONYMS: Readonly<Record<string, string>> = {
   look: 'search',
   paging: 'pagination',
   signup: 'register',
+  // A pane is a panel; without this "panes" stems to "pan" and never meets a panel cue.
+  pane: 'panel',
+  panes: 'panel',
   // Everyday words for the same things.
   yes: 'agree',
   tick: 'checkbox',
@@ -125,9 +130,18 @@ function stem(word: string): string {
   return w;
 }
 
-export function tokenize(text: string): string[] {
+/**
+ * Negations are stop words for word overlap, but they are what a cue like "no results" means:
+ * dropped, that cue became "results" and claimed every query about results (Plan 21).
+ */
+const NEGATIONS = new Set(['no', 'not', 'without']);
+
+export function tokenize(text: string, options: { negations?: boolean } = {}): string[] {
   return (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
-    .filter(word => word.length > 1 && !STOP.has(word))
+    .filter(
+      word =>
+        word.length > 1 && (!STOP.has(word) || (options.negations === true && NEGATIONS.has(word)))
+    )
     .map(word => stem(SYNONYMS[word] ?? word));
 }
 
@@ -174,7 +188,7 @@ export function createRanker(documents: readonly RankDocument[]) {
     nameWords: new Set(doc.names.flatMap(tokenize)),
     summary: new Set(tokenize(doc.summary)),
     useWhen: new Set(tokenize(doc.useWhen)),
-    cues: (doc.cues ?? []).map(text => ({ text, words: tokenize(text) })),
+    cues: (doc.cues ?? []).map(text => ({ text, words: tokenize(text, { negations: true }) })),
     notFor: (doc.notFor ?? []).map(text => ({ text, words: tokenize(text.split(':')[0]) })),
   }));
 
@@ -191,6 +205,7 @@ export function createRanker(documents: readonly RankDocument[]) {
   return (query: string): Ranking[] => {
     const words = new Set(tokenize(query));
     if (!words.size) return [];
+    const cueWords = new Set(tokenize(query, { negations: true }));
     const exact = tokenize(query).join(' ');
 
     return prepared
@@ -198,7 +213,7 @@ export function createRanker(documents: readonly RankDocument[]) {
         const isExact = p.names.some(name => name.join(' ') === exact);
         const named = p.names.find(name => name.length && name.every(w => words.has(w)));
         const cues = p.cues
-          .filter(cue => cue.words.length && cue.words.every(w => words.has(w)))
+          .filter(cue => cue.words.length && cue.words.every(w => cueWords.has(w)))
           .sort((a, b) => b.words.length - a.words.length || a.text.localeCompare(b.text));
         // The most specific cue counts in full; further ones add less, so a candidate with many
         // overlapping cues does not win by repetition.

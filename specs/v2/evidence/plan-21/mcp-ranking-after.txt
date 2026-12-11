@@ -1,0 +1,31 @@
+components dev: n=56 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=0/7
+components holdout: n=20 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=1/5
+components all: n=76 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=1/12
+compositions dev: n=15 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=0/1
+compositions holdout: n=7 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=0/1
+compositions all: n=22 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=0/2
+components round 2 (dev): n=16 top1=93.8% recall@3=100.0% mrr=0.969 falsePositives=0/4
+  - "little message that disappears after saving" want toast got form-field,toast,alert
+components late: n=18 top1=22.2% recall@3=22.2% mrr=0.375 falsePositives=0/4
+components plan 19 blind: n=20 top1=60.0% recall@3=75.0% mrr=0.756 falsePositives=0/4
+  - "show something is loading while the form submits" want spinner got button,skeleton,combobox
+  - "what to show when a search finds nothing" want empty-state got search,empty-state,button
+  - "floating box with extra details next to a button" want popover got button,tooltip,popover
+  - "a strip of bold and italic buttons above a text area" want toolbar got toggle,button,tooltip
+  - "drag the divider between two side by side panes" want resizable got drawer,separator,tabs
+  - "a banner telling the user their payment failed" want alert got toast
+  - "thin line between two sections of a page" want separator got tabs,toggle,input
+  - "box that groups a title with some content" want card got toggle-group,card,separator
+compositions plan 19 blind: n=7 top1=71.4% recall@3=85.7% mrr=0.786 falsePositives=0/2
+  - "a page where visitors enter email and password to get into their account" want layouts/login,blocks/login got blocks/signup,blocks/hero-install,layouts/profile
+  - "tiers and what each costs per month" want blocks/pricing got blocks/gallery-tabs,blocks/pricing,blocks/bento
+components plan 21 audit: n=8 top1=100.0% recall@3=100.0% mrr=1.000 falsePositives=0/0
+components plan 21 held-out: n=21 top1=61.9% recall@3=85.7% mrr=0.810 falsePositives=0/0
+  - "move between peer views of a profile with arrow keys" want tabs got toolbar,tabs,empty-state
+  - "switch between monthly and yearly pricing" want toggle-group,tabs got switch,tabs,range-slider
+  - "adjust the width of a side pane by dragging its edge" want resizable got drawer,combobox,file-upload
+  - "keyboard adjustable boundary between two regions" want resizable got tabs,toggle,resizable
+  - "visual rule separating two groups of links" want separator got toggle-group,date-picker,resizable
+  - "on and off control for email alerts" want switch got alert,switch,input
+  - "slide to pick a brightness level" want slider got drawer,navigation-menu,combobox
+  - "switch views" want tabs,toggle-group got switch,tabs,checkbox
