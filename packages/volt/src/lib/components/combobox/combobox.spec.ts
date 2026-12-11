@@ -1,7 +1,7 @@
 import { Component, model } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/angular';
+import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { VoltCombobox } from './combobox';
 
@@ -57,7 +57,35 @@ class ComboboxMultipleObjectWrapper {
   readonly itemLabel = (item: unknown) => (item as FrameworkOption).label;
 }
 
+@Component({
+  imports: [VoltCombobox],
+  template: `
+    <volt-combobox [items]="frameworks" label="Framework" />
+    <button type="button">After</button>
+  `,
+})
+class ComboboxThenButton {
+  readonly frameworks = ['Angular', 'React', 'Vue', 'Svelte'];
+}
+
 describe('VoltCombobox', () => {
+  // Plan 21: focus opens the list asynchronously. Tabbing on before it had opened left it open
+  // (and aria-expanded="true") beside a focused control elsewhere, so the next Escape closed the
+  // stray list instead of the dialog around it. Found by e2e/contracts/two-engine-drawer-reflow.
+  it('does not open its list after focus has already moved on', async () => {
+    await render(ComboboxThenButton);
+    const input = screen.getByRole('combobox', { name: 'Framework' });
+    const after = screen.getByRole('button', { name: 'After' });
+
+    input.focus();
+    after.focus();
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'false'));
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(after).toHaveFocus();
+  });
+
   it('should render the input with the placeholder', async () => {
     await render(ComboboxTestWrapper);
 

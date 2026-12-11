@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`overflow-y-auto overscroll-contain`), and on ng-primitives a field that receives focus scrolls into view; the
   Combobox input can shrink (`min-w-0`), so a combobox in a narrow drawer no longer widens it. Proved at 320–1280 px in
   Chromium, Firefox and WebKit on both engines (`e2e/contracts/two-engine-drawer-reflow.spec.ts`).
+- **Combobox** (ng-primitives engine): focus opens the list asynchronously, and tabbing past the field before it had
+  opened left it open (with `aria-expanded="true"`) beside the next focused control, so the next Escape closed that
+  stray list instead of the surrounding dialog or drawer. The list now closes when focus has already moved on.
 - **Toast** (ng-primitives engine): a dismissed toast no longer stays in memory until its auto-dismiss duration has
   elapsed. ng-primitives 0.132 never stops the timer it starts; `volt-toast` now stops it when it leaves. Measured in a
   production build: +11.7 MB → +0.81 MB over 300 show-three/dismiss-all cycles (Quartz: +0.93 MB).
