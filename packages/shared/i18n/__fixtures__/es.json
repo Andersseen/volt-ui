@@ -513,7 +513,9 @@
     },
     "drawer": {
       "description": "Un panel que se desliza desde el borde de la pantalla. Construido sobre las primitivas de Dialog.",
-      "title": "Drawer"
+      "title": "Drawer",
+      "layoutTitle": "Contenido largo y pantallas estrechas",
+      "layoutBody": "El panel se desplaza verticalmente cuando su contenido es más alto que la pantalla y mantiene visible el control enfocado. Para un formulario dentro del panel, usa `grid grid-cols-[minmax(0,1fr)]` en lugar de un `grid` simple: una pista de grid simple crece hasta su palabra más ancha, así que las etiquetas largas en español o ucraniano pueden empujar los campos fuera de un panel de 320 px."
     },
     "dropdownMenu": {
       "description": "Muestra al usuario un menú de opciones, activado por un botón.",

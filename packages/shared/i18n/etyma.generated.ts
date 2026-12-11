@@ -271,6 +271,8 @@ export default defineMessageContract({
     "components.dialog.features.outside",
     "components.dialog.title",
     "components.drawer.description",
+    "components.drawer.layoutBody",
+    "components.drawer.layoutTitle",
     "components.drawer.title",
     "components.dropdownMenu.description",
     "components.dropdownMenu.title",
