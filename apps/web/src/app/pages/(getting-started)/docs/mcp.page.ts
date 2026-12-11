@@ -3,13 +3,14 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import { RouterLink } from '@angular/router';
 import { VoltCard } from 'volt';
 import { Prose } from '@shared/components/prose';
+import { ScrollRegion } from '@shared/components/scroll-region';
 
 const MCP_URL = 'https://voltui.dev/api/mcp';
 
 @Component({
   selector: 'app-mcp-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltCard, Prose, RouterLink],
+  imports: [ScrollRegion, VoltCard, Prose, RouterLink],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -106,7 +107,10 @@ const MCP_URL = 'https://voltui.dev/api/mcp';
           {{ t('guide.mcpPage.quickStartTitle') }}
         </h2>
         <p class="text-muted-foreground">{{ t('guide.mcpPage.quickStartLede') }}</p>
-        <div class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto">
+        <div
+          [appScrollRegion]="t('ui.codeWindow.named', { name: t('guide.mcpPage.quickStartTitle') })"
+          class="bg-[#1e1e1e] rounded-lg p-4 font-mono text-sm text-zinc-300 overflow-x-auto"
+        >
           <code>npx @voltui/agent</code>
         </div>
         <p class="text-sm text-muted-foreground">{{ t('guide.mcpPage.quickStartNote') }}</p>

@@ -19,6 +19,7 @@ import { RELEASE_CAPABILITIES } from '@shared/lib/release-capabilities';
 import { BackendStore, isBackend } from '@shared/services/backend-choice';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
+import { ScrollRegion } from '@shared/components/scroll-region';
 
 /**
  * "Install with the CLI": the one command that installs a composition (or a starter) with every
@@ -33,7 +34,14 @@ import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
 @Component({
   selector: 'app-composition-cli-install',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AvailabilityNote, CopyButton, Prose, VoltToggleGroup, VoltToggleGroupItem],
+  imports: [
+    ScrollRegion,
+    AvailabilityNote,
+    CopyButton,
+    Prose,
+    VoltToggleGroup,
+    VoltToggleGroupItem,
+  ],
   template: `
     <section class="space-y-3" [attr.aria-labelledby]="headingId()">
       <h2 [id]="headingId()" class="text-lg font-semibold">{{ t('gallery.cli.title') }}</h2>
@@ -64,9 +72,11 @@ import { VoltToggleGroup, VoltToggleGroupItem } from 'volt';
         />
       }
       <div class="flex items-center gap-2 rounded-lg border border-border bg-muted/50 p-3">
-        <code class="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-foreground">{{
-          command()
-        }}</code>
+        <code
+          [appScrollRegion]="t('ui.codeWindow.unnamed')"
+          class="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-foreground"
+          >{{ command() }}</code
+        >
         <app-copy-button [code]="command()" />
       </div>
       <app-prose

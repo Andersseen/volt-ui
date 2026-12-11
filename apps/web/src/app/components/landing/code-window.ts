@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { VoltCard, VoltCardContent, VoltCardHeader } from 'volt';
+import { ScrollRegion } from '@shared/components/scroll-region';
+import { injectAppI18n } from '@shared/i18n/i18n';
 
 /**
  * A code or terminal sample on a Volt card: an optional file name in the header, monospace body.
@@ -10,7 +12,7 @@ import { VoltCard, VoltCardContent, VoltCardHeader } from 'volt';
 @Component({
   selector: 'app-code-window',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltCard, VoltCardContent, VoltCardHeader],
+  imports: [VoltCard, VoltCardContent, VoltCardHeader, ScrollRegion],
   host: { class: 'block min-w-0' },
   template: `
     <volt-card class="overflow-hidden shadow-xl shadow-black/5">
@@ -21,7 +23,11 @@ import { VoltCard, VoltCardContent, VoltCardHeader } from 'volt';
           <span class="truncate font-mono text-xs text-muted-foreground">{{ file() }}</span>
         </volt-card-header>
       }
-      <volt-card-content class="overflow-x-auto p-5 font-mono text-xs leading-6 sm:text-sm">
+      <!-- The element that scrolls is the one that takes focus, and only while it scrolls. -->
+      <volt-card-content
+        class="overflow-x-auto p-5 font-mono text-xs leading-6 sm:text-sm"
+        [appScrollRegion]="regionLabel()"
+      >
         <ng-content />
       </volt-card-content>
     </volt-card>
@@ -30,4 +36,10 @@ import { VoltCard, VoltCardContent, VoltCardHeader } from 'volt';
 export class CodeWindow {
   /** The file the sample stands for, shown in the header. Omit for a bare panel. */
   readonly file = input<string>();
+
+  private readonly t = injectAppI18n().t;
+  protected readonly regionLabel = computed(() => {
+    const name = this.file();
+    return name ? this.t('ui.codeWindow.named', { name }) : this.t('ui.codeWindow.unnamed');
+  });
 }

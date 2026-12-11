@@ -37,6 +37,7 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
         [attr.language]="language()"
         [attr.theme]="editorTheme()"
         [attr.line-numbers]="lineNumbers() ? 'true' : 'false'"
+        class="focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-ring"
         [style.display]="'block'"
         [style.height]="height()"
         [style.overflow]="'auto'"
@@ -116,9 +117,20 @@ export class CodeEditor implements OnInit {
     this.editorTheme.set(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   }
 
+  /**
+   * Names the editor's read-only textbox, and makes the element that owns the overflow a named tab
+   * stop. Vertex puts `tabindex="-1"` on it, so the code below the fold was unreachable by keyboard
+   * (CT-02). It is the scroller, not the textbox: WebKit does not scroll an ancestor from a focused,
+   * non-editable textbox, and CodeMirror would take the arrow keys for its own cursor.
+   */
   private setEditorAccessibleName(editor: HTMLElement, label: string): void {
-    editor.shadowRoot
+    const root = editor.shadowRoot;
+    root
       ?.querySelector<HTMLElement>('.cm-content[role="textbox"]')
       ?.setAttribute('aria-label', label);
+    const scroller = root?.querySelector<HTMLElement>('.cm-scroller');
+    scroller?.setAttribute('tabindex', '0');
+    scroller?.setAttribute('role', 'region');
+    scroller?.setAttribute('aria-label', label);
   }
 }
