@@ -112,6 +112,19 @@ above is the new lifecycle baseline.
 
 Quartz: see the ledger. AT: `docs/quality/manual-a11y-checklist.md` rows 29–31, NOT TESTED. Commit `0f71e8f2`.
 
+## Found during verification
+
+- **Combobox focus race** (ng-primitives engine, pre-existing). The full contract run failed the Drawer keyboard test 4
+  times in 20 under parallel load: with focus on the last button, Escape closed a Combobox list instead of the drawer.
+  ng-primitives 0.132 opens the list on focus after `await portal.show()`; a blur during that wait closes nothing, so
+  tabbing straight past left the list open beside the focused control. `VoltCombobox` closes it when focus has already
+  moved on. A unit test fails on the entry source; the Drawer test is 20/20 in parallel afterwards and the whole
+  contract suite passes in three browsers.
+- **`check:upgrade` assumed an older published CLI.** Since npm serves CLI 1.5.0, whose shared helper equals the
+  source's, its "refuse to overwrite an untouched older helper" steps could not happen and the check failed on `main`
+  too. It now reads from the published package whether the helper differs and asserts the matching behaviour (refusal,
+  or reuse with nothing replaced); `--from=<version>` picks the baseline and CI runs both `latest` and `1.4.0`.
+
 ## Release
 
 `pnpm release:readiness` reported `@voltui/cli` as unchanged although its tarball's `registry/` copies

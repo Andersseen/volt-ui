@@ -211,6 +211,11 @@ jobs:
       - name: Upgrade a project made by the published CLI with the source CLI
         run: pnpm check:upgrade
 
+      # npm's latest CLI may already copy the source's shared helper; 1.4.0 does not, so the refusal
+      # to overwrite an untouched older helper keeps being exercised.
+      - name: Upgrade a project made by CLI 1.4.0 with the source CLI
+        run: pnpm check:upgrade --from=1.4.0
+
       - name: Upload the published report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
