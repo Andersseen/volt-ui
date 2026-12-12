@@ -62,9 +62,11 @@ const COMPOSITIONS = [...CATALOG_COMPOSITIONS, ...STARTERS];
 const { VOLT_NAMES } = await load('packages/shared/lib/volt-names.generated.ts');
 const { createDistribution } = await load('packages/shared/lib/distribution.ts');
 const { toConsumerSource } = await load('apps/recipes/src/app/lib/snippets/consumer-source.ts');
-const { PUBLISHED_COMMAND_EXCEPTIONS, PUBLISHED_COMPOSITION_EXCEPTIONS } = await load(
-  'packages/shared/lib/published-exceptions.ts'
-);
+const {
+  PUBLISHED_COMMAND_EXCEPTIONS,
+  PUBLISHED_COMPOSITION_EXCEPTIONS,
+  PUBLISHED_EXAMPLE_EXCEPTIONS,
+} = await load('packages/shared/lib/published-exceptions.ts');
 const usage = await load('apps/web/src/app/lib/snippets/usage.ts');
 const distribution = createDistribution(VOLT_NAMES);
 
@@ -391,17 +393,33 @@ for (const e of PUBLISHED_COMPOSITION_EXCEPTIONS) {
   if (!unreleased.has(e.capability))
     problem(`${e.id} (${e.mode}) is excused by ${e.capability}, which npm already serves`);
 }
+for (const e of PUBLISHED_EXAMPLE_EXCEPTIONS) {
+  if (!unreleased.has(e.capability))
+    problem(`${e.name} (${e.mode}) is excused by ${e.capability}, which npm already serves`);
+  if (!completeExamples.some(example => example.name === e.name))
+    problem(`PUBLISHED_EXAMPLE_EXCEPTIONS lists "${e.name}", which no page shows`);
+}
 for (const mode of ['package', 'copy']) {
   const examples = compile(`examples-${mode}`, [`examples/${mode}/*.ts`]);
   const failingExamples = examples.files
     .map(f => f.match(/examples\/\w+\/([^/]+)\.ts$/)?.[1])
     .filter(Boolean);
   report.compile[`examples-${mode}`] = failingExamples;
-  if (examples.status === 0)
-    ok(`${mode}: all ${completeExamples.length} component usage examples compile`);
-  else
+  const excused = new Set(
+    PUBLISHED_EXAMPLE_EXCEPTIONS.filter(e => e.mode === mode).map(e => e.name)
+  );
+  const unexpected = failingExamples.filter(name => !excused.has(name));
+  for (const name of excused) {
+    if (!failingExamples.includes(name))
+      problem(`${mode}: ${name} now compiles — remove its PUBLISHED_EXAMPLE_EXCEPTIONS entry`);
+  }
+  if (unexpected.length || (examples.status !== 0 && failingExamples.length === 0))
     problem(
-      `${mode}: component usage examples fail against the published packages: ${failingExamples.join(', ') || examples.text.slice(0, 2000)}`
+      `${mode}: component usage examples fail against the published packages: ${unexpected.join(', ') || examples.text.slice(0, 2000)}`
+    );
+  else
+    ok(
+      `${mode}: ${completeExamples.length - failingExamples.length} of ${completeExamples.length} component usage examples compile`
     );
 
   const compositions = compile(`compositions-${mode}`, [`compositions/${mode}/*/*.ts`]);

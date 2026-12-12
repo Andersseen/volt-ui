@@ -19,6 +19,23 @@ const SHARED_LIB_FILES = [
   'label-click.ts',
   'radio-group-focus.ts',
   'ngp-thumb-field.ts',
+  'overlay-types.ts',
+  'quartz-overlay-options.ts',
+  'virtual-options.ts',
 ];
 
-module.exports = { SHARED_LIB_FILES };
+/**
+ * The shared files a copy needs: those given plus the ones they import from each other (`./x`),
+ * read with `read(file)`.
+ */
+function withSharedImports(files, read) {
+  const all = new Set(files);
+  for (const file of all) {
+    for (const [, name] of read(file).matchAll(/from\s+['"]\.\/([\w-]+)['"]/g)) {
+      if (SHARED_LIB_FILES.includes(`${name}.ts`)) all.add(`${name}.ts`);
+    }
+  }
+  return [...all];
+}
+
+module.exports = { SHARED_LIB_FILES, withSharedImports };

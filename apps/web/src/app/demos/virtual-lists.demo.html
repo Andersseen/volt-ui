@@ -1,0 +1,32 @@
+<div class="flex w-full max-w-md flex-col gap-4">
+  <volt-toggle-group type="single" [allowDeselection]="false" [(value)]="size" aria-label="Rows">
+    <volt-toggle-group-item value="1000">1,000 rows</volt-toggle-group-item>
+    <volt-toggle-group-item value="10000">10,000 rows</volt-toggle-group-item>
+  </volt-toggle-group>
+
+  <volt-select
+    aria-label="Customer"
+    placeholder="Pick a customer"
+    [displayWith]="name"
+    [(value)]="fromSelect"
+  >
+    <volt-select-content>
+      <volt-virtual-options [items]="customers()" [itemLabel]="name" [itemSize]="32">
+        <ng-template let-customer let-index="index">
+          <volt-select-item [value]="customer" [index]="index">{{
+            customer.name
+          }}</volt-select-item>
+        </ng-template>
+      </volt-virtual-options>
+    </volt-select-content>
+  </volt-select>
+
+  <volt-combobox
+    virtual
+    label="Search customers"
+    placeholder="Search customers…"
+    [items]="customers()"
+    [itemLabel]="name"
+    [(value)]="fromCombobox"
+  />
+</div>

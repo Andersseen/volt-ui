@@ -7,9 +7,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { VoltQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { VoltListboxSection } from './listbox-section';
+import { injectVoltId } from '../../volt-ids';
 
 @Component({
   selector: 'volt-listbox-header',
@@ -30,7 +30,7 @@ export class VoltListboxHeader {
 
   readonly id = input<string>();
 
-  private readonly generatedId = inject(VoltQuartzIds).generate('volt-listbox-header');
+  private readonly generatedId = injectVoltId('volt-listbox-header');
   protected readonly resolvedId = computed(() => this.id() ?? this.generatedId);
 
   private readonly section = inject(VoltListboxSection, { optional: true });

@@ -489,6 +489,8 @@
     },
     "combobox": {
       "description": "Campo de selección con búsqueda y plantilla de opción personalizada.",
+      "longListsDescription": "`virtual` en un Combobox, y `volt-virtual-options` dentro de un Select, montan solo las filas visibles. Todas las filas tienen la misma altura, los valores son únicos y la lista completa ya está cargada.",
+      "longListsTitle": "Listas largas",
       "title": "Combobox"
     },
     "datePicker": {

@@ -1,7 +1,9 @@
 import {
   booleanAttribute,
+  computed,
   Directive,
   effect,
+  ElementRef,
   inject,
   input,
   signal,
@@ -11,6 +13,18 @@ import { DOCUMENT } from '@angular/common';
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { PopoverTriggerDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import type {
+  VoltOverlayContainer,
+  VoltOverlayFlip,
+  VoltOverlayOffset,
+  VoltOverlayShift,
+} from '../../overlay-types';
+import {
+  arrowWithOwnPadding,
+  flipEnabled,
+  mainAxisOffset,
+  toOverlayOptions,
+} from '../../quartz-overlay-options';
 
 /** Where the popover opens relative to its trigger. */
 export type VoltPopoverPlacement = OverlayPlacement;
@@ -31,10 +45,12 @@ const ARROW_VARIABLES = [
  * focus return to the trigger, `aria-expanded` / `aria-controls` and the panel's position.
  *
  * Carried over: the content template (a `TemplateRef`: Quartz renders templates), `placement`,
- * `offset` (a number), `flip` (a boolean), `disabled`, `closeOnOutsideClick`, `closeOnEscape` and
- * `openChange`. Not carried over (no Quartz 0.16 counterpart; a template that sets one fails to
- * compile): `showDelay`, `hideDelay`, `shift`, `container`, `scrollBehavior`, `context`, `anchor`,
- * `trackPosition` and `cooldown`. A popover always closes when its trigger's scroll parent scrolls.
+ * `offset`, `flip`, `shift`, `container`, `anchor`, `scrollBehavior`, `disabled`,
+ * `closeOnOutsideClick`, `closeOnEscape` and `openChange`. Positioning options apply on the next
+ * open. An unbound `scrollBehavior` closes the popover when its trigger's scroll parent scrolls
+ * (Quartz's default; the ng-primitives entry repositions), and `'block'` and `alignmentAxis` have no
+ * counterpart. Not carried over (no Quartz 0.17 counterpart; a template that sets one fails to
+ * compile): `showDelay`, `hideDelay`, `context`, `trackPosition` and `cooldown`.
  *
  * The arrow is real: Quartz measures its geometry (`arrowSize`), and it is handed to
  * `volt-popover-arrow` as CSS custom properties on the popover panel.
@@ -57,18 +73,50 @@ const ARROW_VARIABLES = [
 export class VoltPopoverTrigger {
   protected readonly quartz = inject(PopoverTriggerDirective, { self: true });
   private readonly document = inject(DOCUMENT);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly placement = input<VoltPopoverPlacement>('bottom');
-  readonly offset = input<number>(4);
-  readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
+  readonly offset = input<VoltOverlayOffset>(4);
+  readonly flip = input<VoltOverlayFlip>(true);
+  readonly shift = input<VoltOverlayShift>(true);
+  readonly container = input<VoltOverlayContainer>(null);
+  readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
+  /** The element the popover is positioned against, instead of the trigger. */
+  readonly anchor = input<HTMLElement | null>(null);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly closeOnEscape = input<boolean, unknown>(true, { transform: booleanAttribute });
 
   constructor() {
     overrideQuartzInput(this.quartz, 'placement', this.placement);
-    overrideQuartzInput(this.quartz, 'offset', this.offset);
-    overrideQuartzInput(this.quartz, 'flip', this.flip);
+    overrideQuartzInput(
+      this.quartz,
+      'offset',
+      computed(() => mainAxisOffset(this.offset(), 4))
+    );
+    overrideQuartzInput(
+      this.quartz,
+      'flip',
+      computed(() => flipEnabled(this.flip()))
+    );
+    overrideQuartzInput(
+      this.quartz,
+      'overlayOptions',
+      computed(() =>
+        toOverlayOptions(
+          {
+            container: this.container(),
+            offset: this.offset(),
+            flip: this.flip(),
+            shift: this.shift(),
+            scrollBehavior: this.scrollBehavior(),
+          },
+          this.document
+        )
+      )
+    );
+    // Quartz takes `null` for "the trigger itself".
+    overrideQuartzInput(this.quartz, 'overlayAnchor', this.anchor);
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
     overrideQuartzInput(this.quartz, 'closeOnClickOutside', this.closeOnOutsideClick);
     overrideQuartzInput(this.quartz, 'closeOnEscape', this.closeOnEscape);
@@ -85,10 +133,17 @@ export class VoltPopoverTrigger {
 
   private writeArrow(
     id: string | null,
-    geometry: ReturnType<PopoverTriggerDirective['arrow']>
+    measured: ReturnType<PopoverTriggerDirective['arrow']>
   ): void {
     const panel = id ? this.document.getElementById(id) : null;
     if (!panel) return;
+    const geometry = arrowWithOwnPadding(
+      measured,
+      this.anchor() ?? this.host,
+      panel,
+      panel.querySelector('volt-popover-arrow'),
+      8
+    );
     for (const name of ARROW_VARIABLES) panel.style.removeProperty(name);
     if (!geometry?.available || geometry.offset === null) {
       panel.style.setProperty('--volt-popover-arrow-display', 'none');

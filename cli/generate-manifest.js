@@ -43,7 +43,7 @@ const {
 
 // Lib-root helpers a component may import with a relative path (`../../utils`). Kept in sync with
 // cli/lib/core.js, which copies them flat next to each component.
-const { SHARED_LIB_FILES } = require('./lib/shared-files');
+const { SHARED_LIB_FILES, withSharedImports } = require('./lib/shared-files');
 
 function sourceFiles(dir) {
   return fs
@@ -109,7 +109,8 @@ function packagesFor(files, declared, where) {
       }
       pkgs.add(pkg);
     }
-    for (const shared of sharedFilesImportedBy(source)) visit(shared);
+    const read = file => fs.readFileSync(path.join(LIB_DIR, file), 'utf-8');
+    for (const shared of withSharedImports(sharedFilesImportedBy(source), read)) visit(shared);
   };
   files.forEach(visit);
   return [...pkgs].sort();

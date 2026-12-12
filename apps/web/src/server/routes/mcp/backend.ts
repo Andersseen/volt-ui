@@ -115,8 +115,7 @@ export function quartzNotes(key: string, api: McpComponentApi) {
       /** What a CLI copy of this component imports. */
       copyPackages: api.quartz?.packages ?? [],
     },
-    angular:
-      'Quartz 0.16.0 declares @angular/* ^21 peers: on Angular 22 npm needs --legacy-peer-deps until Quartz widens them.',
+    angular: 'Quartz Headless 0.17 installs on Angular 21.2+ and 22 with strict peer resolution.',
     ...(exception
       ? {
           differences: {

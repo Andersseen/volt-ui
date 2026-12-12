@@ -14,10 +14,11 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ListboxDirective, ListboxService } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
-import { overrideQuartzInput, VoltQuartzIds } from '../../quartz-ids';
+import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
 
 export type VoltListboxMode = 'single' | 'multiple';
+import { injectVoltId } from '../../volt-ids';
 
 /*
  * Quartz Headless backend for `volt-listbox`. Volt's public value is always a `T[]`; Quartz's is
@@ -68,7 +69,7 @@ export class VoltListbox<T = unknown> implements ControlValueAccessor {
   private readonly listbox = inject<ListboxDirective<T>>(ListboxDirective, { self: true });
   private readonly service = inject(ListboxService, { self: true });
   protected readonly formControlState = injectFormControlState();
-  protected readonly generatedId = inject(VoltQuartzIds).generate('volt-listbox');
+  protected readonly generatedId = injectVoltId('volt-listbox');
 
   readonly id = input<string>();
   readonly mode = input<VoltListboxMode>('single');

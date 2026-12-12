@@ -1,15 +1,15 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /*
- * Quartz-entry popover arrow. The trigger asks Quartz for the arrow geometry and writes it on the
- * popover panel as `--volt-popover-arrow-{top,right,bottom,left,display}`; the square sits on the
- * edge that faces the trigger, follows flip and shift, and hides itself when Quartz reports that no
- * safe position exists. It only has meaning inside a `volt-popover-content` opened by `voltPopover`.
- * The `padding` input of the ng-primitives arrow is fixed at 4px (no Quartz counterpart per arrow).
+ * Quartz-entry popover arrow. The trigger asks Quartz for the arrow geometry of the open popover and
+ * writes it on the surface as `--volt-popover-arrow-{top,right,bottom,left,display}`; the square sits
+ * on the edge that faces the trigger, follows flip and shift, and hides itself when Quartz reports
+ * that no safe position exists. It only has meaning inside a `volt-popover-content`.
  */
 @Component({
   selector: 'volt-popover-arrow',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-padding]': 'padding()' },
   template: `
     <span
       aria-hidden="true"
@@ -20,5 +20,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
   `,
 })
 export class VoltPopoverArrow {
+  /** Minimum gap between the arrow and either end of the surface edge. */
+  readonly padding = input<number | undefined>(4);
   readonly hidden = input(false, { transform: booleanAttribute });
 }

@@ -15,13 +15,14 @@ import {
   type TemplateRef,
   type Type,
 } from '@angular/core';
-import type { Toast, ToastPosition } from '@quartz-headless/primitives';
+import type { ToastPosition, ToastQueueEntry } from '@quartz-headless/primitives';
 import type { VoltToastConfig, VoltToastPlacement } from '../../components/toast/toast-types';
 import { VOLT_TOAST_CONTEXT } from './toast-context';
 
 /** What the service tells the container about the notifications Quartz is tracking. */
 export interface VoltToastHost {
-  readonly toasts: Signal<readonly Toast[]>;
+  /** Quartz's queue: every retained notification and whether its placement shows it. */
+  readonly queue: Signal<readonly ToastQueueEntry[]>;
   readonly config: VoltToastConfig;
   content(id: string): TemplateRef<void> | Type<unknown> | undefined;
   pause(id: string): void;
@@ -64,6 +65,8 @@ interface Rendered {
   readonly position: ToastPosition;
   readonly closable: boolean;
   readonly leaving: boolean;
+  /** Quartz's last word on it: shown, or retained behind the placement's capacity. */
+  readonly shown: boolean;
 }
 
 interface Swipe {
@@ -85,17 +88,17 @@ interface Swipe {
  *   to the toast's own `max-w-sm`. Start / end follow the page's direction (`themes/tokens.css`
  *   gives the ng-primitives layer the same rule); a centred stack may use the width between the
  *   two offsets, not half the viewport.
- * - **Queue.** Quartz is given no limit, so it never evicts: past `maxToasts` the older notifications
- *   of a placement stay rendered, `data-visible="false"` and hidden, with their timers running, and
- *   show again when newer ones leave — ng-primitives' rule (the newest `maxToasts`, counting the
- *   ones still playing their exit). A hidden notification can be dismissed and expires as usual.
+ * - **Queue.** Quartz owns it (`retain-newest`): past `maxToasts` the older notifications of a
+ *   placement stay retained and rendered, `data-visible="false"` and hidden, with their timers
+ *   running, and show again when newer ones leave. Volt adds one presentation rule, ng-primitives'
+ *   own: a notification still playing its exit keeps its slot, so the promoted one waits for it.
  * - **Pause.** The pointer over a placement pauses every notification in it, hidden ones included
  *   (ng-primitives' `expanded`); focus inside a notification pauses that one.
  * - **Live regions.** One polite region per placement, all six in the page before the first
  *   notification, so the first one is announced too.
  * - **Swipe.** A notification the user may dismiss follows the pointer in its locked axis and is
  *   dismissed past 45 px or a fast flick; otherwise it snaps back. A cancelled pointer snaps back.
- * - **Exit.** A notification Quartz drops — dismissed, swiped, expired or past `maxToasts` — stays
+ * - **Exit.** A notification Quartz drops — dismissed, swiped or expired — stays
  *   in the page, marked `data-exit` on its rendered root, until that element's finite animations
  *   have finished (none: it leaves at once). Only then are its view, injector and content released.
  * - **Focus.** A notification that holds focus as it leaves hands it to its neighbour for a keyboard
@@ -203,17 +206,15 @@ export class VoltToastContainer {
   /** Notifications this layer has paused in Quartz, so each pause is matched by one resume. */
   private readonly paused = new Set<string>();
 
-  /**
-   * Notifications past `maxToasts` in their placement: every one but the newest `maxToasts`,
-   * counting those still playing their exit, as ng-primitives counts them.
-   */
+  /** What is not on screen: Quartz's hidden notifications, and promotions waiting out an exit. */
   protected readonly hidden = computed(() => {
-    const max = Math.max(1, this.owner().config.maxToasts);
+    const max = Math.max(1, Math.floor(this.owner().config.maxToasts));
     const rendered = this.rendered();
-    const hidden = new Set<string>();
+    const hidden = new Set(rendered.filter(toast => !toast.shown).map(toast => toast.id));
     for (const position of POSITIONS) {
-      const stack = rendered.filter(toast => toast.position === position);
-      for (const toast of stack.slice(0, Math.max(0, stack.length - max))) hidden.add(toast.id);
+      const shown = rendered.filter(toast => toast.position === position && toast.shown);
+      const live = shown.filter(toast => !toast.leaving);
+      for (const toast of live.slice(0, Math.max(0, shown.length - max))) hidden.add(toast.id);
     }
     return hidden;
   });
@@ -230,8 +231,8 @@ export class VoltToastContainer {
 
   constructor() {
     effect(() => {
-      const live = this.owner().toasts();
-      untracked(() => this.sync(live));
+      const queue = this.owner().queue();
+      untracked(() => this.sync(queue));
     });
     const stopKeys = this.listenForKeys();
     inject(DestroyRef).onDestroy(() => {
@@ -428,20 +429,25 @@ export class VoltToastContainer {
 
   // ---- queue: Quartz's live list, plus the notifications still leaving ----
 
-  private sync(live: readonly Toast[]): void {
-    const liveIds = new Set(live.map(toast => toast.id));
+  private sync(queue: readonly ToastQueueEntry[]): void {
+    const live = new Map(queue.map(entry => [entry.toast.id, entry]));
     const current = this.rendered();
     const known = new Set(current.map(toast => toast.id));
-    const next: Rendered[] = current.map(toast =>
-      toast.leaving || liveIds.has(toast.id) ? toast : { ...toast, leaving: true }
-    );
-    for (const toast of live) {
+    const next: Rendered[] = current.map(toast => {
+      if (toast.leaving) return toast;
+      const entry = live.get(toast.id);
+      if (!entry) return { ...toast, leaving: true };
+      const shown = entry.state === 'visible';
+      return shown === toast.shown ? toast : { ...toast, shown };
+    });
+    for (const { toast, state } of queue) {
       if (!known.has(toast.id)) {
         next.push({
           id: toast.id,
           position: toast.position,
           closable: toast.closable,
           leaving: false,
+          shown: state === 'visible',
         });
       }
     }
@@ -456,7 +462,7 @@ export class VoltToastContainer {
     // no exit will release it.
     const rendered = new Set(next.map(toast => toast.id));
     for (const id of [...this.owner().held()]) {
-      if (!liveIds.has(id) && !rendered.has(id)) this.owner().release(id);
+      if (!live.has(id) && !rendered.has(id)) this.owner().release(id);
     }
   }
 

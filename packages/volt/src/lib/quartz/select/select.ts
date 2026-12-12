@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   effect,
   forwardRef,
   inject,
@@ -24,10 +25,19 @@ import {
   forwardDescribedBy,
 } from '../../host-forwarding';
 import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
-import { overrideQuartzInput, VoltQuartzIds } from '../../quartz-ids';
+import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
+import type { VoltOverlayContainer, VoltOverlayFlip } from '../../overlay-types';
+import {
+  VOLT_VIRTUAL_HOST,
+  voltOptionKey,
+  type VoltVirtualHost,
+  type VoltVirtualSource,
+} from '../../virtual-options';
+import { flipEnabled, toOverlayOptions } from '../../quartz-overlay-options';
 
 const HOST_CLASSES = 'block w-full';
+import { injectVoltId } from '../../volt-ids';
 
 /*
  * Quartz Headless backend for `volt-select`; same selectors, inputs, model and Forms contract as
@@ -38,10 +48,10 @@ const HOST_CLASSES = 'block w-full';
  * here. Quartz's `*ChangeCommitted` outputs fire once per genuine user change and never for a
  * programmatic write, so a value written by Forms or by `[(value)]` is not echoed back.
  *
- * Not carried over, so a template that uses them fails to compile instead of silently doing
- * nothing (see docs/headless-backends.md): `container` (Quartz's popup always lives in its own
- * body-level layer), `scrollToOption` and `allOptions` (virtual scrolling: Quartz's options are
- * the rendered DOM).
+ * `container`, `flip` options, `allOptions` and `scrollToOption` are carried over: the last two,
+ * like a `volt-virtual-options` in the popup, hand Quartz the whole collection (`virtualSelection`)
+ * so navigation and typeahead work over rows that are not mounted. Positioning options apply on the
+ * next open.
  *
  * The popup's template is declared here and handed to Quartz through `content`, a signal input
  * that a host directive cannot be bound to, hence `overrideQuartzInput`.
@@ -55,7 +65,7 @@ const HOST_CLASSES = 'block w-full';
   hostDirectives: [
     {
       directive: SelectDirective,
-      inputs: ['multiple', 'disabled', 'compareWith', 'placement: dropdownPlacement', 'flip'],
+      inputs: ['multiple', 'disabled', 'compareWith', 'placement: dropdownPlacement'],
     },
   ],
   imports: [SelectTriggerDirective],
@@ -65,6 +75,7 @@ const HOST_CLASSES = 'block w-full';
       useExisting: forwardRef(() => VoltSelect),
       multi: true,
     },
+    { provide: VOLT_VIRTUAL_HOST, useExisting: forwardRef(() => VoltSelect) },
   ],
   template: `
     <!-- eslint-disable @angular-eslint/template/role-has-required-aria -- qzSelectTrigger binds aria-expanded and aria-controls -->
@@ -120,11 +131,11 @@ const HOST_CLASSES = 'block w-full';
     </ng-template>
   `,
 })
-export class VoltSelect implements ControlValueAccessor {
+export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
   protected readonly select = inject<SelectDirective<unknown>>(SelectDirective, { self: true });
   protected readonly formControlState = injectFormControlState();
   /** Quartz numbers trigger ids with a module-level counter; this one is application-scoped. */
-  protected readonly triggerId = inject(VoltQuartzIds).generate('volt-select-trigger');
+  protected readonly triggerId = injectVoltId('volt-select-trigger');
 
   readonly placeholder = input('Select an option');
   readonly ariaLabel = input('');
@@ -147,11 +158,38 @@ export class VoltSelect implements ControlValueAccessor {
   readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
   readonly dropdownPlacement = input<OverlayPlacement>('bottom-start');
-  /** `true` / `false` or their string spellings; ng-primitives' flip option objects are not supported. */
-  readonly flip = input<boolean | string, boolean | string>(true, {
-    transform: (value: boolean | string) => (typeof value === 'string' ? value !== 'false' : value),
-  });
+  /** `true` / `false`, their string spellings, or fallback placements and edge padding. */
+  readonly flip = input<VoltOverlayFlip | string>(true);
+  /** Element (or selector) the popup is rendered into; `'body'` is Quartz's own layer. */
+  readonly container = input<VoltOverlayContainer>('body');
+  /** Scrolls a virtualized list to an index. A `volt-virtual-options` provides its own. */
+  readonly scrollToOption = input<((index: number) => void) | undefined>(undefined);
+  /** The whole collection, when only part of it is rendered. */
+  readonly allOptions = input<unknown[] | undefined>(undefined);
   readonly displayWith = input<(value: unknown) => string>(value => String(value));
+
+  private readonly virtualSource = signal<VoltVirtualSource | null>(null);
+  private readonly logicalOptions = computed(
+    () => this.allOptions() ?? this.virtualSource()?.items()
+  );
+  private readonly virtualSelection = computed(() => {
+    const items = this.logicalOptions();
+    if (!items) return null;
+    const source = this.virtualSource();
+    const label = source?.itemLabel() ?? this.displayWith();
+    const disabled = source?.itemDisabled();
+    const scroll = this.scrollToOption();
+    return {
+      items: items.map(value => ({
+        key: voltOptionKey(value),
+        value,
+        label: label(value),
+        disabled: disabled?.(value) ?? false,
+      })),
+      scrollToIndex: (index: number) =>
+        scroll ? scroll(index) : this.virtualSource()?.scrollToIndex(index),
+    };
+  });
 
   private readonly popup = viewChild.required<TemplateRef<unknown>>('popup');
 
@@ -187,6 +225,24 @@ export class VoltSelect implements ControlValueAccessor {
       () => this.formControl.field
     );
 
+    const document = inject(DOCUMENT);
+    overrideQuartzInput(
+      this.select,
+      'flip',
+      computed(() => flipEnabled(this.flip()))
+    );
+    overrideQuartzInput(
+      this.select,
+      'overlayOptions',
+      computed(() => {
+        const flip = this.flip();
+        return toOverlayOptions(
+          { container: this.container(), flip: typeof flip === 'string' ? undefined : flip },
+          document
+        );
+      })
+    );
+    overrideQuartzInput(this.select, 'virtualSelection', this.virtualSelection);
     overrideQuartzInput(
       this.select,
       'content',
@@ -226,6 +282,17 @@ export class VoltSelect implements ControlValueAccessor {
   private toArray(value: unknown): unknown[] {
     if (Array.isArray(value)) return [...value];
     return value === undefined || value === null ? [] : [value];
+  }
+
+  /** @internal The key of the option at `index` of a virtualized collection. */
+  keyAt(index: number): string | null {
+    const items = this.logicalOptions();
+    return items && index < items.length ? voltOptionKey(items[index]) : null;
+  }
+
+  /** @internal A `volt-virtual-options` inside the popup announces its collection. */
+  setVirtualSource(source: VoltVirtualSource | null): void {
+    this.virtualSource.set(source);
   }
 
   writeValue(value: unknown): void {

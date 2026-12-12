@@ -9,6 +9,25 @@
  */
 export const FRAGMENT_HOSTS = [
   {
+    match: '<volt-virtual-options [items]="cities"',
+    mode: 'package',
+    host: code => `import { Component } from '@angular/core';
+import { VoltSelect, VoltSelectContent, VoltSelectItem, VoltVirtualOptions } from '@voltui/components';
+
+@Component({
+  selector: 'guide-long-list',
+  imports: [VoltSelect, VoltSelectContent, VoltSelectItem, VoltVirtualOptions],
+  template: \`
+${code}
+\`,
+})
+export class LongList {
+  readonly cities = [{ name: 'Kyiv' }];
+  readonly cityName = (city: unknown) => (city as { name: string } | null)?.name ?? '';
+}
+`,
+  },
+  {
     match: 'export const buttonVariants = cva',
     mode: 'copy',
     host: code => `import { cva } from 'class-variance-authority';\n\n${code}`,

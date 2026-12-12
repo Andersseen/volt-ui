@@ -142,6 +142,7 @@ export const COMPONENT_GUIDES = {
     when: [
       'Choosing from a list that is too long for radios.',
       'Use the native select directive when you want the platform picker (for example on mobile).',
+      'For thousands of loaded options, put `volt-virtual-options` inside the content: only the rows on screen are mounted.',
     ],
     a11y: [
       'Built on the ng-primitives select: keyboard navigation and listbox semantics come from the primitive.',
@@ -156,6 +157,7 @@ export const COMPONENT_GUIDES = {
     when: [
       'Picking from long lists where typing narrows the options.',
       'Set `filterMode="manual"` and drive `items` yourself for server-side search.',
+      'Add `virtual` for thousands of loaded options: fixed-height rows and unique values.',
     ],
     a11y: [
       'Built on the ng-primitives combobox; dropdown keyboard and focus behaviour is covered by unit tests.',

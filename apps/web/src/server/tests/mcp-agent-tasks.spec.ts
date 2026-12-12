@@ -71,7 +71,7 @@ describe('MCP agent tasks', () => {
       backend: 'quartz',
     });
     expect(select.quartz.status).toBe('experimental');
-    expect(JSON.stringify(select.quartz)).toContain('^21');
+    expect(JSON.stringify(select.quartz)).toContain('Angular 21.2+ and 22');
   });
 
   it('6. compares a customised component with a newer reference', async () => {

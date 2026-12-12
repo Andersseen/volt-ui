@@ -29,9 +29,13 @@ const SHARED: readonly string[] = JSON.parse(
 /** Attributes only Quartz's own directives write (docs/headless-backends.md, "Known differences"). */
 const QUARTZ_MARKS = '[data-qz-state], [data-qz-orientation], [qzswitch], [qztoggle], [qzcheckbox]';
 
-const demo = (page: Page): Locator => page.locator('app-backend-demo').first();
-const hostTag = (page: Page) =>
-  demo(page).evaluate(element => element.lastElementChild?.tagName.toLowerCase() ?? '');
+/** Demos that are a second specimen on another component's page. */
+const SECONDARY: Record<string, string> = { 'virtual-lists': 'combobox' };
+
+const demo = (page: Page, name = ''): Locator =>
+  page.locator(name in SECONDARY ? `app-backend-demo[name="${name}"]` : 'app-backend-demo').first();
+const hostTag = (page: Page, name = '') =>
+  demo(page, name).evaluate(element => element.lastElementChild?.tagName.toLowerCase() ?? '');
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -46,9 +50,9 @@ function collectErrors(page: Page): string[] {
 }
 
 async function open(page: Page, name: string, query = ''): Promise<void> {
-  await page.goto(`/docs/components/${name}${query}`);
+  await page.goto(`/docs/components/${SECONDARY[name] ?? name}${query}`);
   // Rendered and hydrated: a click before that would land on inert server HTML.
-  await expect(demo(page)).toHaveAttribute('data-demo-ready', '');
+  await expect(demo(page, name)).toHaveAttribute('data-demo-ready', '');
 }
 
 const picker = (page: Page) => page.locator('app-implementation-picker').first();
@@ -67,8 +71,8 @@ test.describe('every component page mounts the selected backend', () => {
     test(`${name}: ?backend=quartz mounts ${expected}`, async ({ page }) => {
       const errors = collectErrors(page);
       await open(page, name, '?backend=quartz');
-      await expect(demo(page)).toHaveAttribute('data-demo-engine', expected);
-      const tag = await hostTag(page);
+      await expect(demo(page, name)).toHaveAttribute('data-demo-engine', expected);
+      const tag = await hostTag(page, name);
       if (expected === 'quartz') expect(tag).toMatch(/-quartz$/);
       else expect(tag).not.toMatch(/-quartz$/);
       expect(errors).toEqual([]);
@@ -79,9 +83,9 @@ test.describe('every component page mounts the selected backend', () => {
     test.setTimeout(240_000);
     for (const name of PAGES.filter(page => !SHARED.includes(page))) {
       await open(page, name);
-      await expect(demo(page), name).toHaveAttribute('data-demo-engine', 'ng-primitives');
-      expect(await hostTag(page), name).not.toMatch(/-quartz$/);
-      await expect(demo(page).locator(QUARTZ_MARKS), name).toHaveCount(0);
+      await expect(demo(page, name), name).toHaveAttribute('data-demo-engine', 'ng-primitives');
+      expect(await hostTag(page, name), name).not.toMatch(/-quartz$/);
+      await expect(demo(page, name).locator(QUARTZ_MARKS), name).toHaveCount(0);
     }
   });
 });
@@ -242,16 +246,20 @@ test.describe('API reference', () => {
     await open(page, 'tooltip', '?backend=quartz');
     await expect(api(page)).toHaveAttribute('data-api-backend', 'quartz');
     await expect(api(page)).toContainText('@voltui/components/quartz');
-    // `shift` is ng-primitives only: named as missing, never listed as a Quartz input.
-    await expect(api(page).getByTestId('api-not-in-quartz')).toContainText('[voltTooltip] [shift]');
-    await expect(api(page).getByRole('cell', { name: 'shift', exact: true })).toHaveCount(0);
+    // `showOnOverflow` is ng-primitives only: named as missing, never listed as a Quartz input.
+    await expect(api(page).getByTestId('api-not-in-quartz')).toContainText(
+      '[voltTooltip] [showOnOverflow]'
+    );
+    await expect(api(page).getByRole('cell', { name: 'showOnOverflow', exact: true })).toHaveCount(
+      0
+    );
     await expect(api(page).getByRole('cell', { name: /^placement/ })).toHaveCount(1);
   });
 
   test('marks ng-primitives only inputs in the default view', async ({ page }) => {
     await open(page, 'tooltip');
     await expect(api(page)).toHaveAttribute('data-api-backend', 'ng-primitives');
-    const row = api(page).locator('tr[data-only="default"]', { hasText: 'shift' });
+    const row = api(page).locator('tr[data-only="default"]', { hasText: 'showOnOverflow' });
     await expect(row).toHaveCount(1);
     await expect(row).toContainText('ng-primitives only');
   });

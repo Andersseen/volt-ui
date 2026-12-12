@@ -143,12 +143,12 @@ import {
 - Quartz implementations: accordion, autofill, avatar, button, checkbox, combobox, date-picker, dialog, drawer, dropdown-menu, file-upload, form-field, input, input-otp, listbox, meter, navigation-menu, pagination, popover, progress, radio, range-slider, search, select, sidebar, slider, switch, tabs, textarea, toast, toggle, toggle-group, toolbar, tooltip.
 - Shared (no headless engine): alert, badge, breadcrumbs, card, empty-state, resizable, separator, skeleton, spinner, table, theme.
 
-| Backend                               | Entry point                 | Angular, strict install                                                                                                                                             |
-| ------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ng-primitives (default)               | `@voltui/components`        | 21.2+ and 22                                                                                                                                                        |
-| Quartz Headless 0.16.0 (experimental) | `@voltui/components/quartz` | 21.2+ (Angular 22: Quartz declares `@angular/core` `^21.0.0`, so a strict install fails; Volt tests it with `--legacy-peer-deps`, which is not a supported install) |
+| Backend                               | Entry point                 | Angular, strict install |
+| ------------------------------------- | --------------------------- | ----------------------- |
+| ng-primitives (default)               | `@voltui/components`        | 21.2+ and 22            |
+| Quartz Headless 0.17.0 (experimental) | `@voltui/components/quartz` | 21.2+ and 22            |
 
-Covering a family is not identical behaviour. 41 API differences are recorded in 18 families (24 intentional, 17 upstream-limitation): accordion, autofill, combobox, date-picker, dialog, drawer, dropdown-menu, listbox, navigation-menu, popover, radio, range-slider, search, select, slider, toast, toolbar, tooltip. Each one, with its reason, is in [docs/headless-backends.md](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md#audited-api-differences).
+Covering a family is not identical behaviour. 41 API differences are recorded in 18 families (26 intentional, 15 upstream-limitation): accordion, autofill, combobox, date-picker, dialog, drawer, dropdown-menu, listbox, navigation-menu, popover, radio, range-slider, search, select, slider, toast, toolbar, tooltip. Each one, with its reason, is in [docs/headless-backends.md](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md#audited-api-differences).
 
 <!-- package-backends:end -->
 

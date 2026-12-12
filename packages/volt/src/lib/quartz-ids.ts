@@ -1,26 +1,10 @@
-import { Injectable, type Signal } from '@angular/core';
-
-/*
- * Application-scoped id source for the Quartz wrappers. Quartz 0.16.0 numbers its own ids with a
- * module-level counter that lives as long as the JS realm, so on a server it keeps counting across
- * requests and never matches the browser's count. This service is created per Angular application
- * (per SSR request, per browser tab), so server and client count the same sequence of components
- * and produce the same ids.
- */
-@Injectable({ providedIn: 'root' })
-export class VoltQuartzIds {
-  private next = 0;
-
-  generate(prefix: string): string {
-    return `${prefix}-${++this.next}`;
-  }
-}
+import type { Signal } from '@angular/core';
 
 /**
  * Replaces the ids a Quartz directive generated for itself. Tabs, Accordion, Listbox and Select
  * cross-reference their parts (`aria-controls`, `aria-labelledby`, `aria-activedescendant`)
- * through fields (`id`, `panelId`, `labelId`) that Quartz 0.16.0 fills from module-level counters.
- * Assigning here, in the wrapper's constructor, runs before Quartz registers the part (`ngOnInit`)
+ * through fields (`id`, `panelId`, `labelId`) that Quartz fills with its own `qz-*` ids. Volt's
+ * ids stay `volt-*` (`injectVoltId`), the ones consumers' selectors and tests know. Assigning here, in the wrapper's constructor, runs before Quartz registers the part (`ngOnInit`)
  * and before any host binding is evaluated, so the replaced id is the only one that ever reaches
  * the DOM or the other parts — nothing is patched after render. The fields are `readonly` in
  * Quartz's typings only.

@@ -122,7 +122,25 @@ export class NativeSelectExample {
 - Спливний список додається до `<body>` (`container`) і перевертається, щоб лишатися у вікні (`flip`); він видаляється, коли select закривається або знищується.
 - З Forms вибір повідомляє значення один раз. Елемент керування позначається торкнутим, коли фокус залишає select, — а не коли натискання вказівником переносить фокус у список, — тож обов’язковий select не показує помилку, поки користувач вибирає.
 - Тригер показує значення через `displayWith` (за замовчуванням `String(value)`), бо підписи варіантів не рендеряться, поки список закритий. Передайте `displayWith`, щоб показати підпис.
-- Точка входу Quartz: той самий контракт, без `container`, `scrollToOption` і `allOptions`.
+- Точка входу Quartz: той самий контракт, включно з `container` та `flip`.
+
+## Довгі списки
+
+Розмістіть `volt-virtual-options` всередині `volt-select-content`, і монтуватимуться лише видимі рядки — в обох бекендах. Усі рядки мають висоту `itemSize` пікселів, значення унікальні, а весь список уже завантажено; передайте кожному `volt-select-item` значення `index`, яке отримує шаблон. Рядки змінної висоти, групи та віддалена пагінація не підтримуються.
+
+::demo[availability-virtual-selection]
+
+```html
+<volt-select aria-label="City" [displayWith]="cityName">
+  <volt-select-content>
+    <volt-virtual-options [items]="cities" [itemLabel]="cityName" [itemSize]="32">
+      <ng-template let-city let-index="index">
+        <volt-select-item [value]="city" [index]="index">{{ city.name }}</volt-select-item>
+      </ng-template>
+    </volt-virtual-options>
+  </volt-select-content>
+</volt-select>
+```
 
 ## Довідник API
 

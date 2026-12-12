@@ -60,7 +60,7 @@ describe('Quartz toast queue past maxToasts', () => {
     const refs = [1, 2, 3, 4, 5].map(n => service.show({ title: `Toast ${n}`, duration: 60_000 }));
     await settle();
 
-    expect(TestBed.inject(ToastService).toasts()).toHaveLength(5);
+    expect(TestBed.inject(ToastService).queue()).toHaveLength(5);
     expect(onScreen()).toEqual({
       visible: ['Toast 3', 'Toast 4', 'Toast 5'],
       hidden: ['Toast 1', 'Toast 2'],
@@ -73,6 +73,26 @@ describe('Quartz toast queue past maxToasts', () => {
       visible: ['Toast 2', 'Toast 3', 'Toast 4'],
       hidden: ['Toast 1'],
     });
+  });
+
+  it("leaves the queue to Quartz, and only for the placements Volt's service uses", async () => {
+    const service = TestBed.inject(VoltToastService);
+    const quartz = TestBed.inject(ToastService);
+    for (const n of [1, 2, 3, 4]) service.show({ title: `Toast ${n}`, duration: 60_000 });
+    // The application's own Quartz toasts at another position keep Quartz's default behaviour.
+    for (const n of [1, 2, 3, 4, 5, 6, 7]) {
+      quartz.show({ message: `Own ${n}`, position: 'bottom-left', maxVisible: 2 });
+    }
+    await settle();
+
+    const states = (position: string) =>
+      quartz
+        .queue()
+        .filter(entry => entry.toast.position === position)
+        .map(entry => entry.state);
+    expect(states('top-right')).toEqual(['hidden', 'visible', 'visible', 'visible']);
+    expect(states('bottom-left')).toEqual(['visible', 'visible']);
+    quartz.dismissAll();
   });
 
   it('dismisses a hidden notification, which is never shown later', async () => {
@@ -120,7 +140,7 @@ describe('Quartz toast queue past maxToasts', () => {
     for (const n of [1, 2, 3, 4]) service.show({ title: `Toast ${n}`, duration: 60_000 });
     service.show({ title: 'Elsewhere', placement: 'bottom-start', duration: 60_000 });
     await settle();
-    const paused = () => quartz.toasts().filter(toast => toast.isPaused).length;
+    const paused = () => quartz.queue().filter(entry => entry.toast.isPaused).length;
 
     const visible = document.querySelector<HTMLElement>('[data-volt-toast][data-visible="true"]')!;
     visible.dispatchEvent(new MouseEvent('mouseenter'));

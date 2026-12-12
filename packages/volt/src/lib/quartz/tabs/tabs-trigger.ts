@@ -7,9 +7,10 @@ import {
   type OnInit,
 } from '@angular/core';
 import { TabDirective } from '@quartz-headless/primitives';
-import { replaceQuartzIds, VoltQuartzIds } from '../../quartz-ids';
+import { replaceQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { VoltTabs } from './tabs';
+import { injectVoltId } from '../../volt-ids';
 
 /* Quartz Headless backend for `volt-tabs-trigger`; same public contract as the ng-primitives one. */
 @Component({
@@ -46,7 +47,7 @@ export class VoltTabsTrigger implements OnInit {
   protected readonly host = this.tab.element();
 
   constructor() {
-    replaceQuartzIds(this.tab, { id: inject(VoltQuartzIds).generate('volt-tabs-trigger') });
+    replaceQuartzIds(this.tab, { id: injectVoltId('volt-tabs-trigger') });
   }
 
   /* Runs after Quartz registered the tab (its `ngOnInit` is first): a returning tab is selected again. */

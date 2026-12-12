@@ -1011,20 +1011,9 @@ write(join(qapp, 'package.json'), {
   },
   devDependencies: { ...toolDeps, '@voltui/cli': `file:${tarballs.cli.file}` },
 });
-// Quartz 0.16.0 declares @angular/* ^21 peers: a strict install is tried first and the gap reported.
-r = exec('npx', ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund'], {
-  cwd: qapp,
-  expectStatus: null,
-  quiet: true,
-});
-let quartzInstall = 'npm install (strict)';
-if (r.status !== 0) {
-  assert(/ERESOLVE|peer/i.test(r.out), 'a strict install fails only on a peer range');
-  exec('npx', ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund', '--legacy-peer-deps'], {
-    cwd: qapp,
-  });
-  quartzInstall = 'npm install --legacy-peer-deps (Quartz 0.16.0 peers are @angular/* ^21)';
-}
+// A strict install: Quartz's peers cover every Angular version Volt supports.
+exec('npx', ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund'], { cwd: qapp, quiet: true });
+const quartzInstall = 'npm install (strict)';
 console.log(`  installed with ${quartzInstall}`);
 const qvolt = (cmdArgs, expectStatus = 0) => offline(qapp, cmdArgs, expectStatus);
 const { forBackend } = await load('apps/recipes/src/app/lib/snippets/consumer-source.ts');

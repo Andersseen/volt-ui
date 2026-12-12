@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-12
+
+### Quartz native integration (`@voltui/components`, minor; `@voltui/cli`, minor; `@voltui/agent`, patch)
+
+**Upgrade note (Quartz entry only).** The optional peers of `@voltui/components/quartz` are now
+`@quartz-headless/core` and `@quartz-headless/primitives` `^0.17.0`: update both with the package. Quartz 0.17 declares
+Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps`. Applications that use only
+`@voltui/components` are unaffected.
+
+- **Long lists, both engines (opt-in).** `virtual` / `itemSize` on `volt-combobox`, and `volt-virtual-options` inside
+  `volt-select-content` with `[index]` on each item: only the rows on screen are mounted (10,000 options verified in
+  Chromium, Firefox and WebKit). Fixed row height, unique values, loaded records; no groups, variable heights or remote
+  pagination. `volt-combobox` also gains `itemDisabled`.
+- **Overlay options on the Quartz entry.** `offset`, `flip`, `shift`, `container`, `scrollBehavior` on Tooltip, Popover
+  and Dropdown Menu triggers, `anchor` on Popover, `placement` / `offset` on the submenu trigger, `container` / `flip`
+  on Select and Combobox, and arrow `padding`: names the default entry already had.
+- **Quartz behaviour.** The toast queue past `maxToasts` is now Quartz's (`retain-newest`); Volt's own queue, its
+  Combobox highlight workaround and its separate id service are gone. Following Quartz 0.17: a tooltip with no
+  `scrollBehavior` bound hides on scroll.
+
+### Known limitations (no package)
+
+- Quartz Headless stays experimental. A Quartz Combobox still needs Volt to shift its popup to the field and to restore
+  typed text, and a submenu declared beside its root menu needs Volt's close handling
+  (`docs/headless-backends.md`). No assistive-technology session has been run.
+
 ## [1.5.1] - 2026-12-11
 
 ### Production reliability (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)

@@ -203,12 +203,12 @@ describe('Quartz and ng-primitives expose the same Listbox and Select public API
     });
   }
 
-  it('select: identical except the inputs Quartz cannot honour, which are absent rather than ignored', () => {
+  it('select: identical inputs and outputs', () => {
     const ngp = surface(NgpSelect);
     const quartz = surface(QuartzSelect);
     const names = (s: typeof ngp) => s.inputs.map(i => i.split(':')[0]);
     const missing = names(ngp).filter(n => !names(quartz).includes(n));
-    expect(missing.sort()).toEqual(['allOptions', 'container', 'scrollToOption']);
+    expect(missing).toEqual([]);
     expect(names(quartz).filter(n => !names(ngp).includes(n))).toEqual([]);
     expect(quartz.outputs).toEqual(ngp.outputs);
   });

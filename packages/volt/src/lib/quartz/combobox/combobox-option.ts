@@ -16,7 +16,8 @@ import { cn } from '../../utils';
  * Quartz-entry option: `role="option"` in the combobox's listbox, registered with Quartz's
  * active-descendant navigation. Volt writes the `data-selected` / `data-active` / `data-disabled`
  * hooks the default backend's classes key on. `index` is accepted for API parity (the
- * ng-primitives backend uses it for virtual scrolling); Quartz orders options by DOM position.
+ * ng-primitives backend uses it for virtual scrolling); Quartz identifies a virtual row by
+ * `virtualKey` instead.
  */
 @Component({
   selector: 'volt-combobox-option',
@@ -29,6 +30,7 @@ import { cn } from '../../utils';
     <div
       [qzComboboxOption]="value()"
       [qzComboboxOptionDisabled]="disabled()"
+      [qzComboboxVirtualKey]="virtualKey() ?? ''"
       tabindex="-1"
       [attr.data-selected]="option().selected() ? '' : null"
       [attr.data-active]="option().active() ? '' : null"
@@ -47,6 +49,8 @@ export class VoltComboboxOption {
   readonly value = input.required<unknown>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly index = input<number | undefined>();
+  /** Set by a virtualized `volt-combobox`: the key of this option in the whole collection. */
+  readonly virtualKey = input<string | null>(null);
   /** Emits when the option becomes the active (highlighted) one. */
   readonly activated = output<void>();
 

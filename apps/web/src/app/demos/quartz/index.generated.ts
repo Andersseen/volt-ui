@@ -39,6 +39,7 @@ export const QUARTZ_DEMOS: Readonly<Record<string, (() => Promise<Type<unknown>>
   toggle: () => import('./toggle.demo').then(m => m.ToggleDemo),
   toolbar: () => import('./toolbar.demo').then(m => m.ToolbarDemo),
   tooltip: () => import('./tooltip.demo').then(m => m.TooltipDemo),
+  'virtual-lists': () => import('./virtual-lists.demo').then(m => m.VirtualListsDemo),
   'checkbox-example': () => import('./checkbox-example.demo').then(m => m.CheckboxExample),
   'form-field-example': () => import('./form-field-example.demo').then(m => m.FormFieldExample),
   'input-example': () => import('./input-example.demo').then(m => m.InputExample),

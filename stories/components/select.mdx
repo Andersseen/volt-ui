@@ -17,6 +17,7 @@ A custom listbox-based select with single and multiple selection, plus a styled 
 
 - Choosing from a list that is too long for radios.
 - Use the native select directive when you want the platform picker (for example on mobile).
+- For thousands of loaded options, put `volt-virtual-options` inside the content: only the rows on screen are mounted.
 
 ## Installation
 
@@ -34,6 +35,7 @@ import {
   VoltSelectLabel,
   VoltSelectSeparator,
   VoltSelect,
+  VoltVirtualOptions,
 } from '@voltui/components';
 ```
 
@@ -116,7 +118,7 @@ Selector: <code>{"volt-select-content"}</code>
 
 Selector: <code>{"volt-select-item"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"value"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"value"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"index"}</code></td><td><code>{"number | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
 
 ### VoltSelectLabel
 
@@ -137,6 +139,12 @@ Selector: <code>{"volt-select"}</code>
 <table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"placeholder"}</code></td><td><code>{"string"}</code></td><td><code>{"'Select an option'"}</code></td></tr><tr><td><code>{"ariaLabel"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"aria-label"}</code></td><td><code>{"string | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"aria-describedby"}</code></td><td><code>{"string | null | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"value"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"multiple"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"required"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"compareWith"}</code></td><td><code>{"(a: unknown, b: unknown) => boolean"}</code></td><td><code>{"Object.is"}</code></td></tr><tr><td><code>{"dropdownPlacement"}</code></td><td><code>{"Placement"}</code></td><td><code>{"'bottom-start'"}</code></td></tr><tr><td><code>{"container"}</code></td><td><code>{"string | HTMLElement | null"}</code></td><td><code>{"'body'"}</code></td></tr><tr><td><code>{"flip"}</code> {"(transform: inline)"}</td><td><code>{"NgpFlipInput"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"scrollToOption"}</code></td><td><code>{"((index: number) => void) | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"allOptions"}</code></td><td><code>{"unknown[] | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"displayWith"}</code></td><td><code>{"(value: unknown) => string"}</code></td><td><code>{"value => String(value)"}</code></td></tr></tbody></table>
 
 <table><thead><tr><th>Output</th><th>Emits</th></tr></thead><tbody><tr><td><code>{"valueChange"}</code></td><td><code>{"unknown"}</code></td></tr></tbody></table>
+
+### VoltVirtualOptions
+
+Selector: <code>{"volt-virtual-options"}</code>
+
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"items"}</code> {"(required)"}</td><td><code>{"readonly unknown[]"}</code></td><td>—</td></tr><tr><td><code>{"itemSize"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"36"}</code></td></tr><tr><td><code>{"height"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"240"}</code></td></tr><tr><td><code>{"overscan"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"itemLabel"}</code></td><td><code>{"(item: unknown) => string"}</code></td><td>—</td></tr><tr><td><code>{"itemDisabled"}</code></td><td><code>{"(item: unknown) => boolean"}</code></td><td><code>{"() => false"}</code></td></tr><tr><td><code>{"rowTemplate"}</code></td><td><code>{"TemplateRef<unknown>"}</code></td><td>—</td></tr></tbody></table>
 
 ## Playground
 

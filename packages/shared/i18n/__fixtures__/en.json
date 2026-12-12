@@ -489,6 +489,8 @@
     },
     "combobox": {
       "description": "Searchable select input with a custom option template.",
+      "longListsDescription": "`virtual` on a Combobox, and `volt-virtual-options` inside a Select, mount only the rows on screen. Rows share one height, values are unique and the whole list is already loaded.",
+      "longListsTitle": "Long lists",
       "title": "Combobox"
     },
     "datePicker": {

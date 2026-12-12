@@ -8,11 +8,15 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import { ComponentSourceViewer } from '../../../../components/component-source';
 import { BackendDemo } from '../../../../components/demo/backend-demo';
 import { ComboboxDemo } from '../../../../demos/combobox.demo';
+import { VirtualListsDemo } from '../../../../demos/virtual-lists.demo';
+import { AvailabilityNote } from '@shared/components/availability-note';
+import { Prose } from '@shared/components/prose';
+import { COMBOBOX_VIRTUAL_USAGE } from '../../../../lib/snippets/usage';
 
 @Component({
   selector: 'app-combobox-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo],
+  imports: [ComponentSourceViewer, CodePanel, ApiReference, BackendDemo, AvailabilityNote, Prose],
   template: `
     <div class="space-y-6">
       <div>
@@ -27,6 +31,21 @@ import { ComboboxDemo } from '../../../../demos/combobox.demo';
       <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
         <app-backend-demo name="combobox" [host]="demoHost" />
       </app-code-panel>
+      <div class="space-y-3">
+        <h2 class="text-lg font-semibold">{{ t('components.combobox.longListsTitle') }}</h2>
+        <p class="text-sm text-muted-foreground">
+          <app-prose [text]="t('components.combobox.longListsDescription')" />
+        </p>
+        <app-availability-note [capabilities]="virtualCapabilities" />
+        <app-code-panel
+          distribution
+          [title]="t('ui.codePanel.usage')"
+          [code]="virtualUsage"
+          [tabbed]="true"
+        >
+          <app-backend-demo name="virtual-lists" [host]="virtualDemoHost" />
+        </app-code-panel>
+      </div>
       <!-- API Reference -->
       <div class="space-y-3">
         <h2 class="text-lg font-semibold">{{ t('ui.api.title') }}</h2>
@@ -47,4 +66,7 @@ export default class ComboboxPage {
   readonly usage = COMBOBOX_USAGE;
 
   protected readonly demoHost = ComboboxDemo;
+  readonly virtualUsage = COMBOBOX_VIRTUAL_USAGE;
+  protected readonly virtualDemoHost = VirtualListsDemo;
+  protected readonly virtualCapabilities = ['components.virtual-selection'];
 }

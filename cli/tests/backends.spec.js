@@ -186,7 +186,6 @@ describe('headless bases', () => {
           'host-forwarding.ts',
           'index.ts',
           'quartz-attributes.ts',
-          'quartz-ids.ts',
           'radio-group-focus.ts',
           'radio/index.ts',
           'radio/radio-group.ts',
@@ -201,7 +200,7 @@ describe('headless bases', () => {
       );
       const all = copied.map(f => readFileSync(join(ui(), f), 'utf-8')).join('\n');
       expect(all).not.toMatch(/from\s+['"]ng-primitives/);
-      expect(all).toContain("from '../quartz-ids'");
+      expect(all).toContain("from '../volt-ids'");
       expect(readFileSync(join(ui(), 'radio/radio-item.ts'), 'utf-8')).toContain(
         "selector: 'ui-radio-item'"
       );
@@ -231,6 +230,7 @@ describe('headless bases', () => {
           'tabs/tabs-list.ts',
           'tabs/tabs-trigger.ts',
           'tabs/tabs.ts',
+          'volt-ids.ts',
           'utils.ts',
         ].sort()
       );
@@ -280,6 +280,9 @@ describe('headless bases', () => {
           'select/select-label.ts',
           'select/select-separator.ts',
           'select/select.ts',
+          'virtual-options.ts',
+          'quartz-overlay-options.ts',
+          'overlay-types.ts',
           'utils.ts',
           'volt-ids.ts',
         ].sort()
@@ -349,8 +352,8 @@ describe('headless bases', () => {
           )
         );
       const deps = [...new Set(dependencies(QUARTZ))];
-      expect(deps).toContain('@quartz-headless/primitives@^0.16.0');
-      expect(deps).toContain('@quartz-headless/core@^0.16.0');
+      expect(deps).toContain('@quartz-headless/primitives@^0.17.0');
+      expect(deps).toContain('@quartz-headless/core@^0.17.0');
       expect(deps.some(d => d.startsWith('ng-primitives'))).toBe(false);
       // Checkbox alone needs neither the variants library nor the class-merging helpers' CVA.
       const checkboxOnly = core.runtimeDependenciesFor('quartz', manifest, [

@@ -622,6 +622,21 @@ function barrelExports(indexFile) {
   return names;
 }
 
+/**
+ * Files at the library root (`lib/virtual-options.ts`) a barrel re-exports from: a component they
+ * declare and the family exports is part of that family's API.
+ */
+function sharedComponentFiles(indexFile) {
+  if (!existsSync(indexFile)) return [];
+  const libRoot = dirname(dirname(dirname(indexFile)));
+  return loadSource(indexFile)
+    .statements.filter(
+      stmt => ts.isExportDeclaration(stmt) && stmt.moduleSpecifier && !stmt.isTypeOnly
+    )
+    .map(stmt => resolveLocalModule(indexFile, stmt.moduleSpecifier.text))
+    .filter(target => target && dirname(target) === libRoot);
+}
+
 function extractVariantSets(file) {
   if (!existsSync(file)) return [];
   const sf = loadSource(file);
@@ -670,8 +685,9 @@ export function extractComponentDir(dirPath) {
   const declared = [];
   const exportKinds = barrelExports(join(dirPath, 'index.ts'));
   const exports = new Set(exportKinds.keys());
-  for (const file of listSourceFiles(dirPath)) {
-    const sf = loadSource(join(dirPath, file));
+  const own = listSourceFiles(dirPath).map(file => join(dirPath, file));
+  for (const file of [...own, ...sharedComponentFiles(join(dirPath, 'index.ts'))]) {
+    const sf = loadSource(file);
     for (const stmt of sf.statements) {
       if (!ts.isClassDeclaration(stmt) || !stmt.name) continue;
       const call = decoratorCall(stmt, ['Component', 'Directive']);

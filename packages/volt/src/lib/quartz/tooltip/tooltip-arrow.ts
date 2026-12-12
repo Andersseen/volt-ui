@@ -1,20 +1,15 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /*
- * Quartz-entry tooltip arrow. `voltTooltip` asks Quartz for the arrow geometry of the open tooltip
- * (Quartz measures it after flip, shift and every reposition) and writes it on the tooltip surface
- * as `--volt-tooltip-arrow-{top,right,bottom,left,display}`; the square sits on the edge that faces
- * the trigger and hides itself when Quartz reports that no safe position exists. It only has
- * meaning inside a `volt-tooltip-content` shown by `voltTooltip`.
- *
- * The ng-primitives arrow's `padding` input has no counterpart: Quartz 0.16 reads the arrow padding
- * once per tooltip, when it renders the surface — before any arrow inside it exists — so it is fixed
- * at the ng-primitives default, 4 px, and a template that sets it fails to compile instead of being
- * silently ignored (recorded in `contract-exceptions.json`).
+ * Quartz-entry tooltip arrow. The trigger asks Quartz for the arrow geometry of the open tooltip and
+ * writes it on the surface as `--volt-tooltip-arrow-{top,right,bottom,left,display}`; the square sits
+ * on the edge that faces the trigger, follows flip and shift, and hides itself when Quartz reports
+ * that no safe position exists. It only has meaning inside a `volt-tooltip-content`.
  */
 @Component({
   selector: 'volt-tooltip-arrow',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-padding]': 'padding()' },
   template: `
     @if (!hidden()) {
       <span
@@ -26,5 +21,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
   `,
 })
 export class VoltTooltipArrow {
+  /** Minimum gap between the arrow and either end of the surface edge. */
+  readonly padding = input<number | undefined>(4);
   readonly hidden = input(false, { transform: booleanAttribute });
 }

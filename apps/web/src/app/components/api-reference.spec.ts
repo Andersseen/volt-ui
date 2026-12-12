@@ -26,7 +26,7 @@ describe('app-api-reference', () => {
     expect(screen.getByTestId('api-backend-note')).toHaveTextContent('@voltui/components');
     expect(inputNames(container)).toContain('shift');
     const row = [...container.querySelectorAll('tr[data-only="default"]')].find(tr =>
-      tr.textContent?.includes('shift')
+      tr.textContent?.includes('showOnOverflow')
     );
     expect(row).toHaveTextContent('ng-primitives only');
     // The arrow is on both entries since Plan 19; what Quartz lacks is ng-primitives' own API.
@@ -39,14 +39,16 @@ describe('app-api-reference', () => {
     expect(fixture.nativeElement).toHaveAttribute('data-api-backend', 'quartz');
     expect(screen.getByTestId('api-backend-note')).toHaveTextContent('@voltui/components/quartz');
     const names = inputNames(container);
-    expect(names).toContain('placement');
-    for (const missing of ['shift', 'container', 'showOnOverflow', 'trackPosition']) {
+    for (const shared of ['placement', 'shift', 'container']) expect(names).toContain(shared);
+    for (const missing of ['showOnOverflow', 'useTextContent', 'trackPosition', 'cooldown']) {
       expect(names).not.toContain(missing);
     }
-    expect(screen.getByTestId('api-not-in-quartz')).toHaveTextContent('[voltTooltip] [shift]');
-    // The arrow has its own section, without the `padding` input Quartz cannot carry over.
+    expect(screen.getByTestId('api-not-in-quartz')).toHaveTextContent(
+      '[voltTooltip] [showOnOverflow]'
+    );
+    // The arrow has its own section, with the same `padding` input as the default entry.
     expect(screen.getByText('VoltTooltipArrow', { selector: 'h3' })).toBeInTheDocument();
-    expect(names).not.toContain('padding');
+    expect(names).toContain('padding');
   });
 
   it('every row of the Quartz view exists in the generated Quartz API', async () => {

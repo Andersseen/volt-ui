@@ -155,3 +155,26 @@ export const ManualEmpty: Story = {
     await expect(await within(document.body).findByText('No framework matches')).toBeVisible();
   },
 };
+
+const CUSTOMERS = Array.from({ length: 10_000 }, (_, id) => `Customer ${id + 1}`);
+
+export const LongList: Story = {
+  name: 'Long list (10,000 options, virtualized)',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `virtual` only the rows on screen are mounted. Rows share one height (`itemSize`), values are unique and the whole list is already loaded.',
+      },
+    },
+  },
+  render: () => ({
+    props: { customers: CUSTOMERS },
+    template: `<volt-combobox class="w-64" label="Customer" virtual [items]="customers" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(page.getByRole('combobox', { name: 'Customer' }));
+    await expect((await page.findAllByRole('option')).length).toBeLessThan(30);
+  },
+};

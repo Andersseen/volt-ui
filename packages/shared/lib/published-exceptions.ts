@@ -7,6 +7,7 @@
  *
  *   commands      an install command exactly as a code panel shows it in CLI-copy mode
  *   compositions  a Recipes composition (catalog id) that does not compile, per mode
+ *   examples      a component usage example (its `usage.ts` export) that does not compile, per mode
  *
  * No imports: the sites, the MCP server and Node scripts all load it.
  */
@@ -25,9 +26,20 @@ export interface CompositionException {
   readonly capability: string;
 }
 
+export interface ExampleException {
+  readonly name: string;
+  readonly mode: DistributionMode;
+  readonly capability: string;
+}
+
 export const PUBLISHED_COMMAND_EXCEPTIONS: readonly CommandException[] = [];
 
 export const PUBLISHED_COMPOSITION_EXCEPTIONS: readonly CompositionException[] = [];
+
+export const PUBLISHED_EXAMPLE_EXCEPTIONS: readonly ExampleException[] = [
+  { name: 'COMBOBOX_VIRTUAL_USAGE', mode: 'package', capability: 'components.virtual-selection' },
+  { name: 'COMBOBOX_VIRTUAL_USAGE', mode: 'copy', capability: 'components.virtual-selection' },
+];
 
 /** The capability a shown command needs beyond what npm serves, or null. */
 export function commandException(command: string): string | null {

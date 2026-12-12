@@ -107,6 +107,13 @@ session was available for Plan 21 either; these rows are the pack, not results. 
 Automated support (not a substitute): `e2e/contracts/two-engine-drawer-reflow.spec.ts`, `two-engine-otp-name.spec.ts` and
 `two-engine-toast.spec.ts` in Chromium, Firefox and WebKit.
 
+## Plan 23 additions (virtualized lists and overlay options) — NOT TESTED
+
+| #   | Component            | Steps                                                                                                 | Expected announcement / behaviour                                                                  |
+| --- | -------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 37  | Virtualized Select   | Combobox docs, "Long lists": open the select, arrow past the first screen, End, Home, Enter; reopen   | Each option read with its position in the whole list ("12 of 1000"); reopening reads the choice    |
+| 38  | Virtualized Combobox | Same page: type part of a name, arrow through the results, Enter; then swipe through the list (phone) | The result count and positions match the filtered list; swiping reaches rows that were not mounted |
+
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 
 Both backends, in the consumer fixture's "Form fields" region.

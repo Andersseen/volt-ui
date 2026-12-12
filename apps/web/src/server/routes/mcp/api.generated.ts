@@ -1006,6 +1006,21 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             type: '(index: number, item: unknown) => unknown',
             default: '(_i, item) => item',
           },
+          {
+            name: 'itemDisabled',
+            type: '(item: unknown) => boolean',
+            default: '() => false',
+          },
+          {
+            name: 'virtual',
+            type: 'boolean',
+            default: 'false',
+          },
+          {
+            name: 'itemSize',
+            type: 'number',
+            default: '36',
+          },
         ],
         outputs: [
           {
@@ -1025,7 +1040,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     backends: ['ng-primitives', 'quartz'],
     quartz: {
       source: 'separate',
-      packages: ['@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives', 'clsx', 'tailwind-merge'],
     },
     formControl: true,
   },
@@ -3476,11 +3491,13 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       'provideSelectConfig',
       'provideSelectState',
       'VoltNativeSelect',
+      'voltOptionKey',
       'VoltSelect',
       'VoltSelectContent',
       'VoltSelectItem',
       'VoltSelectLabel',
       'VoltSelectSeparator',
+      'VoltVirtualOptions',
     ],
     selectors: [
       'select[voltNativeSelect]',
@@ -3489,6 +3506,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
       'volt-select-label',
       'volt-select-separator',
       'volt-select',
+      'volt-virtual-options',
     ],
     directives: [
       {
@@ -3531,6 +3549,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'value',
             type: 'unknown',
+            default: 'undefined',
+          },
+          {
+            name: 'index',
+            type: 'number | undefined',
             default: 'undefined',
           },
           {
@@ -3662,6 +3685,46 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
             type: 'unknown',
           },
         ],
+      },
+      {
+        className: 'VoltVirtualOptions',
+        selector: 'volt-virtual-options',
+        inputs: [
+          {
+            name: 'items',
+            type: 'readonly unknown[]',
+            required: true,
+          },
+          {
+            name: 'itemSize',
+            type: 'number',
+            default: '36',
+          },
+          {
+            name: 'height',
+            type: 'number',
+            default: '240',
+          },
+          {
+            name: 'overscan',
+            type: 'number',
+            default: '4',
+          },
+          {
+            name: 'itemLabel',
+            type: '(item: unknown) => string',
+          },
+          {
+            name: 'itemDisabled',
+            type: '(item: unknown) => boolean',
+            default: '() => false',
+          },
+          {
+            name: 'rowTemplate',
+            type: 'TemplateRef<unknown>',
+          },
+        ],
+        outputs: [],
       },
     ],
     variants: [],

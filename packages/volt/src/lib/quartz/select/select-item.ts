@@ -3,11 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
 } from '@angular/core';
-import { SelectOptionDirective } from '@quartz-headless/primitives';
+import { SelectDirective, SelectOptionDirective } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
+import { VOLT_VIRTUAL_HOST } from '../../virtual-options';
+import type { VoltSelect } from './select';
 
 /*
  * `data-selected` / `data-active` / `data-disabled` are written here, so the classes (and any
@@ -23,6 +26,7 @@ import { cn } from '../../utils';
       #option="qzSelectOption"
       [qzSelectOption]="value()"
       [qzSelectOptionDisabled]="disabled()"
+      [qzSelectVirtualKey]="virtualKey() ?? ''"
       [attr.data-selected]="option.selected() ? '' : null"
       [attr.data-active]="option.highlighted() ? '' : null"
       [attr.data-disabled]="disabled() ? '' : null"
@@ -52,6 +56,15 @@ import { cn } from '../../utils';
 export class VoltSelectItem {
   readonly value = input<unknown>(undefined);
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Position in the whole collection. Needed only when the list is virtualized. */
+  readonly index = input<number | undefined>(undefined);
+
+  private readonly select = inject(VOLT_VIRTUAL_HOST, { optional: true }) as VoltSelect | null;
+  private readonly quartz = inject<SelectDirective<unknown>>(SelectDirective, { optional: true });
+  protected readonly virtualKey = computed(() => {
+    const index = this.index();
+    return index === undefined ? null : (this.select?.keyAt(index) ?? null);
+  });
 
   /** Classes for the inner element, merged over the defaults with `cn()`. */
   readonly class = input<string>('');
@@ -68,6 +81,10 @@ export class VoltSelectItem {
   }
 
   protected focusOnHover(element: HTMLElement, disabled: boolean): void {
-    if (!disabled) element.focus({ preventScroll: true });
+    if (disabled) return;
+    // A virtualized list keeps focus where it is and moves the active descendant instead.
+    const key = this.virtualKey();
+    if (key !== null) this.quartz?.activateVirtualOption(key);
+    else element.focus({ preventScroll: true });
   }
 }

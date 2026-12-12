@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TabPanelDirective } from '@quartz-headless/primitives';
-import { replaceQuartzIds, VoltQuartzIds } from '../../quartz-ids';
+import { replaceQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
+import { injectVoltId } from '../../volt-ids';
 
 /* Quartz Headless backend for `volt-tabs-content`; same public contract as the ng-primitives one. */
 @Component({
@@ -33,6 +34,6 @@ export class VoltTabsContent {
   protected readonly panel = inject(TabPanelDirective, { self: true });
 
   constructor() {
-    replaceQuartzIds(this.panel, { id: inject(VoltQuartzIds).generate('volt-tabs-panel') });
+    replaceQuartzIds(this.panel, { id: injectVoltId('volt-tabs-panel') });
   }
 }

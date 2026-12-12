@@ -78,7 +78,7 @@ function backendSupport(entry: {
             )
           ),
           angular:
-            'Quartz 0.16.0 declares @angular/* ^21 peers: Angular 22 installs need --legacy-peer-deps (npm) until Quartz widens them.',
+            'Quartz Headless 0.17 installs on Angular 21.2+ and 22 with strict peer resolution.',
         }
       : {
           status: 'unsupported',

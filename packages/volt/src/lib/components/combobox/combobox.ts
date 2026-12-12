@@ -10,9 +10,11 @@ import {
   forwardRef,
   input,
   model,
+  numberAttribute,
   output,
   signal,
   TemplateRef,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -32,6 +34,7 @@ import { VoltThemeInherit } from '../theme/theme-scope';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { onLabelClick } from '../../label-click';
+import { VOLT_VIRTUAL_HOST, VoltVirtualOptions } from '../../virtual-options';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -46,6 +49,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
     NgpComboboxDropdown,
     NgpComboboxPortal,
     VoltComboboxOption,
+    VoltVirtualOptions,
     NgTemplateOutlet,
   ],
   providers: [
@@ -54,6 +58,8 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
       useExisting: forwardRef(() => VoltCombobox),
       multi: true,
     },
+    // The virtual list is this component's own: it must not announce itself to a surrounding select.
+    { provide: VOLT_VIRTUAL_HOST, useValue: null },
   ],
   host: {
     '[class]': 'classes()',
@@ -70,8 +76,8 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
       [ngpComboboxDropdownPlacement]="dropdownPlacement()"
       [ngpComboboxDropdownContainer]="container()"
       [ngpComboboxDropdownFlip]="flip()"
-      [ngpComboboxScrollToOption]="scrollToOption()"
-      [ngpComboboxOptions]="allOptions()"
+      [ngpComboboxScrollToOption]="virtual() ? reveal : scrollToOption()"
+      [ngpComboboxOptions]="virtual() ? filteredItems() : allOptions()"
       (ngpComboboxValueChange)="onValueChange($event)"
       (ngpComboboxOpenChange)="onOpenChange($event)"
       class="relative flex h-control-md w-full items-center justify-between rounded-md border-(length:--volt-control-border-width) border-input bg-background shadow-sm transition-colors focus-within:ring-(length:--ring-width) focus-within:ring-ring data-[disabled]:opacity-50"
@@ -139,22 +145,46 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
             {{ loadingText() }}
           </div>
         }
-        @for (item of filteredItems(); track trackByFn()($index, item)) {
-          <volt-combobox-option [value]="item" [index]="$index">
-            <ng-container
-              *ngTemplateOutlet="optionTemplate() || defaultTemplate; context: { $implicit: item }"
-            />
-          </volt-combobox-option>
-        } @empty {
-          @if (!loading()) {
-            <div
-              class="px-inset-xs py-item-y text-sm text-muted-foreground"
-              role="presentation"
-              data-combobox-empty
-              aria-hidden="true"
-            >
-              {{ emptyText() }}
-            </div>
+        @if (virtual() && filteredItems().length) {
+          <volt-virtual-options
+            [items]="filteredItems()"
+            [itemSize]="itemSize()"
+            [height]="230"
+            [itemLabel]="itemLabel()"
+            [itemDisabled]="itemDisabled()"
+            [rowTemplate]="row"
+          />
+          <ng-template #row let-item let-index="index">
+            <volt-combobox-option [value]="item" [index]="index" [disabled]="itemDisabled()(item)">
+              <ng-container
+                *ngTemplateOutlet="
+                  optionTemplate() || defaultTemplate;
+                  context: { $implicit: item }
+                "
+              />
+            </volt-combobox-option>
+          </ng-template>
+        } @else {
+          @for (item of filteredItems(); track trackByFn()($index, item)) {
+            <volt-combobox-option [value]="item" [index]="$index" [disabled]="itemDisabled()(item)">
+              <ng-container
+                *ngTemplateOutlet="
+                  optionTemplate() || defaultTemplate;
+                  context: { $implicit: item }
+                "
+              />
+            </volt-combobox-option>
+          } @empty {
+            @if (!loading()) {
+              <div
+                class="px-inset-xs py-item-y text-sm text-muted-foreground"
+                role="presentation"
+                data-combobox-empty
+                aria-hidden="true"
+              >
+                {{ emptyText() }}
+              </div>
+            }
           }
         }
       </div>
@@ -238,6 +268,24 @@ export class VoltCombobox implements ControlValueAccessor {
     typeof item === 'string' ? item : String(item)
   );
   readonly trackByFn = input<(index: number, item: unknown) => unknown>((_i, item) => item);
+  /** Items that are listed but cannot be chosen. */
+  readonly itemDisabled = input<(item: unknown) => boolean>(() => false);
+  /**
+   * Mount only the rows on screen, for long lists. Every row is `itemSize` pixels tall; values must
+   * be unique. Variable heights, groups and remote pagination are not supported.
+   */
+  readonly virtual = input<boolean, unknown>(false, { transform: booleanAttribute });
+  /** Height of a row of a `virtual` list, in pixels. */
+  readonly itemSize = input<number, unknown>(36, { transform: numberAttribute });
+
+  private readonly virtualList = viewChild(VoltVirtualOptions);
+  /** The row asked for before the list existed. */
+  private readonly pendingReveal = signal<number | null>(null);
+  protected readonly reveal = (index: number): void => {
+    const list = this.virtualList();
+    if (list) list.scrollToIndex(index);
+    else this.pendingReveal.set(index);
+  };
   readonly optionTemplate = contentChild<TemplateRef<unknown>>(TemplateRef);
 
   private readonly inputRef = viewChild('inputRef', { read: ElementRef<HTMLInputElement> });
@@ -290,6 +338,16 @@ export class VoltCombobox implements ControlValueAccessor {
         setTimeout(() => (this.focusFromLabel = false));
       }
     );
+
+    effect(() => {
+      const list = this.virtualList();
+      const index = this.pendingReveal();
+      if (!list || index === null) return;
+      untracked(() => {
+        this.pendingReveal.set(null);
+        list.scrollToIndex(index);
+      });
+    });
 
     effect(() => {
       const value = this.value();
