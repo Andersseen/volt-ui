@@ -34,7 +34,12 @@ import { VoltThemeInherit } from '../theme/theme-scope';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { onLabelClick } from '../../label-click';
-import { VOLT_VIRTUAL_HOST, VoltVirtualOptions } from '../../virtual-options';
+import {
+  VOLT_VIRTUAL_COLLECTION,
+  VOLT_VIRTUAL_HOST,
+  VoltVirtualOptions,
+  type VoltVirtualCollection,
+} from '../../virtual-options';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -60,6 +65,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
     },
     // The virtual list is this component's own: it must not announce itself to a surrounding select.
     { provide: VOLT_VIRTUAL_HOST, useValue: null },
+    { provide: VOLT_VIRTUAL_COLLECTION, useExisting: forwardRef(() => VoltCombobox) },
   ],
   host: {
     '[class]': 'classes()',
@@ -201,7 +207,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
     <ng-template #defaultTemplate let-item>{{ itemLabel()(item) }}</ng-template>
   `,
 })
-export class VoltCombobox implements ControlValueAccessor {
+export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection {
   readonly class = input<string>('');
 
   protected readonly classes = computed(() => cn('block w-full', this.class()));
@@ -421,6 +427,11 @@ export class VoltCombobox implements ControlValueAccessor {
     if (input) {
       input.nativeElement.value = label;
     }
+  }
+
+  /** @internal What a virtualized option is a part of: the list as filtered now. */
+  virtualSize(): number | null {
+    return this.virtual() ? this.filteredItems().length : null;
   }
 
   private getValueLabel(value: unknown): string {

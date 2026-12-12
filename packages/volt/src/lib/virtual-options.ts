@@ -38,6 +38,15 @@ export interface VoltVirtualHost {
 
 export const VOLT_VIRTUAL_HOST = new InjectionToken<VoltVirtualHost | null>('VOLT_VIRTUAL_HOST');
 
+/** How large the whole list is when only some of its options are mounted, else null. */
+export interface VoltVirtualCollection {
+  virtualSize(): number | null;
+}
+
+export const VOLT_VIRTUAL_COLLECTION = new InjectionToken<VoltVirtualCollection>(
+  'VOLT_VIRTUAL_COLLECTION'
+);
+
 const objectKeys = new WeakMap<object, string>();
 let nextObjectKey = 0;
 
