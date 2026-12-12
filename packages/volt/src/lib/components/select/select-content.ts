@@ -1,5 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NgpSelectDropdown } from 'ng-primitives/select';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  input,
+  viewChild,
+} from '@angular/core';
+import { injectSelectState, NgpSelectDropdown } from 'ng-primitives/select';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
@@ -9,7 +17,7 @@ import { VoltThemeInherit } from '../theme/theme-scope';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgpSelectDropdown, VoltThemeInherit],
   template: `
-    <div ngpSelectDropdown voltThemeInherit [class]="classes()">
+    <div #dropdown ngpSelectDropdown voltThemeInherit [class]="classes()">
       <div class="p-1 w-full flex flex-col">
         <ng-content />
       </div>
@@ -27,7 +35,21 @@ export class VoltSelectContent {
     )
   );
 
+  private readonly dropdown = viewChild.required<ElementRef<HTMLElement>>('dropdown');
+
   constructor() {
     forwardClassFromHost();
+    // ng-primitives 0.132 positions the portal's root, which here is this zero-height wrapper, so
+    // `flip` saw room for any list and a first open near the bottom edge left options off screen.
+    // Menu and popover register their panel themselves; the select dropdown does not. The overlay
+    // forgets it on close, so it is named on every open. Remove once the dropdown does this itself
+    // (contract: `two-engine-drawer-reflow.spec.ts`).
+    const select = injectSelectState();
+    effect(() => {
+      const state = select();
+      if (state?.open()) {
+        state.overlay()?.registerOutletElement(this.dropdown().nativeElement);
+      }
+    });
   }
 }

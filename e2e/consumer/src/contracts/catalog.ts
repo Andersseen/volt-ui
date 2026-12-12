@@ -328,8 +328,8 @@ import {
         </volt-navigation-menu>
       </section>
 
-      <!-- Reproduces an ng-primitives 0.131.2 defect (catalog.spec.ts): a long showDelay makes the
-           hover timer that click / Escape fail to cancel observable on purpose. -->
+      <!-- ng-primitives leaves the hover timer armed through click / Escape (catalog.spec.ts): a long
+           showDelay makes that observable on purpose. -->
       <section aria-label="Navigation menu hover timer">
         <volt-navigation-menu [showDelay]="1000">
           <volt-navigation-menu-list>

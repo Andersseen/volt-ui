@@ -216,34 +216,49 @@ test.describe('catalog', () => {
     await expect(page.getByRole('link', { name: 'Components link' })).toBeVisible();
   });
 
-  // UPSTREAM DEFECT, ng-primitives 0.131.2 (navigation-menu trigger): pointerenter schedules show()
-  // after showDelay; neither click nor Escape clears that timeout, so a menu dismissed within
-  // showDelay of the pointer entering opens again by itself. Users hit it with a quick hover, click,
-  // Escape (default showDelay 200 ms). `test.fail`: this passes while the defect exists and turns red
-  // when ng-primitives fixes it. The evidence summary reports it as BLOCKED, never as a pass.
-  test('navigation menu: a hover-then-dismiss stays dismissed (upstream defect)', async ({
+  // Plan 24: ng-primitives 0.132 leaves the hover show timer armed through a click and a dismissal,
+  // so the menu reopened by itself. `VoltNavigationMenuTrigger` cancels it when the menu closes.
+  for (const [how, dismiss] of [
+    ['Escape', (page: Page) => page.keyboard.press('Escape')],
+    ['a second click', (page: Page) => page.getByRole('button', { name: 'Hover menu' }).click()],
+    ['a click outside', (page: Page) => page.mouse.click(1, 1)],
+  ] as const) {
+    test(`navigation menu: a hover dismissed by ${how} stays dismissed`, async ({ page }) => {
+      const trigger = page.getByRole('button', { name: 'Hover menu' });
+      await trigger.click(); // the pointer enters (timer armed for 1 s) and the click opens at once
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await dismiss(page);
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      // Watch past the 1 s showDelay with no further user action: it must never reopen.
+      const reopened = await trigger.evaluate(
+        el =>
+          new Promise<boolean>(resolve => {
+            new MutationObserver(() => {
+              if (el.getAttribute('aria-expanded') === 'true') resolve(true);
+            }).observe(el, { attributes: true });
+            setTimeout(() => resolve(false), 1500);
+          })
+      );
+      expect(reopened).toBe(false);
+      await expect(page.getByRole('link', { name: 'Hover panel link' })).toHaveCount(0);
+    });
+  }
+
+  test('navigation menu: after a dismissal, a new click or hover opens it again', async ({
     page,
   }) => {
-    test.info().annotations.push({
-      type: 'upstream-defect',
-      description:
-        'ng-primitives 0.131.2: the hover show timer is not cleared by click/Escape; a dismissed navigation menu reopens',
-    });
-    test.fail();
     const trigger = page.getByRole('button', { name: 'Hover menu' });
-    await trigger.click(); // the pointer enters (timer armed for 1 s) and the click opens at once
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await trigger.click();
     await page.keyboard.press('Escape');
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    // Past the 1 s showDelay, with no further user action, the menu must still be closed.
-    await expect
-      .poll(() => trigger.getAttribute('aria-expanded'), { intervals: [250], timeout: 2000 })
-      .toBe('true')
-      .catch(() => undefined);
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false', { timeout: 100 });
-    await expect(page.getByRole('link', { name: 'Hover panel link' })).toHaveCount(0, {
-      timeout: 100,
-    });
+    await trigger.click(); // at once, inside the hide delay
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await page.waitForTimeout(400);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await page.mouse.move(1, 1);
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true', { timeout: 3000 });
   });
 
   test('sidebar: items are links; collapsing narrows it and keeps an accessible name', async ({

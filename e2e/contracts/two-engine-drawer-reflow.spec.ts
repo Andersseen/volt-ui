@@ -246,11 +246,6 @@ for (const engine of ENGINES) {
       page,
       browserName,
     }) => {
-      // Plan 16: on macOS WebKit the ng-primitives focus trap lets Tab leave the modal (upstream).
-      test.fail(
-        engine === 'ng-primitives' && browserName === 'webkit',
-        'ng-primitives focus trap: Tab escapes the modal in WebKit (Plan 16, upstream)'
-      );
       const tab = browserName === TAB_SKIPS_BUTTONS ? 'Alt+Tab' : 'Tab';
       const { drawer } = await openDrawer(page, engine, { height: 568, keyboard: true });
       await drawer
@@ -260,6 +255,19 @@ for (const engine of ENGINES) {
       const state = await focusState(page);
       expect(state.inside).toBe(true);
       expect(state.name).toContain('Закрити панель');
+      expect(state.visible, `focus ring clipped (${state.detail})`).toBe(true);
+    });
+
+    test('Shift+Tab from the first control wraps to the last', async ({ page, browserName }) => {
+      // Plan 24: with Option held, as WebKit needs to reach buttons, ng-primitives 0.132 did not
+      // wrap; focus stayed on the first control.
+      const tab = browserName === TAB_SKIPS_BUTTONS ? 'Alt+Shift+Tab' : 'Shift+Tab';
+      const { drawer } = await openDrawer(page, engine, { height: 568, keyboard: true });
+      await drawer.getByRole('button', { name: 'Закрити панель' }).focus();
+      await page.keyboard.press(tab);
+      const state = await focusState(page);
+      expect(state.inside).toBe(true);
+      expect(state.name).toContain('Guardar y continuar');
       expect(state.visible, `focus ring clipped (${state.detail})`).toBe(true);
     });
 
@@ -325,11 +333,8 @@ for (const engine of ENGINES) {
     test('the select list opens inside the viewport near the bottom of the panel', async ({
       page,
     }) => {
-      // Observed while fixing VOLT-AUD-001, outside any drawer too: ng-primitives 0.132 positions
-      // the select dropdown before its options have a height, so `flip` sees enough room below a
-      // trigger 16 px from the bottom and the list opens off screen (it is repositioned on the
-      // next scroll). Quartz flips. Keyboard selection still works (test above). Upstream.
-      test.fail(engine === 'ng-primitives', 'ng-primitives select does not flip on first open');
+      // Plan 24: ng-primitives 0.132 measured the wrapper around the list, which has no height, so
+      // `flip` saw room below a trigger 16 px from the bottom and the list opened off screen.
       const { drawer } = await openDrawer(page, engine, { height: 568 });
       const trigger = drawer.getByRole('combobox', { name: /Zona horaria/ });
       await trigger.evaluate(el => {

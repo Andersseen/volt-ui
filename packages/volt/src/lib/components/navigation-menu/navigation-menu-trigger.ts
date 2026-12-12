@@ -6,12 +6,13 @@ import {
   computed,
   DestroyRef,
   DOCUMENT,
+  effect,
   ElementRef,
   inject,
   input,
   viewChild,
 } from '@angular/core';
-import { NgpNavigationMenuTrigger } from 'ng-primitives/navigation-menu';
+import { NgpNavigationMenuItem, NgpNavigationMenuTrigger } from 'ng-primitives/navigation-menu';
 import type { NgpOverlayContent } from 'ng-primitives/portal';
 import { cn } from '../../utils';
 import { VoltNavigationMenu } from './navigation-menu';
@@ -103,7 +104,28 @@ export class VoltNavigationMenuTrigger {
       this.button().nativeElement.focus();
     };
     afterNextRender(() => document.addEventListener('keydown', onKeydown, true));
+
+    // ng-primitives 0.132 starts a hover timer on pointerenter that neither a click nor a dismissal
+    // cancels, so a menu closed within `showDelay` of the pointer arriving reopened by itself.
+    const item = inject(NgpNavigationMenuItem, { optional: true });
+    let wasOpen = false;
+    effect(() => {
+      const open = item?.active() ?? false;
+      if (wasOpen && !open) this.cancelPendingShow();
+      wasOpen = open;
+    });
     inject(DestroyRef).onDestroy(() => document.removeEventListener('keydown', onKeydown, true));
+  }
+
+  /**
+   * The primitive exposes no way to cancel its timers, only the events that do: `pointerleave`
+   * clears the pending show and arms a hide, and `focus` clears that hide, so neither is left to
+   * override what the reader does next. A later `pointerenter` arms hover again as usual.
+   */
+  private cancelPendingShow(): void {
+    const button = this.button().nativeElement;
+    button.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    button.dispatchEvent(new FocusEvent('focus'));
   }
 
   /** @internal Called by this trigger's `VoltNavigationMenuContent` each time it renders. */
