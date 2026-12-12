@@ -2190,7 +2190,7 @@
       "files": [
         {
           "path": "settings-form.ts",
-          "sha256": "419b46105b3054b7e3397c94190459fee0feaaa7096ef01358855f4aa4fd2fce"
+          "sha256": "d69a5023e4d50a3c8ecdf4df34df63509bddc619e6089881c72166c0077f57b8"
         }
       ],
       "compositions": [],
@@ -2198,15 +2198,15 @@
       "packages": [],
       "requires": {
         "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
+          "version": "1.6.0",
+          "capabilities": ["components.virtual-selection"]
         }
       },
       "requiresByBackend": {
         "quartz": {
           "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
+            "version": "1.6.0",
+            "capabilities": ["components.quartz-application", "components.virtual-selection"]
           }
         }
       },

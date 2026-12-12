@@ -164,3 +164,23 @@ describe('Settings form recipe', () => {
     expect(cancel).toHaveAttribute('aria-disabled', 'true');
   });
 });
+
+describe('Settings form recipe: time zone', () => {
+  // More rows than the virtualized list mounts at once; the sizes are measured in a real browser
+  // by the Recipes e2e suite.
+  it('offers every IANA time zone and saves the chosen one as a change', async () => {
+    const { user, calls, saveButton } = await setup();
+    const zone = screen.getByRole('combobox', { name: 'Time zone' });
+    expect(zone).toHaveTextContent('Europe/Madrid');
+    expect(Intl.supportedValuesOf('timeZone').length).toBeGreaterThan(300);
+
+    zone.focus();
+    await user.keyboard('{Enter}');
+    await screen.findByRole('listbox');
+    await user.keyboard('{Home}{Enter}');
+    await waitFor(() => expect(zone).not.toHaveTextContent('Europe/Madrid'));
+    await user.click(saveButton());
+
+    expect(calls[0]?.value.timeZone).toBe(Intl.supportedValuesOf('timeZone')[0]);
+  });
+});
