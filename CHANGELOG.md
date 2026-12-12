@@ -14,6 +14,9 @@ exit animation, once the dialog has left the page and focus has been restored, a
 focus in `(closed)` no longer has it taken back; code that relied on the earlier timing runs slightly later. The
 `(closed)` output of the `[voltDialog]` and `[voltDrawer]` triggers is unchanged.
 
+**Upgrade note (copied source).** `virtual-options.ts`, shared by the virtualized lists, changed. Adding a component
+that needs it to a project copied with 1.6.0 stops and names the file; if you have not edited it, `--force` loses nothing.
+
 - **Modals in Safari** (both engines): Option+Tab no longer leaves an open Dialog or Drawer. The Quartz triggers return
   focus to a button that was clicked.
 - **Select:** the first opening flips to the side that has room. A virtualized Quartz Select answers the keyboard every
