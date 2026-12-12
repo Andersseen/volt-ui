@@ -151,8 +151,14 @@ for (const [name, url] of APPS) {
       await page.keyboard.press('Escape');
       await expect(confirm).toHaveCount(0);
       await expect(actions).toBeFocused();
-      await actions.press('Enter');
-      await page.getByRole('menuitem', { name: 'Delete' }).press('Enter');
+      await page.keyboard.press('Enter');
+      // Quartz repeats initial focus on the next animation frame after mounting.
+      await expect(page.getByRole('menuitem', { name: 'Duplicate' })).toBeFocused();
+      await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => done())));
+      await page.keyboard.press('ArrowDown');
+      await expect(page.getByRole('menuitem', { name: 'Delete' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(confirm.getByRole('button', { name: 'Keep' })).toBeFocused();
       await confirm.getByRole('button', { name: 'Confirm deletion' }).click();
       await expect(confirm).toHaveCount(0);
       await expect(page.getByTestId('row-5')).toHaveCount(0);
