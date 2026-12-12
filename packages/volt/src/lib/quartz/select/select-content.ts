@@ -1,5 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { SelectListboxDirective } from '@quartz-headless/primitives';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
+import { SelectDirective, SelectListboxDirective } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { cn } from '../../utils';
 
@@ -34,5 +42,12 @@ export class VoltSelectContent {
 
   constructor() {
     forwardClassFromHost();
+    // Quartz forgets the list when the popup closes and expects the next one to be a new element.
+    // This one is projected, so it is the same element every time and has to be handed back, or a
+    // virtualized list never takes focus again. Remove once Quartz re-reads it on open.
+    const select = inject<SelectDirective<unknown>>(SelectDirective);
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const reopened = select.opened.subscribe(() => select.setListboxElement(element));
+    inject(DestroyRef).onDestroy(() => reopened.unsubscribe());
   }
 }

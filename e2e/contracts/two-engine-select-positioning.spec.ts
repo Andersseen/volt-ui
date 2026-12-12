@@ -75,6 +75,37 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
   }
 }
 
+// A virtualized list moves focus or the active option itself, so a list that opens once and then
+// stops answering the keyboard still looks right on screen.
+for (const engine of ['ng-primitives', 'quartz'] as const) {
+  test(`virtualized select (${engine}): the keyboard works on the second open too`, async ({
+    page,
+  }) => {
+    await page.goto(`/two-engine.html#${engine}/select-edges?case=virtual`);
+    const trigger = page.getByRole('combobox', { name: 'Virtual', exact: true });
+    const lastOption = () =>
+      page.evaluate(() => {
+        const options = [...document.querySelectorAll('[role="option"]')];
+        return options.some(
+          o => o.getAttribute('aria-posinset') === o.getAttribute('aria-setsize')
+        );
+      });
+    for (const round of ['first', 'second', 'third']) {
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      const listbox = page.getByRole('listbox');
+      await expect(listbox, round).toBeVisible();
+      // ng-primitives keeps focus on the trigger; Quartz moves it into the list.
+      if (engine === 'quartz') await expect(listbox, round).toBeFocused();
+      await page.keyboard.press('End');
+      await expect.poll(lastOption, { message: round }).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('listbox'), round).toHaveCount(0);
+      await expect(trigger, round).toBeFocused();
+    }
+  });
+}
+
 // The same page carries a hover menu with a long delay, so both engines answer the Plan 24
 // reopening question (`catalog.spec.ts` covers the default entry's other ways of dismissing).
 for (const engine of ['ng-primitives', 'quartz'] as const) {

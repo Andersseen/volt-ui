@@ -515,6 +515,11 @@ Still needed on 0.17.0, the latest published release (checked again for Volt 1.7
    the trigger is connected (`testing/application-contract.ts`, both engines).
 7. **Menu: the first item is focused again one frame after opening**, so a key pressed in that frame is superseded (read
    in the installed source; no workaround).
+8. **Select: a closed popup forgets its list element** (`closePopup` sets `listboxElement = null`) and only a newly
+   created `qzSelectListbox` sets it again. A projected list is the same element every time, so a virtualized Select
+   took focus on its first open only: from the second, the arrow keys did nothing and Escape closed the Dialog or
+   Drawer around it. `VoltSelectContent` hands the element back on `opened`
+   (`e2e/contracts/two-engine-select-positioning.spec.ts`).
 
 Resolved by 0.17.0, and the Volt code removed:
 
