@@ -46,13 +46,18 @@ execFileSync('node', [join(ROOT, 'cli/generate-manifest.js')], { stdio: 'ignore'
 const published = JSON.parse(
   readFileSync(join(tools, 'node_modules/@voltui/cli/package.json'), 'utf8')
 ).version;
-const helperPath = 'src/lib/volt-ids.ts';
-const newerHelper =
-  readFileSync(join(tools, 'node_modules/@voltui/cli/registry', helperPath), 'utf8') !==
-  readFileSync(join(ROOT, 'packages/volt', helperPath), 'utf8');
+// Every shared helper the published CLI carried: any of them may differ, and `add` must then say so.
+const publishedLib = join(tools, 'node_modules/@voltui/cli/registry/src/lib');
+const changedHelpers = readdirSync(publishedLib).filter(
+  file =>
+    file.endsWith('.ts') &&
+    readFileSync(join(publishedLib, file), 'utf8') !==
+      readFileSync(join(ROOT, 'packages/volt/src/lib', file), 'utf8')
+);
+const newerHelper = changedHelpers.length > 0;
 console.log(
   `published @voltui/cli ${published} → the CLI in this repository` +
-    ` (shared helper ${newerHelper ? 'changed since' : 'unchanged'})`
+    ` (shared helpers changed since: ${changedHelpers.join(', ') || 'none'})`
 );
 
 function volt(bin, dir, args, expected = 0) {
@@ -127,7 +132,9 @@ try {
       'adding components that need a newer helper writes nothing'
     );
     check(
-      /volt-ids\.ts[^\n]*not edited since @voltui\/cli/.test(out) && out.includes('volt diff'),
+      changedHelpers.some(helper =>
+        new RegExp(`${helper.replace('.', '\\.')}[^\n]*not edited since @voltui/cli`).test(out)
+      ) && out.includes('volt diff'),
       'the refusal names the untouched helper, the CLI that copied it and the read-only diff'
     );
     volt(NEW, tracked.dir, ['add', 'radio', 'combobox', '--force']);
@@ -182,7 +189,7 @@ try {
   const untracked = oldProject('untracked', { track: false });
   before = tree(untracked.ui);
   if (newerHelper) {
-    out = volt(NEW, untracked.dir, ['add', 'radio'], 1);
+    out = volt(NEW, untracked.dir, ['add', 'radio', 'combobox'], 1);
     check(
       same(before, tree(untracked.ui)) && !out.includes('not edited since'),
       'without a record nothing is assumed about who changed a file'
