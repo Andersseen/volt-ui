@@ -381,7 +381,7 @@ The classes: **intentional** (one contract spelled two ways, or an engine-specif
 - **search**: ng-primitives search state APIs re-exported by the default entry. The Quartz search keeps its state in VoltSearch.
 - **select**: ng-primitives select state and config APIs re-exported by the default entry.
 - **slider**: The Quartz implementation spells the `orientation` type out ('horizontal' | 'vertical'); the default entry uses ng-primitives' NgpOrientation, the same two values.
-- **toast**: ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements (logical start / end in a right-to-left page), swipe-to-dismiss, the exit animation, focus handoff, F6, the six live regions and, since Plan 20, the queue past `maxToasts` (Volt gives Quartz no limit and hides all but the newest `maxToasts`, so a notification waits instead of being evicted) match the default entry (e2e/contracts/two-engine-toast.spec.ts). No behavioural difference remains.
+- **toast**: ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements (logical start / end in a right-to-left page), swipe-to-dismiss, the exit animation, focus handoff, F6, the six live regions and the queue past `maxToasts` (Quartz's `retain-newest` capacity keeps an older notification waiting instead of evicting it) match the default entry (e2e/contracts/two-engine-toast.spec.ts). No behavioural difference remains.
 - **toolbar**: `orientation` is the same two values under another type name. ng-primitives' button also accepts disabled="soft" (disabled yet focusable); Quartz 0.17 has no soft-disabled state, so the Quartz toolbar button takes a boolean.
 - **tooltip**: ng-primitives tooltip state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values). flip, shift, container and scrollBehavior map to Quartz 0.17 overlayOptions. Quartz has no overflow detection, text extraction, position tracking, explicit position or reopen cooldown, and no component content: those inputs are not declared, so a template that sets one fails to compile.
 
@@ -483,7 +483,7 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
   cleared by typing; Volt restores the typed text (upstream, see below).
 - **Toast**: the two stacks are laid out the same in the six placements, right to left and at 360 px (oldest first, the
   configured gap, one width; `e2e/contracts/two-engine-toast.spec.ts`), with swipe-to-dismiss, an exit that waits for a
-  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Since Plan 20 both keep a notification
+  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Both keep a notification
   past `maxToasts` hidden (its timer runs) and show it when there is room; hovering a placement pauses all of its
   notifications. On both entries `start` / `end` are logical in a right-to-left page (start is the right edge), and a
   centred stack keeps its offsets on a narrow screen (312 px wide on a 360 px one with the default 24 px offsets).
@@ -496,7 +496,7 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 Each is worked around in Volt or recorded; none is patched upstream from here. Reviewed against
 `@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6.
 
-Still needed on 0.17.0 (checked in source or by removing the workaround):
+Still needed on 0.17.0, the latest published release (checked again for Volt 1.7):
 
 1. **Combobox: the popup is anchored to the input, not to a wrapping field.** There is no anchor input. Volt measures
    the field and shifts the popup.
@@ -506,13 +506,15 @@ Still needed on 0.17.0 (checked in source or by removing the workaround):
    submenu template beside the root menu's (the usual layout) and choosing a submenu item closes only the submenu.
    Volt's submenu trigger registers its panel and an item of it closes the root menu
    (`quartz/dropdown-menu/submenu-close.ts`; without it `e2e/contracts/two-engine-dropdown.spec.ts` fails on 0.17.0).
-
-Recorded on 0.16.0 and not re-verified on 0.17.0; Volt keeps its handling:
-
-4. A tooltip whose content is not `width: max-content` can wrap to the width available before it is placed (`w-max`).
-5. `MenuItemDirective` calls `stopPropagation()` on click, so the item and submenu trigger act on their own element.
-6. A menu trigger emits `closed` when it is destroyed; Volt forwards it only while the trigger is connected.
-7. A key pressed in the same frame as a menu's deferred first-item focus is superseded (no workaround).
+4. **Tooltip: a surface that is not `width: max-content` wraps** to the width left of where it is created, before it is
+   placed. Without `w-max` a "Saved locally" label measured 61×42 px instead of 100×27 px in Chromium. Volt keeps
+   `w-max` (`e2e/contracts/two-engine-anchor.spec.ts`).
+5. **Menu: `MenuItemDirective` calls `stopPropagation()` on click**, so the item and the submenu trigger act on their own
+   element (read in the installed source).
+6. **Menu: a trigger destroyed while open emits `closed`** (`ngOnDestroy` → `finishClose`). Volt forwards it only while
+   the trigger is connected (`testing/application-contract.ts`, both engines).
+7. **Menu: the first item is focused again one frame after opening**, so a key pressed in that frame is superseded (read
+   in the installed source; no workaround).
 
 Resolved by 0.17.0, and the Volt code removed:
 
@@ -611,6 +613,14 @@ Both backends mount only the rows on screen, opt-in:
 Supported: every row the same height (`itemSize`), values unique, the whole list loaded in memory. Keyboard navigation, Home / End,
 disabled rows, `aria-posinset` / `aria-setsize`, reopening at the selection and local or manual filtering work over rows that are not
 mounted. Not supported: variable heights, groups, remote pagination.
+
+## Inputs Quartz does not carry over
+
+`packages/volt/src/lib/quartz/migration-inventory.json` records each one: what it does on the default entry, the
+consumer impact, the supported alternative, who would resolve it and when. `scripts/quartz-migration-inventory.spec.mjs`
+keeps it in step with `contract-exceptions.json`. No adapter was added in 1.7: each missing input needs an upstream
+capability (timers, trigger modes, positioning) that Volt would otherwise have to rebuild, or is better removed from
+the shared API.
 
 ## Quartz status (2026-12-12)
 
