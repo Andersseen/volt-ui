@@ -82,6 +82,8 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       expect(await inScope(listbox)).toBe(true);
       expect(await page.getByRole('option').count()).toBeLessThan(30);
 
+      // Quartz moves focus into the list a frame after showing it; ng-primitives keeps the trigger.
+      if (engine === 'quartz') await expect(listbox).toBeFocused();
       await page.keyboard.press('End');
       const last = page.getByRole('option', { name: 'City 9999', exact: true });
       await expect(last).toBeInViewport();
