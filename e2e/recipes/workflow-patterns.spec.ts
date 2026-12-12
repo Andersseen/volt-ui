@@ -41,6 +41,8 @@ test.describe('Settings form pattern', () => {
 test.describe('Settings form pattern: virtualized time zone', () => {
   test('mounts a window of the list, reaches both ends and keeps the choice', async ({ page }) => {
     await page.goto('/patterns/settings-form');
+    // Server-rendered HTML shows before hydration; interact only once the page is live.
+    await page.waitForLoadState('networkidle');
     const form = page.locator('app-settings-form-recipe');
     const zone = form.getByRole('combobox', { name: 'Time zone' });
     await zone.click();
