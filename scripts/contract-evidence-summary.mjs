@@ -50,6 +50,8 @@ function collect() {
             project: t.projectName,
             // expected | unexpected | flaky | skipped
             status: t.status,
+            // `test.fail()`: Playwright calls it "expected" when it fails, which is not a pass.
+            fails: t.expectedStatus === 'failed',
             // A `test.fail()` reproduction of a known upstream defect: "expected" means the defect is
             // still there. Reported as BLOCKED, never as a pass.
             upstream: [
@@ -262,8 +264,11 @@ const icon = s =>
     'N/A': 'N/A',
   })[s] ?? s;
 
+const isExpectedFailure = t => t.fails && !t.upstream && t.status === 'expected';
 const count = (list, status) =>
-  list.filter(t => t.status === status && !(status === 'expected' && t.upstream)).length;
+  list.filter(
+    t => t.status === status && !(status === 'expected' && (t.upstream || isExpectedFailure(t)))
+  ).length;
 const blockedCount = list => list.filter(t => t.upstream && t.status === 'expected').length;
 const suites = [...new Set(tests.map(t => t.suite))].sort();
 const lines = [];
@@ -292,14 +297,16 @@ lines.push(`| Browsers | ${[...new Set(tests.map(t => t.project))].sort().join('
 lines.push('');
 lines.push('## Totals per suite and browser');
 lines.push('');
-lines.push('| suite | browser | passed | failed | flaky | skipped | blocked (upstream) |');
-lines.push('| --- | --- | ---: | ---: | ---: | ---: | ---: |');
+lines.push(
+  '| suite | browser | passed | failed | flaky | skipped | expected failures | blocked (upstream) |'
+);
+lines.push('| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |');
 for (const suite of suites) {
   const inSuite = tests.filter(t => t.suite === suite);
   for (const project of [...new Set(inSuite.map(t => t.project))].sort()) {
     const l = inSuite.filter(t => t.project === project);
     lines.push(
-      `| ${suite} | ${project} | ${count(l, 'expected')} | ${count(l, 'unexpected')} | ${count(l, 'flaky')} | ${count(l, 'skipped')} | ${blockedCount(l)} |`
+      `| ${suite} | ${project} | ${count(l, 'expected')} | ${count(l, 'unexpected')} | ${count(l, 'flaky')} | ${count(l, 'skipped')} | ${l.filter(isExpectedFailure).length} | ${blockedCount(l)} |`
     );
   }
 }
@@ -310,6 +317,14 @@ if (failed.length) {
   lines.push('');
   for (const t of failed.slice(0, 60))
     lines.push(`- **${t.status}** · ${t.suite} · ${t.project} · ${t.describe} › ${t.title}`);
+  lines.push('');
+}
+const expectedFailures = tests.filter(isExpectedFailure);
+if (expectedFailures.length) {
+  lines.push(`## Expected failures (${expectedFailures.length}) — a known defect, not a pass`);
+  lines.push('');
+  for (const t of expectedFailures)
+    lines.push(`- ${t.suite} · ${t.project} · ${t.describe} › ${t.title}`);
   lines.push('');
 }
 const upstream = [...new Map(tests.filter(t => t.upstream).map(t => [t.title, t])).values()];
@@ -381,6 +396,14 @@ if (catalog.length) {
   lines.push('');
 }
 
+lines.push('## Not covered by this evidence');
+lines.push('');
+lines.push(
+  '- Manual assistive-technology checks (pending: docs/quality/manual-a11y-checklist.md).'
+);
+lines.push('- Real Safari, iOS and Android devices: the browsers here are the Playwright builds.');
+lines.push('- Suites that did not run in this job: only those in the tables above ran.');
+lines.push('');
 lines.push('## Artifacts');
 lines.push('');
 lines.push(
@@ -394,5 +417,5 @@ if (outFile) writeFileSync(outFile, md);
 if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, md);
 if (!outFile && !env.GITHUB_STEP_SUMMARY) process.stdout.write(md);
 console.error(
-  `[contract-evidence] ${tests.length} results · ${count(tests, 'expected')} passed · ${failed.length} failed/flaky · ${skipped.length} skipped · ${blockedCount(tests)} blocked (upstream)`
+  `[contract-evidence] ${tests.length} results · ${count(tests, 'expected')} passed · ${failed.length} failed/flaky · ${skipped.length} skipped · ${expectedFailures.length} expected failures · ${blockedCount(tests)} blocked (upstream)`
 );
