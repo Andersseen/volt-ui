@@ -20,10 +20,11 @@
  *                 example and every Recipes composition and starter, in package mode (the published
  *                 @voltui/components) and in CLI-copy mode (sources copied by the published CLI).
  *
- * A command or composition listed in packages/shared/lib/published-exceptions.ts must FAIL against
- * the published packages (its page shows a version notice); everything else must pass.
+ * A command, composition or example listed in packages/shared/lib/published-exceptions.ts must FAIL
+ * against the published packages (its page shows a version notice); everything else must pass. An
+ * entry whose release has arrived is "expired": see scripts/lib/published-expiry.mjs.
  *
- *   node scripts/check-published.mjs [--angular=22] [--keep]
+ *   node scripts/check-published.mjs [--angular=22] [--keep] [--allow-expired]
  *
  * Writes dist/published-report.json. Exit 0 all claims hold, 1 a claim is false, 2 npm unreachable.
  */
@@ -41,6 +42,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { exceptionState } from './lib/published-expiry.mjs';
 import { fetchPackument, RegistryError } from './lib/release-core.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +50,7 @@ const args = process.argv.slice(2);
 const angular = args.find(a => a.startsWith('--angular='))?.slice(10) ?? '22';
 const ngRange = /^\d+$/.test(angular) ? `^${angular}.0.0` : angular;
 const keep = args.includes('--keep');
+const allowExpired = args.includes('--allow-expired');
 
 const load = rel => import(pathToFileURL(join(ROOT, rel)).href);
 const { RELEASE_CAPABILITIES, compareVersions } = await load(
@@ -71,12 +74,20 @@ const usage = await load('apps/web/src/app/lib/snippets/usage.ts');
 const distribution = createDistribution(VOLT_NAMES);
 
 const PACKAGES = ['@voltui/components', '@voltui/cli', '@voltui/agent'];
-const report = { registry: {}, generated: {}, claims: [], compile: {}, problems: [] };
+const report = { registry: {}, generated: {}, claims: [], compile: {}, expired: [], problems: [] };
 const problem = message => {
   report.problems.push(message);
   console.error(`  ✖ ${message}`);
 };
 const ok = message => console.log(`  ✔ ${message}`);
+/** An entry npm has caught up with: the sites are right, the list is behind. */
+const expired = message => {
+  if (!allowExpired) return problem(message);
+  report.expired.push(message);
+  console.warn(`  ! ${message}`);
+  if (process.env.GITHUB_ACTIONS)
+    console.log(`::warning title=Expired published exception::${message}`);
+};
 
 // ---- 1. registry ------------------------------------------------------------------------------
 console.log('▶ npm latest (no fallback to local artifacts)');
@@ -92,9 +103,12 @@ for (const name of PACKAGES) {
     report.registry[name] = version;
     report.generated[name] = RELEASES[name]?.published ?? null;
     console.log(`  ${name}@${version}`);
-    if (RELEASES[name]?.published !== version) {
+    const advertised = RELEASES[name]?.published;
+    if (advertised && compareVersions(advertised, version) > 0) {
+      problem(`release-availability advertises ${name}@${advertised}, which npm does not serve`);
+    } else if (advertised !== version) {
       console.warn(
-        `  ! the committed release-availability file says ${RELEASES[name]?.published}; npm says ${version} (pnpm stats refreshes it)`
+        `  ! the committed release-availability file says ${advertised}; npm says ${version} (pnpm stats refreshes it)`
       );
     }
   } catch (error) {
@@ -292,6 +306,20 @@ for (const c of COMPOSITIONS) {
   const command = c.components.length ? `npx @voltui/cli add ${c.components.join(' ')}` : null;
   if (command) commands.set(command, [...(commands.get(command) ?? []), c.id]);
 }
+/** Every exception is judged once, against what npm serves and what actually happened. */
+function judge(subject, list, exception, works) {
+  const released = !unreleased.has(exception.capability);
+  const state = exceptionState({ released, works });
+  if (state === 'expired') {
+    expired(`${subject} works with what npm serves — remove its ${list} entry`);
+  } else if (state === 'wrong') {
+    problem(
+      released
+        ? `${subject} still fails although ${exception.capability} is published`
+        : `${subject} works although ${exception.capability} is not published — remove its ${list} entry`
+    );
+  }
+}
 const commandExceptions = new Map(PUBLISHED_COMMAND_EXCEPTIONS.map(e => [e.command, e]));
 report.commands = {};
 let commandDir = 0;
@@ -304,11 +332,9 @@ for (const [command, users] of commands) {
   const works = result.status === 0;
   report.commands[command] = works ? 'pass' : 'fail';
   const exception = commandExceptions.get(command);
-  if (works && exception)
-    problem(
-      `"${command}" now works with the published CLI — remove its PUBLISHED_COMMAND_EXCEPTIONS entry`
-    );
-  else if (!works && !exception) {
+  if (exception) {
+    judge(`"${command}"`, 'PUBLISHED_COMMAND_EXCEPTIONS', exception, works);
+  } else if (!works) {
     problem(
       `"${command}" (${users.join(', ')}) fails with the published CLI:\n${(result.stdout + result.stderr).trim().slice(0, 600)}`
     );
@@ -317,8 +343,6 @@ for (const [command, users] of commands) {
 for (const e of PUBLISHED_COMMAND_EXCEPTIONS) {
   if (!commands.has(e.command))
     problem(`PUBLISHED_COMMAND_EXCEPTIONS lists "${e.command}", which no page shows`);
-  if (!unreleased.has(e.capability))
-    problem(`"${e.command}" is excused by ${e.capability}, which npm already serves`);
 }
 const failingCommands = Object.values(report.commands).filter(v => v === 'fail').length;
 ok(
@@ -389,13 +413,7 @@ function compile(name, include) {
 const compositionExceptions = new Map(
   PUBLISHED_COMPOSITION_EXCEPTIONS.map(e => [`${e.mode}:${e.id}`, e])
 );
-for (const e of PUBLISHED_COMPOSITION_EXCEPTIONS) {
-  if (!unreleased.has(e.capability))
-    problem(`${e.id} (${e.mode}) is excused by ${e.capability}, which npm already serves`);
-}
 for (const e of PUBLISHED_EXAMPLE_EXCEPTIONS) {
-  if (!unreleased.has(e.capability))
-    problem(`${e.name} (${e.mode}) is excused by ${e.capability}, which npm already serves`);
   if (!completeExamples.some(example => example.name === e.name))
     problem(`PUBLISHED_EXAMPLE_EXCEPTIONS lists "${e.name}", which no page shows`);
 }
@@ -405,13 +423,13 @@ for (const mode of ['package', 'copy']) {
     .map(f => f.match(/examples\/\w+\/([^/]+)\.ts$/)?.[1])
     .filter(Boolean);
   report.compile[`examples-${mode}`] = failingExamples;
-  const excused = new Set(
-    PUBLISHED_EXAMPLE_EXCEPTIONS.filter(e => e.mode === mode).map(e => e.name)
+  const excused = new Map(
+    PUBLISHED_EXAMPLE_EXCEPTIONS.filter(e => e.mode === mode).map(e => [e.name, e])
   );
   const unexpected = failingExamples.filter(name => !excused.has(name));
-  for (const name of excused) {
-    if (!failingExamples.includes(name))
-      problem(`${mode}: ${name} now compiles — remove its PUBLISHED_EXAMPLE_EXCEPTIONS entry`);
+  for (const [name, exception] of excused) {
+    const works = !failingExamples.includes(name);
+    judge(`${mode}: ${name}`, 'PUBLISHED_EXAMPLE_EXCEPTIONS', exception, works);
   }
   if (unexpected.length || (examples.status !== 0 && failingExamples.length === 0))
     problem(
@@ -432,9 +450,9 @@ for (const mode of ['package', 'copy']) {
   for (const c of COMPOSITIONS) {
     const exception = compositionExceptions.get(`${mode}:${c.id}`);
     const fails = failed.has(c.folder);
-    if (exception && !fails)
-      problem(`${mode}: ${c.id} now compiles — remove its PUBLISHED_COMPOSITION_EXCEPTIONS entry`);
-    else if (!exception && fails) {
+    if (exception) {
+      judge(`${mode}: ${c.id}`, 'PUBLISHED_COMPOSITION_EXCEPTIONS', exception, !fails);
+    } else if (fails) {
       const lines = compositions.text
         .split('\n')
         .filter(l => l.includes(`/${c.folder}/`))
