@@ -18,6 +18,7 @@ import { recipesUrl } from '../lib/recipes-site';
       [home]="path('/')"
       [links]="links()"
       github="https://github.com/andersseen/volt-ui"
+      collapse="xl"
     />
   `,
 })

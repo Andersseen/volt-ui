@@ -198,7 +198,10 @@ import {
                 {{ section.entries.length }}
               </span>
             </div>
-            <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div
+              class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+              [class]="kind() === 'layouts' ? 'sm:auto-rows-fr' : ''"
+            >
               @for (entry of section.entries; track entry.id) {
                 <app-catalog-card [entry]="entry" />
               }
@@ -206,7 +209,10 @@ import {
           </section>
         }
       } @else {
-        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div
+          class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+          [class]="kind() === 'blocks' ? '' : 'sm:auto-rows-fr'"
+        >
           @for (entry of results(); track entry.id) {
             <app-catalog-card [entry]="entry" [showGroup]="true" />
           }
