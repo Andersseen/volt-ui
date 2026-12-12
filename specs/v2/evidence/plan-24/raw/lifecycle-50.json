@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-12",
+  "environment": {
+    "os": "darwin 27.2.0",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memoryGB": 16,
+    "node": "v22.23.1",
+    "browser": "Chromium 159.0.8154.6 (headless)",
+    "build": "Angular production AOT, packed @voltui/components"
+  },
+  "method": {
+    "warmup": 5,
+    "cycles": 50
+  },
+  "apps": {
+    "admin-primitives": {
+      "drawer": {
+        "loadMs": 104,
+        "medianMs": 12.8,
+        "p95Ms": 14.2,
+        "before": {
+          "nodes": 367,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10767
+        },
+        "after": {
+          "nodes": 367,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 11951
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1184
+        }
+      },
+      "virtual select, 10,000 rows": {
+        "loadMs": 64,
+        "medianMs": 12,
+        "p95Ms": 13.1,
+        "before": {
+          "nodes": 491,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 11369
+        },
+        "after": {
+          "nodes": 491,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 11747
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 378
+        }
+      },
+      "virtual combobox, 10,000 rows, filtering": {
+        "loadMs": 67,
+        "medianMs": 28,
+        "p95Ms": 29,
+        "before": {
+          "nodes": 589,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 11705
+        },
+        "after": {
+          "nodes": 639,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 12612
+        },
+        "delta": {
+          "nodes": 50,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 907
+        }
+      },
+      "dropdown menu": {
+        "loadMs": 65,
+        "medianMs": 13.8,
+        "p95Ms": 15.2,
+        "before": {
+          "nodes": 272,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10081
+        },
+        "after": {
+          "nodes": 272,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10757
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 676
+        }
+      },
+      "alert dialog": {
+        "loadMs": 66,
+        "medianMs": 1.7,
+        "p95Ms": 2.1,
+        "before": {
+          "nodes": 297,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10611
+        },
+        "after": {
+          "nodes": 297,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 11489
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 878
+        }
+      },
+      "tooltip": {
+        "loadMs": 68,
+        "medianMs": 53,
+        "p95Ms": 56,
+        "before": {
+          "nodes": 279,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 9904
+        },
+        "after": {
+          "nodes": 279,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10310
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 406
+        }
+      },
+      "toast create and dismiss": {
+        "loadMs": 67,
+        "medianMs": 75,
+        "p95Ms": 77,
+        "before": {
+          "nodes": 298,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 11167
+        },
+        "after": {
+          "nodes": 298,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 12339
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1172
+        }
+      },
+      "tab panels destroyed and created": {
+        "loadMs": 64,
+        "medianMs": 100,
+        "p95Ms": 102,
+        "before": {
+          "nodes": 289,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 9393
+        },
+        "after": {
+          "nodes": 289,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 9758
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 365
+        }
+      },
+      "search filtering": {
+        "loadMs": 64,
+        "medianMs": 26,
+        "p95Ms": 30,
+        "before": {
+          "nodes": 303,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 9748
+        },
+        "after": {
+          "nodes": 353,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 10474
+        },
+        "delta": {
+          "nodes": 50,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 726
+        }
+      }
+    },
+    "admin-quartz": {
+      "drawer": {
+        "loadMs": 61,
+        "medianMs": 5.9,
+        "p95Ms": 7.2,
+        "before": {
+          "nodes": 404,
+          "listeners": 238,
+          "elements": 137,
+          "heapKB": 9973
+        },
+        "after": {
+          "nodes": 404,
+          "listeners": 238,
+          "elements": 137,
+          "heapKB": 11049
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1076
+        }
+      },
+      "virtual select, 10,000 rows": {
+        "loadMs": 60,
+        "medianMs": 0.1,
+        "p95Ms": 0.4,
+        "before": {
+          "nodes": 532,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 11757
+        },
+        "after": {
+          "nodes": 532,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 12080
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 323
+        }
+      },
+      "virtual combobox, 10,000 rows, filtering": {
+        "loadMs": 60,
+        "medianMs": 13,
+        "p95Ms": 14,
+        "before": {
+          "nodes": 630,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 11836
+        },
+        "after": {
+          "nodes": 680,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 12551
+        },
+        "delta": {
+          "nodes": 50,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 715
+        }
+      },
+      "dropdown menu": {
+        "loadMs": 61,
+        "medianMs": 0.4,
+        "p95Ms": 0.8,
+        "before": {
+          "nodes": 311,
+          "listeners": 244,
+          "elements": 140,
+          "heapKB": 9063
+        },
+        "after": {
+          "nodes": 311,
+          "listeners": 244,
+          "elements": 140,
+          "heapKB": 9485
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 422
+        }
+      },
+      "alert dialog": {
+        "loadMs": 62,
+        "medianMs": 10.9,
+        "p95Ms": 13.8,
+        "before": {
+          "nodes": 334,
+          "listeners": 244,
+          "elements": 140,
+          "heapKB": 9598
+        },
+        "after": {
+          "nodes": 334,
+          "listeners": 244,
+          "elements": 140,
+          "heapKB": 10371
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 773
+        }
+      },
+      "tooltip": {
+        "loadMs": 61,
+        "medianMs": 366,
+        "p95Ms": 367,
+        "before": {
+          "nodes": 310,
+          "listeners": 238,
+          "elements": 138,
+          "heapKB": 9128
+        },
+        "after": {
+          "nodes": 310,
+          "listeners": 238,
+          "elements": 138,
+          "heapKB": 9443
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 315
+        }
+      },
+      "toast create and dismiss": {
+        "loadMs": 62,
+        "medianMs": 125,
+        "p95Ms": 128,
+        "before": {
+          "nodes": 335,
+          "listeners": 238,
+          "elements": 138,
+          "heapKB": 9976
+        },
+        "after": {
+          "nodes": 335,
+          "listeners": 238,
+          "elements": 138,
+          "heapKB": 10943
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 967
+        }
+      },
+      "tab panels destroyed and created": {
+        "loadMs": 61,
+        "medianMs": 100,
+        "p95Ms": 104,
+        "before": {
+          "nodes": 323,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 8674
+        },
+        "after": {
+          "nodes": 323,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 8987
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 313
+        }
+      },
+      "search filtering": {
+        "loadMs": 68,
+        "medianMs": 27,
+        "p95Ms": 29,
+        "before": {
+          "nodes": 333,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 8929
+        },
+        "after": {
+          "nodes": 383,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 9691
+        },
+        "delta": {
+          "nodes": 50,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 762
+        }
+      }
+    }
+  }
+}

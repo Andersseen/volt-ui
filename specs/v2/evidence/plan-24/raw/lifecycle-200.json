@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-12",
+  "environment": {
+    "os": "darwin 27.2.0",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memoryGB": 16,
+    "node": "v22.23.1",
+    "browser": "Chromium 159.0.8154.6 (headless)",
+    "build": "Angular production AOT, packed @voltui/components"
+  },
+  "method": {
+    "warmup": 5,
+    "cycles": 200
+  },
+  "apps": {
+    "admin-primitives": {
+      "virtual combobox, 10,000 rows, filtering": {
+        "loadMs": 85,
+        "medianMs": 27,
+        "p95Ms": 29,
+        "before": {
+          "nodes": 589,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 11698
+        },
+        "after": {
+          "nodes": 789,
+          "listeners": 695,
+          "elements": 184,
+          "heapKB": 13059
+        },
+        "delta": {
+          "nodes": 200,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1361
+        }
+      },
+      "search filtering": {
+        "loadMs": 74,
+        "medianMs": 26,
+        "p95Ms": 47,
+        "before": {
+          "nodes": 303,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 9752
+        },
+        "after": {
+          "nodes": 503,
+          "listeners": 397,
+          "elements": 136,
+          "heapKB": 11079
+        },
+        "delta": {
+          "nodes": 200,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1327
+        }
+      },
+      "drawer": {
+        "loadMs": 68,
+        "medianMs": 13,
+        "p95Ms": 14.3,
+        "before": {
+          "nodes": 367,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 10767
+        },
+        "after": {
+          "nodes": 367,
+          "listeners": 410,
+          "elements": 136,
+          "heapKB": 12491
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1724
+        }
+      }
+    },
+    "admin-quartz": {
+      "virtual combobox, 10,000 rows, filtering": {
+        "loadMs": 65,
+        "medianMs": 13,
+        "p95Ms": 14,
+        "before": {
+          "nodes": 630,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 11838
+        },
+        "after": {
+          "nodes": 830,
+          "listeners": 335,
+          "elements": 188,
+          "heapKB": 12859
+        },
+        "delta": {
+          "nodes": 200,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1021
+        }
+      },
+      "search filtering": {
+        "loadMs": 60,
+        "medianMs": 26,
+        "p95Ms": 28,
+        "before": {
+          "nodes": 333,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 8929
+        },
+        "after": {
+          "nodes": 533,
+          "listeners": 225,
+          "elements": 137,
+          "heapKB": 10342
+        },
+        "delta": {
+          "nodes": 200,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1413
+        }
+      },
+      "drawer": {
+        "loadMs": 61,
+        "medianMs": 5.2,
+        "p95Ms": 6.3,
+        "before": {
+          "nodes": 404,
+          "listeners": 238,
+          "elements": 137,
+          "heapKB": 9973
+        },
+        "after": {
+          "nodes": 404,
+          "listeners": 238,
+          "elements": 137,
+          "heapKB": 11526
+        },
+        "delta": {
+          "nodes": 0,
+          "listeners": 0,
+          "elements": 0,
+          "heapKB": 1553
+        }
+      }
+    }
+  }
+}
