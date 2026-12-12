@@ -629,18 +629,41 @@ the shared API.
 
 ## Quartz status (2026-12-12)
 
-Experimental. Plan 18 produced the visual parity evidence (44 of 45 families in Chromium, Firefox
-and WebKit, with the recorded differences in `e2e/visual-parity/inventory.json`), the audit of every API difference
-above and real-browser evidence for controlled dialog reopening. What is left before a promotion can be considered:
+**Experimental** (stage 1 below). ng-primitives stays the default. Measured for 1.7 (Plan 24):
 
-1. ~~A Quartz release whose peers include Angular 22~~ Quartz 0.17.0.
-2. A manual assistive-technology pass of the Quartz overlay and composite families. Not performed.
-3. ~~The three missing adapters~~ closed in Plan 19: the tooltip arrow, the dropdown trigger's `opened` / `closed`
-   outputs on the default entry, and the Quartz toast's swipe, exit animation and stack layout. The last toast adapter
-   (the hidden queue past `maxToasts`) closed in Plan 20.
-4. ~~The toast stack difference~~ resolved in Plan 19 (no known visual-parity difference left for the toast).
-5. The parity job green on `main` in three browsers over consecutive full runs.
-6. An upstream statement of API stability (Quartz is 0.x).
+| Dimension             | Where it stands                                                                                        | Evidence                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Family availability   | 45 of 45: 34 Quartz implementations, 11 engine-free                                                    | `pnpm generate:backend-support`                                    |
+| Public API            | Same selectors; the differences are recorded one by one, 18 of them inputs Quartz does not carry over  | `contract-exceptions.json`, `migration-inventory.json`             |
+| Behaviour             | Shared contracts run on both engines                                                                   | `lib/quartz/ngp-and-quartz*.spec.ts`, `e2e/contracts/two-engine-*` |
+| Accessibility         | axe (WCAG 2.2 AA tags) and ARIA contracts pass; virtualized options state position and set size        | `e2e/quartz-consumer`, not a conformance claim                     |
+| Keyboard              | Contracts and the admin keyboard flow pass; two Quartz-only defects were found and fixed in 1.7        | upstream finding 8, Safari trigger focus                           |
+| Browsers              | Chromium, Firefox, WebKit (Playwright); no real Safari or mobile device run                            | contract and consumer suites                                       |
+| Angular               | 21.2 and 22                                                                                            | `node scripts/check-quartz-consumer.mjs 21.2.0` and `22`           |
+| SSR and hydration     | Packed apps prerender and hydrate without console errors                                               | the same script                                                    |
+| Forms                 | Volt's own `ControlValueAccessor` on both engines                                                      | `headless`, `selection` and `coverage` contracts                   |
+| CLI copy              | Copied apps build and pass the browser suite without `@voltui/components`                              | the same script (`*-copy` builds)                                  |
+| Themes                | Parity compares computed styles per family; the admin flow runs in dark mode with a second palette     | `pnpm test:e2e:parity`, `admin.spec.ts`                            |
+| Performance           | Admin app bundle about 25 kB (gzip) smaller than with ng-primitives; no retained listeners or elements | `scripts/measure-lifecycle.mjs`, Chromium only                     |
+| Manual assistive tech | **Not performed**                                                                                      | `docs/quality/manual-a11y-checklist.md`                            |
+| Dependency stability  | 0.x (0.17.0), no upstream statement of API stability                                                   | npm                                                                |
+| Workarounds           | Eight upstream findings still need Volt code or are recorded                                           | "Upstream limitations found by the parity harness"                 |
+
+### Promotion stages
+
+Quartz moves up only when every criterion of the next stage has evidence; nothing is promoted automatically.
+
+1. **Experimental alternative** (now): every family available, both engines pass the shared contracts.
+2. **Supported opt-in**: the manual assistive-technology pass of the overlay and composite families is recorded; no
+   open high-impact defect; the parity and consumer jobs green on `main` over consecutive runs on Angular 21.2 and 22;
+   one published release exercised by `pnpm check:published`; an owner decision on how long a Quartz minor is supported.
+3. **Recommended for new applications**: stage 2 held over at least two Volt minors and two Quartz releases without a
+   contract regression; upstream states its API stability; no missing input that a common form or overlay needs.
+4. **Default, with ng-primitives retained**: a major version, a migration guide and codemod for the 18 inputs, and
+   ng-primitives kept as an entry point.
+
+**Recommendation for 1.7: keep stage 1.** The automated evidence is broad, but the manual pass is missing and Plan 24
+still found two Quartz-only focus and keyboard defects that the existing suites had not reached.
 
 ## Visual parity suite
 
