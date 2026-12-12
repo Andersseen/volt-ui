@@ -34,6 +34,15 @@ export class QuartzAvailability {}
 })
 export class InputDescribedByAvailability {}
 
+/** `volt-virtual-options` and `virtual` (Select). */
+@Component({
+  selector: 'app-virtual-selection-availability',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AvailabilityNote],
+  template: `<app-availability-note [capabilities]="['components.virtual-selection']" />`,
+})
+export class VirtualSelectionAvailability {}
+
 /** `provideVoltTheme({ density })` (Introduction, Theme System). */
 @Component({
   selector: 'app-theme-density-availability',

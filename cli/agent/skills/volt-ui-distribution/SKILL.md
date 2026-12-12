@@ -80,8 +80,8 @@ right package, keeps compatible versions and never upgrades Angular. Do not inst
 ng-primitives is the default. `quartz` is experimental: a project uses it when `volt.json` says so or
 it imports `@voltui/components/quartz`. Pass `backend: "quartz"` to `get_component`,
 `get_usage_example` and `generate_cli_command`; copy with `--base=quartz`; never mix engines in one
-folder. A few inputs do not exist there (the answers list them). Quartz declares Angular 21 peers, so
-a newer Angular major needs npm's `--legacy-peer-deps`.
+folder. A few inputs do not exist there (the answers list them). Quartz 0.17 installs
+on Angular 21.2+ and 22 without peer overrides.
 
 ## Compositions and starters
 

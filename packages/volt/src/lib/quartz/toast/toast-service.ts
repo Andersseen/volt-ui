@@ -16,7 +16,7 @@ import {
   type TemplateRef,
   type Type,
 } from '@angular/core';
-import { ToastService, type ToastType } from '@quartz-headless/primitives';
+import { ToastService, type ToastPosition, type ToastType } from '@quartz-headless/primitives';
 import type {
   VoltToastConfig,
   VoltToastOptions,
@@ -61,13 +61,6 @@ interface VoltToastMessageData {
 
 const NOOP_REF: VoltToastRef = { dismiss: () => Promise.resolve() };
 
-/**
- * The limit Volt gives Quartz: none it can reach. Quartz evicts the oldest notification past its
- * `maxVisible`; Volt keeps it, hidden, and the container shows the newest `maxToasts` (the
- * ng-primitives contract). `Infinity` would fall back to Quartz's default limit.
- */
-const NO_EVICTION = Number.MAX_SAFE_INTEGER;
-
 /** What each Volt variant is to Quartz, which has no `default`. */
 const QUARTZ_TYPE: Record<VoltToastVariant, ToastType> = {
   default: 'info',
@@ -108,8 +101,9 @@ export class VoltToastMessage {
 
 /**
  * Shows Volt toasts (Quartz entry; same contract as the ng-primitives one). Quartz's `ToastService`
- * keeps the queue, the durations and the timers; Volt renders the notifications and applies
- * `maxToasts` itself, so a notification past the limit waits hidden instead of being evicted. No setup is required; add `provideVoltToast()` only to change defaults.
+ * keeps the queue, the durations, the timers and the `maxToasts` capacity of each placement
+ * (`retain-newest`: an older notification waits hidden instead of being evicted); Volt renders
+ * them. No setup is required; add `provideVoltToast()` only to change defaults.
  *
  * Call it from event handlers, not from `effect()` or on the server: toasts render into the
  * document body, so on the server every call is a no-op that returns an inert ref.
@@ -124,7 +118,12 @@ export class VoltToastService implements VoltToastHost {
 
   readonly config: VoltToastConfig =
     inject(VOLT_TOAST_CONFIG, { optional: true }) ?? DEFAULT_VOLT_TOAST_CONFIG;
-  readonly toasts = this.quartz.toasts;
+  /** Every notification Quartz retains, the hidden ones included. */
+  readonly toasts = computed(() => this.quartz.queue().map(entry => entry.toast));
+  /** The same, with whether Quartz shows each one. */
+  readonly queue = this.quartz.queue;
+  /** The `maxToasts` last handed to Quartz, per placement. */
+  private readonly capacities = new Map<ToastPosition, number>();
 
   private readonly messages = new Map<string, VoltToastMessageData>();
   private readonly contents = new Map<string, TemplateRef<void> | Type<unknown>>();
@@ -155,17 +154,17 @@ export class VoltToastService implements VoltToastHost {
     const variant = options.variant ?? 'default';
     const dismissible = options.dismissible ?? true;
     this.ensureContainer();
+    const position = this.prepare(options.placement);
     const id = this.quartz.show({
       type: QUARTZ_TYPE[variant],
       title: options.title,
       message: options.description,
       duration: options.duration ?? this.config.duration,
-      position: QUARTZ_POSITION[options.placement ?? this.config.placement],
+      position,
       closable: dismissible,
       // Pausing is Volt's (hover and focus on the rendered toast); Quartz's own toast is not used.
       pauseOnHover: false,
       showProgress: false,
-      maxVisible: NO_EVICTION,
     });
     this.messages.set(id, {
       title: options.title ?? '',
@@ -208,10 +207,9 @@ export class VoltToastService implements VoltToastHost {
     const id = this.quartz.show({
       type: 'info',
       duration: options.duration ?? this.config.duration,
-      position: QUARTZ_POSITION[options.placement ?? this.config.placement],
+      position: this.prepare(options.placement),
       pauseOnHover: false,
       showProgress: false,
-      maxVisible: NO_EVICTION,
     });
     this.contents.set(id, content);
     return this.refFor(id);
@@ -258,6 +256,22 @@ export class VoltToastService implements VoltToastHost {
 
   held(): Iterable<string> {
     return new Set([...this.messages.keys(), ...this.contents.keys()]);
+  }
+
+  /**
+   * The Quartz position of a placement, with its capacity set before anything is queued there. Only
+   * placements Volt uses are touched: the same Quartz service serves an application's own toasts.
+   */
+  private prepare(placement = this.config.placement): ToastPosition {
+    const position = QUARTZ_POSITION[placement];
+    const max = Number.isFinite(this.config.maxToasts)
+      ? Math.max(1, Math.floor(this.config.maxToasts))
+      : Number.MAX_SAFE_INTEGER;
+    if (this.capacities.get(position) !== max) {
+      this.capacities.set(position, max);
+      this.quartz.setCapacity(position, { policy: 'retain-newest', maxVisible: max });
+    }
+    return position;
   }
 
   private refFor(id: string): VoltToastRef {

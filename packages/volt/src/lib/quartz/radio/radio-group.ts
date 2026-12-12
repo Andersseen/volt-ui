@@ -16,10 +16,10 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { RadioGroupDirective } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
 import { cn } from '../../utils';
-import { VoltQuartzIds } from '../../quartz-ids';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { focusRadioFromGroup } from '../../radio-group-focus';
 import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
+import { injectVoltId } from '../../volt-ids';
 
 /*
  * Quartz Headless backend for `volt-radio-group`; same public contract as the ng-primitives one.
@@ -74,7 +74,7 @@ export class VoltRadioGroup implements ControlValueAccessor {
 
   private readonly group = inject(RadioGroupDirective, { self: true });
   /** ng-primitives gives every group an id; this one is counted per application, so SSR and the browser agree. */
-  protected readonly generatedId = inject(VoltQuartzIds).generate('volt-radio-group');
+  protected readonly generatedId = injectVoltId('volt-radio-group');
   protected readonly formControlState = injectFormControlState();
 
   readonly id = input<string>();

@@ -448,6 +448,36 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
       'The installed distribution skill teaches `volt composition add` / `volt starter add` with the manual fallback for older CLIs.',
     probe: { kind: 'agent-skill', skill: 'volt-ui-distribution', includes: 'volt composition add' },
   },
+  {
+    id: 'components.virtual-selection',
+    label: 'volt-virtual-options',
+    package: '@voltui/components',
+    since: '1.6.0',
+    components: ['select', 'combobox'],
+    summary:
+      'Virtualized long lists on both backends: `virtual` on `volt-combobox`, and `volt-virtual-options` inside `volt-select-content`.',
+    probe: {
+      kind: 'package-exports',
+      names: ['VoltVirtualOptions', 'VoltVirtualSource', 'voltOptionKey'],
+    },
+    usage: {
+      pattern: 'volt-virtual-options|<volt-combobox[^>]*\\svirtual[\\s/>=]',
+      instead: 'Render the whole list, or filter it before passing it in.',
+    },
+  },
+  {
+    id: 'components.overlay-options',
+    label: 'container',
+    package: '@voltui/components',
+    since: '1.6.0',
+    components: ['tooltip', 'popover', 'dropdown-menu', 'select', 'combobox'],
+    summary:
+      'On the Quartz entry: `offset`, `flip`, `shift`, `container`, `scrollBehavior`, `anchor` and submenu `placement` on overlays, and arrow `padding`. Earlier versions do not declare them.',
+    probe: {
+      kind: 'package-exports',
+      names: ['VoltOverlayContainer', 'VoltOverlayFlip', 'VoltOverlayOffset', 'VoltOverlayShift'],
+    },
+  },
 ];
 
 export interface PackageRelease {

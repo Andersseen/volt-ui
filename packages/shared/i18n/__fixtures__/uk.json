@@ -489,6 +489,8 @@
     },
     "combobox": {
       "description": "Поле вибору з пошуком і власним шаблоном опції.",
+      "longListsDescription": "`virtual` у Combobox та `volt-virtual-options` у Select монтують лише видимі рядки. Усі рядки мають однакову висоту, значення унікальні, а весь список уже завантажено.",
+      "longListsTitle": "Довгі списки",
       "title": "Combobox"
     },
     "datePicker": {

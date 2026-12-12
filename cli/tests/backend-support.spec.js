@@ -65,12 +65,12 @@ describe('backend support (the canonical classification)', () => {
     const { exceptions } = classifyBackends(REPO);
     expect(
       omittedInputBindings(
-        '<button\n  voltButton\n  [voltTooltip]="tip"\n  [flip]="false"\n>',
+        '<button\n  voltButton\n  [voltTooltip]="tip"\n  [cooldown]="0"\n>',
         exceptions
       )
-    ).toEqual([{ family: 'tooltip', selector: 'voltTooltip', input: 'flip' }]);
-    expect(omittedInputBindings('<volt-select [container]="el" />', exceptions)).toEqual([
-      { family: 'select', selector: 'volt-select', input: 'container' },
+    ).toEqual([{ family: 'tooltip', selector: 'voltTooltip', input: 'cooldown' }]);
+    expect(omittedInputBindings('<volt-combobox [allOptions]="all" />', exceptions)).toEqual([
+      { family: 'combobox', selector: 'volt-combobox', input: 'allOptions' },
     ]);
     // Carried-over inputs, other elements and arrow functions in bindings are not findings.
     expect(
@@ -79,7 +79,7 @@ describe('backend support (the canonical classification)', () => {
         exceptions
       )
     ).toEqual([]);
-    expect(omittedInputBindings('<div [flip]="true"></div>', exceptions)).toEqual([]);
+    expect(omittedInputBindings('<div [cooldown]="0"></div>', exceptions)).toEqual([]);
   });
 });
 
@@ -138,13 +138,13 @@ describe('backend support fails when an entry point contradicts the source', () 
     const exceptions = join(root, 'packages/volt/src/lib/quartz/contract-exceptions.json');
     const data = JSON.parse(readFileSync(exceptions, 'utf-8'));
     delete data.search.reason;
-    delete data.select.classification.omittedInputs;
+    delete data.popover.classification.omittedInputs;
     data.toast.classification.behaviour = 'fine';
     data.listbox.classification.omittedInputs = 'intentional';
     writeFileSync(exceptions, JSON.stringify(data));
     const problems = classifyBackends(root).problems.join('\n');
     expect(problems).toMatch(/search has no reason/);
-    expect(problems).toMatch(/select\.omittedInputs is not classified/);
+    expect(problems).toMatch(/popover\.omittedInputs is not classified/);
     expect(problems).toMatch(/toast\.classification\.behaviour is "fine"/);
     expect(problems).toMatch(/listbox\.classification\.omittedInputs classifies a difference/);
   });

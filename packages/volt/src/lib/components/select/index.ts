@@ -12,3 +12,4 @@ export {
   provideSelectConfig,
   provideSelectState,
 } from 'ng-primitives/select';
+export { VoltVirtualOptions, voltOptionKey, type VoltVirtualSource } from '../../virtual-options';

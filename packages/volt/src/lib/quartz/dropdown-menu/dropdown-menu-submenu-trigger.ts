@@ -10,16 +10,16 @@ import {
   viewChild,
   type TemplateRef,
 } from '@angular/core';
+import type { OverlayPlacement } from '@quartz-headless/core';
 import { MenuItemDirective, MenuService } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
 import { registerSubmenuPanel } from './submenu-close';
 import { cn } from '../../utils';
 
 /*
- * Quartz-entry submenu trigger: a menu item that opens `submenu` beside itself (at the inline end,
- * first item focused; ArrowRight / Enter / Space open it, ArrowLeft / Escape close it). Quartz 0.16
- * always places a submenu at the inline end with a 4 px offset, so the ng-primitives `placement` and
- * `offset` inputs are not carried over.
+ * Quartz-entry submenu trigger: a menu item that opens `submenu` beside itself (at the inline end by
+ * default, first item focused; ArrowRight / Enter / Space open it, ArrowLeft / Escape close it).
+ * `placement` and `offset` replace Quartz's default side and 4 px gap on the next open.
  *
  * Choosing an item in the submenu closes the whole menu, as on ng-primitives, wherever the submenu's
  * `<ng-template>` is declared. Quartz links a submenu to its root menu through the injector of the
@@ -37,6 +37,7 @@ import { cn } from '../../utils';
       qzMenuItem
       [disabled]="disabled()"
       [submenu]="$any(submenu())"
+      [submenuOverlayOptions]="submenuOptions()"
       [class]="classes()"
       [attr.data-disabled]="disabled() ? '' : null"
     >
@@ -48,8 +49,17 @@ import { cn } from '../../utils';
 export class VoltDropdownMenuSubmenuTrigger {
   readonly submenu = input<TemplateRef<unknown> | undefined>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+  /** Side the submenu opens on; unbound, the inline end (left in right-to-left). */
+  readonly placement = input<OverlayPlacement | undefined>(undefined);
+  readonly offset = input<number>(4);
   /** Classes for the inner element, merged over the defaults with `cn()`. */
   readonly class = input<string>('');
+
+  protected readonly submenuOptions = computed(() => {
+    const placement = this.placement();
+    // `placement: undefined` would erase Quartz's direction-aware default.
+    return placement ? { placement, offset: this.offset() } : { offset: this.offset() };
+  });
 
   protected readonly classes = computed(() =>
     cn(

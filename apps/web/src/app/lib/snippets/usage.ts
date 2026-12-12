@@ -900,6 +900,53 @@ import { VoltFileDropzone } from '@voltui/components';
 })
 export class MyComponent {}`;
 
+export const COMBOBOX_VIRTUAL_USAGE = `import { Component, signal } from '@angular/core';
+import {
+  VoltCombobox,
+  VoltSelect,
+  VoltSelectContent,
+  VoltSelectItem,
+  VoltVirtualOptions,
+} from '@voltui/components';
+
+interface Customer {
+  id: number;
+  name: string;
+}
+
+// Only the rows on screen are mounted. Every row is \`itemSize\` pixels tall and values are unique.
+@Component({
+  imports: [
+    VoltCombobox,
+    VoltSelect,
+    VoltSelectContent,
+    VoltSelectItem,
+    VoltVirtualOptions,
+  ],
+  template: \`
+    <volt-combobox virtual label="Search customers" [items]="customers" [itemLabel]="name" />
+
+    <volt-select aria-label="Customer" [displayWith]="name" [(value)]="selected">
+      <volt-select-content>
+        <volt-virtual-options [items]="customers" [itemLabel]="name" [itemSize]="32">
+          <ng-template let-customer let-index="index">
+            <volt-select-item [value]="customer" [index]="index">{{ customer.name }}</volt-select-item>
+          </ng-template>
+        </volt-virtual-options>
+      </volt-select-content>
+    </volt-select>
+  \`,
+})
+export class CustomerPicker {
+  readonly selected = signal<Customer | undefined>(undefined);
+  readonly customers: Customer[] = Array.from({ length: 10_000 }, (_, id) => ({
+    id,
+    name: \`Customer \${id + 1}\`,
+  }));
+  readonly name = (customer: unknown) => (customer as Customer | null)?.name ?? '';
+}
+`;
+
 export const COMBOBOX_USAGE = `import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { VoltCombobox } from '@voltui/components';

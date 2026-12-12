@@ -18,6 +18,18 @@ import {
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { TooltipDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import type {
+  VoltOverlayContainer,
+  VoltOverlayFlip,
+  VoltOverlayOffset,
+  VoltOverlayShift,
+} from '../../overlay-types';
+import {
+  arrowWithOwnPadding,
+  flipEnabled,
+  mainAxisOffset,
+  toOverlayOptions,
+} from '../../quartz-overlay-options';
 import { VoltTooltipText } from './tooltip-text';
 
 /** Where the tooltip sits relative to its trigger. */
@@ -37,16 +49,16 @@ const ARROW_VARIABLES = [
  * Quartz Headless backend for `[voltTooltip]`.
  *
  * Carried over: the content (a string, or a `TemplateRef` — typically a `volt-tooltip-content` — given
- * `context` as its `$implicit`, as a signal), `placement`, `offset` (a number), `delay`, `closeDelay` and `disabled`, with the same defaults
- * (300 ms show, 100 ms hide, 8 px). Hover and keyboard focus show it — including focus on a
- * descendant of the host, which is then the element described — and Escape, blur or leaving the
- * trigger hide it.
+ * `context` as its `$implicit`, as a signal), `placement`, `offset`, `delay`, `closeDelay`,
+ * `disabled`, `flip`, `shift`, `container` and `scrollBehavior`. Hover and keyboard focus show it —
+ * including focus on a descendant of the host, which is then the element described — and Escape, blur
+ * or leaving the trigger hide it.
  *
- * Not carried over, because Quartz 0.16 has no counterpart; a template that sets one fails to compile
- * rather than being ignored: `flip` (Quartz always flips), `shift`, `container` (Quartz always uses
- * its body-level layer), `showOnOverflow`, `useTextContent`, `trackPosition`, `position`,
- * `scrollBehavior` (Quartz hides on scroll), `cooldown`; a component type as content; and the
- * arrow's `padding` (fixed at 4 px; see `VoltTooltipArrow`).
+ * Differences: an unbound `scrollBehavior` hides the tooltip on scroll (Quartz's default; the
+ * ng-primitives entry repositions), and `offset` has no `alignmentAxis`. Not carried over, because
+ * Quartz 0.17 has no counterpart; a template that sets one fails to compile rather than being
+ * ignored: `showOnOverflow`, `useTextContent`, `trackPosition`, `position`, `cooldown`, and a
+ * component type as content.
  *
  * The arrow is real: Quartz measures its geometry (`tooltipArrowSize`) after every placement, flip
  * and shift, and it is written on the tooltip surface as CSS custom properties that
@@ -63,7 +75,11 @@ const ARROW_VARIABLES = [
 export class VoltTooltip {
   readonly voltTooltip = input<TemplateRef<unknown> | string | null>(null);
   readonly placement = input<VoltTooltipPlacement>('top');
-  readonly offset = input<number>(8);
+  readonly offset = input<VoltOverlayOffset>(8);
+  readonly flip = input<VoltOverlayFlip>(true);
+  readonly shift = input<VoltOverlayShift>(true);
+  readonly container = input<VoltOverlayContainer>(null);
+  readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   readonly delay = input<number>(300);
   readonly closeDelay = input<number>(100);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
@@ -95,7 +111,28 @@ export class VoltTooltip {
       })
     );
     overrideQuartzInput(this.quartz, 'tooltipPlacement', this.placement);
-    overrideQuartzInput(this.quartz, 'tooltipOffset', this.offset);
+    overrideQuartzInput(
+      this.quartz,
+      'tooltipOffset',
+      computed(() => mainAxisOffset(this.offset(), 8))
+    );
+    overrideQuartzInput(
+      this.quartz,
+      'overlayOptions',
+      computed(() => ({
+        ...toOverlayOptions(
+          {
+            container: this.container(),
+            offset: this.offset(),
+            flip: this.flip(),
+            shift: this.shift(),
+            scrollBehavior: this.scrollBehavior(),
+          },
+          this.document
+        ),
+        flip: flipEnabled(this.flip()),
+      }))
+    );
     overrideQuartzInput(this.quartz, 'tooltipDelay', this.delay);
     overrideQuartzInput(this.quartz, 'tooltipHideDelay', this.closeDelay);
     overrideQuartzInput(this.quartz, 'tooltipDisabled', this.disabled);
@@ -152,9 +189,11 @@ export class VoltTooltip {
     this.quartz.hide();
   }
 
-  private writeArrow(id: string | null, geometry: ReturnType<TooltipDirective['arrow']>): void {
+  private writeArrow(id: string | null, measured: ReturnType<TooltipDirective['arrow']>): void {
     const surface = id ? this.document.getElementById(id) : null;
     if (!surface) return;
+    const arrow = surface.querySelector('volt-tooltip-arrow');
+    const geometry = arrowWithOwnPadding(measured, this.host, surface, arrow, 8);
     for (const name of ARROW_VARIABLES) surface.style.removeProperty(name);
     if (!geometry?.available || geometry.offset === null) {
       surface.style.setProperty('--volt-tooltip-arrow-display', 'none');

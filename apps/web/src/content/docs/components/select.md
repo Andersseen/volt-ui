@@ -122,7 +122,25 @@ Change the inputs and interact with the preview: the events panel shows what the
 - The popup is appended to `<body>` (`container`) and flips to stay in the viewport (`flip`); it is removed when the select closes or is destroyed.
 - With Forms, a selection reports the value once. The control is marked touched when focus leaves the select — not when a pointer press moves focus into the popup — so a required select does not flash its error while the reader is choosing.
 - The trigger shows the value through `displayWith` (by default `String(value)`), because the option labels are not rendered while the popup is closed. Pass `displayWith` to show a label.
-- Quartz entry point: same contract, without `container`, `scrollToOption` and `allOptions`.
+- Quartz entry point: the same contract, `container` and `flip` included.
+
+## Long lists
+
+Put `volt-virtual-options` inside `volt-select-content` and only the rows on screen are mounted, on both backends. Every row is `itemSize` pixels tall, values are unique and the whole list is already loaded; give each `volt-select-item` the `index` the template receives. Variable row heights, groups and remote pagination are not supported.
+
+::demo[availability-virtual-selection]
+
+```html
+<volt-select aria-label="City" [displayWith]="cityName">
+  <volt-select-content>
+    <volt-virtual-options [items]="cities" [itemLabel]="cityName" [itemSize]="32">
+      <ng-template let-city let-index="index">
+        <volt-select-item [value]="city" [index]="index">{{ city.name }}</volt-select-item>
+      </ng-template>
+    </volt-virtual-options>
+  </volt-select-content>
+</volt-select>
+```
 
 ## API Reference
 

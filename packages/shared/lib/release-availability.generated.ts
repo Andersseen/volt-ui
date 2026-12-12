@@ -4,7 +4,7 @@
 import type { PackageName, PackageRelease } from './release-capabilities';
 
 export const RELEASES: Readonly<Record<PackageName, PackageRelease>> = {
-  '@voltui/components': { source: '1.5.1', published: '1.5.1' },
-  '@voltui/cli': { source: '1.5.1', published: '1.5.1' },
-  '@voltui/agent': { source: '0.7.0', published: '0.7.0' },
+  '@voltui/components': { source: '1.6.0', published: '1.5.1' },
+  '@voltui/cli': { source: '1.6.0', published: '1.5.1' },
+  '@voltui/agent': { source: '0.7.1', published: '0.7.0' },
 };

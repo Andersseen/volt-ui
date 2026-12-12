@@ -3,6 +3,7 @@ import {
   computed,
   DestroyRef,
   Directive,
+  DOCUMENT,
   ElementRef,
   inject,
   input,
@@ -11,6 +12,13 @@ import {
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { MenuTriggerDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import type {
+  VoltOverlayContainer,
+  VoltOverlayFlip,
+  VoltOverlayOffset,
+  VoltOverlayShift,
+} from '../../overlay-types';
+import { flipEnabled, mainAxisOffset, toOverlayOptions } from '../../quartz-overlay-options';
 
 /** Where the menu opens relative to its trigger. */
 export type VoltDropdownMenuPlacement = OverlayPlacement;
@@ -19,7 +27,8 @@ export type VoltDropdownMenuPlacement = OverlayPlacement;
  * Quartz Headless backend for `[voltDropdownMenu]`.
  *
  * `[voltDropdownMenu]` takes the menu's `TemplateRef` (required, as Quartz needs one to open).
- * Carried over: the menu template, `placement`, `offset` (a number), `flip` (a boolean) and `disabled`.
+ * Carried over: the menu template, `placement`, `offset`, `flip`, `shift`, `container`,
+ * `scrollBehavior` and `disabled`. Positioning options apply on the next open.
  * A click, Enter or Space toggles the menu and focuses its first item; ArrowDown / ArrowUp open it on
  * the first / last item; Escape, Tab, a selection or a press outside close it, and focus returns to
  * the trigger. The trigger carries `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`.
@@ -29,9 +38,11 @@ export type VoltDropdownMenuPlacement = OverlayPlacement;
  * and nothing more once the trigger is being destroyed (Quartz closes an open menu then and would
  * report it).
  *
- * Not carried over (no Quartz 0.16 counterpart; a template that sets one fails to compile): `shift`,
- * `container`, `scrollBehavior`, `cooldown`, `context`, `triggers` (hover / focus opening),
- * `showDelay`, `hideDelay`, and a component type as the menu.
+ * Differences: an unbound `scrollBehavior` closes the menu on scroll (Quartz's default; the
+ * ng-primitives entry repositions); `'block'` and `alignmentAxis` have no counterpart. Not carried
+ * over (no Quartz 0.17 counterpart; a template that sets one fails to compile): `cooldown`,
+ * `context`, `triggers` (hover / focus opening), `showDelay`, `hideDelay`, and a component type as
+ * the menu.
  */
 @Directive({
   selector: '[voltDropdownMenu]',
@@ -49,8 +60,11 @@ export class VoltDropdownMenuTrigger {
   protected readonly quartz = inject(MenuTriggerDirective, { self: true });
 
   readonly placement = input<VoltDropdownMenuPlacement>('bottom-start');
-  readonly offset = input<number>(4);
-  readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
+  readonly offset = input<VoltOverlayOffset>(4);
+  readonly flip = input<VoltOverlayFlip>(true);
+  readonly shift = input<VoltOverlayShift>(true);
+  readonly container = input<VoltOverlayContainer>(null);
+  readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** The menu opened. */
@@ -68,8 +82,33 @@ export class VoltDropdownMenuTrigger {
       if (!destroyRef.destroyed && host.isConnected) this.closed.emit();
     });
     overrideQuartzInput(this.quartz, 'placement', this.placement);
-    overrideQuartzInput(this.quartz, 'offset', this.offset);
-    overrideQuartzInput(this.quartz, 'flip', this.flip);
+    const document = inject(DOCUMENT);
+    overrideQuartzInput(
+      this.quartz,
+      'offset',
+      computed(() => mainAxisOffset(this.offset(), 4))
+    );
+    overrideQuartzInput(
+      this.quartz,
+      'flip',
+      computed(() => flipEnabled(this.flip()))
+    );
+    overrideQuartzInput(
+      this.quartz,
+      'overlayOptions',
+      computed(() =>
+        toOverlayOptions(
+          {
+            container: this.container(),
+            offset: this.offset(),
+            flip: this.flip(),
+            shift: this.shift(),
+            scrollBehavior: this.scrollBehavior(),
+          },
+          document
+        )
+      )
+    );
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
   }
 

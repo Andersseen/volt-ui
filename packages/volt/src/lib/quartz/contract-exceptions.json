@@ -1,21 +1,26 @@
 {
-  "$comment": "Every public name, input, output or accepted type a Quartz family does not share with its ng-primitives family, with the reason and a classification per kind of difference (intentional: two spellings of one contract, or an engine-specific escape hatch; upstream-limitation: Quartz 0.16 has no counterpart; missing-adapter: Volt could provide it and does not yet; volt-defect; obsolete). Export differences and omittedInputs are checked against the sources by cli/lib/backend-support.js; added/omitted inputs and outputs and retypedInputs are checked against the extracted API by scripts/generate-api-reference.mjs. Both fail when a difference is not listed or an entry no longer describes a real one. A composition that binds an omitted input is not advertised for Quartz. Shown in docs/headless-backends.md.",
+  "$comment": "Every public name, input, output or accepted type a Quartz family does not share with its ng-primitives family, with the reason and a classification per kind of difference (intentional: two spellings of one contract, or an engine-specific escape hatch; upstream-limitation: Quartz 0.17 has no counterpart; missing-adapter: Volt could provide it and does not yet; volt-defect; obsolete). Export differences and omittedInputs are checked against the sources by cli/lib/backend-support.js; added/omitted inputs and outputs and retypedInputs are checked against the extracted API by scripts/generate-api-reference.mjs. Both fail when a difference is not listed or an entry no longer describes a real one. A composition that binds an omitted input is not advertised for Quartz. Shown in docs/headless-backends.md.",
   "combobox": {
     "omittedExports": ["NgpComboboxPortal"],
-    "reason": "NgpComboboxPortal is ng-primitives' portal directive, re-exported by the default entry for advanced compositions; Quartz renders the popup through its own overlay. container, scrollToOption and allOptions configure ng-primitives' portal and virtual-scroll support, which Quartz 0.16 has no equivalent for (its popup is always portalled to the body and options are ordered by DOM position).",
+    "reason": "NgpComboboxPortal is ng-primitives' portal directive, re-exported by the default entry for advanced compositions; Quartz renders the popup through its own overlay. scrollToOption and allOptions configure ng-primitives' index-based window over options the consumer renders; volt-combobox renders its own options, so long lists use the `virtual` input, which both backends implement.",
     "omittedInputs": {
-      "volt-combobox": ["container", "scrollToOption", "allOptions"]
+      "volt-combobox": ["scrollToOption", "allOptions"]
+    },
+    "classification": {
+      "omittedExports": "intentional",
+      "omittedInputs": "intentional",
+      "retypedInputs": "upstream-limitation",
+      "addedInputs": "intentional"
     },
     "retypedInputs": {
       "volt-combobox": {
         "dropdownPlacement": "same values",
-        "flip": "narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)"
+        "container": "same values",
+        "flip": "narrower: a boolean or { padding, fallbackPlacements }; no other ng-primitives flip options"
       }
     },
-    "classification": {
-      "omittedExports": "intentional",
-      "omittedInputs": "upstream-limitation",
-      "retypedInputs": "upstream-limitation"
+    "addedInputs": {
+      "volt-combobox-option": ["virtualKey"]
     }
   },
   "dialog": {
@@ -67,29 +72,23 @@
       "NgpMenuPlacement"
     ],
     "addedExports": ["VoltDropdownMenuPlacement"],
-    "reason": "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement.",
+    "reason": "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement. flip, shift, container, scrollBehavior and the submenu's placement and offset map to Quartz 0.17 overlay options. Quartz has no trigger modes, open delays, template context or reopen cooldown, and no component menus.",
     "omittedInputs": {
-      "voltDropdownMenu": [
-        "shift",
-        "container",
-        "scrollBehavior",
-        "cooldown",
-        "context",
-        "triggers",
-        "showDelay",
-        "hideDelay"
-      ],
-      "volt-dropdown-menu-submenu-trigger": ["placement", "offset"]
+      "voltDropdownMenu": ["cooldown", "context", "triggers", "showDelay", "hideDelay"]
     },
     "retypedInputs": {
       "voltDropdownMenu": {
         "voltDropdownMenu": "narrower: a TemplateRef only; ng-primitives also takes a component type",
         "placement": "same values",
-        "offset": "narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }",
-        "flip": "narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)"
+        "offset": "narrower: a number or { mainAxis, crossAxis }; Quartz has no alignmentAxis",
+        "flip": "narrower: a boolean or { padding, fallbackPlacements }; no other ng-primitives flip options",
+        "shift": "narrower: a boolean or { padding }; no limiter or other ng-primitives shift options",
+        "container": "same values",
+        "scrollBehavior": "narrower: 'reposition' | 'close'; no 'block', and unbound closes on scroll"
       },
       "volt-dropdown-menu-submenu-trigger": {
-        "submenu": "narrower: a TemplateRef only; ng-primitives also takes a component type"
+        "submenu": "narrower: a TemplateRef only; ng-primitives also takes a component type",
+        "placement": "same values; unbound follows the writing direction"
       }
     },
     "classification": {
@@ -114,7 +113,7 @@
   },
   "navigation-menu": {
     "addedExports": ["VoltQuartzNavigationMenuItem"],
-    "reason": "cooldown is ng-primitives' delay before a trigger can reopen after closing; Quartz 0.16 has no equivalent (showDelay and hideDelay are carried over). VoltQuartzNavigationMenuItem is the host directive of volt-navigation-menu-item: Quartz 0.16 declares the item value as a required input, which a host directive must expose; the subclass makes it optional so Volt's value stays optional, and Angular requires a host directive to be exported from the entry point.",
+    "reason": "cooldown is ng-primitives' delay before a trigger can reopen after closing; Quartz 0.17 has no equivalent (showDelay and hideDelay are carried over). VoltQuartzNavigationMenuItem is the host directive of volt-navigation-menu-item: Quartz 0.17 declares the item value as a required input, which a host directive must expose; the subclass makes it optional so Volt's value stays optional, and Angular requires a host directive to be exported from the entry point.",
     "omittedInputs": {
       "volt-navigation-menu-trigger": ["cooldown"]
     },
@@ -146,18 +145,15 @@
       "provideSelectState"
     ],
     "reason": "ng-primitives select state and config APIs re-exported by the default entry.",
-    "omittedInputs": {
-      "volt-select": ["container", "scrollToOption", "allOptions"]
-    },
     "retypedInputs": {
       "volt-select": {
         "dropdownPlacement": "same values",
-        "flip": "narrower: a boolean (or its string form) only; ng-primitives also takes flip options"
+        "container": "same values",
+        "flip": "narrower: a boolean or { padding, fallbackPlacements }; no other ng-primitives flip options"
       }
     },
     "classification": {
       "omittedExports": "intentional",
-      "omittedInputs": "upstream-limitation",
       "retypedInputs": "upstream-limitation"
     }
   },
@@ -171,26 +167,19 @@
       "NgpTooltipArrowState"
     ],
     "addedExports": ["VoltTooltipPlacement"],
-    "reason": "ng-primitives tooltip state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values). volt-tooltip-arrow is drawn from Quartz's measured arrow geometry (tooltipArrowSize), as the popover arrow is; its padding is fixed at 4px because Quartz 0.16 reads the arrow padding once per tooltip, when it renders the surface, before any arrow inside it exists.",
+    "reason": "ng-primitives tooltip state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values). flip, shift, container and scrollBehavior map to Quartz 0.17 overlayOptions. Quartz has no overflow detection, text extraction, position tracking, explicit position or reopen cooldown, and no component content: those inputs are not declared, so a template that sets one fails to compile.",
     "omittedInputs": {
-      "voltTooltip": [
-        "flip",
-        "shift",
-        "container",
-        "showOnOverflow",
-        "useTextContent",
-        "trackPosition",
-        "position",
-        "scrollBehavior",
-        "cooldown"
-      ],
-      "volt-tooltip-arrow": ["padding"]
+      "voltTooltip": ["showOnOverflow", "useTextContent", "trackPosition", "position", "cooldown"]
     },
     "retypedInputs": {
       "voltTooltip": {
         "voltTooltip": "narrower: a string or a TemplateRef; ng-primitives also takes a component type",
         "placement": "same values",
-        "offset": "narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }"
+        "offset": "narrower: a number or { mainAxis, crossAxis }; Quartz has no alignmentAxis",
+        "flip": "narrower: a boolean or { padding, fallbackPlacements }; no other ng-primitives flip options",
+        "shift": "narrower: a boolean or { padding }; no limiter or other ng-primitives shift options",
+        "container": "same values",
+        "scrollBehavior": "same values; unbound hides on scroll instead of repositioning"
       }
     },
     "classification": {
@@ -280,27 +269,19 @@
       "NgpPopoverArrowState"
     ],
     "addedExports": ["VoltPopoverPlacement"],
-    "reason": "ng-primitives popover state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpPopoverPlacement. Quartz 0.16 has no delays, shift, portal container, scroll behaviour, template context, custom anchor, position tracking or reopen cooldown, and the content is a TemplateRef (not a component type): those inputs are not declared, so a template that sets one fails to compile. The arrow is Quartz's measured geometry; its padding is fixed at 4px.",
+    "reason": "ng-primitives popover state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpPopoverPlacement. flip, shift, container, anchor and scrollBehavior map to Quartz 0.17 overlayOptions and overlayAnchor. Quartz has no delays, template context, position tracking, reopen cooldown, 'block' scroll strategy or alignment-axis offset, and the content is a TemplateRef (not a component type): the missing inputs are not declared, so a template that sets one fails to compile.",
     "omittedInputs": {
-      "voltPopover": [
-        "showDelay",
-        "hideDelay",
-        "shift",
-        "container",
-        "scrollBehavior",
-        "context",
-        "anchor",
-        "trackPosition",
-        "cooldown"
-      ],
-      "volt-popover-arrow": ["padding"]
+      "voltPopover": ["showDelay", "hideDelay", "context", "trackPosition", "cooldown"]
     },
     "retypedInputs": {
       "voltPopover": {
         "voltPopover": "narrower: a TemplateRef only; ng-primitives also takes a component type",
         "placement": "same values",
-        "offset": "narrower: a number only; ng-primitives also takes { mainAxis, crossAxis, alignmentAxis }",
-        "flip": "narrower: a boolean only; ng-primitives also takes flip options (fallback placements, padding)"
+        "offset": "narrower: a number or { mainAxis, crossAxis }; Quartz has no alignmentAxis",
+        "flip": "narrower: a boolean or { padding, fallbackPlacements }; no other ng-primitives flip options",
+        "shift": "narrower: a boolean or { padding }; no limiter or other ng-primitives shift options",
+        "container": "same values",
+        "scrollBehavior": "narrower: 'reposition' | 'close'; no 'block', and unbound closes on scroll"
       }
     },
     "classification": {
@@ -362,7 +343,7 @@
     }
   },
   "toolbar": {
-    "reason": "`orientation` is the same two values under another type name. ng-primitives' button also accepts disabled=\"soft\" (disabled yet focusable); Quartz 0.16 has no soft-disabled state, so the Quartz toolbar button takes a boolean.",
+    "reason": "`orientation` is the same two values under another type name. ng-primitives' button also accepts disabled=\"soft\" (disabled yet focusable); Quartz 0.17 has no soft-disabled state, so the Quartz toolbar button takes a boolean.",
     "retypedInputs": {
       "volt-toolbar": {
         "orientation": "same values"

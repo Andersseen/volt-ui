@@ -20,7 +20,7 @@ export const ANGULAR_SUPPORT = '21 and 22';
  * The `@voltui/components` version these facts describe. An installed package older than this can lack
  * an input listed here, so answers carry it and consumers can compare.
  */
-export const LIBRARY_VERSION = '1.5.1';
+export const LIBRARY_VERSION = '1.6.0';
 
 export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = {
   button: {
@@ -208,6 +208,7 @@ export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = {
     useWhen: [
       'Choosing from a list that is too long for radios.',
       'Use the native select directive when you want the platform picker (for example on mobile).',
+      'For thousands of loaded options, put `volt-virtual-options` inside the content: only the rows on screen are mounted.',
     ],
     notFor: [
       'A short fixed list where a native control is enough: use the native select directive.',
@@ -380,6 +381,7 @@ export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = {
     useWhen: [
       'Picking from long lists where typing narrows the options.',
       'Set `filterMode="manual"` and drive `items` yourself for server-side search.',
+      'Add `virtual` for thousands of loaded options: fixed-height rows and unique values.',
     ],
     notFor: [
       'A fixed list the application only needs a native select for.',

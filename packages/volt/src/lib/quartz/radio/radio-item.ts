@@ -14,9 +14,9 @@ import {
 import { RadioDirective } from '@quartz-headless/primitives';
 import { injectAttributeWriter } from '../../quartz-attributes';
 import { forwardAttributesFromHost } from '../../host-forwarding';
-import { VoltQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { VoltRadioGroup } from './radio-group';
+import { injectVoltId } from '../../volt-ids';
 
 /* Quartz Headless backend for `volt-radio-item`; same public contract as the ng-primitives one. */
 @Component({
@@ -60,9 +60,8 @@ export class VoltRadioItem implements AfterViewChecked {
   protected readonly classes = computed(() => cn('flex items-center gap-2', this.class()));
 
   private readonly group = inject(VoltRadioGroup);
-  private readonly ids = inject(VoltQuartzIds);
   private readonly writeAttributes = injectAttributeWriter();
-  protected readonly labelId = this.ids.generate('volt-radio-label');
+  protected readonly labelId = injectVoltId('volt-radio-label');
   private readonly control = viewChild.required<ElementRef<HTMLElement>>('control');
 
   private readonly inlineLabel = viewChild<ElementRef<HTMLElement>>('inlineLabel');

@@ -7,9 +7,10 @@ import {
   type OnInit,
 } from '@angular/core';
 import { AccordionItemDirective } from '@quartz-headless/primitives';
-import { replaceQuartzIds, VoltQuartzIds } from '../../quartz-ids';
+import { replaceQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { VoltAccordion } from './accordion';
+import { injectVoltId } from '../../volt-ids';
 
 /* Quartz Headless backend for `volt-accordion-item`; same public contract as the ng-primitives one. */
 @Component({
@@ -42,7 +43,7 @@ export class VoltAccordionItem implements OnInit {
   private readonly accordion = inject(VoltAccordion);
 
   constructor() {
-    const id = inject(VoltQuartzIds).generate('volt-accordion');
+    const id = injectVoltId('volt-accordion');
     replaceQuartzIds(this.item, { id: `${id}-trigger`, panelId: `${id}-panel` });
   }
 

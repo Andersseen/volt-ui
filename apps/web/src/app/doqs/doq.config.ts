@@ -14,6 +14,7 @@ import {
   InputDescribedByAvailability,
   QuartzAvailability,
   ThemeDensityAvailability,
+  VirtualSelectionAvailability,
 } from './host/availability';
 import { ComponentCatalog } from './host/component-catalog';
 import {
@@ -80,6 +81,7 @@ export const doqConfig = defineDoqConfig({
     'availability-input-describedby': InputDescribedByAvailability,
     'availability-theme-density': ThemeDensityAvailability,
     'availability-custom-themes': CustomThemesAvailability,
+    'availability-virtual-selection': VirtualSelectionAvailability,
   },
   playgrounds: {
     input: {

@@ -295,7 +295,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 21.2.0 is the declared minimum; 22 needs --legacy-peer-deps while Quartz 0.16 declares ^21 peers.
+        # 21.2.0 is the declared minimum.
         # A pull request checks the minimum only; pushes to main and the weekly run check all three.
         angular: ${{ fromJSON(github.event_name == 'pull_request' && '["21.2.0"]' || '["21.2.0", "21", "22"]') }}
     steps:

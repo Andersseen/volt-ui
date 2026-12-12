@@ -26,6 +26,11 @@ import {
 } from '../../host-forwarding';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { cn } from '../../utils';
+import {
+  VOLT_VIRTUAL_HOST,
+  type VoltVirtualHost,
+  type VoltVirtualSource,
+} from '../../virtual-options';
 
 const HOST_CLASSES = 'block w-full';
 
@@ -47,6 +52,7 @@ const HOST_CLASSES = 'block w-full';
       useExisting: forwardRef(() => VoltSelect),
       multi: true,
     },
+    { provide: VOLT_VIRTUAL_HOST, useExisting: forwardRef(() => VoltSelect) },
   ],
   template: `
     <button
@@ -59,8 +65,8 @@ const HOST_CLASSES = 'block w-full';
       [ngpSelectCompareWith]="compareWith()"
       [ngpSelectDropdownContainer]="container()"
       [ngpSelectDropdownFlip]="flip()"
-      [ngpSelectScrollToOption]="scrollToOption()"
-      [ngpSelectOptions]="allOptions()"
+      [ngpSelectScrollToOption]="revealOption()"
+      [ngpSelectOptions]="logicalOptions()"
       [attr.aria-label]="ariaLabel() || ariaLabelAttribute() || null"
       [attr.aria-required]="required() ? 'true' : null"
       [attr.aria-invalid]="formControlState.invalid() ? 'true' : null"
@@ -97,7 +103,7 @@ const HOST_CLASSES = 'block w-full';
     </ng-template>
   `,
 })
-export class VoltSelect implements ControlValueAccessor {
+export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
   protected readonly formControlState = injectFormControlState();
 
   readonly placeholder = input('Select an option');
@@ -133,6 +139,18 @@ export class VoltSelect implements ControlValueAccessor {
   readonly scrollToOption = input<((index: number) => void) | undefined>(undefined);
   readonly allOptions = input<unknown[] | undefined>(undefined);
   readonly displayWith = input<(value: unknown) => string>(value => String(value));
+
+  private readonly virtualSource = signal<VoltVirtualSource | null>(null);
+  /** The whole collection when rows are virtualized: `allOptions`, or a `volt-virtual-options`. */
+  protected readonly logicalOptions = computed(
+    () => this.allOptions() ?? (this.virtualSource()?.items() as unknown[] | undefined)
+  );
+  protected readonly revealOption = computed(() => {
+    const own = this.scrollToOption();
+    if (own) return own;
+    const source = this.virtualSource();
+    return source ? (index: number) => source.scrollToIndex(index) : undefined;
+  });
 
   private readonly controlDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
@@ -236,6 +254,16 @@ export class VoltSelect implements ControlValueAccessor {
     }
 
     return this.displayWith()(value);
+  }
+
+  /** @internal Number of options in the virtualized collection. */
+  logicalSize(): number | null {
+    return this.logicalOptions()?.length ?? null;
+  }
+
+  /** @internal A `volt-virtual-options` inside the popup announces its collection. */
+  setVirtualSource(source: VoltVirtualSource | null): void {
+    this.virtualSource.set(source);
   }
 
   writeValue(value: unknown): void {

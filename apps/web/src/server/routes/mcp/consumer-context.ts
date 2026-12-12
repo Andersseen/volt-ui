@@ -271,7 +271,7 @@ export function buildCliCommand(
 
   if (base === 'quartz') {
     notes.push(
-      'Quartz is experimental. A folder that already holds ng-primitives copies is refused, and the choice is recorded in volt.json. On Angular 22, npm needs --legacy-peer-deps (Quartz 0.16.0 declares ^21 peers).'
+      'Quartz is experimental. A folder that already holds ng-primitives copies is refused, and the choice is recorded in volt.json.'
     );
   }
 
@@ -586,7 +586,7 @@ export function buildCompositionCommand(
   }
   if (base === 'quartz') {
     notes.push(
-      'Quartz is experimental. Package mode imports @voltui/components/quartz and installs @quartz-headless/core and @quartz-headless/primitives (on Angular 22 npm needs --legacy-peer-deps: Quartz 0.16.0 declares ^21 peers). The CLI refuses a project or UI folder that already uses the other engine.'
+      'Quartz is experimental. Package mode imports @voltui/components/quartz and installs @quartz-headless/core and @quartz-headless/primitives. The CLI refuses a project or UI folder that already uses the other engine.'
     );
   }
   if (action === 'diff') {

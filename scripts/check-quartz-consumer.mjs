@@ -30,9 +30,7 @@
  *                     copy apps then use no package CSS at all. Run once per mode for the matrix
  *                     (mode × theme × engine; see specs/v2/plans/20-…, workstream F).
  *
- * Quartz 0.16.0 declares `@angular/*: ^21.0.0` peers. On Angular 22 the install therefore needs
- * `--legacy-peer-deps`; the script tries a strict install first and reports the peer gap rather
- * than hiding it (set `--strict-peers` to make the gap a failure).
+ * Every install is a strict one: an Angular version the peer ranges do not admit fails the check.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -57,7 +55,6 @@ const args = process.argv.slice(2);
 const version = args.find(a => /^\d+(\.\d+){0,2}$/.test(a));
 const keep = args.includes('--keep');
 const noBuild = args.includes('--no-build');
-const strictPeers = args.includes('--strict-peers');
 const themeMode = args.find(a => a.startsWith('--theme='))?.slice(8) ?? 'package';
 if (!['package', 'local'].includes(themeMode)) {
   console.error(`--theme must be package or local, not "${themeMode}"`);
@@ -157,31 +154,15 @@ writeFileSync(
     2
   )
 );
-const install = (extra = []) =>
-  spawnSync('npx', ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund', ...extra], {
-    cwd: app,
-    env,
-    encoding: 'utf8',
-  });
-let peerGap = null;
 console.log(`\n▶ install Angular ${range}, the packed tarball and Quartz ${quartzVersion}`);
-let result = install();
+const result = spawnSync('npx', ['--yes', 'npm@11', 'install', '--no-audit', '--no-fund'], {
+  cwd: app,
+  env,
+  encoding: 'utf8',
+});
 if (result.status !== 0) {
-  peerGap = `${result.stderr}`
-    .split('\n')
-    .filter(l => /peer|ERESOLVE|Found:|Could not/.test(l))
-    .slice(0, 8)
-    .join('\n');
-  console.warn(
-    `\n⚠ strict peer resolution failed — the PEER GAP for Angular ${version}:\n${peerGap}`
-  );
-  if (strictPeers) fail('--strict-peers: peer ranges do not admit this Angular version.');
-  console.warn('  retrying with --legacy-peer-deps (evidence of runtime behaviour only)');
-  result = install(['--legacy-peer-deps']);
-  if (result.status !== 0) {
-    console.error(result.stderr);
-    fail('install failed even with --legacy-peer-deps');
-  }
+  console.error(result.stderr);
+  fail(`strict install failed for Angular ${version}`);
 }
 
 // 3. two apps from one template
@@ -602,7 +583,6 @@ writeFileSync(
       sizes: Object.fromEntries(
         Object.entries(sizes).map(([k, v]) => [k, { raw: v.raw, gzip: v.gzip }])
       ),
-      peerGap: Boolean(peerGap),
     },
     null,
     2
@@ -629,9 +609,8 @@ if (evidenceDir) {
         quartzPrimitives: installed('@quartz-headless/primitives'),
         ngPrimitives: installed('ng-primitives'),
         theme: themeMode,
-        strictPeerResolution: peerGap ? 'FAIL' : 'PASS',
-        installedWith: peerGap ? 'npm install --legacy-peer-deps' : 'npm install (strict)',
-        peerGap,
+        strictPeerResolution: 'PASS',
+        installedWith: 'npm install (strict)',
         isolation: leaks.length ? leaks : 'PASS',
         sizes: Object.fromEntries(
           Object.entries(sizes).map(([k, v]) => [k, { raw: v.raw, gzip: v.gzip }])
@@ -701,6 +680,5 @@ if (playwright.status !== 0)
   fail(`Angular ${version}: the browser contract failed against the packed package.`);
 console.log(
   `\n✔ Angular ${angularVersion} (${themeMode} theme): install, strict AOT, SSR prerender, hydration, isolation and browser contract pass` +
-    (peerGap ? ' (WITH --legacy-peer-deps: Quartz peers do not admit this Angular major)' : '') +
     '.'
 );

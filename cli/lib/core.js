@@ -132,7 +132,7 @@ function targetUsesNgPrimitives(targetDir) {
   return false;
 }
 
-const { SHARED_LIB_FILES } = require('./shared-files');
+const { SHARED_LIB_FILES, withSharedImports } = require('./shared-files');
 
 // ---------------------------------------------------------------------------
 // Package manager detection
@@ -307,7 +307,9 @@ function detectSharedFileDependencies(componentNames, manifest, base = DEFAULT_B
     }
   }
 
-  return Array.from(shared);
+  return withSharedImports(shared, file =>
+    fs.readFileSync(path.join(componentsRoot, file), 'utf-8')
+  );
 }
 
 // ---------------------------------------------------------------------------

@@ -190,7 +190,7 @@ payload is **not** verifying it. To verify registry signatures and Sigstore atte
 empty project and run npm's verifier:
 
 ```bash
-npm install --ignore-scripts @voltui/components@<version> --legacy-peer-deps && npm audit signatures
+npm install --ignore-scripts @voltui/components@<version> && npm audit signatures
 ```
 
 ## Cutting a release

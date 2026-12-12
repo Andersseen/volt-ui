@@ -9,3 +9,9 @@ export {
   type NgpPopoverArrowProps,
   type NgpPopoverArrowState,
 } from 'ng-primitives/popover';
+export type {
+  VoltOverlayContainer,
+  VoltOverlayFlip,
+  VoltOverlayOffset,
+  VoltOverlayShift,
+} from '../../overlay-types';

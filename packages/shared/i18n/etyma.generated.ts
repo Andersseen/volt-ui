@@ -257,6 +257,8 @@ export default defineMessageContract({
     "components.checkbox.description",
     "components.checkbox.title",
     "components.combobox.description",
+    "components.combobox.longListsDescription",
+    "components.combobox.longListsTitle",
     "components.combobox.title",
     "components.datePicker.description",
     "components.datePicker.guidance.disabled",

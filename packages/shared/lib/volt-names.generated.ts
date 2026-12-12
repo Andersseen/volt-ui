@@ -194,6 +194,11 @@ export const VOLT_NAMES: VoltNames = {
     VoltNavigationMenuList: 'navigation-menu',
     VoltNavigationMenuTrigger: 'navigation-menu',
     VoltNavigationMenuVariant: 'navigation-menu',
+    voltOptionKey: 'select',
+    VoltOverlayContainer: 'popover',
+    VoltOverlayFlip: 'popover',
+    VoltOverlayOffset: 'popover',
+    VoltOverlayShift: 'popover',
     VoltPagination: 'pagination',
     VoltPaginationButton: 'pagination',
     VoltPaginationFirst: 'pagination',
@@ -273,6 +278,8 @@ export const VOLT_NAMES: VoltNames = {
     VoltTooltip: 'tooltip',
     VoltTooltipArrow: 'tooltip',
     VoltTooltipContent: 'tooltip',
+    VoltVirtualOptions: 'select',
+    VoltVirtualSource: 'select',
   },
   elements: [
     'volt-accordion',
@@ -402,6 +409,7 @@ export const VOLT_NAMES: VoltNames = {
     'volt-toolbar',
     'volt-tooltip-arrow',
     'volt-tooltip-content',
+    'volt-virtual-options',
   ],
   attributes: [
     'voltAutofill',

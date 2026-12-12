@@ -56,6 +56,11 @@ Local list → default. A server decides what matches → `filterMode="manual"`:
   empty answer. Never feed server results to the local filter.
 - Objects as values need `[itemLabel]`, `[compareWith]` and `[trackByFn]` keyed on a stable id.
 
+## Long lists
+
+Thousands of loaded options: `virtual` on a Combobox, `volt-virtual-options` inside a Select's content
+(from 1.6). Fixed-height rows and unique values; no groups, variable heights or remote paging.
+
 ## Async save
 
 Keep the submit button enabled-looking but guarded (`aria-disabled` + `aria-busy`) while pending,

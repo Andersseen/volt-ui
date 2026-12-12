@@ -7,6 +7,7 @@ import {
   VoltSelectItem,
   VoltSelectLabel,
   VoltSelectSeparator,
+  VoltVirtualOptions,
 } from 'volt';
 
 /** The trigger shows `displayWith(value)`; by default that is `String(value)`, so give it the label. */
@@ -31,6 +32,7 @@ const meta: Meta<VoltSelect> = {
         VoltSelectLabel,
         VoltSelectSeparator,
         VoltNativeSelect,
+        VoltVirtualOptions,
         ReactiveFormsModule,
       ],
     }),
@@ -112,5 +114,24 @@ export const NativeSelect: Story = {
         <option value="banana">Banana</option>
         <option value="blueberry">Blueberry</option>
       </select>`,
+  }),
+};
+
+const CUSTOMERS = Array.from({ length: 10_000 }, (_, id) => `Customer ${id + 1}`);
+
+export const LongList: Story = {
+  name: 'Long list (10,000 options, virtualized)',
+  render: () => ({
+    props: { customers: CUSTOMERS },
+    template: `
+      <volt-select class="w-64" aria-label="Customer" placeholder="Pick a customer">
+        <volt-select-content>
+          <volt-virtual-options [items]="customers" [itemSize]="32">
+            <ng-template let-customer let-index="index">
+              <volt-select-item [value]="customer" [index]="index">{{ customer }}</volt-select-item>
+            </ng-template>
+          </volt-virtual-options>
+        </volt-select-content>
+      </volt-select>`,
   }),
 };

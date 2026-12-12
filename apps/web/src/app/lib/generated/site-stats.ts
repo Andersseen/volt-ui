@@ -2,7 +2,7 @@
 // Regenerate with: pnpm stats (structural only) or pnpm stats:full (re-runs the suite).
 export const SITE_STATS = {
   /** packages/volt/package.json: the next release. NOT what the site advertises as installable. */
-  sourceVersion: '1.5.1',
+  sourceVersion: '1.6.0',
   /** npm's `latest` for @voltui/components, read at build time with the last known value as fallback. */
   publishedVersion: '1.5.1',
   components: 44,

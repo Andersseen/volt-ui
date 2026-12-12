@@ -6,12 +6,14 @@ import {
   Component,
   computed,
   contentChild,
+  DOCUMENT,
   effect,
   ElementRef,
   forwardRef,
   inject,
   input,
   model,
+  numberAttribute,
   output,
   signal,
   TemplateRef,
@@ -33,6 +35,9 @@ import { injectFormControlState } from '../../form-control-state';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { onLabelClick } from '../../label-click';
 import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
+import { VOLT_VIRTUAL_HOST, VoltVirtualOptions, voltOptionKey } from '../../virtual-options';
+import type { VoltOverlayContainer, VoltOverlayFlip } from '../../overlay-types';
+import { flipEnabled, toOverlayOptions } from '../../quartz-overlay-options';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -56,9 +61,8 @@ type VoltComboboxPlacement =
  * Quartz's `ComboboxDirective` owns the popup (opened on focus, typing, ArrowDown/ArrowUp or the
  * toggle; closed on Escape, Tab, an outside pointer or a selection), the listbox and the
  * active-descendant navigation, and the option choice (single, multiple, `allowDeselect`,
- * `compareWith`). Volt keeps what its contract promises and Quartz 0.16 does not:
+ * `compareWith`). Volt keeps what its contract promises and Quartz 0.17 does not:
  *
- *  - the option the user moved to stays highlighted, whatever Quartz had deferred;
  *  - the value is Volt's (`value`, Forms). Quartz drops a single selection as soon as the typed
  *    text stops matching its label; Volt keeps it while the user searches and writes its label
  *    back when the list closes, as the default backend does;
@@ -67,7 +71,7 @@ type VoltComboboxPlacement =
  *  - local filtering by `itemLabel` (`filterMode="local"`) or none at all (`"manual"`): Quartz's
  *    own filter is not used, so remote results are never filtered twice;
  *  - one polite live region outside the popup for loading, result-count and empty announcements
- *    (Quartz 0.16 only exposes `aria-busy`); the visible loading and empty rows are aria-hidden;
+ *    (Quartz 0.17 only exposes `aria-busy`); the visible loading and empty rows are aria-hidden;
  *  - its own ControlValueAccessor (never `@quartz-headless/primitives/forms`).
  */
 @Component({
@@ -80,6 +84,7 @@ type VoltComboboxPlacement =
     ComboboxTriggerDirective,
     ComboboxListboxDirective,
     VoltComboboxOption,
+    VoltVirtualOptions,
     NgTemplateOutlet,
   ],
   providers: [
@@ -88,6 +93,8 @@ type VoltComboboxPlacement =
       useExisting: forwardRef(() => VoltCombobox),
       multi: true,
     },
+    // The virtual list is this component's own: it must not announce itself to a surrounding select.
+    { provide: VOLT_VIRTUAL_HOST, useValue: null },
   ],
   host: {
     '[class]': 'classes()',
@@ -97,7 +104,6 @@ type VoltComboboxPlacement =
       #root
       qzCombobox
       tabindex="-1"
-      (keydown)="keepNavigatedOption($event)"
       [content]="panel"
       [multiple]="multiple()"
       [disabled]="isDisabled()"
@@ -105,7 +111,9 @@ type VoltComboboxPlacement =
       [compareWith]="compareWith()"
       [displayWith]="itemLabel()"
       [placement]="dropdownPlacement()"
-      [flip]="flip()"
+      [flip]="flipOn()"
+      [overlayOptions]="overlayOptions()"
+      [virtualSelection]="$any(virtualSelection())"
       [offset]="0"
       [matchAnchorWidth]="false"
       [openOnFocus]="openOnFocus()"
@@ -205,25 +213,55 @@ type VoltComboboxPlacement =
               {{ loadingText() }}
             </div>
           }
-          @for (item of filteredItems(); track trackByFn()($index, item)) {
-            <volt-combobox-option [value]="item" [index]="$index">
-              <ng-container
-                *ngTemplateOutlet="
-                  optionTemplate() || defaultTemplate;
-                  context: { $implicit: item }
-                "
-              />
-            </volt-combobox-option>
-          } @empty {
-            @if (!loading()) {
-              <div
-                class="px-inset-xs py-item-y text-sm text-muted-foreground"
-                role="presentation"
-                data-combobox-empty
-                aria-hidden="true"
+          @if (virtual() && filteredItems().length) {
+            <volt-virtual-options
+              [items]="filteredItems()"
+              [itemSize]="itemSize()"
+              [height]="230"
+              [itemLabel]="itemLabel()"
+              [itemDisabled]="itemDisabled()"
+              [rowTemplate]="row"
+            />
+            <ng-template #row let-item let-index="index">
+              <volt-combobox-option
+                [value]="item"
+                [index]="index"
+                [disabled]="itemDisabled()(item)"
+                [virtualKey]="optionKey(item)"
               >
-                {{ emptyText() }}
-              </div>
+                <ng-container
+                  *ngTemplateOutlet="
+                    optionTemplate() || defaultTemplate;
+                    context: { $implicit: item }
+                  "
+                />
+              </volt-combobox-option>
+            </ng-template>
+          } @else {
+            @for (item of filteredItems(); track trackByFn()($index, item)) {
+              <volt-combobox-option
+                [value]="item"
+                [index]="$index"
+                [disabled]="itemDisabled()(item)"
+              >
+                <ng-container
+                  *ngTemplateOutlet="
+                    optionTemplate() || defaultTemplate;
+                    context: { $implicit: item }
+                  "
+                />
+              </volt-combobox-option>
+            } @empty {
+              @if (!loading()) {
+                <div
+                  class="px-inset-xs py-item-y text-sm text-muted-foreground"
+                  role="presentation"
+                  data-combobox-empty
+                  aria-hidden="true"
+                >
+                  {{ emptyText() }}
+                </div>
+              }
             }
           }
         </div>
@@ -261,7 +299,18 @@ export class VoltCombobox implements ControlValueAccessor {
   readonly allowDeselect = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
   readonly dropdownPlacement = input<VoltComboboxPlacement>('bottom');
-  readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
+  readonly flip = input<VoltOverlayFlip | string>(true);
+  /** Element (or selector) the popup is rendered into; `'body'` is Quartz's own layer. */
+  readonly container = input<VoltOverlayContainer>('body');
+  protected readonly flipOn = computed(() => flipEnabled(this.flip()));
+  private readonly document = inject(DOCUMENT);
+  protected readonly overlayOptions = computed(() => {
+    const flip = this.flip();
+    return toOverlayOptions(
+      { container: this.container(), flip: typeof flip === 'string' ? undefined : flip },
+      this.document
+    );
+  });
 
   /**
    * The options to show. With `filterMode="local"` (default) they are narrowed by `itemLabel` as
@@ -298,6 +347,39 @@ export class VoltCombobox implements ControlValueAccessor {
     typeof item === 'string' ? item : String(item)
   );
   readonly trackByFn = input<(index: number, item: unknown) => unknown>((_i, item) => item);
+  /** Items that are listed but cannot be chosen. */
+  readonly itemDisabled = input<(item: unknown) => boolean>(() => false);
+  /**
+   * Mount only the rows on screen, for long lists. Every row is `itemSize` pixels tall; values must
+   * be unique. Variable heights, groups and remote pagination are not supported.
+   */
+  readonly virtual = input<boolean, unknown>(false, { transform: booleanAttribute });
+  /** Height of a row of a `virtual` list, in pixels. */
+  readonly itemSize = input<number, unknown>(36, { transform: numberAttribute });
+
+  private readonly virtualList = viewChild(VoltVirtualOptions);
+  /** The row asked for before the list existed. */
+  private readonly pendingReveal = signal<number | null>(null);
+  protected readonly reveal = (index: number): void => {
+    const list = this.virtualList();
+    if (list) list.scrollToIndex(index);
+    else this.pendingReveal.set(index);
+  };
+  protected readonly optionKey = voltOptionKey;
+  protected readonly virtualSelection = computed(() => {
+    if (!this.virtual()) return null;
+    const label = this.itemLabel();
+    const disabled = this.itemDisabled();
+    return {
+      items: this.filteredItems().map(value => ({
+        key: voltOptionKey(value),
+        value,
+        label: label(value),
+        disabled: disabled(value),
+      })),
+      scrollToIndex: this.reveal,
+    };
+  });
   readonly optionTemplate = contentChild<TemplateRef<unknown>>(TemplateRef);
 
   private readonly combobox = viewChild.required(ComboboxDirective);
@@ -323,7 +405,7 @@ export class VoltCombobox implements ControlValueAccessor {
   /** The popup is as wide as the whole field (input and toggle), measured when it opens. */
   protected readonly panelWidth = signal<number | null>(null);
   /**
-   * Quartz 0.16 anchors the popup to the `<input>`; Volt's popup belongs to the whole field (input
+   * Quartz 0.17 anchors the popup to the `<input>`; Volt's popup belongs to the whole field (input
    * and toggle). The difference between the two boxes, on the edge the placement aligns, moves the
    * popup from where Quartz put it to where the field is.
    */
@@ -347,6 +429,15 @@ export class VoltCombobox implements ControlValueAccessor {
   protected onTouched: () => void = () => {};
 
   constructor() {
+    effect(() => {
+      const list = this.virtualList();
+      const index = this.pendingReveal();
+      if (!list || index === null) return;
+      untracked(() => {
+        this.pendingReveal.set(null);
+        list.scrollToIndex(index);
+      });
+    });
     forwardDescribedBy(
       this.ariaDescribedby,
       () => this.inputRef().nativeElement,
@@ -366,7 +457,7 @@ export class VoltCombobox implements ControlValueAccessor {
       untracked(() => this.showValue(value));
     });
     /*
-     * Quartz 0.16 drops its selection as soon as the text stops matching it, and its own value
+     * Quartz 0.17 drops its selection as soon as the text stops matching it, and its own value
      * effect then rewrites the input from that (now empty) selection: the edit that caused it is
      * lost — "Angular" plus one keystroke becomes an empty field. The text the user typed is kept
      * here and put back once that effect has run.
@@ -391,29 +482,7 @@ export class VoltCombobox implements ControlValueAccessor {
   private readonly typedText = signal<string | null>(null);
   private typedCaret: number | null = null;
 
-  /** Counts typing, so a newer query wins over an older navigation. */
-  private typingRevision = 0;
-
-  /*
-   * Quartz 0.16 highlights the first option from an animation frame it queues on each keystroke. An
-   * arrow pressed before that frame runs would be undone, and Enter would commit the first option.
-   * Frames run in the order they were requested, so the one queued here runs after Quartz's and puts
-   * the user's option back. This listener is on the root: the input's own has already moved.
-   */
-  protected keepNavigatedOption(event: KeyboardEvent): void {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    const view = this.root().nativeElement.ownerDocument.defaultView;
-    const chosen = this.combobox().activeId();
-    const revision = this.typingRevision;
-    if (!view || !chosen) return;
-    view.requestAnimationFrame(() => {
-      // `setActive` ignores an option that is gone or disabled by now.
-      if (this.open() && revision === this.typingRevision) this.combobox().setActive(chosen);
-    });
-  }
-
   protected onFilterChange(event: Event): void {
-    this.typingRevision++;
     const text = (event.target as HTMLInputElement).value;
     this.typedCaret = (event.target as HTMLInputElement).selectionStart;
     this.typedQuery.set(text);

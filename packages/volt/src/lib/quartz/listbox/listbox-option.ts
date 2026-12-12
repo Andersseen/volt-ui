@@ -12,9 +12,10 @@ import {
   listboxOptionVariants,
   type ListboxOptionVariants,
 } from '../../components/listbox/variants';
-import { replaceQuartzIds, VoltQuartzIds } from '../../quartz-ids';
+import { replaceQuartzIds } from '../../quartz-ids';
 import { cn } from '../../utils';
 import { VoltListbox } from './listbox';
+import { injectVoltId } from '../../volt-ids';
 
 /*
  * `data-selected` / `data-active` / `data-disabled` are written here so Volt's option classes
@@ -60,7 +61,7 @@ export class VoltListboxOption<T = unknown> implements OnInit {
   );
 
   constructor() {
-    replaceQuartzIds(this.quartz, { id: inject(VoltQuartzIds).generate('volt-listbox-option') });
+    replaceQuartzIds(this.quartz, { id: injectVoltId('volt-listbox-option') });
   }
 
   ngOnInit(): void {
