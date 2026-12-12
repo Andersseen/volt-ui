@@ -8,8 +8,9 @@ import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
 import { BLOCK_CATEGORIES } from '../../lib/blocks-metadata';
 import { HeroShelf } from './hero-shelf';
 
-const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
 import { ScanLines } from './scan-lines';
+
+const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
 
 /**
  * The first screen: the promise, centred, over a shelf of three real blocks, with a field of lines
@@ -31,7 +32,7 @@ import { ScanLines } from './scan-lines';
   ],
   template: `
     <section
-      class="hero relative isolate flex min-h-[calc(100svh-3.5rem-1px)] flex-col overflow-hidden border-b border-border/60 sm:min-h-[calc(100svh-4rem-1px)] lg:h-[calc(100svh-4rem-1px)] lg:min-h-[36rem]"
+      class="hero relative isolate flex min-h-[calc(100svh-3.5rem-1px)] flex-col overflow-hidden border-b border-border/60 sm:min-h-[calc(100svh-4rem-1px)]"
     >
       <app-scan-lines class="hero-lines -z-10" />
       <div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48"></div>
@@ -102,17 +103,14 @@ import { ScanLines } from './scan-lines';
         </nav>
       </div>
 
-      <!-- The shelf peeks in from the bottom edge of the first screen, cut by a fade. -->
-      <div class="mx-auto w-full max-w-6xl shrink-0 px-4 sm:px-6">
+      <div class="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 sm:pb-10">
         <!-- The shelf shows examples with invented prices and copy: say so, outside the frames. -->
         <p
           class="reveal-up reveal-delay-4 mb-2 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground"
         >
           {{ t('recipes.home.samplePreview') }}
         </p>
-        <div class="shelf-peek">
-          <app-hero-shelf class="reveal-up reveal-delay-4 text-left" />
-        </div>
+        <app-hero-shelf class="reveal-up reveal-delay-4 text-left" />
       </div>
     </section>
   `,
@@ -124,14 +122,6 @@ import { ScanLines } from './scan-lines';
     /* The lines fade out at the sides, so the hero has no hard edges. */
     .hero-lines {
       mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
-    }
-
-    .shelf-peek {
-      height: clamp(8rem, 30svh, 22rem);
-      overflow: hidden;
-      mask-image: linear-gradient(to bottom, black 55%, transparent);
-      /* Room above the fanned side windows, which sit lower than the middle one. */
-      padding-top: 0.5rem;
     }
 
     .hero-fade {

@@ -6,27 +6,23 @@ import { BlockThumbnail } from '../block-thumbnail';
 
 /** The three blocks on the shelf: route slug and the file a visitor would copy, left to right. */
 const SHELF = [
-  { slug: 'hero', file: 'hero-spotlight.ts', place: 'left' },
-  { slug: 'pricing', file: 'pricing-tiers.ts', place: 'center' },
-  { slug: 'bento', file: 'feature-bento.ts', place: 'right' },
+  { slug: 'hero', file: 'hero-spotlight.ts', featured: false },
+  { slug: 'pricing', file: 'pricing-tiers.ts', featured: true },
+  { slug: 'bento', file: 'feature-bento.ts', featured: false },
 ] as const;
 
-/**
- * Three real blocks fanned out under the headline, the middle one forward. Each is a live render
- * captioned with the file it is and linked to its page; under the pointer a block straightens up
- * and comes forward. Below `md` only the middle one is shown, flat.
- */
+/** Three live previews with the middle card raised. On narrow screens only the middle appears. */
 @Component({
   selector: 'app-hero-shelf',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, VoltCard, BlockThumbnail],
   host: { class: 'block' },
   template: `
-    <ul class="shelf">
+    <ul class="grid gap-4 md:grid-cols-3">
       @for (block of shelf; track block.slug) {
-        <li class="slot" [attr.data-place]="block.place">
+        <li [class]="block.featured ? 'min-w-0' : 'hidden min-w-0 md:mt-6 md:block'">
           <volt-card
-            class="window group relative overflow-hidden rounded-xl bg-background p-0 focus-within:ring-2 focus-within:ring-ring"
+            class="window group relative overflow-hidden rounded-xl bg-background p-0 transition-colors hover:border-primary focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring motion-reduce:transition-none"
           >
             <div class="relative aspect-[16/10] overflow-hidden">
               <app-block-thumbnail [slug]="block.slug" />
@@ -39,7 +35,9 @@ const SHELF = [
                 class="stretched truncate group-hover:text-primary focus-visible:outline-none"
                 >blocks/{{ block.file }}</a
               >
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"
+              <span
+                aria-hidden="true"
+                class="group-hover:text-primary group-focus-within:text-primary"
                 >→</span
               >
             </div>
@@ -49,14 +47,6 @@ const SHELF = [
     </ul>
   `,
   styles: `
-    .shelf {
-      display: grid;
-    }
-
-    .slot:not([data-place='center']) {
-      display: none;
-    }
-
     .window {
       box-shadow:
         0 0 0 1px color-mix(in oklch, var(--primary) 16%, transparent),
@@ -68,54 +58,6 @@ const SHELF = [
       position: absolute;
       inset: 0;
       z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .shelf {
-        grid-template-columns: 1fr 1.25fr 1fr;
-        align-items: start;
-        perspective: 1600px;
-      }
-
-      .slot:not([data-place='center']) {
-        display: block;
-      }
-
-      .slot {
-        transition:
-          transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-          z-index 0s;
-      }
-
-      .slot[data-place='left'] {
-        z-index: 1;
-        margin-right: -5%;
-        transform: translateY(3.5rem) rotateY(16deg) scale(0.94);
-        transform-origin: right center;
-      }
-
-      .slot[data-place='center'] {
-        z-index: 2;
-      }
-
-      .slot[data-place='right'] {
-        z-index: 1;
-        margin-left: -5%;
-        transform: translateY(3.5rem) rotateY(-16deg) scale(0.94);
-        transform-origin: left center;
-      }
-
-      .slot:hover,
-      .slot:focus-within {
-        z-index: 3;
-        transform: translateY(-0.5rem) scale(1.02);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slot {
-        transition: none;
-      }
     }
   `,
 })

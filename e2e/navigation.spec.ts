@@ -61,6 +61,21 @@ test.describe('Site navigation', () => {
     await expect(page.getByRole('heading', { name: 'Design your system.' })).toBeVisible();
   });
 
+  test('keeps the tablet header inside the viewport and opens the navigation drawer', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 900 });
+    await page.goto('/');
+
+    const menu = page.getByRole('button', { name: 'Open menu' });
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768);
+
+    await menu.click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Docs', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/introduction$/);
+  });
+
   test('marks the current docs sidebar link with theme-safe text and boundary contrast', async ({
     page,
   }) => {
