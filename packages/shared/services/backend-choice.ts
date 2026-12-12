@@ -39,6 +39,7 @@ export class BackendStore {
 
 /** A valid-or-not value from the URL, else from storage. Storage may be blocked: then null. */
 export function readChoice(param: string, key: string): string | null {
+  if (typeof window === 'undefined') return null;
   const fromUrl = new URLSearchParams(window.location.search).get(param);
   if (fromUrl) return fromUrl;
   try {
