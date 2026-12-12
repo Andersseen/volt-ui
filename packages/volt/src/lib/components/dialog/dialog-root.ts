@@ -122,16 +122,18 @@ export class VoltDialogRoot<R = unknown> {
       });
       this.ref = ref;
 
+      // The state follows at once, so a `true` written during the exit animation opens again;
+      // `closed` is emitted when the dialog is gone.
+      void ref.closing.then(() => {
+        if (this.destroyed || this.ref !== ref) return;
+        this.ref = null;
+        this.open.set(false);
+        // Let the parent's `[open]` binding record this `false` before `closed` is emitted.
+        // Without it a handler writing `true` back changes nothing Angular can see.
+        this.changeDetector.detectChanges();
+      });
       void ref.closed.then(result => {
-        if (this.destroyed) return;
-        if (this.ref === ref) {
-          this.ref = null;
-          this.open.set(false);
-          // Let the parent's `[open]` binding record this `false` before `closed` is emitted.
-          // Without it a handler writing `true` back changes nothing Angular can see.
-          this.changeDetector.detectChanges();
-        }
-        this.closed.emit(result);
+        if (!this.destroyed) this.closed.emit(result);
       });
     } else if (!shouldOpen && this.ref) {
       const ref = this.ref;
