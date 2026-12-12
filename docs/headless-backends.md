@@ -9,14 +9,14 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 > as capabilities in `packages/shared/lib/release-capabilities.ts` and checked against npm by `pnpm check:published`.
 > The whole backend is experimental; ng-primitives stays the recommended default.
 
-|                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                   |
-| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Package import  | `@voltui/components`           | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
-| CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
-| Components      | every family                   | every family (see the table below), both application starters and all 63 compositions            |
-| Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.17.0` (optional peers)                |
-| Angular         | 21.2+ and 22                   | 21.2+ and 22                                                                                     |
-| Quartz version  | n/a                            | `0.17.0`                                                                                         |
+|                 | ng-primitives (default)                                           | Quartz Headless (experimental)                                                                   |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Package import  | `@voltui/components`                                              | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
+| CLI             | `volt add checkbox`                                               | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
+| Components      | every family                                                      | every family (see the table below), both application starters and all 63 compositions            |
+| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.17.0` (optional peers)                |
+| Angular         | 22 verified on this candidate; 21.2 is run by the pull request CI | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)                                       |
+| Quartz version  | n/a                                                               | `0.17.0`                                                                                         |
 
 Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro),
 density, dark mode, scoped `[voltTheme]` and Theme Studio exports are independent of the backend: the Quartz
@@ -639,7 +639,7 @@ the shared API.
 | Accessibility         | axe (WCAG 2.2 AA tags) and ARIA contracts pass; virtualized options state position and set size        | `e2e/quartz-consumer`, not a conformance claim                     |
 | Keyboard              | Contracts and the admin keyboard flow pass; two Quartz-only defects were found and fixed in 1.7        | upstream finding 8, Safari trigger focus                           |
 | Browsers              | Chromium, Firefox, WebKit (Playwright); no real Safari or mobile device run                            | contract and consumer suites                                       |
-| Angular               | 21.2 and 22                                                                                            | `node scripts/check-quartz-consumer.mjs 21.2.0` and `22`           |
+| Angular               | 22 verified on this candidate; 21.2 is run by the pull request CI                                      | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)         |
 | SSR and hydration     | Packed apps prerender and hydrate without console errors                                               | the same script                                                    |
 | Forms                 | Volt's own `ControlValueAccessor` on both engines                                                      | `headless`, `selection` and `coverage` contracts                   |
 | CLI copy              | Copied apps build and pass the browser suite without `@voltui/components`                              | the same script (`*-copy` builds)                                  |

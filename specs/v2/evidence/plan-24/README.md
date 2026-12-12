@@ -91,3 +91,24 @@ Limitations: one machine, headless, Chromium only; no CPU throttling, timers or 
 
 Findings 1 to 7 are numbered as in `docs/headless-backends.md` and were checked again on Quartz 0.17.0. No upstream
 repository was modified and nothing was reported upstream from here.
+
+## Validation on the branch
+
+| Gate                                                                                                                                                                               | Result                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Lint, typecheck (library, apps, Storybook), library build                                                                                                                          | passed                                                                                         |
+| `check:generated`, `check:examples`, `check:mcp-examples`, `check:backend-migration`, `check:copied-source`                                                                        | passed                                                                                         |
+| `check:workflows`, `check:licenses`, `check:ai-docs`, `check:docs-completeness`, `check:contrast`, `check:package-docs`, `check:storybook`, `check:dogfood`, `check:visual-parity` | passed                                                                                         |
+| `check:upgrade` from 1.6.0 and 1.4.0                                                                                                                                               | passed, after teaching it about a second changed shared helper                                 |
+| Unit suite, 8 shards                                                                                                                                                               | 251 files, 3307 passed, 5 skipped (one stale Recipes catalog mirror found and fixed)           |
+| Browser contracts                                                                                                                                                                  | Chromium 439 passed, 2 skipped; Firefox 436, 5; WebKit 432, 9; no failures                     |
+| Visual parity, three browsers                                                                                                                                                      | 135 passed                                                                                     |
+| Consumer browser suite (`playwright.consumer.config.ts`), three browsers                                                                                                           | 80 passed, 1 skipped                                                                           |
+| `check-quartz-consumer` 22                                                                                                                                                         | 664 passed, 14 skipped                                                                         |
+| `release:readiness`                                                                                                                                                                | not ready by design: components and CLI changed since 1.6.0 and need the minor bump at release |
+| `prettier --check .`                                                                                                                                                               | 8 warnings, all in files this branch does not touch                                            |
+
+**Not run on this machine after the last changes**, left to the pull request CI: coverage, production builds of both
+apps, SSR and SEO checks, Storybook build and tests, the docs and Recipes browser suites, `check:consumer`,
+`check-quartz-consumer` 21.2.0, `check:angular-compat`, `check:published`. They were cut to keep the machine's memory
+within bounds; none of them is reported as passed.
