@@ -343,6 +343,17 @@ export class VoltDialogService {
   }
 }
 
+/**
+ * Puts focus on a trigger before it opens a modal. The dialog returns focus to what had it, and
+ * Safari does not focus a button that is clicked: without this it would return to `<body>`.
+ */
+export function focusTrigger(host: HTMLElement): void {
+  if (host.contains(host.ownerDocument.activeElement)) return;
+  const selector = 'button, a[href], input, [tabindex]';
+  const control = host.matches(selector) ? host : host.querySelector<HTMLElement>(selector);
+  control?.focus({ preventScroll: true });
+}
+
 /** Resolves when the content's exit animation (if any) has finished. */
 function waitForExit(content: () => HTMLElement | null): Promise<void> {
   return new Promise(resolve => {

@@ -367,3 +367,19 @@ for (const engine of ENGINES) {
     });
   });
 }
+
+// Safari does not focus a button that is clicked, so "return focus to what had it" is not enough:
+// the trigger is where focus belongs after its drawer closes.
+for (const engine of ['ng-primitives', 'quartz'] as const) {
+  test(`${engine}: a drawer opened with the pointer returns focus to its trigger`, async ({
+    page,
+  }) => {
+    await page.goto(`/two-engine.html#${engine}/drawer-form`);
+    const trigger = page.locator('#open-drawer');
+    await trigger.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Cancelar' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+}

@@ -1,6 +1,7 @@
 import {
   booleanAttribute,
   Directive,
+  ElementRef,
   inject,
   input,
   output,
@@ -8,6 +9,7 @@ import {
   type TemplateRef,
 } from '@angular/core';
 import {
+  focusTrigger,
   type VoltDialogContext,
   type VoltDialogRef,
   VoltDialogService,
@@ -28,6 +30,7 @@ import {
 })
 export class VoltDrawer {
   private readonly dialogs = inject(VoltDialogService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly voltDrawer = input<TemplateRef<VoltDialogContext> | undefined>(undefined);
   readonly closeOnEscape = input<boolean, unknown>(true, { transform: booleanAttribute });
@@ -39,6 +42,7 @@ export class VoltDrawer {
   protected show(): void {
     const template = this.voltDrawer();
     if (!template || this.ref) return;
+    focusTrigger(this.host.nativeElement);
     const ref = this.dialogs.open(template, { closeOnEscape: this.closeOnEscape() }, 'drawer');
     this.ref = ref;
     this.open.set(true);
