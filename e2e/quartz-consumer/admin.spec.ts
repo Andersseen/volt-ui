@@ -61,6 +61,8 @@ for (const [name, url] of APPS) {
       const edit = page.getByRole('button', { name: 'Edit Cobalt Studio' });
       await edit.click();
       await expect(drawer(page)).toBeVisible();
+      // Nothing is wrong yet, so nothing is announced as an error.
+      await expect(drawer(page).getByRole('alert')).toHaveCount(0);
       await scan('edit drawer');
       const company = drawer(page)
         .getByRole('textbox', { name: 'Registered' })
@@ -87,6 +89,13 @@ for (const [name, url] of APPS) {
       await city.fill('vie');
       await page.getByRole('option', { name: 'Vienna' }).click();
       await expect(city).toHaveValue('Vienna');
+
+      // A virtualized Combobox filters the whole collection, not the mounted rows.
+      const backup = drawer(page).getByRole('combobox', { name: 'Backup owner' });
+      await backup.fill('09876');
+      await expect(page.getByRole('option')).toHaveCount(1);
+      await page.getByRole('option', { name: 'Owner 09876' }).click();
+      await expect(backup).toHaveValue('Owner 09876');
 
       // Trigger validation, then correct it.
       const email = drawer(page).getByRole('textbox', { name: 'Billing email' });
@@ -117,6 +126,7 @@ for (const [name, url] of APPS) {
       await expect(email).toHaveValue('accounts@cobalt.example');
       await expect(city).toHaveValue('Vienna');
       await expect(owner).toContainText('Owner 09999');
+      await expect(backup).toHaveValue('Owner 09876');
       await page.keyboard.press('Escape');
       await expect(drawer(page)).toHaveCount(0);
       await expect(saved).toBeFocused();
@@ -170,6 +180,10 @@ for (const [name, url] of APPS) {
         ).toBe(true);
       }
       // Escape closes what is on top first: the open city list, then the drawer.
+      // Tabbing through the combobox fields opened and closed their lists; let those finish, or
+      // refocusing one during its exit is dismissed with it.
+      await drawer(page).getByRole('textbox').first().focus();
+      await expect(page.getByRole('listbox')).toHaveCount(0);
       const city = drawer(page).getByRole('combobox', { name: 'City' });
       await city.focus();
       await expect(page.getByRole('listbox')).toBeVisible();

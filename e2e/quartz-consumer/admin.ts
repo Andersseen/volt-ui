@@ -65,6 +65,7 @@ interface Customer {
   readonly owner: string;
   readonly city: string | null;
   readonly active: boolean;
+  readonly backup: string | null;
 }
 
 const OWNERS = Array.from({ length: 10_000 }, (_, i) => `Owner ${String(i + 1).padStart(5, '0')}`);
@@ -85,6 +86,7 @@ const CUSTOMERS: readonly Customer[] = [
   owner: OWNERS[i * 7],
   city: CITIES[i],
   active: i % 3 !== 2,
+  backup: null,
 }));
 
 const COPY = {
@@ -315,13 +317,17 @@ const SEARCH_DELAY = 150;
           <volt-form-field>
             <volt-label>{{ t().name }}</volt-label>
             <volt-input formControlName="name" />
-            <volt-error>Enter the company name.</volt-error>
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <volt-error>Enter the company name.</volt-error>
+            }
           </volt-form-field>
           <volt-form-field>
             <volt-label>Billing email</volt-label>
             <volt-input type="email" formControlName="email" />
             <volt-hint>Invoices are sent here.</volt-hint>
-            <volt-error>Enter a valid email address.</volt-error>
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <volt-error>Enter a valid email address.</volt-error>
+            }
           </volt-form-field>
           <volt-form-field>
             <volt-label>{{ t().owner }}</volt-label>
@@ -345,6 +351,16 @@ const SEARCH_DELAY = 150;
             [itemLabel]="text"
             [loading]="searching()"
             (queryChange)="searchCities($event)"
+          />
+          <volt-combobox
+            formControlName="backup"
+            label="Backup owner"
+            toggleLabel="Show backup owners"
+            placeholder="Type to search 10,000 people"
+            virtual
+            [itemSize]="32"
+            [items]="owners"
+            [itemLabel]="text"
           />
           <label class="flex items-center gap-2 text-sm">
             <volt-switch formControlName="active" aria-label="Billed automatically" />
@@ -425,6 +441,7 @@ export class Demo {
     owner: new FormControl('', { nonNullable: true, validators: Validators.required }),
     city: new FormControl<string | null>(null),
     active: new FormControl(true, { nonNullable: true }),
+    backup: new FormControl<string | null>(null),
   });
   private editing = 0;
   private failNextSave = true;
