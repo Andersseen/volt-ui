@@ -36,10 +36,7 @@ export const PUBLISHED_COMMAND_EXCEPTIONS: readonly CommandException[] = [];
 
 export const PUBLISHED_COMPOSITION_EXCEPTIONS: readonly CompositionException[] = [];
 
-export const PUBLISHED_EXAMPLE_EXCEPTIONS: readonly ExampleException[] = [
-  { name: 'COMBOBOX_VIRTUAL_USAGE', mode: 'package', capability: 'components.virtual-selection' },
-  { name: 'COMBOBOX_VIRTUAL_USAGE', mode: 'copy', capability: 'components.virtual-selection' },
-];
+export const PUBLISHED_EXAMPLE_EXCEPTIONS: readonly ExampleException[] = [];
 
 /** The capability a shown command needs beyond what npm serves, or null. */
 export function commandException(command: string): string | null {
