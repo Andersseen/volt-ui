@@ -74,12 +74,28 @@ describe('the Doqs configuration', () => {
       const files = readdirSync(join(root, dir), { recursive: true }).filter(f =>
         String(f).endsWith('.md')
       );
-      expect(files.length, dir).toBe(7);
+      expect(files.length, dir).toBe(8);
       for (const file of files) {
         const text = readFileSync(join(root, dir, String(file)), 'utf8');
         for (const [, id] of text.matchAll(/^::(?:demo|playground)\[([\w-]+)\]$/gm)) {
           expect(registered.has(id), `${dir}/${file}: ${id}`).toBe(true);
         }
+      }
+    }
+  });
+
+  it('never puts a directive right after an HTML comment, where Doqs leaves it as literal text', () => {
+    // Doqs reads a top-level block from the end of the previous element, so a comment such as the
+    // generated `<!-- backend-coverage:end -->` becomes part of the next paragraph and the
+    // directive no longer matches: the Introduction showed "::demo[availability-quartz]" as text.
+    const root = join(process.cwd(), 'apps/web/src/content');
+    for (const dir of ['docs', 'docs-es', 'docs-uk']) {
+      const files = readdirSync(join(root, dir), { recursive: true }).filter(f =>
+        String(f).endsWith('.md')
+      );
+      for (const file of files) {
+        const text = readFileSync(join(root, dir, String(file)), 'utf8');
+        expect(text, `${dir}/${file}`).not.toMatch(/-->\s*\n\s*::(?:demo|playground)\[/);
       }
     }
   });

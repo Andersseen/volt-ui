@@ -25,7 +25,7 @@ import { injectAppI18n } from '../i18n/i18n';
         <span>{{ t('ui.copy.copied') }}</span>
       } @else {
         <lmn-copy [size]="14" />
-        <span>{{ t('ui.copy.code') }}</span>
+        <span>{{ label() || t('ui.copy.code') }}</span>
       }
     </button>
     <!-- 4.1.3: the button's own text change is not reliably read, so the result is also said here. -->
@@ -38,6 +38,11 @@ export class CopyButton {
   protected readonly t = this.translations.t;
 
   readonly code = input.required<string>();
+  /**
+   * What the button copies, when "Copy code" is ambiguous: a page with a command and a source both
+   * labelled "Copy code" left the visitor guessing which one reached the clipboard.
+   */
+  readonly label = input<string>('');
   readonly copied = signal(false);
 
   async copyToClipboard() {

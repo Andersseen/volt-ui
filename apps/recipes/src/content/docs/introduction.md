@@ -13,9 +13,10 @@ Every entry has a live preview, its complete source, the packages it needs and l
 
 - **Blocks** are finished sections of a page: a hero, pricing, a footer.
 - **Layouts** are the shell of an application: dashboard, settings, chat. Unbranded on purpose.
-- **Recipes** are compositions that teach behaviour over time: validation, asynchronous search, tables.
+- **Patterns** are working interactions to connect to your logic: validation, asynchronous search, tables.
+- **Starters** are complete applications and websites: several routes and demo content to adapt.
 
-Read [Blocks, layouts and recipes](/docs/blocks-layouts-recipes) for the difference, and [Copying a recipe](/docs/copying-a-recipe) to use one.
+Read [Blocks, layouts, patterns and starters](/docs/blocks-layouts-recipes) for the difference, and [Copying a recipe](/docs/copying-a-recipe) to use one.
 
 ## Not a second library
 

@@ -23,7 +23,7 @@
       },
       "features": {
         "blurb": "What it does, arranged so the important one is visibly the important one.",
-        "label": "Features"
+        "label": "Feature sections"
       },
       "footer": {
         "blurb": "The sitemap, the legal bits, and the newsletter nobody scrolls back up for.",
@@ -539,9 +539,20 @@
       "title": "Form Field"
     },
     "index": {
+      "clear": "Clear search",
       "description": "A collection of reusable, accessible components built with Angular and Tailwind CSS. Each component includes source code that you can copy and customize.",
+      "emptyBody": "Try another word, such as the name another library uses, or clear the search to see every component.",
+      "emptyTitle": "No component matches “{$query}”",
+      "maturity": "Each card says how settled its component is: **stable**, **beta** or **experimental**. [Versioning & stability]({$versioning}) explains what each status promises.",
+      "recipesBody": "Volt UI Recipes has copy-ready blocks, layouts, patterns and starters built from these components.",
+      "recipesCta": "Browse Recipes",
+      "recipesTitle": "Whole sections and layouts",
+      "searchLabel": "Find a component",
+      "searchPlaceholder": "Try “modal”, “calendar” or “autocomplete”",
+      "showing": "Showing {$shown} of {$total} components",
       "storybookBody": "Storybook shows every component in isolation: change its inputs with live controls, switch the colour and style presets or dark mode, run the accessibility panel and read its API. The guides, blocks and recipes stay here on voltui.dev.",
       "storybookCta": "Open Storybook",
+      "storybookStates": "Every component in isolation: change its inputs with live controls, switch the presets or dark mode, run the accessibility panel and read its API.",
       "storybookTitle": "Component reference in Storybook",
       "title": "Components"
     },
@@ -759,6 +770,12 @@
     "sampleContent": "Sample content: the figures, names, quotes, ratings and prices in this preview are invented. Replace them with your own before you publish.",
     "sections": "Gallery sections",
     "soon": "Soon",
+    "use": {
+      "block": "Use this block",
+      "layout": "Use this layout",
+      "pattern": "Use this pattern",
+      "starter": "Use this starter"
+    },
     "whatMoves": "What moves"
   },
   "guide": {
@@ -1043,6 +1060,7 @@
       "title": "0.x Migration Notes"
     },
     "promptReference": "Prompt Reference",
+    "quickstart": "Quickstart",
     "roadmap": "Roadmap",
     "roadmapPage": {
       "apiBody": "Selectors, inputs, and outputs frozen at 1.0 keep working. A breaking change requires a major version and migration notes.",
@@ -1244,6 +1262,7 @@
       "commandLabel": "Your install command",
       "copyBody": "The CLI copies the source into your project, theme CSS included. A copy-only app does not depend on the package.",
       "copyLabel": "Copy & own",
+      "copyOwnBody": "The CLI copies the source into your project, and `volt theme add` copies the theme CSS. A copy-only app does not depend on the package.",
       "defaultBadge": "Default",
       "differences": "Where an engine's API genuinely differs, the component's page says so next to the API it affects.",
       "distributionHeading": "Distribution",
@@ -1263,6 +1282,7 @@
     "cta": {
       "body": "Explore {$components} components, accessible layouts, {$themes} theme combinations, and an AI-ready workflow.",
       "browse": "Browse components",
+      "source": "View source on GitHub",
       "star": "Star on GitHub",
       "title": "Build the Angular interface you wanted."
     },
@@ -1279,23 +1299,34 @@
     },
     "hero": {
       "autoSync": "Auto-sync",
+      "backendDefault": "Headless backend: ng-primitives (default)",
+      "backendQuartz": "Headless backend: Quartz Headless (experimental)",
       "badge": "Volt UI {$version} for Angular 21 and 22",
       "componentPicker": "Component",
       "copied": "Copied",
       "copyCommand": "Copy the install command",
+      "headline": "Angular UI components you can install or own.",
+      "lede": "Install the package and import accessible, themeable components, or copy their source with the CLI and own every line. Same components and same themes, either way.",
       "live": "live",
       "migration": "Migration progress",
       "panelSubtitle": "Built with Volt UI components",
       "panelTitle": "Project settings",
       "publicTheme": "Public theme",
       "publicThemeHint": "Anyone can preview it",
+      "quickstart": "Quickstart",
       "radius": "Border radius",
+      "release": "Volt UI {$version} · Angular {$angular}",
       "reset": "Reset",
       "save": "Save changes",
       "start": "Start building",
       "studio": "Try the theme studio",
       "subtitle": "Copy polished, accessible Angular source into your app. Keep the speed of a component library, with the control of code that belongs to your product.",
       "title": "Ship Angular interfaces from components you can own.",
+      "trustChangelog": "What's new in {$version}",
+      "trustLabel": "Project facts",
+      "trustLicense": "MIT license",
+      "trustStability": "Angular {$angular} · stability policy",
+      "useDefault": "Use the recommended setup",
       "workspace": "Workspace name"
     },
     "pillars": {
@@ -1312,7 +1343,10 @@
     },
     "proof": {
       "components": "documented components",
+      "license": "licensed, with the source on GitHub",
       "ngModules": "NgModules required",
+      "standalone": "Standalone",
+      "standaloneBody": "components with signals and OnPush. No NgModules.",
       "tests": "automated tests",
       "themes": "theme combinations"
     },
@@ -1344,6 +1378,7 @@
       },
       "install": {
         "body": "The CLI resolves the dependencies between components and writes readable files into `src/app/ui`. No runtime to install, nothing to configure first.",
+        "bodyCopy": "The CLI resolves the dependencies between components and writes readable files into `src/app/ui`. `volt theme add` copies the theme CSS too, so a copy-only app never depends on the package.",
         "label": "Install",
         "title": "Add components with one command."
       },
@@ -1355,6 +1390,7 @@
       },
       "theme": {
         "body": "`provideVoltTheme()` sets the palette, the shape and dark mode on the server and in the browser, so the first paint is already on brand.",
+        "bodyCopy": "`provideVoltTheme()` from your copied `./ui/theme` sets the palette, the shape and dark mode on the server and in the browser, so the first paint is already on brand.",
         "label": "Theme",
         "title": "Set the brand once, at bootstrap."
       }
@@ -1479,6 +1515,7 @@
     "new": "New",
     "openMenu": "Open menu",
     "palette": "Palette",
+    "releaseNotes": "Release notes",
     "shape": "Shape",
     "skipToContent": "Skip to content",
     "storybook": "Storybook",
@@ -1491,6 +1528,7 @@
       "all": "All",
       "catalog": "Catalog",
       "categories": "Categories",
+      "categoryLabel": "Category",
       "clear": "Clear filters",
       "emptyBody": "Try a shorter word, another category, or clear the filters.",
       "emptyTitle": "Nothing matches",
@@ -1526,7 +1564,11 @@
       "ctaBody": "Every entry imports from `@voltui/components`, so it follows your theme and keeps the accessibility of the components underneath.",
       "ctaComponents": "Browse the components",
       "ctaTitle": "Copy it, then make it yours.",
+      "headline": "Copy-ready Angular sections and layouts.",
+      "jumpTo": "Popular sections",
       "lede": "Page sections, application layouts and tested workflows. Each one comes with a live preview, its complete source and the components it is made of.",
+      "ledeCopy": "Browse live Volt UI examples, copy the source, and customize it in your app.",
+      "samplePreview": "Example previews · sample content",
       "shellsEyebrow": "Layouts and patterns",
       "shellsLede": "Layouts give an application its frame. Patterns show behaviour over time: a form that validates, a search that waits for the network, a table that paginates.",
       "shellsTitle": "Frames and workflows to fill in.",
@@ -1606,6 +1648,10 @@
     "migration": {
       "description": "What changed between Volt UI 0.x and 1.0, which aliases were removed and what to update in your Angular application.",
       "title": "Migrating from Volt UI 0.x — Volt UI"
+    },
+    "quickstart": {
+      "description": "Install Volt UI with the CLI or the npm package, add the theme and render one Button in an Angular 21.2+ or 22 application.",
+      "title": "Quickstart: your first Volt UI component in Angular"
     },
     "recipe": {
       "description": "A tested {$name} pattern for Angular showing the workflow with Volt UI components, including validation and failure states.",
@@ -2023,6 +2069,7 @@
       "copyNoteDep": "Copy this code to your project. The component uses {$dep}.",
       "directiveSource": "Directive Source",
       "installCli": "Install via CLI:",
+      "installPackage": "Install package:",
       "modeCopy": "CLI copy",
       "modeLabel": "How you use Volt UI",
       "modePackage": "npm package",
@@ -2035,8 +2082,13 @@
     },
     "copy": {
       "action": "Copy",
+      "allFiles": "Copy all files",
       "code": "Copy code",
-      "copied": "Copied!"
+      "command": "Copy command",
+      "copied": "Copied!",
+      "example": "Copy example",
+      "file": "Copy file",
+      "source": "Copy source"
     },
     "demo": {
       "engineDefault": "Running on ng-primitives",

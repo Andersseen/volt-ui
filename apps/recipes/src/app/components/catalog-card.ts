@@ -67,11 +67,8 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
           <volt-card-title class="text-base font-medium leading-snug group-hover:text-primary">
             <a [routerLink]="path()" class="stretched focus-visible:outline-none">{{ name() }}</a>
           </volt-card-title>
-          @if (entry().atoms.length > 0) {
-            <volt-badge variant="outline">
-              {{ t('gallery.atoms', { count: entry().atoms.length }) }}
-            </volt-badge>
-          }
+          <!-- No component-count badge here: "7 atoms" says little when comparing blocks, and the
+               page's "Built from" links name the components, where a developer can act on them. -->
         </div>
         @if (summary()) {
           <volt-card-description>{{ summary() }}</volt-card-description>

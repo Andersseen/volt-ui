@@ -7,6 +7,7 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { provideFileRouter, withExtraRoutes } from '@analogjs/router';
+import { withInMemoryScrolling } from '@angular/router';
 import { defineDoqConfig, doqRoutes, provideDoq } from '@doqs/analog';
 import { provideEtymaAnalog, withLocalizedRoutes } from '@etyma/analog';
 import { provideEtyma } from '@etyma/angular';
@@ -48,7 +49,11 @@ export const appConfig: ApplicationConfig = {
     // the locale wrapper registered ahead of Doqs would answer with the raw page and no navigation.
     provideFileRouter(
       withExtraRoutes(withEtymaLocale(doqRoutes(doqConfig))),
-      withLocalizedRoutes()
+      withLocalizedRoutes(),
+      // A new page starts at its top and Back returns to where the visitor was. Without this the
+      // router kept the previous scroll offset: on a phone a block page opened about 585 px down,
+      // with its title already off screen. Filtering a listing opts out (catalog-browser.ts).
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })
     ),
     provideContent(withMarkdownRenderer()),
     provideDoq(doqConfig),

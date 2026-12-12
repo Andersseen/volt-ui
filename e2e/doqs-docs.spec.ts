@@ -15,6 +15,7 @@ import { expect, test } from './fixtures';
 
 const MIGRATED = [
   '/docs/introduction',
+  '/docs/quickstart',
   '/docs/themes',
   '/docs/customization',
   '/docs/components/form-field',

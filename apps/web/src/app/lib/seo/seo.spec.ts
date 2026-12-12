@@ -129,6 +129,7 @@ describe('seo catalog', () => {
     for (const path of [
       '/',
       '/docs/introduction',
+      '/docs/quickstart',
       '/docs/components',
       '/create-theme',
       '/docs/mcp',

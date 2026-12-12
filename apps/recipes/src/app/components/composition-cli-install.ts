@@ -77,7 +77,7 @@ import { ScrollRegion } from '@shared/components/scroll-region';
           class="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-foreground"
           >{{ command() }}</code
         >
-        <app-copy-button [code]="command()" />
+        <app-copy-button [code]="command()" [label]="t('ui.copy.command')" />
       </div>
       <app-prose
         class="block text-sm text-muted-foreground"

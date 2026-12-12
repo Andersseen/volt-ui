@@ -44,6 +44,7 @@ export const QUARTZ_DEMOS: Readonly<Record<string, (() => Promise<Type<unknown>>
   'input-example': () => import('./input-example.demo').then(m => m.InputExample),
   'native-select-example': () =>
     import('./native-select-example.demo').then(m => m.NativeSelectExample),
+  'quickstart-button': () => import('./quickstart-button.demo').then(m => m.QuickstartButton),
   'select-example': () => import('./select-example.demo').then(m => m.SelectExample),
   'checkbox-playground.stage': () =>
     import('./checkbox-playground.stage.demo').then(m => m.CheckboxPlaygroundStage),

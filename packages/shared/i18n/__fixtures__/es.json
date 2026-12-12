@@ -23,7 +23,7 @@
       },
       "features": {
         "blurb": "Lo que hace, dispuesto de forma que la característica importante se vea como la importante.",
-        "label": "Características"
+        "label": "Secciones de características"
       },
       "footer": {
         "blurb": "El mapa del sitio, la letra pequeña y la newsletter por la que nadie vuelve a subir.",
@@ -539,9 +539,20 @@
       "title": "Form Field"
     },
     "index": {
+      "clear": "Borrar la búsqueda",
       "description": "Una colección de componentes reutilizables y accesibles construidos con Angular y Tailwind CSS. Cada componente incluye el código fuente para que lo copies y lo adaptes.",
+      "emptyBody": "Prueba con otra palabra, como el nombre que usa otra librería, o borra la búsqueda para ver todos los componentes.",
+      "emptyTitle": "Ningún componente coincide con «{$query}»",
+      "maturity": "Cada tarjeta indica lo asentado que está su componente: **stable**, **beta** o **experimental**. [Versionado y estabilidad]({$versioning}) explica qué promete cada estado.",
+      "recipesBody": "Volt UI Recipes tiene bloques, layouts, patrones y starters listos para copiar, hechos con estos componentes.",
+      "recipesCta": "Ver Recipes",
+      "recipesTitle": "Secciones y layouts completos",
+      "searchLabel": "Buscar un componente",
+      "searchPlaceholder": "Prueba con «modal», «calendar» o «autocomplete»",
+      "showing": "Mostrando {$shown} de {$total} componentes",
       "storybookBody": "Storybook muestra cada componente de forma aislada: cambia sus entradas con controles en vivo, alterna los presets de color y estilo o el modo oscuro, ejecuta el panel de accesibilidad y consulta su API. Las guías, los bloques y las recetas siguen aquí, en voltui.dev.",
       "storybookCta": "Abrir Storybook",
+      "storybookStates": "Cada componente por separado: cambia sus inputs con controles en vivo, alterna los presets o el modo oscuro, ejecuta el panel de accesibilidad y consulta su API.",
       "storybookTitle": "Referencia de componentes en Storybook",
       "title": "Componentes"
     },
@@ -759,6 +770,12 @@
     "sampleContent": "Contenido de ejemplo: las cifras, nombres, citas, valoraciones y precios de esta vista previa son inventados. Sustitúyelos por los tuyos antes de publicar.",
     "sections": "Secciones de la galería",
     "soon": "Pronto",
+    "use": {
+      "block": "Usar este bloque",
+      "layout": "Usar este layout",
+      "pattern": "Usar este patrón",
+      "starter": "Usar esta plantilla"
+    },
     "whatMoves": "Qué se mueve"
   },
   "guide": {
@@ -1043,6 +1060,7 @@
       "title": "Notas de migración de 0.x"
     },
     "promptReference": "Referencia de prompt",
+    "quickstart": "Inicio rápido",
     "roadmap": "Hoja de ruta",
     "roadmapPage": {
       "apiBody": "Los selectores, entradas y salidas congelados en 1.0 siguen funcionando. Un cambio que rompa exige una versión mayor y notas de migración.",
@@ -1244,6 +1262,7 @@
       "commandLabel": "Tu comando de instalación",
       "copyBody": "La CLI copia el código fuente a tu proyecto, incluido el CSS del tema. Una app solo con copias no depende del paquete.",
       "copyLabel": "Copia y hazlo tuyo",
+      "copyOwnBody": "La CLI copia el código en tu proyecto y `volt theme add` copia el CSS del tema. Una aplicación que solo copia no depende del paquete.",
       "defaultBadge": "Predeterminado",
       "differences": "Donde la API de un motor difiere de verdad, la página del componente lo indica junto a la API afectada.",
       "distributionHeading": "Distribución",
@@ -1263,6 +1282,7 @@
     "cta": {
       "body": "Explora {$components} componentes, layouts accesibles, {$themes} combinaciones de tema y un flujo listo para IA.",
       "browse": "Ver componentes",
+      "source": "Ver el código en GitHub",
       "star": "Dar una estrella en GitHub",
       "title": "Construye la interfaz de Angular que querías."
     },
@@ -1279,23 +1299,34 @@
     },
     "hero": {
       "autoSync": "Sincronía automática",
+      "backendDefault": "Backend headless: ng-primitives (por defecto)",
+      "backendQuartz": "Backend headless: Quartz Headless (experimental)",
       "badge": "Volt UI {$version} para Angular 21 y 22",
       "componentPicker": "Componente",
       "copied": "Copiado",
       "copyCommand": "Copiar el comando de instalación",
+      "headline": "Componentes de UI para Angular que puedes instalar o hacer tuyos.",
+      "lede": "Instala el paquete e importa componentes accesibles y personalizables, o copia su código con la CLI y haz tuya cada línea. Los mismos componentes y los mismos temas, elijas lo que elijas.",
       "live": "en vivo",
       "migration": "Progreso de la migración",
       "panelSubtitle": "Hecho con componentes de Volt UI",
       "panelTitle": "Ajustes del proyecto",
       "publicTheme": "Tema público",
       "publicThemeHint": "Cualquiera puede verlo",
+      "quickstart": "Inicio rápido",
       "radius": "Radio del borde",
+      "release": "Volt UI {$version} · Angular {$angular}",
       "reset": "Restablecer",
       "save": "Guardar cambios",
       "start": "Empezar a construir",
       "studio": "Probar el estudio de temas",
       "subtitle": "Copia código Angular pulido y accesible dentro de tu app. Conserva la velocidad de una librería de componentes, con el control de un código que pertenece a tu producto.",
       "title": "Publica interfaces de Angular con componentes que son tuyos.",
+      "trustChangelog": "Novedades de la {$version}",
+      "trustLabel": "Datos del proyecto",
+      "trustLicense": "Licencia MIT",
+      "trustStability": "Angular {$angular} · política de estabilidad",
+      "useDefault": "Usar la configuración recomendada",
       "workspace": "Nombre del espacio"
     },
     "pillars": {
@@ -1312,7 +1343,10 @@
     },
     "proof": {
       "components": "componentes documentados",
+      "license": "como licencia, con el código en GitHub",
       "ngModules": "NgModules necesarios",
+      "standalone": "Standalone",
+      "standaloneBody": "componentes con signals y OnPush. Sin NgModules.",
       "tests": "tests automatizados",
       "themes": "combinaciones de tema"
     },
@@ -1344,6 +1378,7 @@
       },
       "install": {
         "body": "La CLI resuelve las dependencias entre componentes y escribe archivos legibles en `src/app/ui`. Sin runtime que instalar ni nada que configurar antes.",
+        "bodyCopy": "La CLI resuelve las dependencias entre componentes y escribe archivos legibles en `src/app/ui`. `volt theme add` copia también el CSS del tema, así que una aplicación que solo copia nunca depende del paquete.",
         "label": "Instala",
         "title": "Añade componentes con un solo comando."
       },
@@ -1355,6 +1390,7 @@
       },
       "theme": {
         "body": "`provideVoltTheme()` aplica la paleta, la forma y el modo oscuro en el servidor y en el navegador, así que el primer render ya lleva tu marca.",
+        "bodyCopy": "`provideVoltTheme()`, desde tu copia en `./ui/theme`, aplica la paleta, la forma y el modo oscuro en el servidor y en el navegador, así que el primer pintado ya lleva tu marca.",
         "label": "Tematiza",
         "title": "Define la marca una sola vez, al arrancar."
       }
@@ -1479,6 +1515,7 @@
     "new": "Nuevo",
     "openMenu": "Abrir menú",
     "palette": "Paleta",
+    "releaseNotes": "Notas de la versión",
     "shape": "Forma",
     "skipToContent": "Saltar al contenido",
     "storybook": "Storybook",
@@ -1491,6 +1528,7 @@
       "all": "Todo",
       "catalog": "Catálogo",
       "categories": "Categorías",
+      "categoryLabel": "Categoría",
       "clear": "Borrar filtros",
       "emptyBody": "Prueba una palabra más corta, otra categoría o borra los filtros.",
       "emptyTitle": "Nada coincide",
@@ -1526,7 +1564,11 @@
       "ctaBody": "Cada entrada importa desde `@voltui/components`, así que sigue tu tema y conserva la accesibilidad de los componentes que lleva dentro.",
       "ctaComponents": "Ver los componentes",
       "ctaTitle": "Cópialo y hazlo tuyo.",
+      "headline": "Secciones y layouts de Angular listos para copiar.",
+      "jumpTo": "Secciones populares",
       "lede": "Secciones de página, layouts de aplicación y flujos probados. Cada uno trae vista previa en vivo, su código completo y los componentes con los que está hecho.",
+      "ledeCopy": "Explora ejemplos en vivo de Volt UI, copia el código y adáptalo en tu aplicación.",
+      "samplePreview": "Vistas previas de ejemplo · contenido de muestra",
       "shellsEyebrow": "Layouts y patrones",
       "shellsLede": "Los layouts dan a una aplicación su estructura. Los patrones muestran comportamiento en el tiempo: un formulario que valida, una búsqueda que espera a la red, una tabla que pagina.",
       "shellsTitle": "Estructuras y flujos para completar.",
@@ -1606,6 +1648,10 @@
     "migration": {
       "description": "Qué cambió entre Volt UI 0.x y 1.0, qué alias se eliminaron y qué actualizar en tu aplicación Angular.",
       "title": "Migrar desde Volt UI 0.x — Volt UI"
+    },
+    "quickstart": {
+      "description": "Instala Volt UI con la CLI o el paquete de npm, añade el tema y renderiza un Button en una aplicación Angular 21.2+ o 22.",
+      "title": "Inicio rápido: tu primer componente de Volt UI en Angular"
     },
     "recipe": {
       "description": "Un patrón {$name} probado para Angular que muestra el flujo con componentes de Volt UI, incluidos validación y estados de error.",
@@ -2023,6 +2069,7 @@
       "copyNoteDep": "Copia este código en tu proyecto. El componente usa {$dep}.",
       "directiveSource": "Código de la directiva",
       "installCli": "Instalar por CLI:",
+      "installPackage": "Instalar paquete:",
       "modeCopy": "Copia con la CLI",
       "modeLabel": "Cómo usas Volt UI",
       "modePackage": "Paquete npm",
@@ -2035,8 +2082,13 @@
     },
     "copy": {
       "action": "Copiar",
+      "allFiles": "Copiar todos los archivos",
       "code": "Copiar código",
-      "copied": "¡Copiado!"
+      "command": "Copiar comando",
+      "copied": "¡Copiado!",
+      "example": "Copiar ejemplo",
+      "file": "Copiar archivo",
+      "source": "Copiar código"
     },
     "demo": {
       "engineDefault": "Ejecutándose con ng-primitives",

@@ -1,25 +1,28 @@
 ---
-title: Blocks, layouts and recipes
-description: How a block, a layout and a recipe differ, and when to reach for each.
+title: Blocks, layouts, patterns and starters
+description: How a block, a layout, a pattern and a starter differ, and when to reach for each.
 group: Concepts
 order: 1
 ---
 
-|            | Answers                            | Example                                 |
-| ---------- | ---------------------------------- | --------------------------------------- |
-| **Block**  | "I need this section on my page."  | Hero, pricing, footer                   |
-| **Layout** | "I need the shape of this screen." | Admin dashboard, settings               |
-| **Recipe** | "How do I make this behave?"       | Settings form, async search, data table |
+|             | Answers                               | You get                                      | Example                                 |
+| ----------- | ------------------------------------- | -------------------------------------------- | --------------------------------------- |
+| **Block**   | "I need this section on my page."     | A styled section to adapt                    | Hero, pricing, footer                   |
+| **Layout**  | "I need the shape of this screen."    | A shell with slots for your own screens      | Admin dashboard, settings               |
+| **Pattern** | "How do I make this behave?"          | A working interaction to connect to your app | Settings form, async search, data table |
+| **Starter** | "I need a whole application or site." | Several files, routes and demo content       | Admin application, product website      |
 
-A block is **finished**: paste it and ship. A layout is a **skeleton**: paste it and fill it, which is why layouts carry no brand. A recipe is chosen for the **behaviour** it demonstrates.
+A block is **finished**: paste it and ship. A layout is a **skeleton**: paste it and fill it, which is why layouts carry no brand. A pattern is chosen for the **behaviour** it demonstrates. A starter assembles blocks, layouts and patterns into routes you adapt.
 
-## A recipe, live
+**Recipes** is the name of the whole site. Command-line identifiers keep their original form (`recipes/async-search`), so an installed copy never changes name.
 
-This is the asynchronous search recipe running inside the documentation, exactly as it appears on its own page:
+## A pattern, live
+
+This is the asynchronous search pattern running inside the documentation, exactly as it appears on its own page:
 
 ::demo[async-search]
 
-Its source, tests and install command are on the [Async search](/recipes/async-search) page.
+Its source, tests and install command are on the [Async search](/patterns/async-search) page.
 
 ## Where the components are documented
 

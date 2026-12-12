@@ -43,6 +43,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://voltui.dev/docs/introduction"/>
   </url>
   <url>
+    <loc>https://voltui.dev/docs/quickstart</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voltui.dev/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://voltui.dev/es/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://voltui.dev/uk/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://voltui.dev/docs/quickstart"/>
+  </url>
+  <url>
+    <loc>https://voltui.dev/es/docs/quickstart</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voltui.dev/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://voltui.dev/es/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://voltui.dev/uk/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://voltui.dev/docs/quickstart"/>
+  </url>
+  <url>
+    <loc>https://voltui.dev/uk/docs/quickstart</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voltui.dev/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://voltui.dev/es/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://voltui.dev/uk/docs/quickstart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://voltui.dev/docs/quickstart"/>
+  </url>
+  <url>
     <loc>https://voltui.dev/docs/components</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://voltui.dev/docs/components"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://voltui.dev/es/docs/components"/>

@@ -13,6 +13,7 @@ export const GUIDE_SIDEBAR: readonly DocsSidebarGroup[] = [
   {
     links: [
       { path: '/docs/introduction', labelKey: 'guide.introduction' },
+      { path: '/docs/quickstart', labelKey: 'guide.quickstart' },
       { path: '/docs/themes', labelKey: 'guide.themes' },
       { path: '/docs/customization', labelKey: 'guide.customization' },
       { path: '/docs/versioning', labelKey: 'guide.versioning' },

@@ -5,7 +5,10 @@ import { LmnArrowRightIcon, LmnFileIcon } from 'lumen-icons';
 import { VoltNativeButton } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
+import { BLOCK_CATEGORIES } from '../../lib/blocks-metadata';
 import { HeroShelf } from './hero-shelf';
+
+const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
 import { ScanLines } from './scan-lines';
 
 /**
@@ -42,12 +45,12 @@ import { ScanLines } from './scan-lines';
         <h1
           class="hero-title landing-display reveal-up reveal-delay-1 mx-auto mt-6 max-w-4xl text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
         >
-          {{ t('recipes.home.title') }}
+          {{ t('recipes.home.headline') }}
         </h1>
         <p
           class="reveal-up reveal-delay-2 mx-auto mt-6 max-w-2xl text-balance text-lg leading-8 text-muted-foreground"
         >
-          {{ t('recipes.home.lede') }}
+          {{ t('recipes.home.ledeCopy') }}
         </p>
         <div class="reveal-up reveal-delay-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <a
@@ -77,11 +80,39 @@ import { ScanLines } from './scan-lines';
             {{ t('nav.docs') }}
           </a>
         </div>
+
+        <!-- The intents most visitors arrive with, one click from the first screen. -->
+        <nav
+          class="reveal-up reveal-delay-3 mt-6 flex flex-wrap items-center justify-center gap-2 text-sm"
+          [attr.aria-label]="t('recipes.home.jumpTo')"
+          data-testid="home-categories"
+        >
+          <span class="text-muted-foreground">{{ t('recipes.home.jumpTo') }}</span>
+          @for (category of categories; track category.id) {
+            <a
+              voltButton
+              variant="outline"
+              size="sm"
+              class="rounded-full bg-background/60 backdrop-blur"
+              [routerLink]="path('/blocks')"
+              [queryParams]="{ category: category.id }"
+              >{{ t(category.labelKey) }}</a
+            >
+          }
+        </nav>
       </div>
 
       <!-- The shelf peeks in from the bottom edge of the first screen, cut by a fade. -->
-      <div class="shelf-peek mx-auto w-full max-w-6xl shrink-0 px-4 sm:px-6">
-        <app-hero-shelf class="reveal-up reveal-delay-4 text-left" />
+      <div class="mx-auto w-full max-w-6xl shrink-0 px-4 sm:px-6">
+        <!-- The shelf shows examples with invented prices and copy: say so, outside the frames. -->
+        <p
+          class="reveal-up reveal-delay-4 mb-2 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground"
+        >
+          {{ t('recipes.home.samplePreview') }}
+        </p>
+        <div class="shelf-peek">
+          <app-hero-shelf class="reveal-up reveal-delay-4 text-left" />
+        </div>
       </div>
     </section>
   `,
@@ -124,6 +155,13 @@ export class HomeHero {
 
   protected readonly t = this.translations.t;
   protected readonly path = this.translations.path;
+
+  /** Features, hero, pricing and navigation: the sections people look for first. */
+  protected readonly categories = HOME_CATEGORIES.map(id => {
+    const category = BLOCK_CATEGORIES.find(entry => entry.id === id);
+    if (!category) throw new Error(`Unknown block category on the home page: ${id}`);
+    return category;
+  });
 
   protected readonly lift = HOVER_LIFT;
   protected readonly press = TAP_PRESS;

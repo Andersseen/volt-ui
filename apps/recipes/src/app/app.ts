@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header';
 import { Footer } from './components/footer';
+import { RouteFocus } from './lib/route-focus';
 
 @Component({
   selector: 'app-root',
@@ -19,4 +20,10 @@ import { Footer } from './components/footer';
     </div>
   `,
 })
-export class App {}
+export class App {
+  private readonly routeFocus = inject(RouteFocus);
+
+  constructor() {
+    afterNextRender(() => this.routeFocus.start());
+  }
+}

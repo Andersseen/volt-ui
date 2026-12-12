@@ -37,12 +37,12 @@ describe('landing backends', () => {
         title.textContent?.trim()
       );
 
-    expect(command()).toHaveTextContent('npm install @voltui/components');
+    expect(command()).toHaveTextContent('npm install @voltui/components @angular/cdk');
     expect(selected()).toEqual(['ng-primitives', 'Package']);
 
     await user.click(screen.getByRole('radio', { name: /^Quartz/ }));
     expect(command()).toHaveTextContent(
-      'npm install @voltui/components @quartz-headless/core @quartz-headless/primitives'
+      'npm install @voltui/components @angular/cdk @quartz-headless/core @quartz-headless/primitives'
     );
     expect(TestBed.inject(BackendStore).backend()).toBe('quartz');
 

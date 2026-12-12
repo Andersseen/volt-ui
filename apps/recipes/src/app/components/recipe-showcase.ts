@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import type { RecipeMetadata } from '../lib/recipes-metadata';
@@ -7,6 +7,12 @@ import { CompositionSource } from './composition-source';
 import { PreviewEngine } from './preview-engine';
 
 import { SampleContentNote } from './sample-content-note';
+import {
+  SHOWCASE_PREVIEW_ID,
+  SHOWCASE_USE_ID,
+  ShowcaseHeader,
+  type ShowcaseTrailStep,
+} from './showcase-header';
 /**
  * The frame every recipe page shares: name, live recipe, what it is built from, and the source.
  *
@@ -16,19 +22,25 @@ import { SampleContentNote } from './sample-content-note';
 @Component({
   selector: 'app-recipe-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PreviewEngine, SampleContentNote, CompositionSource, RelatedComponents, VoltCard],
+  imports: [
+    ShowcaseHeader,
+    PreviewEngine,
+    SampleContentNote,
+    CompositionSource,
+    RelatedComponents,
+    VoltCard,
+  ],
   template: `
     <div class="space-y-8">
-      <div>
-        <p class="text-xs font-medium uppercase tracking-wider text-primary">
-          {{ t('gallery.patterns.title') }}
-        </p>
-        <h1 class="mt-1.5 text-3xl font-bold tracking-tight">{{ t(recipe().labelKey) }}</h1>
-      </div>
+      <app-showcase-header
+        [title]="t(recipe().labelKey)"
+        [trail]="trail()"
+        [useLabel]="t('gallery.use.pattern')"
+      />
 
       <app-sample-content-note [entryId]="'recipes/' + recipe().slug" />
 
-      <div class="space-y-2">
+      <div [id]="previewId" class="scroll-mt-24 space-y-2">
         <div class="rounded-xl border border-border bg-background/50 p-6 md:p-10">
           <ng-content />
         </div>
@@ -41,6 +53,8 @@ import { SampleContentNote } from './sample-content-note';
       </volt-card>
 
       <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
         [entryId]="'recipes/' + recipe().slug"
         [title]="t('ui.codePanel.usage')"
         [code]="code()"
@@ -55,4 +69,10 @@ export class RecipeShowcase {
 
   readonly recipe = input.required<RecipeMetadata>();
   readonly code = input.required<string>();
+
+  protected readonly trail = computed((): ShowcaseTrailStep[] => [
+    { label: this.t('gallery.patterns.title'), path: '/patterns' },
+  ]);
+  protected readonly previewId = SHOWCASE_PREVIEW_ID;
+  protected readonly useId = SHOWCASE_USE_ID;
 }

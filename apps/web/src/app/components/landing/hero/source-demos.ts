@@ -10,7 +10,11 @@ export interface SourceDemo {
   readonly options: readonly string[];
   /** The label rendered inside the component, also echoed in the code. */
   readonly labelKey: PlainTranslationKey;
-  /** The template, with `$value` where the chosen option goes and `$label` for the label. */
+  /**
+   * The template, with `$value` where the chosen option goes and `$label` for the label. Written as
+   * the CLI copy (`ui-*`): the card advertises `volt add` and the file it writes, so the markup is
+   * what that file declares, not the package's `volt-*` selector.
+   */
   readonly template: string;
 }
 
@@ -20,21 +24,21 @@ export const SOURCE_DEMOS: readonly SourceDemo[] = [
     attribute: 'variant',
     options: ['solid', 'outline', 'ghost', 'link'],
     labelKey: 'landing.hero.save',
-    template: '<volt-button variant="$value">\n  $label\n</volt-button>',
+    template: '<ui-button variant="$value">\n  $label\n</ui-button>',
   },
   {
     id: 'badge',
     attribute: 'variant',
     options: ['solid', 'secondary', 'outline', 'success'],
     labelKey: 'landing.hero.live',
-    template: '<volt-badge variant="$value">\n  $label\n</volt-badge>',
+    template: '<ui-badge variant="$value">\n  $label\n</ui-badge>',
   },
   {
     id: 'switch',
     attribute: 'checked',
     options: ['true', 'false'],
     labelKey: 'landing.hero.autoSync',
-    template: '<volt-switch\n  [checked]="$value"\n  aria-label="$label" />',
+    template: '<ui-switch\n  [checked]="$value"\n  aria-label="$label" />',
   },
 ];
 

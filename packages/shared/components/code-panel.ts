@@ -49,7 +49,7 @@ import { injectAppI18n } from '../i18n/i18n';
       <div class="flex items-center justify-between">
         <h2 class="font-semibold text-lg">{{ heading() }}</h2>
         @if (!tabbed() || activeTab() === 'code') {
-          <app-copy-button [code]="shownCode()" />
+          <app-copy-button [code]="shownCode()" [label]="shownCopyLabel()" />
         }
       </div>
       <!-- Package or CLI copy: the code shown and the code copied are the same text. -->
@@ -76,7 +76,9 @@ import { injectAppI18n } from '../i18n/i18n';
         <div
           class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border"
         >
-          <span class="text-sm text-muted-foreground">{{ t('ui.codePanel.installCli') }}</span>
+          <span class="text-sm text-muted-foreground">{{
+            isCliCommand(command) ? t('ui.codePanel.installCli') : t('ui.codePanel.installPackage')
+          }}</span>
           <code class="min-w-0 break-words text-sm font-mono text-foreground">{{ command }}</code>
           <button
             voltButton
@@ -164,6 +166,11 @@ export class CodePanel {
   readonly code = input.required<string>();
   readonly cliCommand = input<string>('');
   readonly description = input<string>('');
+  /**
+   * The main copy button's text (`Copy source`). Empty means the usual one: "Copy example" for a
+   * consumer example (`distribution`), "Copy code" otherwise.
+   */
+  readonly copyLabel = input<string>('');
   readonly tabbed = input<boolean>(false);
   /**
    * The code is a complete consumer example in package mode (`@voltui/components`): offer the
@@ -215,6 +222,10 @@ export class CodePanel {
     return commands.length ? commands : this.cliCommand() ? [this.cliCommand()] : [];
   });
 
+  protected readonly shownCopyLabel = computed(
+    () => this.copyLabel() || (this.distribution() ? this.t('ui.copy.example') : '')
+  );
+
   protected readonly heading = computed(
     () => this.title() || this.t('ui.codePanel.componentSource')
   );
@@ -223,6 +234,11 @@ export class CodePanel {
   readonly copiedIndex = signal(-1);
   readonly cliCopied = computed(() => this.copiedIndex() !== -1);
   activeTab = signal<'preview' | 'code'>('preview');
+
+  /** A `volt` CLI command, as opposed to a package manager installing npm packages. */
+  protected isCliCommand(command: string): boolean {
+    return /^npx @voltui\/cli\b/.test(command);
+  }
 
   async copyCliCommand(index = 0) {
     const command = this.shownCliCommands()[index];

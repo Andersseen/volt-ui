@@ -5,21 +5,16 @@ group: 'Primeros pasos'
 order: 1
 ---
 
+> [!TIP]
+> ¿Primera vez con Volt UI? El [Inicio rápido](/es/docs/quickstart) renderiza un Button en unos pocos comandos, con la CLI o con el paquete de npm. Esta página explica las opciones que hay detrás.
+
+::demo[availability-quartz]
+
 <!-- backend-coverage:start -->
 
 Los componentes se construyen sobre [ng-primitives](https://ng-primitives.dev). Un segundo punto de entrada, **experimental**, `@voltui/components/quartz`, tiene versión sobre Quartz Headless de 45 de las 45 familias de componentes: 34 con implementación propia y 11 que no necesitan motor headless y comparten el código. Cobertura no significa comportamiento idéntico: [las diferencias registradas](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) enumeran los inputs y nombres que Quartz no tiene. Quartz Headless declara peers de Angular 21, así que con Angular 22 npm necesita `--legacy-peer-deps`.
 
 <!-- backend-coverage:end -->
-
-::demo[availability-quartz]
-
-## Herramientas de IA para consumidores
-
-Volt UI incluye tres formas complementarias de dar a los asistentes de IA contexto completo sobre sus componentes, selectores y convenciones.
-
-- [Skills de agente](/es/docs/ai-skill) — Guías breves para Claude Code, Codex y OpenCode: cuándo usar Volt, qué componente encaja y cómo componerlo.
-- [Servidor MCP](/es/docs/ai-mcp) — Herramientas MCP alojadas para listar componentes, obtener ejemplos y generar comandos de la CLI.
-- [Referencia de prompt](/es/docs/ai-prompt) — Un prompt en un solo archivo para pegar en cualquier chat de LLM y obtener selectores y ejemplos correctos.
 
 ## Opciones de instalación
 
@@ -30,7 +25,7 @@ Hay tres formas de usar los componentes de Volt UI en tu proyecto:
 Instala la librería directamente desde npm e importa los componentes en tu proyecto.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ```css
@@ -46,7 +41,8 @@ Copia los archivos fuente de los componentes a tu proyecto con el prefijo ui-*. 
 
 ```bash
 npx @voltui/cli init
-npx @voltui/cli add button card input
+npx @voltui/cli add button card input --install
+npx @voltui/cli theme add volt-sharp
 ```
 
 Usa `--dry-run` para previsualizar los archivos y `--force` para sobrescribir componentes ya editados.
@@ -78,7 +74,7 @@ Antes de usar los componentes de Volt UI, asegúrate de tener instaladas estas d
 Las dependencias de runtime se incluyen automáticamente. Importa el CSS del tema una vez en tu hoja de estilos global.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ### CLI / copiar y pegar — dependencias de runtime
@@ -87,11 +83,18 @@ npm install @voltui/components
 npm install ng-primitives class-variance-authority clsx tailwind-merge
 ```
 
-Los componentes copiados no llevan CSS: los tokens de diseño de Volt solo se distribuyen en `@voltui/components`. Instálalo por su hoja de estilos aunque no importes TypeScript de él, e importa las dos líneas de la sección Tailwind CSS v4.
+Los componentes copiados no llevan CSS. Copia el tema como archivos tuyos con `volt theme add` (CLI 1.5.0+), de modo que una aplicación que solo copia no depende de `@voltui/components`, e impórtalo después de Tailwind:
 
 ```bash
-npm install @voltui/components
+npx @voltui/cli theme add volt-sharp
 ```
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+O instala `@voltui/components` solo por su hoja de estilos e importa las dos líneas de la sección Tailwind CSS v4.
 
 ### Tailwind CSS v4
 
@@ -192,8 +195,17 @@ Los componentes marcados como **estables** tienen una API asentada, tests que co
 
 ::demo[component-catalog]
 
+## Herramientas de IA para consumidores
+
+Volt UI incluye tres formas complementarias de dar a los asistentes de IA contexto completo sobre sus componentes, selectores y convenciones.
+
+- [Skills de agente](/es/docs/ai-skill) — Guías breves para Claude Code, Codex y OpenCode: cuándo usar Volt, qué componente encaja y cómo componerlo.
+- [Servidor MCP](/es/docs/ai-mcp) — Herramientas MCP alojadas para listar componentes, obtener ejemplos y generar comandos de la CLI.
+- [Referencia de prompt](/es/docs/ai-prompt) — Un prompt en un solo archivo para pegar en cualquier chat de LLM y obtener selectores y ejemplos correctos.
+
 ## Siguientes pasos
 
+- [Inicio rápido](/es/docs/quickstart) — Renderiza tu primer componente, paso a paso.
 - [Temas](/es/docs/themes) — Aprende a personalizar colores, tipografía y modo oscuro.
 - [Componentes](/es/docs/components) — Explora todos los componentes disponibles con ejemplos y código.
 - [Integración con IA](/es/docs/mcp) — Configura el servidor MCP y los snippets del IDE para Claude, Cursor, Copilot y más.

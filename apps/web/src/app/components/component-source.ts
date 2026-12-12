@@ -46,7 +46,7 @@ import { COMPONENT_SOURCES } from '../lib/component-source';
         <code class="min-w-0 flex-1 break-words font-mono text-sm" data-testid="install-command">{{
           command()
         }}</code>
-        <app-copy-button [code]="command()" />
+        <app-copy-button [code]="command()" [label]="t('ui.copy.command')" />
       </div>
       @if (!copy()) {
         <code class="block break-words font-mono text-sm text-muted-foreground"
@@ -74,9 +74,13 @@ import { COMPONENT_SOURCES } from '../lib/component-source';
             copy() ? file.path : file.libraryPath
           }}</code>
           <div class="flex items-center gap-2">
-            <app-copy-button [code]="code()" />
+            <app-copy-button [code]="code()" [label]="t('ui.copy.file')" />
             <span class="font-mono text-xs text-muted-foreground">*.ts ({{ files().length }})</span>
-            <app-copy-button data-testid="copy-all" [code]="allFiles()" />
+            <app-copy-button
+              data-testid="copy-all"
+              [code]="allFiles()"
+              [label]="t('ui.copy.allFiles')"
+            />
           </div>
         </div>
         <div class="overflow-hidden rounded-lg border border-border bg-muted/30">

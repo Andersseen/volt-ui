@@ -23,6 +23,7 @@ import {
   SelectSource,
 } from './host/component-sources';
 import { ThemePresets } from './host/theme-presets';
+import { QuickstartButton } from './examples/quickstart-button';
 import { CheckboxPlayground } from './playgrounds/checkbox-playground';
 import { FormFieldPlayground } from './playgrounds/form-field-playground';
 import { INPUT_SIZES, INPUT_STATES, InputPlayground } from './playgrounds/input-playground';
@@ -72,6 +73,7 @@ export const doqConfig = defineDoqConfig({
     'source-checkbox': CheckboxSource,
     'source-select': SelectSource,
     'component-catalog': ComponentCatalog,
+    'quickstart-button': QuickstartButton,
     'theme-presets': ThemePresets,
     'availability-cli': CliAvailability,
     'availability-quartz': QuartzAvailability,

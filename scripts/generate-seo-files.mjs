@@ -128,6 +128,7 @@ Key facts:
 ## Start here
 
 - [Introduction](${absoluteUrl('/docs/introduction')}): what Volt UI is and how to install it.
+- [Quickstart](${absoluteUrl('/docs/quickstart')}): render one Button, by CLI copy or npm package.
 - [Components](${absoluteUrl('/docs/components')}): the full component catalog.
 - [Themes](${absoluteUrl('/docs/themes')}): colour presets, style presets and dark mode.
 - [Customization](${absoluteUrl('/docs/customization')}): editing copied components, variants and \`cn()\`.

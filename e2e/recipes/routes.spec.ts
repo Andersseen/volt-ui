@@ -9,7 +9,7 @@ test.describe('catalog routes', () => {
   test('home links to every section', async ({ page }) => {
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Whole screens, built from Volt UI.' })
+      page.getByRole('heading', { level: 1, name: 'Copy-ready Angular sections and layouts.' })
     ).toBeVisible();
     await expect(page).toHaveTitle(/Volt UI Recipes/);
     for (const kind of CATALOG_KINDS) {

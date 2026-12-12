@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   VoltBadge,
   VoltButton,
@@ -9,6 +9,8 @@ import {
 } from 'volt';
 import { ScrollRegion } from '@shared/components/scroll-region';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { installCommandFor } from '@shared/lib/install-commands';
+import { BackendStore } from '@shared/services/backend-choice';
 import { SOURCE_DEMOS, codeParts, type DemoId, type SourceDemo } from './source-demos';
 
 type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'link';
@@ -107,7 +109,7 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
       <div
         class="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/30 px-5 py-3 font-mono text-[11px] text-muted-foreground"
       >
-        <span><span class="text-primary">$</span> npx &#64;voltui/cli add {{ demo().id }}</span>
+        <span><span class="text-primary">$</span> {{ command() }}</span>
         <span>src/app/ui/{{ demo().id }}/{{ demo().id }}.ts</span>
       </div>
     </volt-card>
@@ -185,6 +187,11 @@ export class HeroSource {
   readonly value = computed(() => this.values()[this.demoId()]);
   protected readonly label = computed(() => this.t(this.demo().labelKey));
   protected readonly code = computed(() => codeParts(this.demo(), this.value(), this.label()));
+  /** The same command the hero's copy button writes, for the backend the visitor picked. */
+  protected readonly command = computed(() =>
+    installCommandFor(this.backend(), 'copy', [this.demo().id])
+  );
+  private readonly backend = inject(BackendStore).backend;
   protected readonly buttonVariant = computed(() => this.value() as ButtonVariant);
   protected readonly badgeVariant = computed(() => this.value() as BadgeVariant);
 

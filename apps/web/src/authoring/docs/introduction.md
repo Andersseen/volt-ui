@@ -5,21 +5,16 @@ group: 'Getting Started'
 order: 1
 ---
 
+> [!TIP]
+> New to Volt UI? The [Quickstart](/docs/quickstart) renders one Button in a few commands, by CLI copy or npm package. This page explains the options behind it.
+
+::demo[availability-quartz]
+
 <!-- backend-coverage:start -->
 
 The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 45 of the 45 component families: 34 with their own implementation and 11 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless declares Angular 21 peers, so Angular 22 needs `--legacy-peer-deps` with npm.
 
 <!-- backend-coverage:end -->
-
-::demo[availability-quartz]
-
-## AI Tools for Consumers
-
-Volt UI ships with three complementary ways to give AI assistants full context about its components, selectors, and conventions.
-
-- [Agent Skills](/docs/ai-skill) — Focused playbooks for Claude Code, Codex and OpenCode: when to use Volt, which component fits, how to compose it.
-- [MCP Server](/docs/ai-mcp) — Hosted MCP tools for listing components, getting examples, and generating CLI commands.
-- [Prompt Reference](/docs/ai-prompt) — A single-file prompt to paste into any LLM chat for correct selectors and examples.
 
 ## Installation Options
 
@@ -30,7 +25,7 @@ There are three ways to use Volt UI components in your project:
 Install the library directly from npm and import components in your project.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ```css
@@ -46,7 +41,8 @@ Copy component source files into your project with ui-* prefix. Full customizati
 
 ```bash
 npx @voltui/cli init
-npx @voltui/cli add button card input
+npx @voltui/cli add button card input --install
+npx @voltui/cli theme add volt-sharp
 ```
 
 Use `--dry-run` to preview files and `--force` to overwrite edited components. To see what a newer
@@ -77,7 +73,7 @@ Before using Volt UI components, ensure you have the following dependencies inst
 Runtime dependencies are included automatically. Import the theme CSS once in your global stylesheet.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk
 ```
 
 ### CLI / Copy & Paste — runtime deps
@@ -86,11 +82,18 @@ npm install @voltui/components
 npm install ng-primitives class-variance-authority clsx tailwind-merge
 ```
 
-Copied components carry no CSS: Volt's design tokens ship only in `@voltui/components`. Install it for its stylesheet even if you import no TypeScript from it, and import the same two lines shown under Tailwind CSS v4 below.
+Copied components carry no CSS. Copy the theme as files you own with `volt theme add` (CLI 1.5.0+), so a copy-only application does not depend on `@voltui/components`, and import it after Tailwind:
 
 ```bash
-npm install @voltui/components
+npx @voltui/cli theme add volt-sharp
 ```
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+Or install `@voltui/components` for its stylesheet only and import the two lines shown under Tailwind CSS v4 below.
 
 ### Tailwind CSS v4
 
@@ -191,8 +194,17 @@ Components marked **stable** have a settled API, tests that assert their own beh
 
 ::demo[component-catalog]
 
+## AI Tools for Consumers
+
+Volt UI ships with three complementary ways to give AI assistants full context about its components, selectors, and conventions.
+
+- [Agent Skills](/docs/ai-skill) — Focused playbooks for Claude Code, Codex and OpenCode: when to use Volt, which component fits, how to compose it.
+- [MCP Server](/docs/ai-mcp) — Hosted MCP tools for listing components, getting examples, and generating CLI commands.
+- [Prompt Reference](/docs/ai-prompt) — A single-file prompt to paste into any LLM chat for correct selectors and examples.
+
 ## Next Steps
 
+- [Quickstart](/docs/quickstart) — Render your first component, step by step.
 - [Themes](/docs/themes) — Learn how to customize colors, typography, and dark mode.
 - [Components](/docs/components) — Explore all available components with examples and source code.
 - [AI Integration](/docs/mcp) — Configure the MCP server and IDE snippets for Claude, Cursor, Copilot, and more.
