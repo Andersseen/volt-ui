@@ -90,7 +90,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
         [attr.aria-label]="label()"
         (focus)="onInputFocus(combobox)"
         (input)="onFilterChange($event, combobox)"
-        (blur)="onTouched()"
+        (blur)="onInputBlur($event, combobox)"
         class="h-full min-w-0 flex-1 border-0 bg-transparent px-inset-sm py-1 text-sm text-foreground outline-hidden placeholder:text-muted-foreground focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
       />
 
@@ -363,17 +363,30 @@ export class VoltCombobox implements ControlValueAccessor {
   protected async onInputFocus(combobox: NgpCombobox): Promise<void> {
     if (this.focusFromLabel) return;
     await combobox.openDropdown();
-    // ng-primitives 0.132 opens asynchronously, and a blur that arrives before the list is open
-    // closes nothing: tabbing straight past the field left the list open (and aria-expanded="true")
-    // beside the control that now has focus, so the next Escape went to the stray list.
+    this.dismissOutsideFocus(combobox, this.inputRef()?.nativeElement.ownerDocument.activeElement);
+  }
+
+  protected onInputBlur(event: FocusEvent, combobox: NgpCombobox): void {
+    this.dismissOutsideFocus(combobox, event.relatedTarget);
+    this.onTouched();
+  }
+
+  private dismissOutsideFocus(combobox: NgpCombobox, target: EventTarget | null | undefined): void {
     const input = this.inputRef()?.nativeElement;
-    if (!input) return;
-    const active = input.ownerDocument.activeElement;
-    const listId = input.getAttribute('aria-controls');
-    const list = listId ? input.ownerDocument.getElementById(listId) : null;
-    if (active && !input.parentElement?.contains(active) && !list?.contains(active)) {
-      combobox.closeDropdown();
+    const overlay = combobox.overlay();
+    if (!input || !overlay) return;
+
+    if (
+      target instanceof Node &&
+      (input.parentElement?.contains(target) ||
+        overlay.getElements().some(element => element.contains(target)))
+    ) {
+      return;
     }
+
+    // ng-primitives schedules both show and ordinary hide. Cancel a pending show on blur and
+    // remove an open list from the dismiss stack before the next Escape can reach it.
+    overlay.hide({ immediate: true });
   }
 
   protected onFilterChange(event: Event, combobox: NgpCombobox): void {
