@@ -119,6 +119,15 @@ and a probe) it drives the version notices on both sites and the MCP server's ve
 installs the real npm `latest` of the three packages in an isolated project and proves every claim both ways (CI job
 `published`). When a release makes a capability available, the notice disappears on the next build with no code change.
 
+`packages/shared/lib/published-exceptions.ts` lists what does not work with npm `latest` yet. An entry is written before a
+release and turns obsolete the moment the release is published, on the very CI run that redeploys the sites (1.6.0 left
+the sites showing 1.5.1 that way). So an **expired** entry, one whose capability npm now serves and whose subject now
+works, warns on runs of `main` (`--allow-expired`) and fails pull requests and the weekly run; anything else about an
+entry that does not match what the check sees fails everywhere. After a release:
+
+1. `pnpm check:published --allow-expired` lists the entries to remove.
+2. In a follow-up pull request, remove them and run `pnpm stats`.
+
 Order of events for a release: merge → CI deploys the sites (still showing the previous `latest`) → Release publishes and
 verifies npm → `refresh-site` re-runs CI on `main`, which rebuilds and redeploys the sites reading the new `latest`.
 No version bump is needed to refresh the website. A Release run that publishes nothing (a reconciliation) still

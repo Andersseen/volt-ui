@@ -22,6 +22,7 @@ const SHARED_LIB_FILES = [
   'overlay-types.ts',
   'quartz-overlay-options.ts',
   'virtual-options.ts',
+  'modal-tab-wrap.ts',
 ];
 
 /**

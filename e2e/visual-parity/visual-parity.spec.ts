@@ -188,8 +188,8 @@ async function open(page: Page, family: Family, backend: string): Promise<string
   return (await demo.getAttribute('data-demo-engine'))!;
 }
 
-const applyTheme = (page: Page, theme: Theme) =>
-  page.evaluate(({ color, style, dark, density }) => {
+const applyTheme = async (page: Page, theme: Theme) => {
+  await page.evaluate(({ color, style, dark, density }) => {
     const root = document.documentElement;
     root.setAttribute('data-color', color);
     root.setAttribute('data-style', style);
@@ -197,6 +197,31 @@ const applyTheme = (page: Page, theme: Theme) =>
     root.classList.toggle('dark', dark);
     root.style.colorScheme = dark ? 'dark' : 'light';
   }, theme);
+  await refreshHiddenStyles(page);
+};
+
+/**
+ * WebKit keeps returning an earlier theme's computed styles for elements that are not rendered (an
+ * inactive tab panel), however long one waits, although they are right as soon as the element is
+ * shown. Nothing short of rendering them once drops that cache, so they are rendered and put back
+ * before anything is read. Without this the verdict depends on what each engine's page happened to
+ * have computed before, not on either engine.
+ */
+const refreshHiddenStyles = (page: Page) =>
+  page.evaluate(() => {
+    const hidden = [...document.querySelectorAll<HTMLElement>('app-backend-demo *')].filter(
+      element => getComputedStyle(element).display === 'none'
+    );
+    const styles = hidden.map(element => element.getAttribute('style'));
+    hidden.forEach(element => element.style.setProperty('display', 'block', 'important'));
+    void document.body.offsetHeight;
+    hidden.forEach((element, i) => {
+      const style = styles[i];
+      if (style === null) element.removeAttribute('style');
+      else element.setAttribute('style', style);
+    });
+    void document.body.offsetHeight;
+  });
 
 async function perform(page: Page, steps: readonly Step[]): Promise<void> {
   const demo = page.locator('app-backend-demo').first();

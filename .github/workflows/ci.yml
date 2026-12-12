@@ -205,8 +205,18 @@ jobs:
           { echo '## Release readiness'; echo '```'; cat readiness.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$status" -le 1 ]
 
+      # An exception that npm has caught up with fails a pull request and the weekly run, but only
+      # warns on runs of main: the run that follows a publication must still deploy the sites
+      # (scripts/lib/published-expiry.mjs).
       - name: Published compatibility (npm latest, isolated project)
-        run: node scripts/check-published.mjs
+        env:
+          MAIN_RUN: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$MAIN_RUN" = "true" ]; then
+            node scripts/check-published.mjs --allow-expired
+          else
+            node scripts/check-published.mjs
+          fi
 
       - name: Upgrade a project made by the published CLI with the source CLI
         run: pnpm check:upgrade

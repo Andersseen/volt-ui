@@ -1,4 +1,12 @@
-import { Component, inject, signal, TemplateRef, viewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  TemplateRef,
+  viewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
@@ -142,5 +150,50 @@ describe('VoltDialogService', () => {
 
     fixture.debugElement.injector.get(VoltDialogService).closeAll();
     await waitFor(() => expect(fixture.componentInstance.result).toBeUndefined());
+  });
+});
+
+// `closed` means closed: a consumer places focus there (the control that opened the dialog may be
+// gone, e.g. a deleted row), and a restore that ran afterwards would take it away again.
+@Component({
+  imports: [VoltDialogRoot, ...PARTS],
+  template: `
+    <h1 #heading tabindex="-1">Customers</h1>
+    <button (click)="open.set(true)">Delete customer</button>
+    <ng-template voltDialogRoot [(open)]="open" (closed)="onClosed()" let-close="close">
+      <div voltDialogOverlay></div>
+      <div voltDialogContent>
+        <h2 voltDialogTitle>Delete?</h2>
+        <button (click)="close(true)">Confirm</button>
+      </div>
+    </ng-template>
+  `,
+})
+class FocusOnClosed {
+  readonly open = signal(false);
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
+  dialogsAtClose = -1;
+
+  onClosed(): void {
+    this.dialogsAtClose = document.querySelectorAll('[role="dialog"]').length;
+    this.heading().nativeElement.focus();
+  }
+}
+
+describe('VoltDialogRoot `closed`', () => {
+  afterEach(() => document.querySelectorAll('.cdk-overlay-container').forEach(el => el.remove()));
+
+  it('is emitted after the dialog has left the page and focus was restored', async () => {
+    const user = userEvent.setup();
+    const { fixture } = await render(FocusOnClosed);
+    await user.click(screen.getByRole('button', { name: 'Delete customer' }));
+    await screen.findByRole('dialog');
+
+    await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(fixture.componentInstance.dialogsAtClose).toBe(0);
+    expect(screen.getByRole('heading', { name: 'Customers' })).toHaveFocus();
   });
 });

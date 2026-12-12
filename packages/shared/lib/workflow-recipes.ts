@@ -27,6 +27,7 @@ export const WORKFLOW_RECIPES: readonly WorkflowRecipe[] = [
     labelKey: 'recipes.items.settingsForm',
     path: '/patterns/settings-form',
     atoms: [
+      { name: 'VoltSelect', slug: 'select' },
       { name: 'VoltFormField', slug: 'form-field' },
       { name: 'VoltInput', slug: 'input' },
       { name: 'VoltNativeSelect', slug: 'select' },

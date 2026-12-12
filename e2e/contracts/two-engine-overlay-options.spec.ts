@@ -82,6 +82,8 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       expect(await inScope(listbox)).toBe(true);
       expect(await page.getByRole('option').count()).toBeLessThan(30);
 
+      // Quartz moves focus into the list a frame after showing it; ng-primitives keeps the trigger.
+      if (engine === 'quartz') await expect(listbox).toBeFocused();
       await page.keyboard.press('End');
       const last = page.getByRole('option', { name: 'City 9999', exact: true });
       await expect(last).toBeInViewport();
@@ -119,6 +121,51 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       await expect(page.getByRole('option')).toHaveCount(1);
       await page.getByRole('option', { name: 'City 4321' }).click();
       await expect(input).toHaveValue('City 4321');
+    });
+  });
+
+  test.describe(`virtualized combobox semantics (${engine})`, () => {
+    /** The active option, resolved the way assistive technology does: through the input. */
+    const active = (input: Locator) =>
+      input.evaluate(el => {
+        const id = el.getAttribute('aria-activedescendant');
+        const option = id ? el.ownerDocument.getElementById(id) : null;
+        return option
+          ? [
+              option.textContent?.trim(),
+              option.getAttribute('aria-posinset'),
+              option.getAttribute('aria-setsize'),
+            ]
+          : id
+            ? ['dangling reference', id]
+            : null;
+      });
+
+    test('the active option states its place in the whole filtered list', async ({ page }) => {
+      await page.goto(`/two-engine.html#${engine}/overlay-options`);
+      const input = page.getByRole('combobox', { name: 'Search city' });
+      await input.click();
+      await expect.poll(() => active(input)).toEqual(['City 0', '1', '10000']);
+
+      // 111 names contain "City 99"; 13 rows are mounted.
+      await input.fill('City 99');
+      await expect.poll(() => active(input)).toEqual(['City 99', '1', '111']);
+      await page.keyboard.press('ArrowDown');
+      await expect.poll(() => active(input)).toEqual(['City 990', '2', '111']);
+      expect(await page.getByRole('option').count()).toBeLessThan(30);
+
+      // Past the rows that were mounted to begin with.
+      for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowDown');
+      await expect.poll(() => active(input)).toEqual(['City 9910', '22', '111']);
+
+      // Nothing to point at, then a smaller list, without a stale reference in between.
+      await input.fill('zzz');
+      await expect(page.getByRole('option')).toHaveCount(0);
+      await expect.poll(() => active(input)).toBeNull();
+      await input.fill('City 432');
+      await expect.poll(() => active(input)).toEqual(['City 432', '1', '11']);
+      await page.keyboard.press('Enter');
+      await expect(input).toHaveValue('City 432');
     });
   });
 }

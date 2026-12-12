@@ -17,7 +17,9 @@
  *      compiled with the same strictness and held to the same isolation rule;
  *   6. one app per engine that imports the package AND a CLI copy of the same components
  *      (`mixed/demo.ts`): ids, label targets and hydration across the two namespaces;
- *   7. serve all six and run `e2e/quartz-consumer/browser.spec.ts` (Forms, keyboard, focus-visible,
+ *      plus `admin.ts`, an integrated admin screen, built the same four ways (package and copy, both
+ *      engines) and driven by `admin.spec.ts`;
+ *   7. serve all ten and run `e2e/quartz-consumer/browser.spec.ts` (Forms, keyboard, focus-visible,
  *      hydration, computed paint parity) in Chromium, Firefox and WebKit.
  *
  *   node scripts/check-quartz-consumer.mjs 21            latest Angular 21.x
@@ -255,6 +257,14 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
         'toolbar',
         'date-picker',
         'input',
+        // admin.ts
+        'alert',
+        'badge',
+        'button',
+        'dialog',
+        'dropdown-menu',
+        'table',
+        'tooltip',
         `--path=${join(src, 'ui')}`,
         ...base,
       ],
@@ -356,7 +366,52 @@ for (const name of MIXED) {
   writeFileSync(join(app, `tsconfig.${name}.json`), JSON.stringify(tsconfig, null, 2));
   projects[name] = JSON.parse(JSON.stringify(projects[reference]).replaceAll(reference, name));
 }
-const APPS = [...Object.keys(BACKENDS), ...MIXED];
+// The integrated application (`admin.ts`): the same four distributions, one build each. Its
+// `backend.ts` is derived from what it imports, and the copy variants use the `volt add` of the
+// copy project beside them.
+const ADMIN = Object.keys(BACKENDS).map(name => `admin-${name}`);
+const adminSource = readFileSync(join(template, 'admin.ts'), 'utf8');
+const adminImports = adminSource
+  .match(/import \{([^}]*)\} from '\.\/backend';/)[1]
+  .split(',')
+  .map(n => n.trim())
+  .filter(Boolean);
+for (const name of ADMIN) {
+  const variant = name.slice('admin-'.length);
+  const copy = variant.endsWith('-copy');
+  const src = join(app, `src-${name}`);
+  mkdirSync(src, { recursive: true });
+  for (const file of ['main.ts', 'main.server.ts', 'index.html', 'styles.css']) {
+    cpSync(join(template, file), join(src, file));
+  }
+  writeFileSync(join(src, 'demo.ts'), copy ? transformContent(adminSource) : adminSource);
+  const names = adminImports.join(', ');
+  writeFileSync(
+    join(src, 'backend.ts'),
+    copy
+      ? `export { ${names.replace(/\bVolt/g, 'Ui')} } from '../src-${variant}/ui';\n`
+      : `export { ${names} } from '@voltui/components${variant === 'quartz' ? '/quartz' : ''}';\n`
+  );
+  if (copy) {
+    const styles = readFileSync(join(src, 'styles.css'), 'utf8').replace(
+      "@source './**/*.{html,ts}';\n",
+      `@source './**/*.{html,ts}';\n@source '../src-${variant}/ui';\n`
+    );
+    writeFileSync(join(src, 'styles.css'), styles);
+  }
+  writeFileSync(join(src, 'routes.txt'), '/\n');
+  const tsconfig = JSON.parse(readFileSync(join(app, `tsconfig.${variant}.json`), 'utf8'));
+  tsconfig.files = [`src-${name}/main.ts`, `src-${name}/main.server.ts`];
+  writeFileSync(join(app, `tsconfig.${name}.json`), JSON.stringify(tsconfig, null, 2));
+  projects[name] = JSON.parse(
+    JSON.stringify(projects[variant])
+      .replaceAll(`src-${variant}/`, `src-${name}/`)
+      .replaceAll(`"src-${variant}"`, `"src-${name}"`)
+      .replaceAll(`dist/${variant}"`, `dist/${name}"`)
+      .replaceAll(`tsconfig.${variant}.json`, `tsconfig.${name}.json`)
+  );
+}
+const APPS = [...Object.keys(BACKENDS), ...MIXED, ...ADMIN];
 
 // The theme dimension. `local`: the installed CLI copies every palette and style into the app and
 // the stylesheet imports that copy; only an app that also imports the package scans its bundle.
@@ -621,6 +676,15 @@ if (evidenceDir) {
     )
   );
 }
+for (const name of ADMIN) {
+  const quartz = name.includes('quartz');
+  const { text } = measure(name);
+  for (const re of MARKERS[quartz ? 'primitives' : 'quartz']) {
+    if (re.test(text)) leaks.push(`${name} bundle contains the other engine (${re})`);
+  }
+  if (!(quartz ? /data-qz-state/ : /ngpCheckbox|ngpSwitch|ngpSelect/).test(text))
+    leaks.push(`positive control failed: ${name} bundle lacks its own engine`);
+}
 if (leaks.length) fail(`engine isolation broken:\n  - ${leaks.join('\n  - ')}`);
 console.log('  ✔ isolation: no bundle contains the other headless engine (package and CLI copy)');
 
@@ -670,6 +734,10 @@ const playwright = spawnSync(
       E2E_QUARTZ_COPY_URL: `http://127.0.0.1:${PORT + 3}/`,
       E2E_PRIMITIVES_MIXED_URL: `http://127.0.0.1:${PORT + 4}/`,
       E2E_QUARTZ_MIXED_URL: `http://127.0.0.1:${PORT + 5}/`,
+      E2E_ADMIN_PRIMITIVES_URL: `http://127.0.0.1:${PORT + 6}/`,
+      E2E_ADMIN_QUARTZ_URL: `http://127.0.0.1:${PORT + 7}/`,
+      E2E_ADMIN_PRIMITIVES_COPY_URL: `http://127.0.0.1:${PORT + 8}/`,
+      E2E_ADMIN_QUARTZ_COPY_URL: `http://127.0.0.1:${PORT + 9}/`,
     },
   }
 );

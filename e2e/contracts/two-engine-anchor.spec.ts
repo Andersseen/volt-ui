@@ -43,6 +43,20 @@ for (const engine of ['ng-primitives', 'quartz'] as const) {
       });
     }
 
+    // Quartz places the surface after measuring it: without `w-max` on the content it takes the
+    // width left of where it was created and a short label wraps.
+    test('a short tooltip label stays on one line', async ({ page }) => {
+      await page.getByTestId('tooltip-button').locator('button').hover();
+      const tooltip = page.getByRole('tooltip');
+      await expect(tooltip).toBeVisible();
+      const lines = await tooltip.evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map(rect => Math.round(rect.y))).size;
+      });
+      expect(lines).toBe(1);
+    });
+
     test('the button keeps its place on the line and a utility on the host still applies', async ({
       page,
     }) => {

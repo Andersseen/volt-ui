@@ -217,6 +217,22 @@ export function describeVirtualSelectionContract(engine: string, kit: VirtualKit
       );
     });
 
+    it('states each mounted row as a part of the filtered list', async () => {
+      const user = userEvent.setup();
+      await render(comboboxHost(cities(10_000)));
+      const input = screen.getByRole('combobox', { name: 'City' });
+      const place = (name: string) => {
+        const option = screen.getByRole('option', { name });
+        return [option.getAttribute('aria-posinset'), option.getAttribute('aria-setsize')];
+      };
+
+      await user.click(input);
+      await waitFor(() => expect(place('City 0')).toEqual(['1', '10000']));
+      // 111 names contain "City 99": itself, 990–999 and 9900–9999.
+      await user.type(input, 'City 99');
+      await waitFor(() => expect(place('City 990')).toEqual(['2', '111']));
+    });
+
     it('reaches the last row by keyboard and selects it', async () => {
       const user = userEvent.setup();
       const { fixture } = await render(comboboxHost(cities(1_000)));

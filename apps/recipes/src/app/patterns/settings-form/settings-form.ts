@@ -23,8 +23,12 @@ import {
   VoltLabel,
   VoltNativeButton,
   VoltNativeSelect,
+  VoltSelect,
+  VoltSelectContent,
+  VoltSelectItem,
   VoltSpinner,
   VoltSwitch,
+  VoltVirtualOptions,
 } from 'volt';
 
 /**
@@ -49,6 +53,9 @@ import {
  *   6. Policy while a save is pending: the fields stay editable. When the save succeeds, the
  *      server's answer becomes the baseline, but anything typed after pressing Save is kept and
  *      shows as unsaved — a slow request never erases newer input.
+ *   7. A long list (every IANA time zone, about 400 rows) is a virtualized Select: only the rows on
+ *      screen are in the DOM, while keyboard navigation, Home / End and the position a screen
+ *      reader reports cover the whole list. Rows must share one height (`itemSize`).
  *
  * Connect it to your API by replacing `fakeSave` (or passing your own function to `[save]`);
  * nothing else here is specific to the fake. There is no form framework: a FormGroup, three
@@ -59,6 +66,7 @@ export interface Settings {
   name: string;
   email: string;
   language: 'en' | 'es' | 'uk';
+  timeZone: string;
   weeklyDigest: boolean;
 }
 
@@ -80,6 +88,7 @@ const INITIAL: Settings = {
   name: 'Marta Ibáñez',
   email: 'marta@example.com',
   language: 'en',
+  timeZone: 'Europe/Madrid',
   weeklyDigest: true,
 };
 
@@ -104,8 +113,12 @@ type Result = { kind: 'saved' } | { kind: 'failed'; message: string } | null;
     VoltLabel,
     VoltNativeButton,
     VoltNativeSelect,
+    VoltSelect,
+    VoltSelectContent,
+    VoltSelectItem,
     VoltSpinner,
     VoltSwitch,
+    VoltVirtualOptions,
   ],
   template: `
     <form
@@ -139,6 +152,19 @@ type Result = { kind: 'saved' } | { kind: 'failed'; message: string } | null;
           <option value="es">Español</option>
           <option value="uk">Українська</option>
         </select>
+      </volt-form-field>
+
+      <volt-form-field>
+        <volt-label>Time zone</volt-label>
+        <volt-select formControlName="timeZone" [displayWith]="zoneName">
+          <volt-select-content>
+            <volt-virtual-options [items]="timeZones" [itemLabel]="zoneName" [itemSize]="32">
+              <ng-template let-zone let-index="index">
+                <volt-select-item [value]="zone" [index]="index">{{ zone }}</volt-select-item>
+              </ng-template>
+            </volt-virtual-options>
+          </volt-select-content>
+        </volt-select>
       </volt-form-field>
 
       <div class="flex items-center justify-between gap-4">
@@ -203,6 +229,9 @@ export class SettingsFormRecipe implements OnInit {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
 
+  protected readonly timeZones = Intl.supportedValuesOf('timeZone');
+  protected readonly zoneName = (zone: unknown): string => String(zone ?? '');
+
   /** The one thing you swap for a real call. */
   readonly save = input<SaveSettings>(fakeSave);
   readonly initial = input<Settings>(INITIAL);
@@ -217,6 +246,7 @@ export class SettingsFormRecipe implements OnInit {
       validators: [Validators.required, Validators.email],
     }),
     language: new FormControl<Settings['language']>('en', { nonNullable: true }),
+    timeZone: new FormControl('Europe/Madrid', { nonNullable: true }),
     weeklyDigest: new FormControl(true, { nonNullable: true }),
   });
 

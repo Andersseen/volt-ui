@@ -1,5 +1,6 @@
 import { Directive, input, computed } from '@angular/core';
 import { NgpDialog } from 'ng-primitives/dialog';
+import { wrapAltTab } from '../../modal-tab-wrap';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
 
@@ -17,6 +18,7 @@ export type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
   host: {
     '[class]': 'computedClass()',
     '(focusin)': 'revealFocused($event)',
+    '(keydown)': 'onKeydown($event)',
   },
 })
 export class VoltDrawerContent {
@@ -41,6 +43,8 @@ export class VoltDrawerContent {
 
     return cn(baseStyles, sideStyles[this.side()], this.class());
   });
+
+  protected readonly onKeydown = wrapAltTab;
 
   /**
    * The panel scrolls when its content is taller than the screen, and ng-primitives' focus trap

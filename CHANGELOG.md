@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Production reliability and accessibility (`@voltui/components`, minor; `@voltui/cli`, minor)
+
+**Behaviour change (default entry).** `VoltDialogRef.closed` and `volt-dialog-root`'s `(closed)` now arrive after the
+exit animation, once the dialog has left the page and focus has been restored, as on the Quartz entry. Code that moved
+focus in `(closed)` no longer has it taken back; code that relied on the earlier timing runs slightly later. The
+`(closed)` output of the `[voltDialog]` and `[voltDrawer]` triggers is unchanged.
+
+**Upgrade note (copied source).** `virtual-options.ts`, shared by the virtualized lists, changed. Adding a component
+that needs it to a project copied with 1.6.0 stops and names the file; if you have not edited it, `--force` loses nothing.
+
+- **Modals in Safari** (both engines): Option+Tab no longer leaves an open Dialog or Drawer. The Quartz triggers return
+  focus to a button that was clicked.
+- **Select:** the first opening flips to the side that has room. A virtualized Quartz Select answers the keyboard every
+  time it opens, not only the first, and Escape no longer closes the Dialog or Drawer around it.
+- **Navigation Menu:** dismissing it cancels a pending hover, so it no longer reopens by itself.
+- **Virtualized Combobox** (both engines): each option states its position and the size of the set.
+- **Copied source** (`@voltui/cli`): Dialog and Drawer are copied with the shared file they import, and compile.
+- **Recipes:** the settings form picks a time zone from a virtualized Select.
+
+### Known limitations (no package)
+
+- Quartz Headless stays experimental and ng-primitives the default. Readiness by dimension, and what each promotion
+  stage needs: `docs/headless-backends.md`. No assistive-technology session has been run.
+
 ## [1.6.0] - 2026-12-12
 
 ### Quartz native integration (`@voltui/components`, minor; `@voltui/cli`, minor; `@voltui/agent`, patch)

@@ -4,7 +4,9 @@
 verification or for plan 08 (2026-11-27): no VoiceOver, NVDA or TalkBack session was available to the
 agent that implemented it, and simulated output is not evidence. Plan 13 (2026-12-03) added rows 19–21;
 no session was run for them either, nor for rows 22–27 (plan 14), 28 (plan 15, 2026-12-04) or 29–31 (plan 21,
-2026-12-11). **All 36 rows are open.** Rows 32–36 were added by plan 22 (2026-12-11). Rows are numbered by identity, not by position. Automated
+2026-12-11). Rows 32–36 were added by plan 22, 37–38 by plan 23 and 39–44 by plan 24 (2026-12-12), and no session
+was run for any of them. **All 44 rows are open.** Rows are numbered by identity, not by position;
+`scripts/manual-a11y-checklist.spec.mjs` fails when the count above and the rows below disagree. Automated
 evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is in
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
 
@@ -67,11 +69,21 @@ is 4403/4404, "fixtures" is `http://localhost:5185/contracts.html#<name>` (ng-pr
 
 Pairs: VoiceOver + Safari (macOS), NVDA + Firefox (Windows), TalkBack + Chrome (Android).
 
-Add one line per row, backend, mode and pair. A line without an assistive-technology version and a tester is not a
-result.
+Add one record per row, backend, mode and pair, with every field below. A record without an assistive-technology
+version and a tester is not a result. An accessibility-tree dump, an axe run or a script is not a session.
 
-| Row | Route / fixture | Backend | Mode | Result (PASS/FAIL + what was spoken) | Browser | AT and version | Platform | Tester | Date |
-| --- | --------------- | ------- | ---- | ------------------------------------ | ------- | -------------- | -------- | ------ | ---- |
+| Field           | What to write                                                               |
+| --------------- | --------------------------------------------------------------------------- |
+| Row / component | Row number and component                                                    |
+| Date, tester    | Date of the session and who ran it                                          |
+| Environment     | Operating system, browser and version, assistive technology and version     |
+| Build           | Backend (ng-primitives or Quartz), distribution (package or copy), commit   |
+| Route / fixture | Where the steps were run                                                    |
+| Steps           | The row's steps, plus anything done differently                             |
+| Expected        | The row's expected column                                                   |
+| Actual          | What was spoken or happened, in the reader's words                          |
+| Result          | PASS, FAIL or NOT APPLICABLE                                                |
+| Limitations     | What was not covered (speech settings, mode, a step that could not be done) |
 
 Setup and interaction steps and the expected speech are the row's own columns below.
 
@@ -113,6 +125,21 @@ Automated support (not a substitute): `e2e/contracts/two-engine-drawer-reflow.sp
 | --- | -------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | 37  | Virtualized Select   | Combobox docs, "Long lists": open the select, arrow past the first screen, End, Home, Enter; reopen   | Each option read with its position in the whole list ("12 of 1000"); reopening reads the choice    |
 | 38  | Virtualized Combobox | Same page: type part of a name, arrow through the results, Enter; then swipe through the list (phone) | The result count and positions match the filtered list; swiping reaches rows that were not mounted |
+
+## Plan 24 additions (modals, virtualized selection, forms) — NOT TESTED
+
+Fixtures are those of `pnpm test:e2e:contracts`. The admin application (`e2e/quartz-consumer/admin.ts`) is built by
+`node scripts/check-quartz-consumer.mjs 22 --keep`; serve either backend from the folder it prints with
+`node scripts/serve-static.mjs <kept>/app/dist/admin-primitives/browser 5480` (or `admin-quartz`).
+
+| #   | Component                | Steps                                                                                                                                                                       | Expected announcement / behaviour                                                                                                                                  |
+| --- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 39  | Modal focus in Safari    | VoiceOver + Safari: open a Dialog and a Drawer, move with Option+Tab past the last control and Option+Shift+Tab before the first; also try swipes                           | Focus and the VoiceOver cursor stay in the modal and wrap; nothing behind it is read                                                                               |
+| 40  | Virtualized options      | Admin app: edit a customer, open "Backup owner", type "0987", arrow through the results; then open "Account owner" twice, pressing End and Escape each time (both backends) | Each option read with its position in the filtered list ("2 of 11"); the result count is announced once; the second opening answers the keyboard as the first does |
+| 41  | Browser autofill         | Real saved address or password profile: autofill the Input, OTP and form fixtures in Safari, Chrome and Firefox                                                             | The value reaches the form model; no error flashes; the filled state is read on focus                                                                              |
+| 42  | Failed save and retry    | Admin app: edit a customer and save (the first save of a session fails), then "Retry"                                                                                       | The error is announced assertively once with its text; the pending state is announced; success is polite                                                           |
+| 43  | Nested overlays          | Admin app: Drawer → Select, then a row menu → delete confirmation; Escape at each depth                                                                                     | One layer closes per Escape; focus returns to what opened that layer                                                                                               |
+| 44  | Keyboard only, no reader | Run the whole admin workflow with the keyboard in Safari, Firefox and Chrome, at 320 px and 1280 px                                                                         | Every step is reachable; focus is always visible and never lost to the page body after a dialog, drawer, menu, select or toast closes                              |
 
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 

@@ -40,6 +40,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     labelKey: 'recipes.items.settingsForm',
     path: '/patterns/settings-form',
     atoms: [
+      atom('VoltSelect', 'select'),
       atom('VoltFormField', 'form-field'),
       atom('VoltInput', 'input'),
       atom('VoltNativeSelect', 'select'),

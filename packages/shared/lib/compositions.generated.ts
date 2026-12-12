@@ -966,6 +966,7 @@ export const COMPOSITIONS: readonly CompositionManifestEntry[] = [
     components: ['alert', 'form-field', 'input', 'button', 'select', 'spinner', 'switch'],
     packages: [],
     atoms: [
+      'VoltSelect',
       'VoltFormField',
       'VoltInput',
       'VoltNativeSelect',

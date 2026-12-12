@@ -52,12 +52,23 @@ export interface VoltDialogContext<R = unknown> {
 
 /** Handle to an open dialog. */
 export class VoltDialogRef<R = unknown> {
-  /** Resolves with the result passed to `close()` (or `undefined`) once the dialog is closed. */
+  /**
+   * Resolves with the result passed to `close()` (or `undefined`) once the dialog is closed: out
+   * of the page, with focus returned, so a handler may move focus somewhere else.
+   */
   readonly closed: Promise<R | undefined>;
 
+  /** @internal Resolves as soon as the dialog starts to close, for state that must not lag. */
+  readonly closing: Promise<void>;
+
   constructor(private readonly ref: NgpDialogRef<unknown, R>) {
+    // `afterClosed` follows the exit animation and the manager's focus restoration, which it
+    // subscribed to when the dialog opened; `closed` precedes both.
     this.closed = new Promise(resolve => {
-      ref.closed.subscribe(({ result }) => resolve(result));
+      ref.afterClosed.subscribe(result => resolve(result));
+    });
+    this.closing = new Promise(resolve => {
+      ref.closed.subscribe(() => resolve());
     });
   }
 

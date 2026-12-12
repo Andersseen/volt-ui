@@ -1,5 +1,6 @@
 import { afterNextRender, computed, Directive, ElementRef, inject, input } from '@angular/core';
 import { injectDialogRef, NgpDialog } from 'ng-primitives/dialog';
+import { wrapAltTab } from '../../modal-tab-wrap';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
 
@@ -14,6 +15,7 @@ import { VoltThemeInherit } from '../theme/theme-scope';
   ],
   host: {
     '[class]': 'computedClass()',
+    '(keydown)': 'onKeydown($event)',
   },
 })
 export class VoltDialogContent {
@@ -26,6 +28,8 @@ export class VoltDialogContent {
       this.class()
     )
   );
+
+  protected readonly onKeydown = wrapAltTab;
 
   constructor() {
     // A role passed per dialog to VoltDialogService.open() or voltDialogRoot reaches NgpDialog

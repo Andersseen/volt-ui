@@ -34,6 +34,25 @@ test.describe('dialog and drawer', () => {
       }
     });
 
+    // Plan 24: Option+Tab (WebKit's way to reach buttons) left a ng-primitives modal from its last
+    // control and stayed on its first going back.
+    test(`${name}: Alt+Tab and Alt+Shift+Tab wrap inside while open`, async ({
+      page,
+      browserName,
+    }) => {
+      // Only WebKit routes these to the page on every platform; elsewhere the OS may take them.
+      test.skip(browserName !== 'webkit', 'Alt+Tab is a window switch outside WebKit');
+      await page.getByRole('button', { name: trigger }).click();
+      const dialog = page.getByRole('dialog', { name: title });
+      await expect(dialog).toBeVisible();
+      for (const key of ['Alt+Tab', 'Alt+Shift+Tab']) {
+        for (let i = 0; i < 5; i++) {
+          await page.keyboard.press(key);
+          expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+        }
+      }
+    });
+
     test(`${name}: the close button closes it and focus returns to the trigger`, async ({
       page,
     }) => {

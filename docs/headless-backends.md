@@ -9,14 +9,14 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 > as capabilities in `packages/shared/lib/release-capabilities.ts` and checked against npm by `pnpm check:published`.
 > The whole backend is experimental; ng-primitives stays the recommended default.
 
-|                 | ng-primitives (default)        | Quartz Headless (experimental)                                                                   |
-| --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Package import  | `@voltui/components`           | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
-| CLI             | `volt add checkbox`            | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
-| Components      | every family                   | every family (see the table below), both application starters and all 63 compositions            |
-| Engine packages | `ng-primitives` (a dependency) | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.17.0` (optional peers)                |
-| Angular         | 21.2+ and 22                   | 21.2+ and 22                                                                                     |
-| Quartz version  | n/a                            | `0.17.0`                                                                                         |
+|                 | ng-primitives (default)                                           | Quartz Headless (experimental)                                                                   |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Package import  | `@voltui/components`                                              | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
+| CLI             | `volt add checkbox`                                               | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
+| Components      | every family                                                      | every family (see the table below), both application starters and all 63 compositions            |
+| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.17.0` (optional peers)                |
+| Angular         | 22 verified on this candidate; 21.2 is run by the pull request CI | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)                                       |
+| Quartz version  | n/a                                                               | `0.17.0`                                                                                         |
 
 Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro),
 density, dark mode, scoped `[voltTheme]` and Theme Studio exports are independent of the backend: the Quartz
@@ -381,7 +381,7 @@ The classes: **intentional** (one contract spelled two ways, or an engine-specif
 - **search**: ng-primitives search state APIs re-exported by the default entry. The Quartz search keeps its state in VoltSearch.
 - **select**: ng-primitives select state and config APIs re-exported by the default entry.
 - **slider**: The Quartz implementation spells the `orientation` type out ('horizontal' | 'vertical'); the default entry uses ng-primitives' NgpOrientation, the same two values.
-- **toast**: ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements (logical start / end in a right-to-left page), swipe-to-dismiss, the exit animation, focus handoff, F6, the six live regions and, since Plan 20, the queue past `maxToasts` (Volt gives Quartz no limit and hides all but the newest `maxToasts`, so a notification waits instead of being evicted) match the default entry (e2e/contracts/two-engine-toast.spec.ts). No behavioural difference remains.
+- **toast**: ng-primitives' toast manager and config provider, re-exported by the default entry for 1.x compatibility; VoltToastService and provideVoltToast are the engine-neutral API. Quartz's ToastService keeps the queue and timers and Volt renders the notifications: stack order, gap, width and offsets in the six placements (logical start / end in a right-to-left page), swipe-to-dismiss, the exit animation, focus handoff, F6, the six live regions and the queue past `maxToasts` (Quartz's `retain-newest` capacity keeps an older notification waiting instead of evicting it) match the default entry (e2e/contracts/two-engine-toast.spec.ts). No behavioural difference remains.
 - **toolbar**: `orientation` is the same two values under another type name. ng-primitives' button also accepts disabled="soft" (disabled yet focusable); Quartz 0.17 has no soft-disabled state, so the Quartz toolbar button takes a boolean.
 - **tooltip**: ng-primitives tooltip state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values). flip, shift, container and scrollBehavior map to Quartz 0.17 overlayOptions. Quartz has no overflow detection, text extraction, position tracking, explicit position or reopen cooldown, and no component content: those inputs are not declared, so a template that sets one fails to compile.
 
@@ -483,7 +483,7 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
   cleared by typing; Volt restores the typed text (upstream, see below).
 - **Toast**: the two stacks are laid out the same in the six placements, right to left and at 360 px (oldest first, the
   configured gap, one width; `e2e/contracts/two-engine-toast.spec.ts`), with swipe-to-dismiss, an exit that waits for a
-  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Since Plan 20 both keep a notification
+  `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Both keep a notification
   past `maxToasts` hidden (its timer runs) and show it when there is room; hovering a placement pauses all of its
   notifications. On both entries `start` / `end` are logical in a right-to-left page (start is the right edge), and a
   centred stack keeps its offsets on a narrow screen (312 px wide on a 360 px one with the default 24 px offsets).
@@ -496,7 +496,7 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 Each is worked around in Volt or recorded; none is patched upstream from here. Reviewed against
 `@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6.
 
-Still needed on 0.17.0 (checked in source or by removing the workaround):
+Still needed on 0.17.0, the latest published release (checked again for Volt 1.7):
 
 1. **Combobox: the popup is anchored to the input, not to a wrapping field.** There is no anchor input. Volt measures
    the field and shifts the popup.
@@ -506,13 +506,20 @@ Still needed on 0.17.0 (checked in source or by removing the workaround):
    submenu template beside the root menu's (the usual layout) and choosing a submenu item closes only the submenu.
    Volt's submenu trigger registers its panel and an item of it closes the root menu
    (`quartz/dropdown-menu/submenu-close.ts`; without it `e2e/contracts/two-engine-dropdown.spec.ts` fails on 0.17.0).
-
-Recorded on 0.16.0 and not re-verified on 0.17.0; Volt keeps its handling:
-
-4. A tooltip whose content is not `width: max-content` can wrap to the width available before it is placed (`w-max`).
-5. `MenuItemDirective` calls `stopPropagation()` on click, so the item and submenu trigger act on their own element.
-6. A menu trigger emits `closed` when it is destroyed; Volt forwards it only while the trigger is connected.
-7. A key pressed in the same frame as a menu's deferred first-item focus is superseded (no workaround).
+4. **Tooltip: a surface that is not `width: max-content` wraps** to the width left of where it is created, before it is
+   placed. Without `w-max` a "Saved locally" label measured 61×42 px instead of 100×27 px in Chromium. Volt keeps
+   `w-max` (`e2e/contracts/two-engine-anchor.spec.ts`).
+5. **Menu: `MenuItemDirective` calls `stopPropagation()` on click**, so the item and the submenu trigger act on their own
+   element (read in the installed source).
+6. **Menu: a trigger destroyed while open emits `closed`** (`ngOnDestroy` → `finishClose`). Volt forwards it only while
+   the trigger is connected (`testing/application-contract.ts`, both engines).
+7. **Menu: the first item is focused again one frame after opening**, so a key pressed in that frame is superseded (read
+   in the installed source; no workaround).
+8. **Select: a closed popup forgets its list element** (`closePopup` sets `listboxElement = null`) and only a newly
+   created `qzSelectListbox` sets it again. A projected list is the same element every time, so a virtualized Select
+   took focus on its first open only: from the second, the arrow keys did nothing and Escape closed the Dialog or
+   Drawer around it. `VoltSelectContent` hands the element back on `opened`
+   (`e2e/contracts/two-engine-select-positioning.spec.ts`).
 
 Resolved by 0.17.0, and the Volt code removed:
 
@@ -612,20 +619,51 @@ Supported: every row the same height (`itemSize`), values unique, the whole list
 disabled rows, `aria-posinset` / `aria-setsize`, reopening at the selection and local or manual filtering work over rows that are not
 mounted. Not supported: variable heights, groups, remote pagination.
 
+## Inputs Quartz does not carry over
+
+`packages/volt/src/lib/quartz/migration-inventory.json` records each one: what it does on the default entry, the
+consumer impact, the supported alternative, who would resolve it and when. `scripts/quartz-migration-inventory.spec.mjs`
+keeps it in step with `contract-exceptions.json`. No adapter was added in 1.7: each missing input needs an upstream
+capability (timers, trigger modes, positioning) that Volt would otherwise have to rebuild, or is better removed from
+the shared API.
+
 ## Quartz status (2026-12-12)
 
-Experimental. Plan 18 produced the visual parity evidence (44 of 45 families in Chromium, Firefox
-and WebKit, with the recorded differences in `e2e/visual-parity/inventory.json`), the audit of every API difference
-above and real-browser evidence for controlled dialog reopening. What is left before a promotion can be considered:
+**Experimental** (stage 1 below). ng-primitives stays the default. Measured for 1.7 (Plan 24):
 
-1. ~~A Quartz release whose peers include Angular 22~~ Quartz 0.17.0.
-2. A manual assistive-technology pass of the Quartz overlay and composite families. Not performed.
-3. ~~The three missing adapters~~ closed in Plan 19: the tooltip arrow, the dropdown trigger's `opened` / `closed`
-   outputs on the default entry, and the Quartz toast's swipe, exit animation and stack layout. The last toast adapter
-   (the hidden queue past `maxToasts`) closed in Plan 20.
-4. ~~The toast stack difference~~ resolved in Plan 19 (no known visual-parity difference left for the toast).
-5. The parity job green on `main` in three browsers over consecutive full runs.
-6. An upstream statement of API stability (Quartz is 0.x).
+| Dimension             | Where it stands                                                                                        | Evidence                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Family availability   | 45 of 45: 34 Quartz implementations, 11 engine-free                                                    | `pnpm generate:backend-support`                                    |
+| Public API            | Same selectors; the differences are recorded one by one, 18 of them inputs Quartz does not carry over  | `contract-exceptions.json`, `migration-inventory.json`             |
+| Behaviour             | Shared contracts run on both engines                                                                   | `lib/quartz/ngp-and-quartz*.spec.ts`, `e2e/contracts/two-engine-*` |
+| Accessibility         | axe (WCAG 2.2 AA tags) and ARIA contracts pass; virtualized options state position and set size        | `e2e/quartz-consumer`, not a conformance claim                     |
+| Keyboard              | Contracts and the admin keyboard flow pass; two Quartz-only defects were found and fixed in 1.7        | upstream finding 8, Safari trigger focus                           |
+| Browsers              | Chromium, Firefox, WebKit (Playwright); no real Safari or mobile device run                            | contract and consumer suites                                       |
+| Angular               | 22 verified on this candidate; 21.2 is run by the pull request CI                                      | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)         |
+| SSR and hydration     | Packed apps prerender and hydrate without console errors                                               | the same script                                                    |
+| Forms                 | Volt's own `ControlValueAccessor` on both engines                                                      | `headless`, `selection` and `coverage` contracts                   |
+| CLI copy              | Copied apps build and pass the browser suite without `@voltui/components`                              | the same script (`*-copy` builds)                                  |
+| Themes                | Parity compares computed styles per family; the admin flow runs in dark mode with a second palette     | `pnpm test:e2e:parity`, `admin.spec.ts`                            |
+| Performance           | Admin app bundle about 25 kB (gzip) smaller than with ng-primitives; no retained listeners or elements | `scripts/measure-lifecycle.mjs`, Chromium only                     |
+| Manual assistive tech | **Not performed**                                                                                      | `docs/quality/manual-a11y-checklist.md`                            |
+| Dependency stability  | 0.x (0.17.0), no upstream statement of API stability                                                   | npm                                                                |
+| Workarounds           | Eight upstream findings still need Volt code or are recorded                                           | "Upstream limitations found by the parity harness"                 |
+
+### Promotion stages
+
+Quartz moves up only when every criterion of the next stage has evidence; nothing is promoted automatically.
+
+1. **Experimental alternative** (now): every family available, both engines pass the shared contracts.
+2. **Supported opt-in**: the manual assistive-technology pass of the overlay and composite families is recorded; no
+   open high-impact defect; the parity and consumer jobs green on `main` over consecutive runs on Angular 21.2 and 22;
+   one published release exercised by `pnpm check:published`; an owner decision on how long a Quartz minor is supported.
+3. **Recommended for new applications**: stage 2 held over at least two Volt minors and two Quartz releases without a
+   contract regression; upstream states its API stability; no missing input that a common form or overlay needs.
+4. **Default, with ng-primitives retained**: a major version, a migration guide and codemod for the 18 inputs, and
+   ng-primitives kept as an entry point.
+
+**Recommendation for 1.7: keep stage 1.** The automated evidence is broad, but the manual pass is missing and Plan 24
+still found two Quartz-only focus and keyboard defects that the existing suites had not reached.
 
 ## Visual parity suite
 
