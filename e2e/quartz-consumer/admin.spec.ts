@@ -151,6 +151,9 @@ for (const [name, url] of APPS) {
       await page.keyboard.press('Escape');
       await expect(confirm).toHaveCount(0);
       await expect(actions).toBeFocused();
+      // The pointer is still over Delete from the first opening. Quartz can make a
+      // hovered item active without moving DOM focus, so move it away for the keyboard flow.
+      await page.mouse.move(0, 0);
       await page.keyboard.press('Enter');
       // Quartz repeats initial focus on the next animation frame after mounting.
       await expect(page.getByRole('menuitem', { name: 'Duplicate' })).toBeFocused();
