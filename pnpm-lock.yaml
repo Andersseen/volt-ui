@@ -102,8 +102,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@agentyx/cli':
-        specifier: ^0.24.0
-        version: 0.24.0
+        specifier: ^0.28.1
+        version: 0.28.1
       '@analogjs/vite-plugin-angular':
         specifier: ^2.9.7
         version: 2.9.7(@angular/build@22.3.0(fb52f53a7d1d14d5f872f568807cab1b))(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
@@ -314,17 +314,17 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@agentyx/adapters@0.24.0':
-    resolution: {integrity: sha512-ucBBHM/gA8T6Y5O51NXUL6iTOOUG6bwCfQLHhO6ImZfLx3b3jpodHY2FjAV/GWL/BZpbE6Cag7CfEdTWITpcXQ==}
+  '@agentyx/adapters@0.28.1':
+    resolution: {integrity: sha512-EBgOUwFCc2kubwsR5CsA0/JtvVewB61H5NTQBgUg3k58clUW47aIRddnpiHr2tnUxQym4JPU1861zjsNHyV9EQ==}
     engines: {node: '>=22'}
 
-  '@agentyx/cli@0.24.0':
-    resolution: {integrity: sha512-Y2rqXCyTPWK31KDRSesSNGN1ZvI2SDTFWCGLCa/DoAuvdOTYq5NopIlCmLwsU0a7dgXJjFGcpKwFuXBmgTL0EA==}
+  '@agentyx/cli@0.28.1':
+    resolution: {integrity: sha512-nB3OpxiKIIEDUE3/0FbZGC8xjecRmr/VobkKwZDDm2H6HsS0bLsLrEcPdMPeLHxYLebcYnYsa5hQTPLupuXE/Q==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@agentyx/core@0.24.0':
-    resolution: {integrity: sha512-Mmd0k2ybzkFZzynwRfFCpFz0WcZIbn82Lt4cjMpTQvTmMTHwJtnfYKc5mUWfVWmdmateoiH/xzz3JhX5eHGVow==}
+  '@agentyx/core@0.28.1':
+    resolution: {integrity: sha512-tQg8u/rYo6BvPWmzQKNNwMxoS9Dx/3Fv/BPpGzCV75TsR2EViVRidncukbV/YY31kodRSUclkJbil+jL3inH3g==}
     engines: {node: '>=22'}
 
   '@alloc/quick-lru@5.3.0':
@@ -722,12 +722,12 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@clack/core@1.5.1':
-    resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}
+  '@clack/core@1.6.0':
+    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
     engines: {node: '>= 20.12.0'}
 
-  '@clack/prompts@1.8.1':
-    resolution: {integrity: sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==}
+  '@clack/prompts@1.9.0':
+    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
 
   '@cloudflare/kv-asset-handler@0.4.2':
@@ -1259,8 +1259,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@flowview/runtime@0.2.0':
-    resolution: {integrity: sha512-vz0Kr4EHnEPgsaoiSiksb0IMrMOfHr4PmpPjPUuSsb9g4Mi3Ba+pwaXOgmueoGGx1KWVap+2muw/smlG8QR2ew==}
+  '@flowview/runtime@0.2.1':
+    resolution: {integrity: sha512-CY/go/tCp25KaH8mTJE5+zXz7UGA/awylQVMUSmyzVmC2ZbNfSEQfFjB3B4hiq2fG1Lfc6TiCRA5FMW9xXwuIw==}
 
   '@fontsource-variable/inter@5.3.1':
     resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
@@ -4526,8 +4526,8 @@ packages:
   fast-uri@3.1.9:
     resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
-  fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
   fastq@1.20.3:
     resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
@@ -4906,8 +4906,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.15.2:
-    resolution: {integrity: sha512-6EuL879VkRA+1Cz578mKMiKvjPNEuk6+r1JaFzoSWejZmtf7xWbIyw1e3KkxlkzTIt9Taw6JBhEppG7utc1P+w==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
   js-yaml@4.3.2:
@@ -6014,8 +6014,9 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  sisteransi@1.0.5:
-    resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
+  sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
+    engines: {node: '>=20'}
 
   slash@5.1.0:
     resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
@@ -6821,21 +6822,21 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@agentyx/adapters@0.24.0':
+  '@agentyx/adapters@0.28.1':
     dependencies:
-      '@agentyx/core': 0.24.0
+      '@agentyx/core': 0.28.1
       '@iarna/toml': 2.2.5
 
-  '@agentyx/cli@0.24.0':
+  '@agentyx/cli@0.28.1':
     dependencies:
-      '@agentyx/adapters': 0.24.0
-      '@agentyx/core': 0.24.0
-      '@clack/prompts': 1.8.1
-      '@flowview/runtime': 0.2.0
+      '@agentyx/adapters': 0.28.1
+      '@agentyx/core': 0.28.1
+      '@clack/prompts': 1.9.0
+      '@flowview/runtime': 0.2.1
       commander: 14.0.3
       zod: 4.6.7
 
-  '@agentyx/core@0.24.0':
+  '@agentyx/core@0.28.1':
     dependencies:
       zod: 4.6.7
 
@@ -7394,17 +7395,18 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@clack/core@1.5.1':
+  '@clack/core@1.6.0':
     dependencies:
-      fast-wrap-ansi: 0.2.2
-      sisteransi: 1.0.5
-
-  '@clack/prompts@1.8.1':
-    dependencies:
-      '@clack/core': 1.5.1
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
-      sisteransi: 1.0.5
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
+
+  '@clack/prompts@1.9.0':
+    dependencies:
+      '@clack/core': 1.6.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.4
+      sisteransi: 2.0.1
 
   '@cloudflare/kv-asset-handler@0.4.2': {}
 
@@ -7759,7 +7761,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@flowview/runtime@0.2.0': {}
+  '@flowview/runtime@0.2.1': {}
 
   '@fontsource-variable/inter@5.3.1': {}
 
@@ -7926,7 +7928,7 @@ snapshots:
       '@inquirer/type': 4.3.1(@types/node@26.6.6)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
@@ -10438,7 +10440,7 @@ snapshots:
 
   fast-uri@3.1.9: {}
 
-  fast-wrap-ansi@0.2.2:
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
@@ -10514,7 +10516,7 @@ snapshots:
 
   front-matter@4.0.2:
     dependencies:
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
 
   fsevents@2.3.3:
     optional: true
@@ -10799,7 +10801,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.15.2:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
@@ -12173,7 +12175,7 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  sisteransi@1.0.5: {}
+  sisteransi@2.0.1: {}
 
   slash@5.1.0: {}
 
