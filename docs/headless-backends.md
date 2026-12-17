@@ -478,9 +478,9 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
   item. With both, the first ArrowDown / Home reaches the first item and ArrowUp / End the last (Volt adds that step for
   the default backend), and a keyboard-focused item is painted. Quartz focuses the first item from an animation frame
   queued after the menu opens, so a key pressed in that same frame is superseded (upstream, see below).
-- **Combobox, popup anchor**: Quartz anchors the popup to the `<input>`, ng-primitives to the whole field. Volt shifts the
-  Quartz popup to the field's edge, so both line up with the control. Quartz also rewrites the input when the selection is
-  cleared by typing; Volt restores the typed text (upstream, see below).
+- **Combobox, popup anchor**: ng-primitives anchors the popup to the whole field. With Quartz 0.19 the field wrapper carries
+  `qzComboboxAnchor`, so both line up with the control and the popup is as wide as the field (`matchAnchorWidth`). Volt no
+  longer measures or shifts anything. Quartz 0.17 has no anchor and is not supported by this code (see below).
 - **Toast**: the two stacks are laid out the same in the six placements, right to left and at 360 px (oldest first, the
   configured gap, one width; `e2e/contracts/two-engine-toast.spec.ts`), with swipe-to-dismiss, an exit that waits for a
   `data-exit` animation, focus handoff, F6 / Escape and six live regions on both. Both keep a notification
@@ -493,10 +493,29 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 
 ## Upstream limitations found by the parity harness
 
-Each is worked around in Volt or recorded; none is patched upstream from here. Reviewed against
-`@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6.
+Reviewed against `@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6, and again for
+Plan 25 against the **0.39 candidate** (Quartz `940c0d5`, intended npm 0.19.0, not yet published; npm `latest` is 0.17.0).
+Quartz is read-only from here.
 
-Still needed on 0.17.0, the latest published release (checked again for Volt 1.7):
+Status in Quartz 0.39 (Plan 25). Items 1, 2, 3 and 8 are **resolved upstream and their Volt workarounds are removed**;
+this code therefore needs Quartz 0.19.0 and cannot ship against 0.17.0. Items 4, 5, 6 and 7 are unchanged or intentional:
+
+| #   | Finding                               | 0.39                          | Volt                                                                                                                                      |
+| --- | ------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Combobox popup anchored to the input  | `qzComboboxAnchor`            | measuring and shifting removed                                                                                                            |
+| 2   | Typing rewrites the input             | text and caret kept           | restore effect removed                                                                                                                    |
+| 3   | Submenu linked by declaring injector  | parent assigned at runtime    | `submenu-close.ts` removed                                                                                                                |
+| 4   | Tooltip wraps before placement        | cause fixed upstream          | **`w-max` kept**: measured, a short label still wraps without it (`two-engine-anchor.spec.ts`), and it is also the default entry's design |
+| 5   | `stopPropagation()` on item click     | intentional, pinned upstream  | unchanged                                                                                                                                 |
+| 6   | `closed` on destroy while open        | intentional, pinned upstream  | unchanged (forward only while connected)                                                                                                  |
+| 7   | First item re-focused one frame later | fixed (interaction epoch)     | nothing to remove                                                                                                                         |
+| 8   | Select forgets its projected list     | registration survives closing | `opened` re-registration removed                                                                                                          |
+
+Still true for what Quartz keeps: it drops a single selection once the typed text diverges from the label
+(`valueChangeCommitted(null)` once); Volt keeps its own value and Forms control meanwhile. The first frame of an overlay is
+positioned one animation frame after mounting (invisible, `opacity: 0`); upstream classifies it and did not change it.
+
+The list below is the 0.17.0 record, kept for the reasons the removed code existed:
 
 1. **Combobox: the popup is anchored to the input, not to a wrapping field.** There is no anchor input. Volt measures
    the field and shifts the popup.
@@ -627,7 +646,7 @@ keeps it in step with `contract-exceptions.json`. No adapter was added in 1.7: e
 capability (timers, trigger modes, positioning) that Volt would otherwise have to rebuild, or is better removed from
 the shared API.
 
-## Quartz status (2026-12-12)
+## Quartz status (2026-12-17, Plan 25 candidate)
 
 **Experimental** (stage 1 below). ng-primitives stays the default. Measured for 1.7 (Plan 24):
 
@@ -661,6 +680,12 @@ Quartz moves up only when every criterion of the next stage has evidence; nothin
    contract regression; upstream states its API stability; no missing input that a common form or overlay needs.
 4. **Default, with ng-primitives retained**: a major version, a migration guide and codemod for the 18 inputs, and
    ng-primitives kept as an entry point.
+
+**Plan 25 (1.8 candidate): keep stage 1.** Four workarounds are gone against the 0.39 candidate (Combobox anchor and
+query, submenu closing, Select listbox), but the missing criteria are the same: the manual assistive-technology pass is
+not performed, no published Quartz release carries these fixes (`pnpm check:published` cannot prove them), the 0.x API
+has no stability statement, and consecutive green `main` runs on 0.19.0 cannot exist yet. See
+`specs/v2/plans/25-quartz-native-adoption-backend-stabilization.md`.
 
 **Recommendation for 1.7: keep stage 1.** The automated evidence is broad, but the manual pass is missing and Plan 24
 still found two Quartz-only focus and keyboard defects that the existing suites had not reached.
