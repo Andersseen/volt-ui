@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  ElementRef,
   inject,
   input,
 } from '@angular/core';
@@ -27,22 +28,39 @@ import { cn } from '../../utils';
     // The toast container is already a polite live region (`role="status"`, ng-primitives >= 0.12x).
     // A second `status` on every toast announced twice, so only an error escalates, to "alert".
     '[attr.role]': 'variant() === "error" ? "alert" : null',
+    // Keyboard focus inside a notification holds its timer (WCAG 2.2.1), as the pointer over the
+    // placement does: ng-primitives pauses on hover and swipe only. The Quartz entry does the same.
+    '(focusin)': 'holdWhileFocused(true)',
+    '(focusout)': 'holdWhileFocused(false, $event)',
   },
   template: `<ng-content />`,
 })
 export class VoltToast {
   readonly variant = input<ToastVariants['variant']>('default');
 
+  private readonly toast = inject(NgpToast);
+
   constructor() {
     // ng-primitives 0.132 starts the auto-dismiss timer and never stops it when the toast leaves:
     // the pending timeout kept the dismissed toast's view (and everything it references) alive until
     // its full duration had elapsed. Making the toast persistent stops the timer without restarting
     // it. Plan 21, workstream J; remove once ng-primitives stops the timer on destroy.
-    const toast = inject(NgpToast);
-    inject(DestroyRef).onDestroy(() => toast.restart({ persistent: true }));
+    inject(DestroyRef).onDestroy(() => this.toast.restart({ persistent: true }));
   }
 
   readonly class = input<string>('');
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /**
+   * Stops the auto-dismiss timer while focus is inside the notification and starts it again, for
+   * its full duration, when focus leaves it (moving between its own controls does not count).
+   */
+  protected holdWhileFocused(held: boolean, event?: FocusEvent): void {
+    const next = event?.relatedTarget;
+    if (!held && next instanceof Node && this.host.nativeElement.contains(next)) return;
+    this.toast.restart({ persistent: held });
+  }
 
   protected readonly classes = computed(() =>
     cn(
