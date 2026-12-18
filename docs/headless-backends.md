@@ -517,6 +517,25 @@ Still true for what Quartz keeps: it drops a single selection once the typed tex
 (`valueChangeCommitted(null)` once); Volt keeps its own value and Forms control meanwhile. The first frame of an overlay is
 positioned one animation frame after mounting (invisible, `opacity: 0`); upstream classifies it and did not change it.
 
+### Plan 27 (Volt 1.8.0) — Quartz 0.19.0 handoff
+
+- **Confirmed upstream defects: none.** The Firefox Combobox failure of Actions run 50317633053 reproduces identically on
+  ng-primitives and in Chromium (a press released after the list was replaced under the pointer yields no `click`); it is
+  DOM behaviour plus a consumer that raced a 150 ms search, not a Quartz defect. Minimal reproduction and its regression:
+  `e2e/quartz-consumer/admin.spec.ts`, "a press interrupted by search results chooses nothing; the settled list chooses"
+  (Angular 21.2.0, Quartz 0.19.0, Chromium and Firefox).
+- **Expected public behaviour that Volt relies on and still holds:** option choice on `click`; a single selection dropped
+  once typed text diverges from its label (Volt keeps its own value meanwhile); `aria-selected` on the highlighted option
+  in single mode (APG; ng-primitives marks the chosen one, so the shared contract asserts `data-selected`); a notification
+  timer pausable per notification (`pause`/`resume`), which Volt drives from hover and focus.
+- **Quartz 0.19 toast `actions` behaviour** (an actionable toast stays until dismissed unless a duration is given) is not
+  exposed by Volt, which has no `actions` option; interactive toast content comes from `showTemplate()`.
+- **Volt adaptations that remain necessary:** items 4, 5 and 6 of the table above; the Combobox committed-value wrapper
+  (typing, choosing and a programmatic write stay distinct), the single live region, local filtering, virtual rows.
+  None was removed in this plan: no regression evidence supports removing one.
+- **Default entry, not Quartz:** ng-primitives' toast timer ignores keyboard focus; `VoltToast` now holds it while focus is
+  inside (two-engine toast contract: "a notification that holds keyboard focus does not expire under the reader").
+
 The list below is the 0.17.0 record, kept for the reasons the removed code existed:
 
 1. **Combobox: the popup is anchored to the input, not to a wrapping field.** There is no anchor input. Volt measures

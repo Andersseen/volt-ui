@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
+### Composite controls and form reliability (`@voltui/components`, minor; `@voltui/cli`, minor)
+
+- **Fix (default entry): a notification that holds keyboard focus no longer expires.** `volt-toast` stops its
+  auto-dismiss timer while focus is inside it (WCAG 2.2.1) and restarts it, for the full duration, when focus leaves.
+  ng-primitives paused on hover and swipe only; the Quartz entry already paused on focus.
+- Two-engine Combobox contract (30 tests) and two Toast cases (stacking, focus hold) in the shared contracts.
+- The Firefox admin failure of run 50317633053 was a press on a list being replaced under the pointer (not a library
+  defect); its test now waits for the settled list and a regression pins the behaviour on both engines.
+
 ## [1.7.0] - 2026-12-18
 
 ### Production reliability and accessibility (`@voltui/components`, minor; `@voltui/cli`, minor)

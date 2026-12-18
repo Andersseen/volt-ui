@@ -243,6 +243,37 @@ export function describeToastContract(
       expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
     });
 
+    it('stacked notifications each keep their own close control and leave independently', async () => {
+      const user = userEvent.setup();
+      await renderHost();
+      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await screen.findByText('Changes saved');
+      await user.click(screen.getByRole('button', { name: 'Fail' }));
+      await screen.findByText('Could not save');
+      expect(screen.getAllByRole('button', { name: 'Close' })).toHaveLength(2);
+      // The failure is assertive; the success stays in the polite live region.
+      expect(screen.getByRole('alert')).toHaveTextContent('Could not save');
+      expect(screen.getByRole('alert')).not.toHaveTextContent('Changes saved');
+      const failure = screen.getByText('Could not save').closest('volt-toast') as HTMLElement;
+      await user.click(within(failure).getByRole('button', { name: 'Close' }));
+      await waitFor(() => expect(screen.queryByText('Could not save')).toBeNull());
+      expect(screen.getByText('Changes saved')).toBeInTheDocument();
+    });
+
+    it('a notification that holds keyboard focus does not expire under the reader', async () => {
+      const user = userEvent.setup();
+      await renderHost();
+      await user.click(screen.getByRole('button', { name: 'Show brief' }));
+      const toast = (await screen.findByText('Brief')).closest('volt-toast') as HTMLElement;
+      within(toast).getByRole('button', { name: 'Close' }).focus();
+      await new Promise(resolve => setTimeout(resolve, 400));
+      expect(screen.queryByText('Brief')).not.toBeNull();
+      // Leaving it lets the timer run again.
+      await user.click(document.body);
+      (document.activeElement as HTMLElement | null)?.blur();
+      await waitFor(() => expect(screen.queryByText('Brief')).toBeNull(), { timeout: 3000 });
+    });
+
     it('expires after its duration', async () => {
       await renderHost();
       await userEvent.setup().click(screen.getByRole('button', { name: 'Show brief' }));

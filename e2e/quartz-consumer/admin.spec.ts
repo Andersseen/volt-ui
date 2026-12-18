@@ -87,6 +87,10 @@ for (const [name, url] of APPS) {
       // Asynchronous search.
       const city = drawer(page).getByRole('combobox', { name: 'City' });
       await city.fill('vie');
+      // The list still shows every city until the search answers. Press only once it has settled:
+      // a list that is replaced under the pointer moves the option away between press and release
+      // (see "a press interrupted by search results" below).
+      await expect(page.getByRole('option')).toHaveCount(1);
       await page.getByRole('option', { name: 'Vienna' }).click();
       await expect(city).toHaveValue('Vienna');
 
@@ -166,6 +170,36 @@ for (const [name, url] of APPS) {
       await expect(confirm).toHaveCount(0);
       await expect(page.getByTestId('row-5')).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Customers' })).toBeFocused();
+      expect(problems).toEqual([]);
+    });
+
+    // Root cause of the Firefox failure of Actions run 50317633053. The fixture answers a search
+    // 150 ms after the keystroke and meanwhile shows the previous (longer) list. A press that
+    // starts on an option of that list and ends after the answer lands on whatever is now under
+    // the pointer: the browser dispatches `click` only when press and release hit the same
+    // element, so nothing is chosen. Both engines, Chromium and Firefox alike (it is DOM
+    // behaviour, not a defect of either headless engine). The press is held until the answer is
+    // in the DOM instead of racing a timer, so this test is deterministic.
+    test('a press interrupted by search results chooses nothing; the settled list chooses', async ({
+      page,
+    }) => {
+      const problems = await open(page, url!);
+      await page.getByRole('button', { name: 'Edit Cobalt Studio' }).click();
+      const city = drawer(page).getByRole('combobox', { name: 'City' });
+      await city.fill('vie');
+      const vienna = page.getByRole('option', { name: 'Vienna' });
+      await vienna.hover();
+      await page.mouse.down();
+      // The answer arrives while the button is down: the list shrinks and the option moves.
+      await expect(page.getByRole('option')).toHaveCount(1);
+      await page.mouse.up();
+      // Nothing was chosen, nothing was lost: the typed text stays and the list stays open.
+      await expect(city).toHaveValue('vie');
+      await expect(city).toHaveAttribute('aria-expanded', 'true');
+      // The same option, pressed on the settled list, is chosen.
+      await vienna.click();
+      await expect(city).toHaveValue('Vienna');
+      await expect(city).toHaveAttribute('aria-expanded', 'false');
       expect(problems).toEqual([]);
     });
 
