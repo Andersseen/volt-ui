@@ -718,7 +718,11 @@ if (evidenceDir) {
           : {}),
         ngPrimitives: installed('ng-primitives'),
         theme: themeMode,
-        strictPeerResolution: 'PASS',
+        // A candidate install overrides the peer ranges, so it proves nothing about a strict,
+        // unmodified resolution. Only a published version reports PASS.
+        strictPeerResolution: candidate
+          ? 'NOT PROVEN (peer ranges overridden for a candidate)'
+          : 'PASS',
         installedWith: candidate
           ? 'npm install (candidate tarballs, peer override)'
           : 'npm install (strict)',

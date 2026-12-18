@@ -17,6 +17,7 @@ import { OverlayOptionsPrimitives, OverlayOptionsQuartz } from './overlay-option
 import { PointerPrimitives, PointerQuartz } from './pointer';
 import { SelectEdgesPrimitives, SelectEdgesQuartz } from './select-edges';
 import { ToastPrimitives, ToastQuartz } from './toast';
+import { TooltipA11yPrimitives, TooltipA11yQuartz } from './tooltip-a11y';
 import '../styles.css';
 
 /**
@@ -36,6 +37,7 @@ const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>
   pointer: { 'ng-primitives': PointerPrimitives, quartz: PointerQuartz },
   'select-edges': { 'ng-primitives': SelectEdgesPrimitives, quartz: SelectEdgesQuartz },
   toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
+  'tooltip-a11y': { 'ng-primitives': TooltipA11yPrimitives, quartz: TooltipA11yQuartz },
 };
 
 @Component({

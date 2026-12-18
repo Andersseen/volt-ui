@@ -33,7 +33,15 @@ import type {
   // falls back to its own config (0ms show, 500ms hide, 4px offset). Providing Volt's documented
   // defaults here is what makes `delay`, `closeDelay`, `offset` and `useTextContent` true.
   providers: [
-    provideTooltipConfig({ offset: 8, showDelay: 300, hideDelay: 100, useTextContent: false }),
+    // `hoverableContent`: WCAG 1.4.13 — the pointer may move onto the tooltip without it closing.
+    // The primitive's own default is off; Quartz's tooltip is hoverable, so the engines now agree.
+    provideTooltipConfig({
+      offset: 8,
+      showDelay: 300,
+      hideDelay: 100,
+      useTextContent: false,
+      hoverableContent: true,
+    }),
   ],
   hostDirectives: [
     {

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-18
+
 ### Production reliability and accessibility (`@voltui/components`, minor; `@voltui/cli`, minor)
 
 **Behaviour change (default entry).** `VoltDialogRef.closed` and `volt-dialog-root`'s `(closed)` now arrive after the
@@ -25,6 +27,11 @@ that needs it to a project copied with 1.6.0 stops and names the file; if you ha
 - **Virtualized Combobox** (both engines): each option states its position and the size of the set.
 - **Copied source** (`@voltui/cli`): Dialog and Drawer are copied with the shared file they import, and compile.
 - **Recipes:** the settings form picks a time zone from a virtualized Select.
+- **Tooltip** (default entry): the content is hoverable. The pointer can move from the trigger onto the tooltip without it
+  closing (WCAG 1.4.13), as on the Quartz entry; `volt-tooltip` still closes on Escape and when focus leaves. No new input.
+- **Quartz 0.19.0 evidence:** a two-engine tooltip accessibility contract (focus, description link, hover bridge, Escape,
+  reopening, teardown). The consumer check no longer reports strict peer resolution for a candidate install that overrides
+  the peer ranges. Quartz remains experimental (stage 1); manual and native screen-reader passes are not performed.
 
 ### Known limitations (no package)
 
