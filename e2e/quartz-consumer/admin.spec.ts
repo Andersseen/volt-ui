@@ -184,8 +184,8 @@ for (const [name, url] of APPS) {
     // WebKit is the exception (Actions run 50350782138, all four apps alike): when press and
     // release land on different elements it still delivers the click, so the interrupted press
     // does choose. That is the engine's own click retargeting, identical on both headless
-    // engines, so the "chooses nothing" half is asserted on Chromium and Firefox only; the
-    // settled-list half runs everywhere.
+    // engines, so WebKit asserts that the press chose, and Chromium and Firefox assert that it
+    // chose nothing and that the settled list then chooses.
     test('a press interrupted by search results chooses nothing; the settled list chooses', async ({
       page,
       browserName,
@@ -201,16 +201,15 @@ for (const [name, url] of APPS) {
       await expect(page.getByRole('option')).toHaveCount(1);
       await page.mouse.up();
       if (browserName === 'webkit') {
-        // The click may or may not have chosen; either way start the settled-list half from a
-        // known state: type the query again so the list is open on 'vie'.
-        await city.fill('');
-        await city.fill('vie');
-        await expect(page.getByRole('option')).toHaveCount(1);
-      } else {
-        // Nothing was chosen, nothing was lost: the typed text stays and the list stays open.
-        await expect(city).toHaveValue('vie');
-        await expect(city).toHaveAttribute('aria-expanded', 'true');
+        // WebKit retargets the click, so the interrupted press chose the option.
+        await expect(city).toHaveValue('Vienna');
+        await expect(city).toHaveAttribute('aria-expanded', 'false');
+        expect(problems).toEqual([]);
+        return;
       }
+      // Nothing was chosen, nothing was lost: the typed text stays and the list stays open.
+      await expect(city).toHaveValue('vie');
+      await expect(city).toHaveAttribute('aria-expanded', 'true');
       // The same option, pressed on the settled list, is chosen.
       await vienna.click();
       await expect(city).toHaveValue('Vienna');
