@@ -494,13 +494,15 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 ## Upstream limitations found by the parity harness
 
 Reviewed against `@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6, and again for
-Plan 25 against Quartz **0.19.0** (Quartz commit `940c0d5`, published to npm).
+Plans 25 and 26 against the **published** Quartz **0.19.0** (npm integrity in `pnpm-lock.yaml`; its SLSA provenance names
+the source commit `c5783dde8259fb511d3b7e610262772e8cd2eaf1` on Quartz `main`). Plan 25 was developed against an earlier
+local candidate build (`940c0d5`, self-identifying as 0.18.0); that build is history, not the artifact Volt ships against.
 Quartz is read-only from here.
 
-Status in Quartz 0.39 (Plan 25). Items 1, 2, 3 and 8 are **resolved upstream and their Volt workarounds are removed**;
+Status in Quartz 0.19.0 (Plans 25 and 26). Items 1, 2, 3 and 8 are **resolved upstream and their Volt workarounds are removed**;
 this code therefore needs Quartz 0.19.0 and cannot ship against 0.17.0. Items 4, 5, 6 and 7 are unchanged or intentional:
 
-| #   | Finding                               | 0.39                          | Volt                                                                                                                                      |
+| #   | Finding                               | 0.19.0                        | Volt                                                                                                                                      |
 | --- | ------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Combobox popup anchored to the input  | `qzComboboxAnchor`            | measuring and shifting removed                                                                                                            |
 | 2   | Typing rewrites the input             | text and caret kept           | restore effect removed                                                                                                                    |
@@ -681,11 +683,14 @@ Quartz moves up only when every criterion of the next stage has evidence; nothin
 4. **Default, with ng-primitives retained**: a major version, a migration guide and codemod for the 18 inputs, and
    ng-primitives kept as an entry point.
 
-**Plan 25 (1.8 candidate): keep stage 1.** Four workarounds are gone against the 0.39 candidate (Combobox anchor and
-query, submenu closing, Select listbox), but the missing criteria are the same: the manual assistive-technology pass is
-not performed, no published Quartz release carries these fixes (`pnpm check:published` cannot prove them), the 0.x API
-has no stability statement, and consecutive green `main` runs on 0.19.0 cannot exist yet. See
-`specs/v2/plans/25-quartz-native-adoption-backend-stabilization.md`.
+**Plan 25 (merged, PR #330): keep stage 1.** Four workarounds are gone against published Quartz 0.19.0 (Combobox anchor
+and query, submenu closing, Select listbox), but the missing criteria are the same: the manual assistive-technology pass
+is not performed, the 0.x API has no stability statement, and there is no record yet of consecutive green `main` runs on
+0.19.0. See `specs/v2/plans/25-quartz-native-adoption-backend-stabilization.md`.
+
+**Plan 26 (1.7.0): keep stage 1.** Adds a two-engine tooltip accessibility contract. It found one Volt-side defect on the
+default entry (tooltip content was not hoverable, WCAG 1.4.13), now fixed; the manual and native screen-reader passes are
+still **not performed**. See `specs/v2/plans/26-accessibility-consumer-reliability-release-readiness.md`.
 
 **Recommendation for 1.7: keep stage 1.** The automated evidence is broad, but the manual pass is missing and Plan 24
 still found two Quartz-only focus and keyboard defects that the existing suites had not reached.

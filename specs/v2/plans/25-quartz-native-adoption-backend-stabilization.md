@@ -1,8 +1,10 @@
 # Plan 25 — Quartz native adoption and backend stabilization
 
 **Entry:** `6d25f8d4` (`main`). **Branch:** `feat/quartz-native-adoption-backend-stabilization`. **Target:** Volt UI 1.8.0.
-**Status:** partially implemented. **Draft: blocked on the npm publication of Quartz 0.19.0.** Not merged, not published,
-no tag. Manual accessibility checks not performed.
+**Status:** merged to `main` (PR #330) against the **published** Quartz 0.19.0. Workstreams F–I were not done here and
+moved to [Plan 26](26-accessibility-consumer-reliability-release-readiness.md). Manual accessibility checks not performed.
+The sections below record the state **at authoring time (2026-12-17)**; where they say 0.19.0 was unpublished, it no
+longer is (published 2026-12-17, source commit `c5783dde8259fb511d3b7e610262772e8cd2eaf1` per its SLSA provenance).
 
 ## Upstream state (revalidated 2026-12-17)
 
