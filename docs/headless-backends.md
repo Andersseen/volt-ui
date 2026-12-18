@@ -14,9 +14,9 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 | Package import  | `@voltui/components`                                              | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
 | CLI             | `volt add checkbox`                                               | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
 | Components      | every family                                                      | every family (see the table below), both application starters and all 63 compositions            |
-| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.17.0` (optional peers)                |
+| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.19.0` (optional peers)                |
 | Angular         | 22 verified on this candidate; 21.2 is run by the pull request CI | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)                                       |
-| Quartz version  | n/a                                                               | `0.17.0`                                                                                         |
+| Quartz version  | n/a                                                               | `0.19.0`                                                                                         |
 
 Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro),
 density, dark mode, scoped `[voltTheme]` and Theme Studio exports are independent of the backend: the Quartz
@@ -238,7 +238,7 @@ Volt's public contracts are the same under both engines, even where Quartz's own
 ## Tabs and Accordion
 
 Both families cross-reference their parts (`aria-controls`, `aria-labelledby`) and both keep their own `value`, so the wrappers
-own more than the controls above. Everything below is verified against the published `@quartz-headless/primitives@0.17.0`
+own more than the controls above. Everything below is verified against the published `@quartz-headless/primitives@0.19.0`
 (`packages/volt/testing/disclosure-contract.ts`, `quartz/disclosure-quartz.spec.ts`, and the packed-tarball browser suite).
 
 **Tabs** — `VoltTabs` (`value: string | undefined`, `orientation`, `activateOnFocus`), `VoltTabsList`, `VoltTabsTrigger`, `VoltTabsContent`.
@@ -266,7 +266,7 @@ own more than the controls above. Everything below is verified against the publi
 ## Listbox and Select
 
 Both families keep a value in a shape Quartz does not use, and Select opens a popup, so the wrappers own more than the controls above. Verified
-against the published `@quartz-headless/primitives@0.17.0` (`packages/volt/testing/selection-contract.ts`, `quartz/selection-quartz.spec.ts`,
+against the published `@quartz-headless/primitives@0.19.0` (`packages/volt/testing/selection-contract.ts`, `quartz/selection-quartz.spec.ts`,
 `quartz/selection-ssr.spec.ts`, `quartz/backend-parity-selection.spec.ts`, and the packed-tarball browser suite).
 
 **Listbox** — `VoltListbox` (`mode: 'single' | 'multiple'`, `value: T[]`, `compareWith`, `disabled`, `id`), `VoltListboxOption`, `VoltListboxSection`,
@@ -494,7 +494,7 @@ entry, rejected by Quartz), so this list cannot claim more or less than the pack
 ## Upstream limitations found by the parity harness
 
 Reviewed against `@quartz-headless/core` and `primitives` 0.17.0 (ng-primitives 0.132.0) for Volt 1.6, and again for
-Plan 25 against the **0.39 candidate** (Quartz `940c0d5`, intended npm 0.19.0, not yet published; npm `latest` is 0.17.0).
+Plan 25 against Quartz **0.19.0** (Quartz commit `940c0d5`, published to npm).
 Quartz is read-only from here.
 
 Status in Quartz 0.39 (Plan 25). Items 1, 2, 3 and 8 are **resolved upstream and their Volt workarounds are removed**;
@@ -665,7 +665,7 @@ the shared API.
 | Themes                | Parity compares computed styles per family; the admin flow runs in dark mode with a second palette     | `pnpm test:e2e:parity`, `admin.spec.ts`                            |
 | Performance           | Admin app bundle about 25 kB (gzip) smaller than with ng-primitives; no retained listeners or elements | `scripts/measure-lifecycle.mjs`, Chromium only                     |
 | Manual assistive tech | **Not performed**                                                                                      | `docs/quality/manual-a11y-checklist.md`                            |
-| Dependency stability  | 0.x (0.17.0), no upstream statement of API stability                                                   | npm                                                                |
+| Dependency stability  | 0.x (0.19.0), no upstream statement of API stability                                                   | npm                                                                |
 | Workarounds           | Eight upstream findings still need Volt code or are recorded                                           | "Upstream limitations found by the parity harness"                 |
 
 ### Promotion stages
