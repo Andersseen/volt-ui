@@ -9,6 +9,7 @@ import {
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AnchorPrimitives, AnchorQuartz } from './anchor';
 import { ArrowPrimitives, ArrowQuartz } from './arrow';
+import { ComboboxAnchorPrimitives, ComboboxAnchorQuartz } from './combobox-anchor';
 import { DrawerFormPrimitives, DrawerFormQuartz } from './drawer-form';
 import { DropdownPrimitives, DropdownQuartz } from './dropdown';
 import { OtpPrimitives, OtpQuartz } from './otp';
@@ -27,6 +28,7 @@ import '../styles.css';
 const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>>> = {
   anchor: { 'ng-primitives': AnchorPrimitives, quartz: AnchorQuartz },
   arrow: { 'ng-primitives': ArrowPrimitives, quartz: ArrowQuartz },
+  'combobox-anchor': { 'ng-primitives': ComboboxAnchorPrimitives, quartz: ComboboxAnchorQuartz },
   'drawer-form': { 'ng-primitives': DrawerFormPrimitives, quartz: DrawerFormQuartz },
   dropdown: { 'ng-primitives': DropdownPrimitives, quartz: DropdownQuartz },
   otp: { 'ng-primitives': OtpPrimitives, quartz: OtpQuartz },

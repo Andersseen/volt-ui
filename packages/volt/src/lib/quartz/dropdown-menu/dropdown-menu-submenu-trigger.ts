@@ -3,17 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DOCUMENT,
-  effect,
-  inject,
   input,
   viewChild,
   type TemplateRef,
 } from '@angular/core';
 import type { OverlayPlacement } from '@quartz-headless/core';
-import { MenuItemDirective, MenuService } from '@quartz-headless/primitives';
+import { MenuItemDirective } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
-import { registerSubmenuPanel } from './submenu-close';
 import { cn } from '../../utils';
 
 /*
@@ -69,17 +65,7 @@ export class VoltDropdownMenuSubmenuTrigger {
   );
 
   private readonly item = viewChild.required(MenuItemDirective);
-  private readonly parentMenu = inject(MenuService, { optional: true });
-
   constructor() {
     forwardClassFromHost();
-    const document = inject(DOCUMENT);
-    effect(onCleanup => {
-      const id = this.item().submenuPanelId();
-      const panel = id ? document.getElementById(id) : null;
-      const parent = this.parentMenu;
-      if (!panel || !parent) return;
-      onCleanup(registerSubmenuPanel(panel, () => parent.closeAll(true)));
-    });
   }
 }

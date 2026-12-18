@@ -27,6 +27,12 @@
  *   node scripts/check-quartz-consumer.mjs 22 --keep      keep the temp project
  *   --no-build        reuse dist/volt        --project=chromium   pass-through to Playwright
  *   --quartz=0.16.0   the published Quartz version to install (default: the one this repo pins)
+ *   --quartz-candidate=DIR
+ *                     install the two tarballs of a Quartz `release-artifacts` directory instead of a
+ *                     published version, for a release that is not on npm yet (Plan 25). Each tarball is
+ *                     checked against the directory's manifest (sha256 and integrity) and installed from
+ *                     the temporary project only; peer ranges are overridden there, never in the repo.
+ *                     The source commit and integrity are printed and written to the evidence file.
  *   --theme=local     every app imports a theme copied by the installed `volt theme add all`
  *                     instead of `@voltui/components/themes.css` (default: --theme=package); the
  *                     copy apps then use no package CSS at all. Run once per mode for the matrix
@@ -47,7 +53,8 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { packAll } from './lib/pack.mjs';
@@ -66,9 +73,32 @@ const passThrough = args.filter(
   a => a.startsWith('--project') || a.startsWith('--grep') || a.startsWith('--repeat-each')
 );
 const rootPkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-const quartzVersion =
-  args.find(a => a.startsWith('--quartz='))?.slice(9) ??
-  rootPkg.devDependencies['@quartz-headless/primitives'];
+const candidateDir = args.find(a => a.startsWith('--quartz-candidate='))?.slice(19);
+/** The Quartz candidate named by `--quartz-candidate`, verified against its own manifest. */
+function readCandidate(dir) {
+  const abs = resolve(dir);
+  const manifest = JSON.parse(readFileSync(join(abs, 'release-manifest.json'), 'utf8'));
+  const specs = {};
+  const integrity = {};
+  for (const pkg of manifest.packages) {
+    const file = join(abs, pkg.filename);
+    const bytes = readFileSync(file);
+    if (createHash('sha256').update(bytes).digest('hex') !== pkg.sha256)
+      throw new Error(`${pkg.filename} does not match the sha256 in its manifest`);
+    const sri = `sha512-${createHash('sha512').update(bytes).digest('base64')}`;
+    if (sri !== pkg.integrity) throw new Error(`${pkg.filename} does not match its integrity`);
+    specs[pkg.name] = `file:${file}`;
+    integrity[pkg.name] = sri;
+  }
+  if (!specs['@quartz-headless/core'] || !specs['@quartz-headless/primitives'])
+    throw new Error('the candidate directory must carry both Quartz packages');
+  return { specs, integrity, sourceCommit: manifest.sourceCommit, version: manifest.version };
+}
+const candidate = candidateDir ? readCandidate(candidateDir) : null;
+const quartzVersion = candidate
+  ? `candidate ${candidate.sourceCommit.slice(0, 7)} (packages self-identify as ${candidate.version})`
+  : (args.find(a => a.startsWith('--quartz='))?.slice(9) ??
+    rootPkg.devDependencies['@quartz-headless/primitives']);
 if (!version) {
   console.error('usage: check-quartz-consumer.mjs <angular-version> [--keep] [--no-build]');
   process.exit(2);
@@ -124,8 +154,10 @@ const dependencies = {
   '@angular/router': ng,
   '@angular/ssr': ng,
   '@voltui/components': `file:${tarball}`,
-  '@quartz-headless/core': quartzVersion,
-  '@quartz-headless/primitives': quartzVersion,
+  '@quartz-headless/core': candidate ? candidate.specs['@quartz-headless/core'] : quartzVersion,
+  '@quartz-headless/primitives': candidate
+    ? candidate.specs['@quartz-headless/primitives']
+    : quartzVersion,
   rxjs: '^7.8.0',
   tslib: '^2.6.0',
   // What the CLI-copied sources import (the copy variants are built in the same project).
@@ -142,6 +174,18 @@ writeFileSync(
       private: true,
       type: 'module',
       dependencies,
+      // A candidate is newer than the peer range Volt declares until Quartz publishes it: the
+      // temporary project overrides the range, the repository's manifests never do.
+      ...(candidate
+        ? {
+            overrides: {
+              '@voltui/components': {
+                '@quartz-headless/core': '$@quartz-headless/core',
+                '@quartz-headless/primitives': '$@quartz-headless/primitives',
+              },
+            },
+          }
+        : {}),
       devDependencies: {
         '@voltui/cli': `file:${tarballs.cli.file}`,
         '@angular/build': ng,
@@ -662,10 +706,22 @@ if (evidenceDir) {
         voltComponents: lib.version,
         quartzCore: installed('@quartz-headless/core'),
         quartzPrimitives: installed('@quartz-headless/primitives'),
+        ...(candidate
+          ? {
+              quartzCandidate: {
+                sourceCommit: candidate.sourceCommit,
+                selfIdentifiesAs: candidate.version,
+                integrity: candidate.integrity,
+                note: 'not an npm release; peer ranges overridden in the temporary project',
+              },
+            }
+          : {}),
         ngPrimitives: installed('ng-primitives'),
         theme: themeMode,
         strictPeerResolution: 'PASS',
-        installedWith: 'npm install (strict)',
+        installedWith: candidate
+          ? 'npm install (candidate tarballs, peer override)'
+          : 'npm install (strict)',
         isolation: leaks.length ? leaks : 'PASS',
         sizes: Object.fromEntries(
           Object.entries(sizes).map(([k, v]) => [k, { raw: v.raw, gzip: v.gzip }])
