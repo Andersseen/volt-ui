@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
+import { provideToastConfig } from 'ng-primitives/toast';
 import { provideVoltToast, VoltToastService } from './toast-service';
 
 @Component({
@@ -130,6 +131,64 @@ describe('VoltToastService', () => {
       setSpy.mockRestore();
       clearSpy.mockRestore();
     }
+  });
+
+  // Plan 28: keyboard focus holds the timer by setting `persistent`, and releasing it used to set
+  // `persistent: false` unconditionally, which turned a toast that was persistent from the start
+  // into an auto-dismissing one after a single focus cycle.
+  describe('keyboard-focus hold', () => {
+    const paused = (el: Element) => el.getAttribute('data-paused') !== null;
+
+    async function renderWith(config: Record<string, unknown>) {
+      const result = await render(ToastHost, {
+        providers: [provideToastConfig({ duration: 60_000, ...config })],
+      });
+      TestBed.inject(ApplicationRef).components.push(result.fixture.componentRef);
+      return result;
+    }
+
+    async function show(): Promise<HTMLElement> {
+      TestBed.inject(VoltToastService).info('Held', { description: 'Reach the close button.' });
+      await waitFor(() => expect(document.querySelector('volt-toast')).not.toBeNull());
+      return document.querySelector<HTMLElement>('volt-toast')!;
+    }
+
+    it('keeps an originally persistent toast paused after focus enters and leaves it', async () => {
+      await renderWith({ persistent: true });
+      const toast = await show();
+      expect(paused(toast)).toBe(true);
+
+      within(toast).getByRole('button', { name: 'Close' }).focus();
+      expect(paused(toast)).toBe(true);
+      (document.activeElement as HTMLElement).blur();
+      await waitFor(() => expect(document.activeElement).toBe(document.body));
+
+      expect(paused(toast)).toBe(true);
+    });
+
+    it('holds while focused and resumes when focus leaves a non-persistent toast', async () => {
+      await renderWith({});
+      const toast = await show();
+      expect(paused(toast)).toBe(false);
+
+      within(toast).getByRole('button', { name: 'Close' }).focus();
+      await waitFor(() => expect(paused(toast)).toBe(true));
+      (document.activeElement as HTMLElement).blur();
+      await waitFor(() => expect(paused(toast)).toBe(false));
+    });
+
+    it('stays held while the pointer is over the toast after focus leaves', async () => {
+      await renderWith({});
+      const toast = await show();
+      const user = userEvent.setup();
+
+      await user.hover(toast);
+      await waitFor(() => expect(paused(toast)).toBe(true));
+      within(toast).getByRole('button', { name: 'Close' }).focus();
+      (document.activeElement as HTMLElement).blur();
+
+      expect(paused(toast)).toBe(true);
+    });
   });
 
   it('is a no-op on the server', () => {
