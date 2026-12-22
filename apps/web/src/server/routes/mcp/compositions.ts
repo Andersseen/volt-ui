@@ -60,7 +60,7 @@ function backendSupport(entry: {
     componentFamilies: entry.componentClosure,
     quartz: quartz
       ? {
-          status: 'experimental',
+          status: 'stable',
           packageImport: '@voltui/components/quartz',
           packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
           components: capabilityReport(
@@ -77,8 +77,7 @@ function backendSupport(entry: {
               'cli.composition-backends'
             )
           ),
-          angular:
-            'Quartz Headless 0.17 installs on Angular 21.2+ and 22 with strict peer resolution.',
+          angular: 'Quartz Headless installs on Angular 21.2+ and 22 with strict peer resolution.',
         }
       : {
           status: 'unsupported',

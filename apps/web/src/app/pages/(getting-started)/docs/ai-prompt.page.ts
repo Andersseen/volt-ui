@@ -5,11 +5,12 @@ import { LmnCheckIcon, LmnCopyIcon } from 'lumen-icons';
 import { VoltNativeButton } from 'volt';
 import promptMarkdown from '../../../../../../../VOLT_UI_PROMPT.md?raw';
 import { Prose } from '@shared/components/prose';
+import { AiBackendsNote } from '../../../components/ai/backends-note';
 
 @Component({
   selector: 'app-ai-prompt-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Prose, RouterLink, VoltNativeButton, LmnCopyIcon, LmnCheckIcon],
+  imports: [AiBackendsNote, Prose, RouterLink, VoltNativeButton, LmnCopyIcon, LmnCheckIcon],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -25,6 +26,8 @@ import { Prose } from '@shared/components/prose';
           <app-prose key="guide.aiPromptPage.whatBody" />
         </p>
       </div>
+
+      <app-ai-backends-note />
 
       <!-- Copy prompt -->
       <div class="space-y-4">

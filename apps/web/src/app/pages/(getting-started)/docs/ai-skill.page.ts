@@ -24,11 +24,13 @@ function describeSkill(text: string): { name: string; description: string } {
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
 import { ScrollRegion } from '@shared/components/scroll-region';
+import { AiBackendsNote } from '../../../components/ai/backends-note';
 
 @Component({
   selector: 'app-ai-skill-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    AiBackendsNote,
     ScrollRegion,
     Prose,
     RouterLink,
@@ -52,6 +54,8 @@ import { ScrollRegion } from '@shared/components/scroll-region';
           <app-prose key="guide.aiSkillPage.whatBody" />
         </p>
       </div>
+
+      <app-ai-backends-note />
 
       <!-- Install -->
       <div class="space-y-4">

@@ -4,6 +4,7 @@ import { SITE_STATS } from '../../../lib/generated/site-stats';
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
 import { ScrollRegion } from '@shared/components/scroll-region';
+import { AiBackendsNote } from '../../../components/ai/backends-note';
 
 const MCP_URL = 'https://voltui.dev/api/mcp';
 
@@ -20,7 +21,15 @@ interface AgentCard {
 @Component({
   selector: 'app-ai-mcp-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScrollRegion, Prose, LmnSparklesIcon, LmnCheckIcon, LmnExternalLinkIcon, LmnListIcon],
+  imports: [
+    AiBackendsNote,
+    ScrollRegion,
+    Prose,
+    LmnSparklesIcon,
+    LmnCheckIcon,
+    LmnExternalLinkIcon,
+    LmnListIcon,
+  ],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -44,6 +53,8 @@ interface AgentCard {
           </div>
         </div>
       </div>
+
+      <app-ai-backends-note />
 
       <!-- Quick Setup -->
       <div class="space-y-4">
@@ -114,6 +125,55 @@ interface AgentCard {
         <p class="text-sm text-muted-foreground">
           {{ t('guide.aiMcpPage.serves', { count: componentCount }) }}
         </p>
+      </div>
+
+      <!-- Server capabilities -->
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight border-b border-border/50 pb-2">
+          {{ t('guide.aiMcpPage.capabilitiesTitle') }}
+        </h2>
+        <h3 class="font-semibold">{{ t('guide.aiMcpPage.capTools') }}</h3>
+        <ul class="space-y-1 text-sm text-muted-foreground">
+          @for (tool of tools; track tool.name) {
+            <li>
+              <code class="text-foreground">{{ tool.name }}</code>
+              @if (tool.descriptionKey; as key) {
+                — {{ t(key) }}
+              }
+            </li>
+          }
+        </ul>
+        <h3 class="font-semibold">{{ t('guide.aiMcpPage.capResources') }}</h3>
+        <ul class="space-y-1 text-sm text-muted-foreground">
+          @for (resource of resources; track resource.uri) {
+            <li>
+              <code class="text-foreground">{{ resource.uri }}</code> —
+              {{ t(resource.descriptionKey) }}
+            </li>
+          }
+        </ul>
+        <h3 class="font-semibold">{{ t('guide.aiMcpPage.capPrompts') }}</h3>
+        <ul class="space-y-1 text-sm text-muted-foreground">
+          @for (prompt of prompts; track prompt.name) {
+            <li>
+              <code class="text-foreground">{{ prompt.name }}</code> —
+              {{ t(prompt.descriptionKey) }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Example prompts -->
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight border-b border-border/50 pb-2">
+          {{ t('guide.aiMcpPage.examplesTitle') }}
+        </h2>
+        <p class="text-sm text-muted-foreground">{{ t('guide.aiMcpPage.examplesLede') }}</p>
+        <ul class="space-y-1 text-sm text-muted-foreground list-disc ml-4">
+          @for (key of examplePromptKeys; track key) {
+            <li>{{ t(key) }}</li>
+          }
+        </ul>
       </div>
 
       <!-- Manual config -->
@@ -203,15 +263,16 @@ export default class AiMcpPage {
       writes: 'guide.aiMcpPage.copilotWrites',
     },
   ];
-  readonly setupUrl = `${MCP_URL}/setup`;
-
   readonly manualConfig = JSON.stringify(
-    { mcpServers: { 'volt-ui': { type: 'url', url: MCP_URL } } },
+    { mcpServers: { 'volt-ui': { type: 'http', url: MCP_URL } } },
     null,
     2
   );
 
-  readonly tools = [
+  readonly tools: readonly {
+    readonly name: string;
+    readonly descriptionKey?: PlainTranslationKey;
+  }[] = [
     { name: 'list_components', descriptionKey: 'guide.aiMcpPage.tools.listComponents' },
     { name: 'find_components', descriptionKey: 'guide.aiMcpPage.tools.findComponents' },
     { name: 'get_component', descriptionKey: 'guide.aiMcpPage.tools.getComponent' },
@@ -219,15 +280,23 @@ export default class AiMcpPage {
     { name: 'get_theme_info', descriptionKey: 'guide.aiMcpPage.tools.getThemeInfo' },
     { name: 'get_project_info', descriptionKey: 'guide.aiMcpPage.tools.getProjectInfo' },
     { name: 'generate_cli_command', descriptionKey: 'guide.aiMcpPage.tools.generateCliCommand' },
+    { name: 'find_compositions' },
+    { name: 'generate_composition_command' },
   ];
 
-  readonly resources = [
+  readonly resources: readonly {
+    readonly uri: string;
+    readonly descriptionKey: PlainTranslationKey;
+  }[] = [
     { uri: 'component://{name}', descriptionKey: 'guide.aiMcpPage.resources.componentName' },
     { uri: 'theme://info', descriptionKey: 'guide.aiMcpPage.resources.themeInfo' },
     { uri: 'project://info', descriptionKey: 'guide.aiMcpPage.resources.projectInfo' },
   ];
 
-  readonly prompts = [
+  readonly prompts: readonly {
+    readonly name: string;
+    readonly descriptionKey: PlainTranslationKey;
+  }[] = [
     {
       name: 'generate-volt-ui-component',
       descriptionKey: 'guide.aiMcpPage.prompts.generateVoltUiComponent',

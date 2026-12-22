@@ -61,6 +61,12 @@ Local list → default. A server decides what matches → `filterMode="manual"`:
 Thousands of loaded options: `virtual` on a Combobox, `volt-virtual-options` inside a Select's content
 (from 1.6). Fixed-height rows and unique values; no groups, variable heights or remote paging.
 
+## Other form controls
+
+`DatePicker`, `InputOtp`, `Slider` / `RangeSlider` and the file upload pair (`FileDropzone` plus the
+`voltFileUpload` directive) exist: find them before hand-building. The date picker's row and cell
+render directives differ on Quartz (`get_component` with `backend`).
+
 ## Async save
 
 Keep the submit button enabled-looking but guarded (`aria-disabled` + `aria-busy`) while pending,

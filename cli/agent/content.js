@@ -81,8 +81,8 @@ function buildContent(MCP_URL) {
       description: 'Volt UI Select dropdown',
       body: [
         '<ui-select placeholder="${1:Select option}">',
-        '  <ui-select-label>${2:Label}</ui-select-label>',
         '  <ui-select-content>',
+        '    <ui-select-label>${2:Label}</ui-select-label>',
         '    <ui-select-item value="${3:value1}">${4:Option 1}</ui-select-item>',
         '    <ui-select-item value="${5:value2}">${6:Option 2}</ui-select-item>',
         '  </ui-select-content>',
@@ -145,7 +145,7 @@ function buildContent(MCP_URL) {
       prefix: ['volt-badge', 'ui-badge'],
       description: 'Volt UI Badge',
       body: [
-        '<ui-badge variant="${1|default,secondary,outline,destructive|}">${2:Label}</ui-badge>',
+        '<ui-badge variant="${1|solid,secondary,outline,destructive,success,warning,info|}">${2:Label}</ui-badge>',
       ],
     },
     'Volt UI Dialog': {

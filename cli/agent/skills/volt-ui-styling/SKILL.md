@@ -40,6 +40,9 @@ dark })` sets them at bootstrap; `applyVoltTheme` changes them at runtime.
   `density` also goes on `provideVoltTheme`. Do not hand-write `--primary` on an element. It needs
   `@voltui/components` 1.4.1 or later: check `get_project_info` before using it in a project on npm.
 
+Themes, presets and classes are identical on both headless backends; never style a backend's own
+attributes (`data-qz-*`), only Volt's `data-*` hooks.
+
 ## The `class` contract
 
 `class` on a Volt component is merged over the defaults with `tailwind-merge`, on the element that

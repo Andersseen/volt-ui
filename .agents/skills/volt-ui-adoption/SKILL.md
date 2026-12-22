@@ -46,7 +46,7 @@ The exact selectors and inputs come from the MCP server, not from this table.
 
 - Re-implement an atom's look with `rounded-md px-4 py-2 bg-primary text-primary-foreground`.
   Use `variant` / `size`, and `class` to adjust.
-- Import `ng-primitives/*` in an application that consumes Volt. Volt re-exports what a consumer
+- Import `ng-primitives/*` or `@quartz-headless/*` in an application that consumes Volt. Volt re-exports what a consumer
   needs; if something is missing, that is a Volt gap to report, not a reason to bypass it.
 - Nest interactive elements (a `<button>` inside an `<a>`).
 - Copy a Volt component's internals into your component to tweak it. Use its inputs and `class`.
@@ -69,7 +69,7 @@ could close it. Use the closest atom, note the limitation, and suggest an upstre
 
 - Before writing UI, check whether Volt already owns the responsibility (MCP `find_components`); reuse the atom and keep layout, copy and domain logic in the app.
 - For a page section, app shell, workflow or whole app, `find_compositions` first and install the Recipes composition or starter.
-- Never rebuild Button, Card, Input, Badge, Alert, Tabs or an overlay with raw Tailwind, and never import `ng-primitives` in an app that consumes Volt.
+- Never rebuild Button, Card, Input, Badge, Alert, Tabs or an overlay with raw Tailwind, and never import `ng-primitives` or `@quartz-headless/*` in an app that consumes Volt.
 - Native HTML is right only where Volt has no equivalent or the native element is the point (route-backed tab strips are real anchors). If Volt cannot do something, say so instead of working around it silently.
 
 <!-- volt:digest:end -->

@@ -92,7 +92,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     package: '@voltui/cli',
     since: '1.4.0',
     summary:
-      '`volt init|add|diff|list --base=ng-primitives|quartz`: copy the experimental Quartz version of a component.',
+      '`volt init|add|diff|list --base=ng-primitives|quartz`: copy the Quartz version of a component.',
     probe: { kind: 'cli-help', includes: 'volt add <component>... --base=quartz' },
   },
   {
@@ -128,7 +128,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     package: '@voltui/cli',
     since: '1.4.0',
     summary:
-      '`volt composition` / `volt starter` with `--base=ng-primitives|quartz`: install a composition or starter with the experimental Quartz backend when its whole closure supports it, and filter by backend.',
+      '`volt composition` / `volt starter` with `--base=ng-primitives|quartz`: install a composition or starter with the Quartz backend when its whole closure supports it, and filter by backend.',
     probe: { kind: 'cli-help', includes: 'volt composition add <id>... --base=quartz' },
   },
   {
@@ -303,7 +303,7 @@ export const RELEASE_CAPABILITIES: readonly ReleaseCapability[] = [
     ],
     package: '@voltui/components',
     since: '1.4.1',
-    summary: 'The experimental `@voltui/components/quartz` entry point (Quartz Headless backend).',
+    summary: 'The `@voltui/components/quartz` entry point (Quartz Headless backend).',
     probe: { kind: 'package-export', subpath: './quartz' },
   },
   {

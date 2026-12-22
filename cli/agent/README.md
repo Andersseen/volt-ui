@@ -43,7 +43,7 @@ server at `https://voltui.dev/api/mcp` (or your `--url`).
 | `volt-ui-forms`               | Forms, validation, Combobox (local and server-backed), disabled vs aria-disabled |
 | `volt-ui-overlays`            | Dialog, Drawer, Popover, Tooltip, Dropdown Menu, Toast: choice, focus, dismissal |
 | `volt-ui-styling`             | Tokens, presets, the `class` contract: customise without rebuilding              |
-| `volt-ui-distribution`        | Package vs copy-and-own, the CLI, matching selectors and imports                 |
+| `volt-ui-distribution`        | Package vs copy-and-own, ng-primitives vs Quartz, the CLI, selectors and imports |
 
 Only Claude Code, Codex and OpenCode discover skills, so they get the full set. Cursor, Windsurf,
 Copilot and Gemini CLI read a rules file: they get a short block holding the digest of each skill

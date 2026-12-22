@@ -23,6 +23,8 @@
  *   fragments  `// Fragment:` TypeScript and every HTML block of the guides and the component pages:
  *              compiled inside a host with real imports and typed members (scripts/lib/guide-hosts.mjs),
  *              or listed there as illustrative. An unclassified block fails.
+ *   prompt     the code of VOLT_UI_PROMPT.md: whole `ts` modules in both modes, `html` blocks in the
+ *              MCP fragment host, `@voltui/cli` commands through the CLI's parser.
  *   config     bash and CSS blocks: every `@voltui/cli` command parses with the CLI's own parser and
  *              names real components, and every `@voltui/components/*.css` import is a shipped file.
  *   blocks     Recipes blocks, layouts and patterns: complete, package mode only; compiled by
@@ -175,6 +177,19 @@ function checkCss(where, code) {
   }
 }
 
+// The single-file prompt (VOLT_UI_PROMPT.md) is pasted into chats with no MCP server, so its code
+// has to be right on its own: every whole `ts` module compiles like a guide example, every `html`
+// block like an MCP template fragment. `// Fragment:` excerpts are illustrative.
+const promptBlocks = blocks(readFileSync(join(ROOT, 'VOLT_UI_PROMPT.md'), 'utf8'));
+promptBlocks
+  .filter(b => b.lang === 'ts')
+  .forEach(({ code }, i) => {
+    if (!FRAGMENT.test(code))
+      complete.push({ name: `PROMPT ts #${i + 1}`, file: `prompt-${i + 1}.ts`, source: code });
+  });
+promptBlocks
+  .filter(b => b.lang === 'bash')
+  .forEach(({ code }, i) => checkShell(`VOLT_UI_PROMPT.md bash block ${i + 1}`, code));
 for (const guide of guides.filter(g => !g.fragment)) {
   complete.push({
     name: `GUIDE ${guide.page} #${guide.index}`,
@@ -204,6 +219,11 @@ const partial = partialUsage.map(([name, template]) => ({
   index: 0,
   template,
 }));
+promptBlocks
+  .filter(b => b.lang === 'html')
+  .forEach(({ code }, index) => {
+    partial.push({ name: `prompt#${index + 1}`, component: 'prompt', index, template: code });
+  });
 for (const [component, entry] of Object.entries(EDITORIAL)) {
   if (!COMPONENT_API[component]) problems.push(`editorial.ts: "${component}" is not a component`);
   if (!entry.examples.length && !entry.code?.length)

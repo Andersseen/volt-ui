@@ -1,6 +1,6 @@
 # Volt UI — AI Prompt Reference
 
-Use this prompt when you want an AI assistant to write, review, or refactor Angular code that uses **Volt UI**, an Angular component library inspired by shadcn/ui and built on top of [ng-primitives](https://ng-primitives.dev).
+Use this prompt when you want an AI assistant to write, review, or refactor Angular code that uses **Volt UI**, an Angular component library inspired by shadcn/ui.
 
 ---
 
@@ -8,563 +8,456 @@ Use this prompt when you want an AI assistant to write, review, or refactor Angu
 
 You are working in an Angular application that consumes **Volt UI** components.
 
-- Components are **standalone**, use **OnPush**, and rely on **signals** (`input()`, `output()`, `model()`, `computed()`).
+- Components are **standalone**, use **OnPush** and **signals**, and work zoneless.
 - Styling is **Tailwind CSS v4** with semantic tokens such as `bg-primary`, `text-foreground`, `rounded-md`, `shadow-sm`.
-- Variant logic uses **class-variance-authority (CVA)**.
-- Accessibility and interaction behavior come from **ng-primitives**.
-- Volt provides UI **atoms** (buttons, inputs, cards, badges, alerts…). The application keeps its own layouts, icons, motion, state and domain components.
-- Two first-class ways to consume it: the **package** (`@voltui/components`, `VoltXxx`, `volt-*`) or **copy-and-own** via the CLI (`npx @voltui/cli`, `UiXxx`, `ui-*`). Match whatever the project already does.
+- Behaviour and accessibility come from a **headless backend** that you pick: **ng-primitives** (default) or **Quartz Headless** (opt-in). Selectors, inputs and styling are the same on both.
+- Volt provides UI **atoms** (buttons, inputs, cards, overlays…). The application keeps its own layouts, icons, motion, state and domain components.
+- The supported Angular range is the package's peer dependency; check the project's `package.json`.
+
+## Before writing code: detect two things
+
+The two choices are independent. Read the project; if it has not chosen yet, ask.
+
+| Choice       | Options                                                                 | How to detect it                                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Distribution | **package** (`@voltui/components`) or **copy-and-own** (`@voltui/cli`)  | `@voltui/components` imports → package. A `src/app/ui/` folder imported as `./ui/<component>` → copy.                                                       |
+| Backend      | **ng-primitives** (default) or **Quartz** (`@voltui/components/quartz`) | `volt.json` with `"base": "quartz"`, imports from `@voltui/components/quartz`, or `@quartz-headless/*` in `package.json` → Quartz. Otherwise ng-primitives. |
+
+## Naming conventions
+
+| Distribution | Selector               | Class name | Import path                                                    |
+| ------------ | ---------------------- | ---------- | -------------------------------------------------------------- |
+| package      | `volt-*` / `[voltXxx]` | `VoltXxx`  | `'@voltui/components'` (Quartz: `'@voltui/components/quartz'`) |
+| copy-and-own | `ui-*` / `[uiXxx]`     | `UiXxx`    | `'./ui/<component>'` (the same path on both backends)          |
+
+**The examples below use package names.** In a copy-and-own project rename `volt-` → `ui-`, `voltXxx` → `uiXxx`, `VoltXxx` → `UiXxx` and import from `./ui/<component>`. `provideVoltTheme` and `applyVoltTheme` keep their names. Never mix the two sets.
 
 ---
 
-## How to add Volt UI to a project
-
-### 1. Copy-and-own workflow (CLI)
+## Install: package
 
 ```bash
-npx @voltui/cli init                    # creates src/app/ui
-npx @voltui/cli add button card input
-npx @voltui/cli add dialog --path=./src/app/shared/ui --dry-run   # CLI 1.4.0+
-npx @voltui/cli add button --track      # CLI 1.4.0+: record hashes in src/app/ui/.volt-ui.json
-npx @voltui/cli@<version> diff button   # CLI 1.4.0+: read-only, your copy → that CLI's source
+npm install @voltui/components @angular/cdk
 ```
 
-**Source vs published.** This file, voltui.dev and the MCP server describe the source; npm can be
-behind it. The MCP tool `get_project_info` lists what npm serves and which capabilities are not
-published yet (`--path`, `--track`, `volt diff`, `[voltTheme]`, …). With an older CLI give the
-destination as the last positional argument instead of `--path`. Never pin or recommend a version
-npm does not have.
-
-`volt diff` compares a (possibly customised) copy with the source shipped in the CLI version that
-runs, not npm's latest; it works offline and never changes a file (exit 0 same, 1 different,
-2 error; `--json` for machines). With a `--track` record it tells `local-changed` from
-`reference-changed`; without one, differences are `unknown-origin`. Apply the hunks you want by
-hand — `--force` replaces your edits.
-
-After copying, import from the local UI folder:
-
-```ts
-import { UiButton } from './ui/button';
-import { UiCard, UiCardContent, UiCardHeader } from './ui/card';
-```
-
-### 2. Package workflow (npm)
-
-Centralized updates and one shared version across apps. Import components directly:
-
-```ts
-import { VoltCard, VoltNativeButton, VoltToastService } from '@voltui/components';
-```
-
-```bash
-npm install @voltui/components
-```
+Install `@angular/cdk` at the same major as `@angular/core`.
 
 ```css
 @import 'tailwindcss';
 @import '@voltui/components/themes.css';
 ```
 
-Keep the full `@import 'tailwindcss'` (it includes preflight, which the components are styled on);
-`theme.css` + `utilities.css` alone leave native buttons, links and inputs with browser defaults.
+Keep the full `@import 'tailwindcss'`: it includes preflight, which the components are styled on. `theme.css` + `utilities.css` alone leave native buttons, links and inputs with browser defaults.
 
 ```ts
+// Fragment: app.config.ts
 import { provideVoltTheme } from '@voltui/components';
 
-bootstrapApplication(AppComponent, {
+export const appConfig = {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],
-});
+};
 ```
 
-Copied components carry no CSS: in copy mode also run `npm install @voltui/components` for its
-stylesheet (same two `@import` lines), even if no TypeScript comes from it.
-
-Runtime dependencies required by copied components:
+## Install: copy-and-own
 
 ```bash
-npm install ng-primitives class-variance-authority clsx tailwind-merge
+npx @voltui/cli init
+npx @voltui/cli add button card input
+npx @voltui/cli add dialog --path=./src/app/shared/ui --dry-run
+npx @voltui/cli add card --install
+npx @voltui/cli add button --track
+npx @voltui/cli diff button
+npx @voltui/cli theme add volt-sharp
 ```
 
----
+- `add` copies the source and the components it depends on. You own the files; edited ones are not overwritten without `--force`.
+- `--install` installs only the npm packages the copied files import. Do not install a fixed list.
+- `--track` records what was copied, so `diff` can tell your edits from upstream changes. `diff` is read-only.
+- Copies carry no CSS. Either own it with `theme add` (CLI 1.5.0+), or install `@voltui/components` and use the two `@import` lines above.
 
-## Naming conventions
+## Choosing Quartz instead of ng-primitives
 
-| Context        | Selector               | Class name | Import path                       |
-| -------------- | ---------------------- | ---------- | --------------------------------- |
-| Library source | `volt-*` / `[voltXxx]` | `VoltXxx`  | `'volt'` / `'@voltui/components'` |
-| After CLI copy | `ui-*` / `[uiXxx]`     | `UiXxx`    | `'./ui/<component>'`              |
+Nothing requires it: ng-primitives is the default and needs no flag. Quartz is the alternative engine, available for every component family, composition and starter, with the same selectors, inputs, models, outputs, classes and themes.
 
-When generating code for a consumer project, always use the **CLI prefix** (`ui-*` / `UiXxx`).
+| Distribution | What changes                                                                                                                                                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| package      | `npm install @voltui/components @quartz-headless/core @quartz-headless/primitives`, then import **every** Volt symbol from `@voltui/components/quartz`.           |
+| copy-and-own | `npx @voltui/cli init --base=quartz` records the choice in `volt.json`; `add`, `composition add` and `starter add` follow it (or take `--base=quartz` each time). |
+
+```ts
+// Fragment: same names, different entry point
+import { VoltButton, VoltDialogService, provideVoltTheme } from '@voltui/components/quartz';
+```
+
+Rules:
+
+- **One engine per application.** Do not import from both entry points: services such as `VoltDialogService` and the theme scope are separate instances.
+- Low-level `inject*` / `provide*` / `Ngp*` helpers exist only on ng-primitives. In a dialog, read `inject(VoltDialogRef)`.
+- Date picker: Quartz uses `*voltDatePickerRowRender` / `*voltDatePickerCellRender` instead of `*ngpDatePickerRowRender` / `*ngpDatePickerCellRender`.
+- A few overlay inputs have no Quartz counterpart (tooltip, popover and dropdown delays or cooldown, combobox `scrollToOption` / `allOptions`), and some accept fewer value types. A template that binds a missing input fails to compile; ask the MCP server with `backend: "quartz"`.
+- Switching engines is a change of imports and packages (package) or a fresh copy (copy-and-own), never a rewrite of your templates beyond the points above.
 
 ---
 
 ## Theme system
 
-Color presets: `volt`, `ember`, `sage`, `dusk`, `glacier`.
-Style presets: `sharp`, `soft`, `brutal`, `ghost`, `retro`.
+Color presets: `volt`, `ember`, `sage`, `dusk`, `glacier`. Style presets: `sharp`, `soft`, `brutal`, `ghost`, `retro`. Density: `compact`, `comfortable`, `spacious`. Dark mode is a class on `<html>`. Themes are identical on both backends.
 
 ```ts
-provideVoltTheme({ color: 'ember', style: 'soft', dark: false });
+// Fragment: at bootstrap, then at runtime
+provideVoltTheme({ color: 'ember', style: 'soft', density: 'compact' });
 applyVoltTheme({ color: 'dusk', style: 'brutal', dark: true });
 ```
 
-Components use semantic Tailwind utilities; do not write `bg-[var(--primary)]`.
-
-A palette of your own (for example exported by Theme Studio, https://voltui.dev/create-theme) is a
-stylesheet imported **after** `@voltui/components/themes.css`, selected by a declared name:
-
-```ts
-import { provideVoltTheme, voltCustomColor, voltThemeInitScript } from '@voltui/components';
-
-export const acme = voltCustomColor('acme'); // throws for a malformed or shipped name
-provideVoltTheme({ color: acme, style: 'soft', density: 'compact' });
-// <section [voltTheme]="{ color: acme, dark: true }"> themes one region and its overlays.
-voltThemeInitScript({ defaults: { color: acme }, customColors: [acme] });
+```html
+<section [voltTheme]="{ color: 'sage', dark: true }">
+  <volt-card>Scoped theme, including overlays declared here</volt-card>
+</section>
 ```
 
-The style preset and density stay configuration; the exported CSS holds the palette and only the shape
-values changed in the studio. Copy mode: `uiCustomColor` from `./ui/theme`. Needs
-`@voltui/components` 1.4.1 or later.
+A palette of your own (for example exported by Theme Studio, https://voltui.dev/create-theme) is a stylesheet imported **after** the themes, selected by a declared name:
+
+```ts
+// Fragment: custom palette
+import { provideVoltTheme, voltCustomColor } from '@voltui/components';
+
+export const acme = voltCustomColor('acme');
+export const providers = [provideVoltTheme({ color: acme, style: 'soft' })];
+```
+
+Use semantic utilities (`bg-primary`, `border-border`), never `bg-[var(--primary)]` or hard-coded colours. Customise one instance with `class`: it is merged onto the element that paints (`<volt-input class="w-24" />`).
 
 ---
 
 ## Component catalog
 
-Generated from the library source and `COMPONENT_STATUS.md` (`pnpm generate:agent-skills`); the names
-are the copy-and-own ones the CLI produces. In package mode write `volt-*` / `[voltXxx]` / `VoltXxx`
-instead and import from `@voltui/components`.
+Generated from the library source and `COMPONENT_STATUS.md` (`pnpm generate:agent-skills`). Every family exists on both backends. Selectors are the package ones.
 
 <!-- volt:catalog:start -->
 
-| Component       | Status | Import (copy mode)     | Selectors                                                                                                                                                                                                                  |
-| --------------- | ------ | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Button          | stable | `./ui/button`          | `<a uiButton>`, `<button uiButton>`, `<ui-button>`                                                                                                                                                                         |
-| Badge           | stable | `./ui/badge`           | `<ui-badge>`                                                                                                                                                                                                               |
-| Input           | stable | `./ui/input`           | `<ui-input>`                                                                                                                                                                                                               |
-| Search          | stable | `./ui/search`          | `<ui-search-clear>`, `<ui-search>`                                                                                                                                                                                         |
-| Autofill        | stable | `./ui/autofill`        | `[uiAutofill]`                                                                                                                                                                                                             |
-| Textarea        | stable | `./ui/textarea`        | `<ui-textarea>`                                                                                                                                                                                                            |
-| Card            | stable | `./ui/card`            | `<ui-card-content>`, `<ui-card-description>`, `<ui-card-footer>`, `<ui-card-header>`, `<ui-card-title>`, `<ui-card>`                                                                                                       |
-| Checkbox        | stable | `./ui/checkbox`        | `<ui-checkbox>`                                                                                                                                                                                                            |
-| Radio           | stable | `./ui/radio`           | `<ui-radio-group>`, `<ui-radio-item>`                                                                                                                                                                                      |
-| Switch          | stable | `./ui/switch`          | `<ui-switch>`                                                                                                                                                                                                              |
-| Toggle          | stable | `./ui/toggle`          | `<ui-toggle>`                                                                                                                                                                                                              |
-| Form Field      | stable | `./ui/form-field`      | `<ui-error>`, `<ui-form-field>`, `<ui-hint>`, `<ui-label>`                                                                                                                                                                 |
-| Tooltip         | stable | `./ui/tooltip`         | `<ui-tooltip-arrow>`, `<ui-tooltip-content>`, `[uiTooltip]`                                                                                                                                                                |
-| Avatar          | stable | `./ui/avatar`          | `<img uiAvatarImage>`, `<ui-avatar-fallback>`, `<ui-avatar>`                                                                                                                                                               |
-| Separator       | stable | `./ui/separator`       | `<ui-separator>`                                                                                                                                                                                                           |
-| Accordion       | stable | `./ui/accordion`       | `<ui-accordion-content>`, `<ui-accordion-item>`, `<ui-accordion-trigger>`, `<ui-accordion>`                                                                                                                                |
-| Tabs            | stable | `./ui/tabs`            | `<ui-tabs-content>`, `<ui-tabs-list>`, `<ui-tabs-trigger>`, `<ui-tabs>`                                                                                                                                                    |
-| Select          | stable | `./ui/select`          | `<select uiNativeSelect>`, `<ui-select-content>`, `<ui-select-item>`, `<ui-select-label>`, `<ui-select-separator>`, `<ui-select>`                                                                                          |
-| Navigation Menu | stable | `./ui/navigation-menu` | `<a uiNavigationMenuLink>`, `<ui-navigation-menu-content-item>`, `<ui-navigation-menu-content>`, `<ui-navigation-menu-item>`, `<ui-navigation-menu-list>`, `<ui-navigation-menu-trigger>`, `<ui-navigation-menu>`          |
-| Dialog          | stable | `./ui/dialog`          | `<ng-template uiDialogRoot>`, `[uiDialogContent]`, `[uiDialogDescription]`, `[uiDialogOverlay]`, `[uiDialogTitle]`, `[uiDialog]`                                                                                           |
-| Drawer          | stable | `./ui/drawer`          | `<ui-drawer-close>`, `[uiDrawerContent]`, `[uiDrawerDescription]`, `[uiDrawerOverlay]`, `[uiDrawerTitle]`, `[uiDrawer]`                                                                                                    |
-| Popover         | stable | `./ui/popover`         | `<ui-popover-arrow>`, `<ui-popover-content>`, `[uiPopover]`                                                                                                                                                                |
-| Dropdown Menu   | stable | `./ui/dropdown-menu`   | `<ui-dropdown-menu-item>`, `<ui-dropdown-menu-label>`, `<ui-dropdown-menu-separator>`, `<ui-dropdown-menu-submenu-trigger>`, `<ui-dropdown-menu>`, `[uiDropdownMenu]`                                                      |
-| Progress        | stable | `./ui/progress`        | `<ui-progress-label>`, `<ui-progress-value>`, `<ui-progress>`                                                                                                                                                              |
-| Slider          | stable | `./ui/slider`          | `<ui-slider>`                                                                                                                                                                                                              |
-| Range Slider    | stable | `./ui/range-slider`    | `<ui-range-slider>`                                                                                                                                                                                                        |
-| Breadcrumbs     | stable | `./ui/breadcrumbs`     | `<a uiBreadcrumbLink>`, `<ui-breadcrumb-ellipsis>`, `<ui-breadcrumb-item>`, `<ui-breadcrumb-link>`, `<ui-breadcrumb-list>`, `<ui-breadcrumb-page>`, `<ui-breadcrumb-separator>`, `<ui-breadcrumbs>`                        |
-| Toggle Group    | stable | `./ui/toggle-group`    | `<ui-toggle-group-item>`, `<ui-toggle-group>`                                                                                                                                                                              |
-| Meter           | stable | `./ui/meter`           | `<ui-meter-indicator>`, `<ui-meter-label>`, `<ui-meter-track>`, `<ui-meter-value>`, `<ui-meter>`                                                                                                                           |
-| Pagination      | stable | `./ui/pagination`      | `<ui-pagination-button>`, `<ui-pagination-first>`, `<ui-pagination-last>`, `<ui-pagination-next>`, `<ui-pagination-previous>`, `<ui-pagination>`                                                                           |
-| Toast           | stable | `./ui/toast`           | `<ui-toast-close>`, `<ui-toast-description>`, `<ui-toast-message>`, `<ui-toast-title>`, `<ui-toast>`                                                                                                                       |
-| Input OTP       | stable | `./ui/input-otp`       | `<ui-input-otp-slot>`, `<ui-input-otp>`                                                                                                                                                                                    |
-| File Upload     | stable | `./ui/file-upload`     | `<ui-file-dropzone>`, `[uiFileUpload]`                                                                                                                                                                                     |
-| Combobox        | stable | `./ui/combobox`        | `<input uiComboboxInput>`, `<ui-combobox-button>`, `<ui-combobox-dropdown>`, `<ui-combobox-option>`, `<ui-combobox>`                                                                                                       |
-| Date Picker     | stable | `./ui/date-picker`     | `<ui-date-picker-cell>`, `<ui-date-picker-date-button>`, `<ui-date-picker-grid>`, `<ui-date-picker-label>`, `<ui-date-picker-next-month>`, `<ui-date-picker-previous-month>`, `<ui-date-picker>`, `<ui-date-range-picker>` |
-| Listbox         | stable | `./ui/listbox`         | `<ui-listbox-header>`, `<ui-listbox-option>`, `<ui-listbox-section>`, `<ui-listbox>`, `[uiListboxTrigger]`                                                                                                                 |
-| Toolbar         | stable | `./ui/toolbar`         | `<ui-toolbar>`, `[uiToolbarButton]`                                                                                                                                                                                        |
-| Skeleton        | stable | `./ui/skeleton`        | `<ui-skeleton>`                                                                                                                                                                                                            |
-| Table           | stable | `./ui/table`           | `<ui-table-body>`, `<ui-table-caption>`, `<ui-table-cell>`, `<ui-table-footer>`, `<ui-table-head>`, `<ui-table-header>`, `<ui-table-row>`, `<ui-table>`                                                                    |
-| Resizable       | stable | `./ui/resizable`       | `<ui-resizable-handle>`, `<ui-resizable-panel>`, `<ui-resizable>`                                                                                                                                                          |
-| Alert           | stable | `./ui/alert`           | `<ui-alert-description>`, `<ui-alert-title>`, `<ui-alert>`                                                                                                                                                                 |
-| Spinner         | stable | `./ui/spinner`         | `<ui-spinner>`                                                                                                                                                                                                             |
-| Empty State     | stable | `./ui/empty-state`     | `<ui-empty-state-description>`, `<ui-empty-state-title>`, `<ui-empty-state>`                                                                                                                                               |
-| Sidebar         | stable | `./ui/sidebar`         | `<ui-sidebar-content>`, `<ui-sidebar-footer>`, `<ui-sidebar-group>`, `<ui-sidebar-header>`, `<ui-sidebar-item>`, `<ui-sidebar>`                                                                                            |
-| Theme           | stable | `./ui/theme`           | `[uiThemeInherit]`, `[uiTheme]`                                                                                                                                                                                            |
+| Component       | Status | CLI name          | Selectors                                                                                                                                                                                                                                  |
+| --------------- | ------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Button          | stable | `button`          | `<a voltButton>`, `<button voltButton>`, `<volt-button>`                                                                                                                                                                                   |
+| Badge           | stable | `badge`           | `<volt-badge>`                                                                                                                                                                                                                             |
+| Input           | stable | `input`           | `<volt-input>`                                                                                                                                                                                                                             |
+| Search          | stable | `search`          | `<volt-search-clear>`, `<volt-search>`                                                                                                                                                                                                     |
+| Autofill        | stable | `autofill`        | `[voltAutofill]`                                                                                                                                                                                                                           |
+| Textarea        | stable | `textarea`        | `<volt-textarea>`                                                                                                                                                                                                                          |
+| Card            | stable | `card`            | `<volt-card-content>`, `<volt-card-description>`, `<volt-card-footer>`, `<volt-card-header>`, `<volt-card-title>`, `<volt-card>`                                                                                                           |
+| Checkbox        | stable | `checkbox`        | `<volt-checkbox>`                                                                                                                                                                                                                          |
+| Radio           | stable | `radio`           | `<volt-radio-group>`, `<volt-radio-item>`                                                                                                                                                                                                  |
+| Switch          | stable | `switch`          | `<volt-switch>`                                                                                                                                                                                                                            |
+| Toggle          | stable | `toggle`          | `<volt-toggle>`                                                                                                                                                                                                                            |
+| Form Field      | stable | `form-field`      | `<volt-error>`, `<volt-form-field>`, `<volt-hint>`, `<volt-label>`                                                                                                                                                                         |
+| Tooltip         | stable | `tooltip`         | `<volt-tooltip-arrow>`, `<volt-tooltip-content>`, `[voltTooltip]`                                                                                                                                                                          |
+| Avatar          | stable | `avatar`          | `<img voltAvatarImage>`, `<volt-avatar-fallback>`, `<volt-avatar>`                                                                                                                                                                         |
+| Separator       | stable | `separator`       | `<volt-separator>`                                                                                                                                                                                                                         |
+| Accordion       | stable | `accordion`       | `<volt-accordion-content>`, `<volt-accordion-item>`, `<volt-accordion-trigger>`, `<volt-accordion>`                                                                                                                                        |
+| Tabs            | stable | `tabs`            | `<volt-tabs-content>`, `<volt-tabs-list>`, `<volt-tabs-trigger>`, `<volt-tabs>`                                                                                                                                                            |
+| Select          | stable | `select`          | `<select voltNativeSelect>`, `<volt-select-content>`, `<volt-select-item>`, `<volt-select-label>`, `<volt-select-separator>`, `<volt-select>`                                                                                              |
+| Navigation Menu | stable | `navigation-menu` | `<a voltNavigationMenuLink>`, `<volt-navigation-menu-content-item>`, `<volt-navigation-menu-content>`, `<volt-navigation-menu-item>`, `<volt-navigation-menu-list>`, `<volt-navigation-menu-trigger>`, `<volt-navigation-menu>`            |
+| Dialog          | stable | `dialog`          | `<ng-template voltDialogRoot>`, `[voltDialogContent]`, `[voltDialogDescription]`, `[voltDialogOverlay]`, `[voltDialogTitle]`, `[voltDialog]`                                                                                               |
+| Drawer          | stable | `drawer`          | `<volt-drawer-close>`, `[voltDrawerContent]`, `[voltDrawerDescription]`, `[voltDrawerOverlay]`, `[voltDrawerTitle]`, `[voltDrawer]`                                                                                                        |
+| Popover         | stable | `popover`         | `<volt-popover-arrow>`, `<volt-popover-content>`, `[voltPopover]`                                                                                                                                                                          |
+| Dropdown Menu   | stable | `dropdown-menu`   | `<volt-dropdown-menu-item>`, `<volt-dropdown-menu-label>`, `<volt-dropdown-menu-separator>`, `<volt-dropdown-menu-submenu-trigger>`, `<volt-dropdown-menu>`, `[voltDropdownMenu]`                                                          |
+| Progress        | stable | `progress`        | `<volt-progress-label>`, `<volt-progress-value>`, `<volt-progress>`                                                                                                                                                                        |
+| Slider          | stable | `slider`          | `<volt-slider>`                                                                                                                                                                                                                            |
+| Range Slider    | stable | `range-slider`    | `<volt-range-slider>`                                                                                                                                                                                                                      |
+| Breadcrumbs     | stable | `breadcrumbs`     | `<a voltBreadcrumbLink>`, `<volt-breadcrumb-ellipsis>`, `<volt-breadcrumb-item>`, `<volt-breadcrumb-link>`, `<volt-breadcrumb-list>`, `<volt-breadcrumb-page>`, `<volt-breadcrumb-separator>`, `<volt-breadcrumbs>`                        |
+| Toggle Group    | stable | `toggle-group`    | `<volt-toggle-group-item>`, `<volt-toggle-group>`                                                                                                                                                                                          |
+| Meter           | stable | `meter`           | `<volt-meter-indicator>`, `<volt-meter-label>`, `<volt-meter-track>`, `<volt-meter-value>`, `<volt-meter>`                                                                                                                                 |
+| Pagination      | stable | `pagination`      | `<volt-pagination-button>`, `<volt-pagination-first>`, `<volt-pagination-last>`, `<volt-pagination-next>`, `<volt-pagination-previous>`, `<volt-pagination>`                                                                               |
+| Toast           | stable | `toast`           | `<volt-toast-close>`, `<volt-toast-description>`, `<volt-toast-message>`, `<volt-toast-title>`, `<volt-toast>`                                                                                                                             |
+| Input OTP       | stable | `input-otp`       | `<volt-input-otp-slot>`, `<volt-input-otp>`                                                                                                                                                                                                |
+| File Upload     | stable | `file-upload`     | `<volt-file-dropzone>`, `[voltFileUpload]`                                                                                                                                                                                                 |
+| Combobox        | stable | `combobox`        | `<input voltComboboxInput>`, `<volt-combobox-button>`, `<volt-combobox-dropdown>`, `<volt-combobox-option>`, `<volt-combobox>`                                                                                                             |
+| Date Picker     | stable | `date-picker`     | `<volt-date-picker-cell>`, `<volt-date-picker-date-button>`, `<volt-date-picker-grid>`, `<volt-date-picker-label>`, `<volt-date-picker-next-month>`, `<volt-date-picker-previous-month>`, `<volt-date-picker>`, `<volt-date-range-picker>` |
+| Listbox         | stable | `listbox`         | `<volt-listbox-header>`, `<volt-listbox-option>`, `<volt-listbox-section>`, `<volt-listbox>`, `[voltListboxTrigger]`                                                                                                                       |
+| Toolbar         | stable | `toolbar`         | `<volt-toolbar>`, `[voltToolbarButton]`                                                                                                                                                                                                    |
+| Skeleton        | stable | `skeleton`        | `<volt-skeleton>`                                                                                                                                                                                                                          |
+| Table           | stable | `table`           | `<volt-table-body>`, `<volt-table-caption>`, `<volt-table-cell>`, `<volt-table-footer>`, `<volt-table-head>`, `<volt-table-header>`, `<volt-table-row>`, `<volt-table>`                                                                    |
+| Resizable       | stable | `resizable`       | `<volt-resizable-handle>`, `<volt-resizable-panel>`, `<volt-resizable>`                                                                                                                                                                    |
+| Alert           | stable | `alert`           | `<volt-alert-description>`, `<volt-alert-title>`, `<volt-alert>`                                                                                                                                                                           |
+| Spinner         | stable | `spinner`         | `<volt-spinner>`                                                                                                                                                                                                                           |
+| Empty State     | stable | `empty-state`     | `<volt-empty-state-description>`, `<volt-empty-state-title>`, `<volt-empty-state>`                                                                                                                                                         |
+| Sidebar         | stable | `sidebar`         | `<volt-sidebar-content>`, `<volt-sidebar-footer>`, `<volt-sidebar-group>`, `<volt-sidebar-header>`, `<volt-sidebar-item>`, `<volt-sidebar>`                                                                                                |
+| Theme           | stable | `theme`           | `[voltThemeInherit]`, `[voltTheme]`                                                                                                                                                                                                        |
 
 <!-- volt:catalog:end -->
 
-Services and helpers (not elements): `UiToastService`, `UiDialogService`, `provideVoltTheme`,
-`applyVoltTheme`.
+Services and helpers (not elements): `VoltToastService`, `provideVoltToast`, `VoltDialogService`, `VoltSidebarService`, `provideVoltTheme`, `applyVoltTheme`.
 
 ---
 
-## Critical rules for overlay components
+## Overlays
 
-Overlays (dialog, drawer, popover, tooltip, dropdown-menu) are **template-based**. The trigger is an attribute directive that points to an `<ng-template>` containing the overlay content.
+Dialog, drawer, popover, tooltip and dropdown menu are **template-based**: an attribute directive on a real `<button>` points to an `<ng-template>`. There is no `<volt-dialog>` element. Import each directive you use.
 
 ### Dialog
 
 ```html
-<button [uiDialog]="dialogTpl">Open Dialog</button>
+<button voltButton [voltDialog]="dialogTpl">Open dialog</button>
 
 <ng-template #dialogTpl let-close="close">
-  <div uiDialogOverlay></div>
-  <div uiDialogContent>
-    <h2 uiDialogTitle>Confirm</h2>
-    <p uiDialogDescription>Are you sure?</p>
-    <button uiButton (click)="close()">Confirm</button>
+  <div voltDialogOverlay></div>
+  <div voltDialogContent>
+    <h2 voltDialogTitle>Confirm</h2>
+    <p voltDialogDescription>Are you sure?</p>
+    <button voltButton (click)="close()">Confirm</button>
   </div>
 </ng-template>
 ```
 
-Controlled by application state (no trigger element):
-
-```html
-<ng-template uiDialogRoot [(open)]="editing" (closed)="onClosed($event)" let-close="close">
-  <div uiDialogOverlay></div>
-  <div uiDialogContent>
-    <h2 uiDialogTitle>Edit profile</h2>
-    <button uiButton (click)="close('saved')">Save</button>
-  </div>
-</ng-template>
-```
-
-While a request is pending, pin the dialog and put focus on the safe action:
+Controlled by application state, and pinned while a request is pending:
 
 ```html
 <ng-template
-  uiDialogRoot
+  voltDialogRoot
   role="alertdialog"
   [(open)]="deleting"
-  [dismissible]="!pending()"
+  [dismissible]="!pending"
   initialFocus="[data-cancel]"
   let-close="close"
-  >…</ng-template
 >
+  <div voltDialogOverlay></div>
+  <div voltDialogContent>
+    <h2 voltDialogTitle>Delete project?</h2>
+    <p voltDialogDescription>This cannot be undone.</p>
+    <button voltButton variant="outline" data-cancel (click)="close()">Cancel</button>
+    <button voltButton variant="destructive" (click)="confirmDelete(close)">Delete</button>
+  </div>
+</ng-template>
 ```
 
-`[dismissible]` is live (Escape and overlay click do nothing while `false`); `close()` always works.
-`closeOnEscape`/`closeOnClick` are only read when the dialog opens.
-
-Imperative confirm:
-
-```ts
-const ok = await inject(UiDialogService).open<boolean>(confirmTpl, { role: 'alertdialog' }).closed;
-```
+`[dismissible]` is live: while `false`, Escape and overlay clicks do nothing; `close()` always works. To open from code, `inject(VoltDialogService).open<boolean>(tpl, { role: 'alertdialog' }).closed`.
 
 ### Drawer
 
 ```html
-<button [uiDrawer]="drawerTpl">Open Drawer</button>
+<button voltButton [voltDrawer]="drawerTpl">Open drawer</button>
 
 <ng-template #drawerTpl let-close="close">
-  <div uiDrawerOverlay></div>
-  <div uiDrawerContent side="right">
-    <h2 uiDrawerTitle>Menu</h2>
-    <nav uiDrawerDescription>...</nav>
-    <ui-drawer-close (click)="close()"><lmn-x [size]="16" /></ui-drawer-close>
+  <div voltDrawerOverlay></div>
+  <div voltDrawerContent side="right">
+    <h2 voltDrawerTitle>Filters</h2>
+    <p voltDrawerDescription>Narrow the list.</p>
+    <volt-drawer-close>×</volt-drawer-close>
   </div>
 </ng-template>
 ```
 
-### Popover
+### Popover, tooltip, dropdown menu
 
 ```html
-<button uiPopover [uiPopover]="popoverTpl">Open</button>
-
+<button voltButton variant="outline" [voltPopover]="popoverTpl">Details</button>
 <ng-template #popoverTpl>
-  <ui-popover-content>
-    <p>Popover content</p>
-  </ui-popover-content>
+  <volt-popover-content>Popover content</volt-popover-content>
 </ng-template>
-```
 
-### Tooltip
-
-```html
-<button uiTooltip [uiTooltip]="tooltipTpl">Hover me</button>
-
+<button voltButton variant="ghost" aria-label="Help" [voltTooltip]="tooltipTpl">?</button>
 <ng-template #tooltipTpl>
-  <ui-tooltip-content>
-    <p>Tooltip text</p>
-  </ui-tooltip-content>
+  <volt-tooltip-content>Keyboard shortcuts</volt-tooltip-content>
 </ng-template>
-```
 
-### Dropdown Menu
-
-```html
-<button [uiDropdownMenu]="menuTpl">Menu</button>
-
+<button voltButton [voltDropdownMenu]="menuTpl">Account</button>
 <ng-template #menuTpl>
-  <ui-dropdown-menu>
-    <ui-dropdown-menu-label>Account</ui-dropdown-menu-label>
-    <ui-dropdown-menu-separator />
-    <ui-dropdown-menu-item>Profile</ui-dropdown-menu-item>
-    <ui-dropdown-menu-item>Logout</ui-dropdown-menu-item>
-  </ui-dropdown-menu>
+  <volt-dropdown-menu>
+    <volt-dropdown-menu-label>Signed in</volt-dropdown-menu-label>
+    <volt-dropdown-menu-separator />
+    <volt-dropdown-menu-item>Profile</volt-dropdown-menu-item>
+    <volt-dropdown-menu-item>Log out</volt-dropdown-menu-item>
+  </volt-dropdown-menu>
 </ng-template>
 ```
 
 ---
 
-## Reactive Forms examples
+## Forms
+
+Volt form controls are `ControlValueAccessor`s: use `[formControl]`, `formControlName` or `[(ngModel)]`.
 
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { UiInput, UiCheckbox, UiSwitch, UiRadioGroup, UiRadioItem } from './ui';
+import {
+  VoltCheckbox,
+  VoltError,
+  VoltFormField,
+  VoltHint,
+  VoltInput,
+  VoltLabel,
+  VoltRadioGroup,
+  VoltRadioItem,
+  VoltSelect,
+  VoltSelectContent,
+  VoltSelectItem,
+  VoltSwitch,
+} from '@voltui/components';
 
 @Component({
-  imports: [ReactiveFormsModule, UiInput, UiCheckbox, UiSwitch, UiRadioGroup, UiRadioItem],
+  selector: 'app-signup',
+  imports: [
+    ReactiveFormsModule,
+    VoltCheckbox,
+    VoltError,
+    VoltFormField,
+    VoltHint,
+    VoltInput,
+    VoltLabel,
+    VoltRadioGroup,
+    VoltRadioItem,
+    VoltSelect,
+    VoltSelectContent,
+    VoltSelectItem,
+    VoltSwitch,
+  ],
   template: `
-    <ui-input [formControl]="email" type="email" placeholder="you@example.com" />
-    <ui-checkbox [formControl]="accepted">Accept terms</ui-checkbox>
-    <ui-switch [formControl]="enabled">Airplane mode</ui-switch>
-    <ui-radio-group [formControl]="plan">
-      <ui-radio-item value="basic">Basic</ui-radio-item>
-      <ui-radio-item value="pro">Pro</ui-radio-item>
-    </ui-radio-group>
+    <volt-form-field>
+      <volt-label>Email</volt-label>
+      <volt-input type="email" [formControl]="email" />
+      <volt-hint>Used for account updates only.</volt-hint>
+      @if (email.touched && email.invalid) {
+        <volt-error>Enter your email.</volt-error>
+      }
+    </volt-form-field>
+
+    <volt-select placeholder="Country" [formControl]="country">
+      <volt-select-content>
+        <volt-select-item value="es">Spain</volt-select-item>
+        <volt-select-item value="ua">Ukraine</volt-select-item>
+      </volt-select-content>
+    </volt-select>
+
+    <volt-radio-group [formControl]="plan">
+      <volt-radio-item value="basic">Basic</volt-radio-item>
+      <volt-radio-item value="pro">Pro</volt-radio-item>
+    </volt-radio-group>
+
+    <volt-switch [formControl]="updates">Product updates</volt-switch>
+    <volt-checkbox [formControl]="accepted">Accept the terms</volt-checkbox>
   `,
 })
-export class ExampleComponent {
-  email = new FormControl('', { nonNullable: true });
-  accepted = new FormControl(false, { nonNullable: true });
-  enabled = new FormControl(false, { nonNullable: true });
-  plan = new FormControl('basic', { nonNullable: true });
+export class Signup {
+  readonly email = new FormControl('', { nonNullable: true });
+  readonly country = new FormControl('es', { nonNullable: true });
+  readonly plan = new FormControl('basic', { nonNullable: true });
+  readonly updates = new FormControl(false, { nonNullable: true });
+  readonly accepted = new FormControl(false, { nonNullable: true });
 }
 ```
 
----
+### Search, long lists and other controls
 
-## Common complete examples
-
-### Buttons and links
+A list you already have uses the default local filter. A server search uses `filterMode="manual"`: `(queryChange)` is what the user typed, your code debounces and lets the latest response win, and results are passed exactly as returned. The combobox never fetches.
 
 ```html
-<button uiButton type="submit">Save</button>
-<a uiButton variant="outline" routerLink="/docs">Documentation</a>
-<button uiButton variant="ghost" size="icon" aria-label="Switch theme">
-  <svg aria-hidden="true">…</svg>
-</button>
-```
+<volt-combobox label="Framework" [items]="frameworks" [(value)]="framework" />
 
-Never write `<a routerLink><ui-button>…</ui-button></a>` — it nests two interactive elements.
-
-### Search and navigation
-
-Local list → the default. Server/API search → `filterMode="manual"` plus `(queryChange)`. Never pass
-server results to the default local filter: it hides rows whose label does not contain the typed text.
-
-```html
-<!-- A list you already have: Ui narrows it by label as the user types. -->
-<ui-combobox [(value)]="framework" [items]="frameworks" />
-
-<!-- A server decides what matches: items are rendered exactly as supplied. -->
-<ui-combobox
+<volt-combobox
   label="Owner"
   filterMode="manual"
   [items]="results()"
   [loading]="loading()"
   loadingText="Searching…"
-  [emptyText]="'No matches for ' + query()"
-  [itemLabel]="label"
-  [compareWith]="sameId"
+  emptyText="No matches"
   [(value)]="owner"
   (queryChange)="search($event)"
 />
 ```
 
-`(queryChange)` is the text the user typed — not the value, and not the label written back after a
-selection, so it is safe to start a request from. The application owns the request: debounce it, make
-the latest response win, show errors. The combobox never fetches. `loading` shows a row and is
-announced once through the combobox's own live region; do not add a second `role="status"`.
+- Thousands of loaded options: `virtual` on `volt-combobox`, or `volt-virtual-options` inside `volt-select-content`. Fixed row height, unique values.
+- `<select voltNativeSelect>` is an attribute on a real `<select>`; there is no native-select element.
+- One-time codes: `<volt-input-otp [formControl]="code" [length]="6" aria-label="Verification code" />`. Files: `volt-file-dropzone` and the `[voltFileUpload]` directive.
 
-Angular Router breadcrumbs: put the directive on your own anchor so `routerLink` owns navigation.
+---
+
+## Common examples
 
 ```html
-<a uiBreadcrumbLink routerLink="/admin" [queryParams]="{ tab: 'users' }">Admin</a>
-<ui-breadcrumb-link href="/docs">Docs</ui-breadcrumb-link>
-<!-- plain URL only -->
+<button voltButton type="submit">Save</button>
+<a voltButton variant="outline" routerLink="/docs">Documentation</a>
+
+<volt-card>
+  <volt-card-header>
+    <volt-card-title>Upgrade plan</volt-card-title>
+    <volt-card-description>Choose the best plan for your team.</volt-card-description>
+  </volt-card-header>
+  <volt-card-content>Plan details.</volt-card-content>
+  <volt-card-footer>
+    <volt-button variant="outline">Cancel</volt-button>
+    <volt-button>Continue</volt-button>
+  </volt-card-footer>
+</volt-card>
+
+<volt-tabs [(value)]="activeTab">
+  <volt-tabs-list>
+    <volt-tabs-trigger value="account">Account</volt-tabs-trigger>
+    <volt-tabs-trigger value="password">Password</volt-tabs-trigger>
+  </volt-tabs-list>
+  <volt-tabs-content value="account">Account settings.</volt-tabs-content>
+  <volt-tabs-content value="password">Password settings.</volt-tabs-content>
+</volt-tabs>
+
+<volt-alert variant="destructive" role="alert">
+  <volt-alert-title>Payment failed</volt-alert-title>
+  <volt-alert-description>Update your card.</volt-alert-description>
+</volt-alert>
 ```
 
-Prefer native HTML where the browser already has the right primitive: `<select uiNativeSelect>` (an
-attribute on a real `<select>`; there is no `<ui-native-select>` element), `<details>`/`<summary>`,
-`<input type="file">`. Use Ui when it adds reusable styling or behaviour you would otherwise copy.
+Never write `<a routerLink><volt-button>…</volt-button></a>`: it nests two interactive elements. A blocked but focusable action uses `aria-disabled="true"` plus `aria-describedby` on `voltButton`; Volt only dims it, so guard the handler yourself.
 
-### Feedback
+Toasts need no element in your template:
 
 ```ts
-private readonly toast = inject(UiToastService);
-this.toast.success('Changes saved');
-```
+// Fragment: inside a component
+private readonly toast = inject(VoltToastService);
 
-```html
-<ui-badge variant="warning">Needs attention</ui-badge>
-<ui-alert variant="destructive" role="alert">
-  <ui-alert-title>Payment failed</ui-alert-title>
-  <ui-alert-description>Update your card.</ui-alert-description>
-</ui-alert>
-<ui-spinner label="Loading projects" />
-```
-
-### Card
-
-```html
-<ui-card>
-  <ui-card-header>
-    <ui-card-title>Upgrade plan</ui-card-title>
-    <ui-card-description>Choose the best plan for your team.</ui-card-description>
-  </ui-card-header>
-  <ui-card-content>
-    <p>Plan details here.</p>
-  </ui-card-content>
-  <ui-card-footer>
-    <ui-button variant="outline">Cancel</ui-button>
-    <ui-button>Continue</ui-button>
-  </ui-card-footer>
-</ui-card>
-```
-
-### Form field
-
-```html
-<ui-form-field>
-  <ui-label>Email</ui-label>
-  <ui-input [formControl]="email" type="email" placeholder="you@example.com" />
-  <ui-hint>We'll only use this for account updates.</ui-hint>
-  <ui-error>Invalid email</ui-error>
-</ui-form-field>
-```
-
-### Select
-
-```html
-<ui-select placeholder="Select a fruit" [formControl]="selected">
-  <ui-select-content>
-    <ui-select-label>Fruits</ui-select-label>
-    <ui-select-item value="apple">Apple</ui-select-item>
-    <ui-select-item value="banana">Banana</ui-select-item>
-    <ui-select-separator />
-    <ui-select-label>Vegetables</ui-select-label>
-    <ui-select-item value="carrot">Carrot</ui-select-item>
-  </ui-select-content>
-</ui-select>
-```
-
-### Tabs
-
-```html
-<ui-tabs [(value)]="activeTab">
-  <ui-tabs-list>
-    <ui-tabs-trigger value="account">Account</ui-tabs-trigger>
-    <ui-tabs-trigger value="password">Password</ui-tabs-trigger>
-  </ui-tabs-list>
-  <ui-tabs-content value="account">Account settings.</ui-tabs-content>
-  <ui-tabs-content value="password">Password settings.</ui-tabs-content>
-</ui-tabs>
-```
-
-### Table
-
-```html
-<ui-table>
-  <ui-table-caption>A list of your recent invoices.</ui-table-caption>
-  <ui-table-header>
-    <ui-table-row>
-      <ui-table-head>Invoice</ui-table-head>
-      <ui-table-head>Status</ui-table-head>
-      <ui-table-head class="text-right">Amount</ui-table-head>
-    </ui-table-row>
-  </ui-table-header>
-  <ui-table-body>
-    <ui-table-row>
-      <ui-table-cell class="font-medium">INV001</ui-table-cell>
-      <ui-table-cell>Paid</ui-table-cell>
-      <ui-table-cell class="text-right">$250.00</ui-table-cell>
-    </ui-table-row>
-  </ui-table-body>
-</ui-table>
+save(): void {
+  this.toast.success('Changes saved');
+}
 ```
 
 ---
 
-## AI assistant rules
+## Blocks, layouts, patterns and starters are copied, not imported
 
-1. **Match the project's mode**: `ui-*` / `UiXxx` from `./ui` for copied source, `volt-*` / `VoltXxx` from `@voltui/components` for package mode.
-2. **Do not invent inputs or outputs.** If unsure, check the source files or call the Volt UI MCP `get_component` tool.
-3. **Overlays are template-based.** Never write `<ui-dialog>`, `<ui-tooltip>`, `<ui-popover-trigger>`, or `<ui-dropdown-menu-trigger>` as element selectors.
-4. **Prefer signals** for component state and `model()` for two-way inputs.
-5. **Use semantic Tailwind tokens**; avoid `bg-[var(--foo)]`.
-6. **Boolean inputs** must use `booleanAttribute`; **number inputs** should use `numberAttribute` when appropriate.
-7. **Add `ReactiveFormsModule`** when wiring CVA components to `FormControl`.
-8. **Never nest interactive elements**: links that look like buttons are `<a uiButton>`.
-9. **Customize with `class`**: it is merged with `cn()` onto the element that owns the styles (`<ui-card-content class="p-3">`, `<ui-input class="w-24">`).
-10. **Run checks** after changes: `pnpm typecheck`, `pnpm lint`, `pnpm test:run`, `pnpm build:lib`.
+They live on Volt UI Recipes (https://recipes.voltui.dev), not in `@voltui/components`. Look there before building a section, shell or workflow by hand.
+
+```bash
+npx @voltui/cli composition add recipes/settings-form --mode=package --dry-run
+npx @voltui/cli starter add admin --mode=copy --dry-run
+```
+
+Read the plan, then run without `--dry-run`. Add `--base=quartz` for the Quartz backend. The CLI keeps customised components and never edits routes, `app.config.ts` or styles. Connect the `fake*` functions to your services.
 
 ---
 
-## MCP / AI tools
+## Rules for the AI assistant
 
-Volt UI exposes a **spec-compliant MCP server** over Streamable HTTP at `https://voltui.dev/api/mcp`.
-
-- **Setup helper**: `npx @voltui/agent <agent>` writes the MCP config, skill and rules for `claude`, `cursor`, `windsurf`, `copilot`, `codex`, `gemini`, `opencode` or `vscode` (snippets). It is safe to re-run, and `--uninstall` removes only what it wrote.
-- **Check the setup**: `npx @voltui/agent doctor` reports outdated or missing files and tests that the MCP endpoint answers.
-- **CLI**: `npx @voltui/cli`
-- **Skill**: installed by `npx @voltui/agent claude` (to `.claude/skills/volt-ui/`) or `codex` / `opencode` (to `.agents/skills/volt-ui/`), auto-discovered by those agents
-- **Prompt reference**: `VOLT_UI_PROMPT.md` (this file)
-
-Available MCP tools:
-
-- `list_components` — list all components
-- `find_components` — components that fit a need, with when to use them and what they are not for
-- `get_component` — inputs, outputs, sub-components, examples
-- `get_usage_example` — import paths and snippets
-- `get_theme_info` — colors, styles, provider API
-- `get_project_info` — architecture, naming conventions, and which versions it describes vs what npm serves (pass the installed versions to learn what the project lacks)
-- `find_compositions` — Recipes blocks, layouts, workflow patterns and application starters, with install commands per mode (`volt composition add` / `volt starter add`, plus the manual fallback) and the logic the app owns
-- `generate_cli_command` — produce `npx @voltui/cli ...` commands (`init`, `add`, `diff`, `list`), quoted, with `argv`; pass `cliVersion` for a command that version can run
-- `generate_composition_command` — produce `volt composition` / `volt starter` commands (`list`, `info`, `add`, `diff`), validated and version-aware
-
-Available MCP resources:
-
-- `component://<name>` — full metadata for a single component
-- `theme://info` — theme colors, styles, and helpers
-- `project://info` — project overview and naming conventions
-
-Available MCP prompts:
-
-- `generate-volt-ui-component` — pre-filled prompt for generating a component usage example
-- `volt-ui-troubleshooting` — pre-filled prompt for diagnosing common mistakes
-
-When unsure, call the MCP `get_component` tool or read the `component://<name>` resource before inventing APIs.
+1. **Detect distribution and backend first**; match the project and never mix.
+2. **Do not invent selectors, inputs or outputs.** Check the source files or the Volt MCP `get_component` tool.
+3. **Volt first**: reuse an atom before hand-building UI, and do not import `ng-primitives` or `@quartz-headless/*` in application code.
+4. **Overlays are template-based** and need a title and, for dialogs, a description.
+5. **Semantic Tailwind tokens** only.
+6. **Never nest interactive elements.**
+7. Import `ReactiveFormsModule` or `FormsModule` when binding forms.
+8. Run the project's own typecheck, tests and build after changes.
 
 ---
+
+## MCP server, skills and installer
+
+- **MCP server**: `https://voltui.dev/api/mcp` (Streamable HTTP). The source of exact facts.
+- **Installer**: `npx @voltui/agent <claude|codex|opencode|cursor|windsurf|copilot|gemini|vscode>` writes the MCP entry and the skills or rules block; `npx @voltui/agent doctor` checks them.
+
+Tools: `list_components`, `find_components`, `get_component`, `get_usage_example`, `get_theme_info`, `get_project_info`, `find_compositions`, `generate_cli_command`, `generate_composition_command`. Pass the project's `mode` (`package` | `copy`), `backend` (`ng-primitives` | `quartz`) and installed versions, so the answer matches the project.
+
+The MCP server describes the library's source, which can be ahead of npm; `get_project_info` lists what npm does not serve yet. Never recommend an unpublished version.
 
 ## Troubleshooting
 
-- **Class not found**: the component was not copied. Run `npx @voltui/cli add <name>`.
-- **Overlay does not open**: verify the trigger uses the attribute selector and references an `<ng-template>`.
-- **Form value not updating**: ensure the component is a CVA component and `ReactiveFormsModule` is imported.
-- **Styles missing**: import `@voltui/components/themes.css` after Tailwind.
-- **Dark mode not working**: `provideVoltTheme` toggles the `.dark` class; Tailwind `dark:` variant follows it.
-
-## Blocks, Layouts and Recipes are copied, not imported
-
-They live on Volt UI Recipes (https://recipes.voltui.dev: `/blocks`, `/layouts`, `/patterns`), not in
-`@voltui/components`. Find one with the MCP tool `find_compositions` before building a section, shell
-or workflow by hand. Each page shows the source in package mode (imports from `@voltui/components`)
-or CLI-copy mode (files in `src/app/<folder>/`, components from `../ui/<component>` after
-`npx @voltui/cli add …`), with the install commands for that mode. Never
-write `import { … } from '@voltui/components'` for an `AppDashboard`, `SettingsLayout` or
-`SettingsFormRecipe`. Recipes (settings form, async search, data table) show behaviour — validation,
-pending, failure, retry — using ordinary Angular signals around the atoms.
-
-With `@voltui/cli` 1.4.0 or later one command installs a composition with every file it ships and, in
-CLI-copy mode, the components it imports, offline: `npx @voltui/cli composition add <id> --mode=<package|copy>
---dry-run` first, then without `--dry-run`. Two application starters assemble them into whole apps:
-`npx @voltui/cli starter add admin` (sidebar shell, overview, invoices table, settings) and
-`starter add website` (one-page product site). Customised components are kept, never replaced. The
-CLI never edits routes, `app.config.ts` or styles: add the starter's routes and theme provider yourself,
-then connect its `fake*` functions or data source to your services. `volt composition diff <id>` compares
-an installed composition with the CLI's reference, read-only. With an older CLI, copy the files by hand.
-Headless backend: ng-primitives is the default and installs everything. `--base=quartz` installs with the
-experimental Quartz backend (package mode imports `@voltui/components/quartz`) — only for an entry whose
-`find_compositions` `backends.supported` lists `quartz`; never mix the two engines in one project.
-
-Blocked-but-focusable actions use `aria-disabled="true"` (+ `aria-describedby` for the reason) on
-`uiButton`; Volt only dims it, so guard the handler yourself (`if (blocked()) return;`). Use `disabled`
-when the control should leave the tab order.
+- **Unknown element or class**: the component is not imported, or (copy mode) not added: `npx @voltui/cli add <name>`.
+- **Overlay does not open**: the trigger needs the attribute directive imported and pointing at an `<ng-template>`.
+- **Form value not updating**: import `ReactiveFormsModule` / `FormsModule`.
+- **Styles missing**: import the theme CSS after `@import 'tailwindcss'`.
+- **A service or theme seems ignored**: both `@voltui/components` and `@voltui/components/quartz` are imported; keep one.
