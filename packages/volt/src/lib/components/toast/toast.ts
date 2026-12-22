@@ -59,19 +59,10 @@ export class VoltToast {
   protected holdWhileFocused(held: boolean, event?: FocusEvent): void {
     const next = event?.relatedTarget;
     if (!held && next instanceof Node && this.host.nativeElement.contains(next)) return;
-    if (held) {
-      // Remember what the toast was before the hold, once: releasing must restore it, not assume
-      // `false`, or a toast that was persistent from the start would auto-dismiss after one focus cycle.
-      this.persistentBeforeHold ??= this.toast.persistent();
-      this.toast.restart({ persistent: true });
-    } else {
-      const restored = this.persistentBeforeHold ?? false;
-      this.persistentBeforeHold = undefined;
-      this.toast.restart({ persistent: restored });
-    }
+    // Releasing restores the persistence the toast was shown with, not `false`: a persistent toast
+    // must not start auto-dismissing after one focus cycle.
+    this.toast.restart({ persistent: held || this.toast.options.persistent });
   }
-
-  private persistentBeforeHold: boolean | undefined;
 
   protected readonly classes = computed(() =>
     cn(
