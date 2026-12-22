@@ -3,14 +3,14 @@ name: volt-ui-distribution
 description: >
   Install, use and update Volt UI correctly in either distribution mode: the @voltui/components
   package (Volt* classes, volt-* selectors) or copy-and-own via @voltui/cli (Ui* classes, ui-*
-  selectors under ./ui). Use to detect the project's mode, add components or Recipes compositions and
+  selectors under ./ui), on ng-primitives or Quartz. Use to detect the project's mode and backend, add components or Recipes compositions and
   starters (volt composition / volt starter), compare a customised copy with a newer CLI (volt diff),
   fix wrong imports or prefixes, or set up the agent.
 ---
 
 # Package vs copy-and-own
 
-Both modes are first-class for the whole 1.x line. Never mix them by accident.
+Both modes are first-class; never mix them by accident.
 
 ## Detect the mode first
 
@@ -69,19 +69,22 @@ flags and extra arguments are errors — read the message, do not retry blindly.
 **Theme CSS for copies:** `npx @voltui/cli theme add <color>-<style>` (or `all`), from CLI 1.5.0 if
 published; older CLIs need `@voltui/components` for its stylesheet. One theme entry point only.
 
-The CLI copies source from the library, applies the `volt-` → `ui-` transform, and you own the
-result: edit it freely. A later `add` reuses untouched files and refuses to overwrite edited ones
+The CLI copies the library source renamed to `ui-`; you own the result. A later `add` reuses untouched files and refuses to overwrite edited ones
 unless you pass `--force` — review `volt diff` first. Dependencies are per component: `volt add` prints
 exactly which packages the copied files need (with ranges); `--install` installs those once in the
 right package, keeps compatible versions and never upgrades Angular. Do not install a fixed list.
 
-## Headless backend
+## Headless backend: ng-primitives or Quartz
 
-ng-primitives is the default. `quartz` is experimental: a project uses it when `volt.json` says so or
-it imports `@voltui/components/quartz`. Pass `backend: "quartz"` to `get_component`,
-`get_usage_example` and `generate_cli_command`; copy with `--base=quartz`; never mix engines in one
-folder. A few inputs do not exist there (the answers list them). Quartz 0.17 installs
-on Angular 21.2+ and 22 without peer overrides.
+A separate choice from the mode. ng-primitives is the default; Quartz is opt-in for every family,
+composition and starter, with the same selectors, inputs, classes and themes. Keep what the project
+has; ask when new. Quartz projects have `"base": "quartz"` in `volt.json` or import
+`@voltui/components/quartz`.
+
+- Package: add `@quartz-headless/core` and `@quartz-headless/primitives`; import every Volt symbol
+  from `@voltui/components/quartz`, never from both entry points.
+- Copy: `npx @voltui/cli init --base=quartz` records it; `add` and `composition add` follow it.
+- Pass `backend: "quartz"` to the MCP tools: a few inputs differ, and the answers list them.
 
 ## Compositions and starters
 
@@ -101,8 +104,7 @@ Before hand-building a page section, app shell, workflow or a whole admin or mar
 
 ## Source vs published
 
-voltui.dev and the MCP describe the **source**; npm can be behind it, including under the same
-version number. `get_project_info` lists every capability that is not published. With an older CLI,
+voltui.dev and the MCP describe the **source**; npm can be behind it, even at the same version. `get_project_info` lists every capability that is not published. With an older CLI,
 use the positional destination instead of `--path` and skip `--track` / `volt diff`. Never pin or
 recommend an unpublished version.
 
@@ -115,9 +117,8 @@ the reference (`reference-changed`) or both changed; without one, `unknown-origi
 you want by hand and run the tests; never `--force` over edits you want to keep, and never edit or
 create `.volt-ui.json` by hand.
 
-`npx @voltui/agent <claude|codex|gemini|opencode|cursor|windsurf|copilot|vscode>` writes the MCP
-entry and these skills (a short routing block for rules-file agents); `doctor` checks them,
-`--uninstall <agent>` removes them.
+`npx @voltui/agent <agent>` writes the MCP entry and these skills (a routing block for rules-file
+agents); `doctor` checks them, `--uninstall <agent>` removes them.
 
 ## Do not
 
@@ -130,7 +131,7 @@ replace `@import 'tailwindcss'` with `theme.css` + `utilities.css` (that drops p
 - Detect the mode first: `@voltui/components` (package: `Volt*`, `volt-*`) or a copied `ui/` folder (copy: `Ui*`, `ui-*`). Never mix them; `'volt'` is not importable in a consumer.
 - Docs and MCP describe the source; check `get_project_info` (`publishedOnNpm`, unreleased capabilities) and pass the installed versions. Never recommend an unpublished version.
 - Page sections, app shells, workflows and whole apps: `find_compositions` first; install with `volt composition add <id> --dry-run` / `volt starter add <name>` when the CLI has it (else its manual fallback), keep customised components, then connect your data, routes and theme yourself.
-- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`. Backend: ng-primitives by default; `--base=quartz` (experimental, `@voltui/components/quartz`) only where `find_compositions` `backends.supported` lists it; never mix engines.
+- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`. Backend: ng-primitives by default; Quartz is opt-in (`--base=quartz`, or `@voltui/components/quartz` plus `@quartz-headless/core` and `primitives`); never mix engines.
 - Before updating an edited copy: `npx @voltui/cli@<version> diff <name>` (read-only, local → that CLI's source); apply hunks by hand, never `--force` over edits.
 - CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then one theme: `@voltui/components/themes.css`, or in copy mode the files `volt theme add` wrote (CLI 1.5.0+).
 - Pass the project's mode (`package` | `copy`) to the MCP tools to get matching selectors and imports.

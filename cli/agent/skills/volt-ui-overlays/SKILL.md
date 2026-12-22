@@ -11,7 +11,9 @@ description: >
 
 Dialog, Drawer, Popover, Tooltip and Dropdown Menu share one pattern: an attribute directive on the
 trigger, and the overlay declared in an `<ng-template>` the trigger references. Exact markup:
-MCP `get_usage_example`. Never import `Ngp*` — Volt exports everything a consumer needs.
+MCP `get_usage_example`. It is the same markup on both backends. Avoid `Ngp*`, `inject*` and
+`provide*` helpers: they exist only on ng-primitives (in a dialog, use `inject(VoltDialogRef)`). Some
+open delays and cooldown inputs have no Quartz counterpart.
 
 ## Dialog
 
@@ -66,7 +68,7 @@ A Popover can hold a form control; a Tooltip cannot hold anything interactive.
 
 - Dialog: trigger-driven `[voltDialog]`, controlled `voltDialogRoot [(open)]`, or `VoltDialogService`; always title + description; `[dismissible]="false"` while a request is pending.
 - Destructive confirm → `role="alertdialog"` with initial focus on the safe action. Focus is trapped and returns to the trigger; do not manage it by hand.
-- Overlays are an attribute directive on a real `<button>` plus an `<ng-template>`. Never import `Ngp*`.
+- Overlays are an attribute directive on a real `<button>` plus an `<ng-template>`. Avoid `Ngp*` helpers (ng-primitives only).
 - Toast is transient confirmation; Alert is persistent page feedback.
 
 <!-- volt:digest:end -->

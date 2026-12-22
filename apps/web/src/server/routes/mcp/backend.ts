@@ -104,7 +104,7 @@ export function quartzApi<T extends Pick<McpComponentApi, 'imports' | 'directive
 export function quartzNotes(key: string, api: McpComponentApi) {
   const exception = exceptionFor(key);
   return {
-    status: 'experimental' as const,
+    status: 'stable' as const,
     implementation:
       api.quartz?.source === 'shared'
         ? 'the same engine-free source as the default backend'
@@ -115,7 +115,7 @@ export function quartzNotes(key: string, api: McpComponentApi) {
       /** What a CLI copy of this component imports. */
       copyPackages: api.quartz?.packages ?? [],
     },
-    angular: 'Quartz Headless 0.17 installs on Angular 21.2+ and 22 with strict peer resolution.',
+    angular: 'Quartz Headless installs on Angular 21.2+ and 22 with strict peer resolution.',
     ...(exception
       ? {
           differences: {

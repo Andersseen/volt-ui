@@ -401,7 +401,7 @@ describe('MCP version context and compositions', () => {
     // the capabilities that ship it, so an agent can tell whether the consumer's npm version has it.
     expect(asyncSearch.backends.supported).toEqual(['ng-primitives', 'quartz']);
     expect(asyncSearch.backends.unsupported).toEqual({});
-    expect(asyncSearch.backends.quartz.status).toBe('experimental');
+    expect(asyncSearch.backends.quartz.status).toBe('stable');
     expect(asyncSearch.backends.quartz.components.id).toBe(
       'components.quartz-composition-coverage'
     );

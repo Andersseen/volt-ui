@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### AI and agent integration (`@voltui/agent`, patch)
+
+- The prompt reference, agent skills and MCP server describe both headless backends (ng-primitives by default, Quartz
+  opt-in) and both distributions. The MCP's generate prompt takes `mode` and `backend`, and `get_project_info` lists
+  the backends. Quartz answers report `status: "stable"`.
+- `VOLT_UI_PROMPT.md` was rewritten; `pnpm check:examples` now compiles its code.
+- Fixed: VS Code snippets (Badge variants, Select label placement) and the manual MCP config shown on voltui.dev.
+- The AI pages show the two backends; the MCP page lists tools, resources, prompts and example prompts.
+
 ## [1.8.0] - 2026-12-18
 
 ### Composite controls and form reliability (`@voltui/components`, minor; `@voltui/cli`, minor)

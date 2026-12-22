@@ -173,33 +173,23 @@ function buildSystemContext(): string {
     '',
     '## Project context',
     '',
-    `- Volt UI is an Angular component library (Angular ${ANGULAR_SUPPORT}) inspired by shadcn/ui and built on top of ng-primitives.`,
+    `- Volt UI is an Angular component library (Angular ${ANGULAR_SUPPORT}) inspired by shadcn/ui.`,
     '- Components are standalone, use OnPush change detection, and prefer signals (`input()`, `output()`, `model()`, `computed()`).',
     '- Styling uses Tailwind CSS v4 with semantic tokens such as `bg-primary`, `text-foreground`, `rounded-md`, `shadow-sm`.',
-    '- Variant logic uses class-variance-authority (CVA).',
-    '- Components are typically copied into the project via the CLI (`npx @voltui/cli`) and become editable local code.',
+    '',
+    '## Detect two independent choices before writing code',
+    '',
+    '1. Distribution: **package** (`@voltui/components`) or **copy-and-own** (source copied by `@voltui/cli` into `src/app/ui`).',
+    '2. Headless backend: **ng-primitives** (default) or **Quartz Headless** (opt-in; `volt.json` has `"base": "quartz"`, or the code imports `@voltui/components/quartz`). Selectors, inputs, classes and themes are the same on both; neither is required. Never mix them.',
     '',
     '## Installation',
     '',
-    '### CLI / source-ownership workflow (recommended)',
-    '',
-    '```bash',
-    'npx @voltui/cli init                    # creates src/app/ui',
-    'npx @voltui/cli add button card input',
-    'npx @voltui/cli add dialog --path=./src/app/shared/ui --dry-run',
-    '```',
-    '',
-    'After copying, import from the local UI folder:',
-    '',
-    '```ts',
-    "import { UiButton } from './ui/button';",
-    "import { UiCard, UiCardContent, UiCardHeader } from './ui/card';",
-    '```',
-    '',
-    '### NPM package workflow',
+    '### Package',
     '',
     '```bash',
     'npm install @voltui/components',
+    '# Quartz backend only:',
+    'npm install @quartz-headless/core @quartz-headless/primitives',
     '```',
     '',
     '```css',
@@ -210,23 +200,36 @@ function buildSystemContext(): string {
     "Keep the full `@import 'tailwindcss'`: it includes preflight, the reset the components are styled on. Importing only `tailwindcss/theme.css` + `utilities.css` leaves native buttons, links and inputs with browser defaults.",
     '',
     '```ts',
-    "import { provideVoltTheme } from '@voltui/components';",
+    "import { provideVoltTheme } from '@voltui/components'; // Quartz: '@voltui/components/quartz'",
     '',
     'bootstrapApplication(AppComponent, {',
     "  providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],",
     '});',
     '```',
     '',
+    '### Copy-and-own',
+    '',
+    '```bash',
+    'npx @voltui/cli init                    # creates src/app/ui; add --base=quartz for Quartz',
+    'npx @voltui/cli add button card input',
+    'npx @voltui/cli add dialog --path=./src/app/shared/ui --dry-run',
+    '```',
+    '',
+    '```ts',
+    "import { UiButton } from './ui/button';",
+    "import { UiCard, UiCardContent, UiCardHeader } from './ui/card';",
+    '```',
+    '',
     'Copied components need only the npm packages their files import (`get_component` lists them as `packages`). `volt add` prints the exact command with the ranges Volt UI was tested with, and `--install` runs it once in the right package, keeping compatible versions already installed and never upgrading Angular.',
     '',
     '## Naming conventions',
     '',
-    '| Context | Selector | Class name | Import path |',
+    '| Distribution | Selector | Class name | Import path |',
     '|---------|----------|------------|-------------|',
-    "| Library source | `volt-*` / `[voltXxx]` | `VoltXxx` | `'volt'` / `'@voltui/components'` |",
-    "| After CLI copy | `ui-*` / `[uiXxx]` | `UiXxx` | `'./ui/<component>'` |",
+    "| package | `volt-*` / `[voltXxx]` | `VoltXxx` | `'@voltui/components'` or `'@voltui/components/quartz'` |",
+    "| copy-and-own | `ui-*` / `[uiXxx]` | `UiXxx` | `'./ui/<component>'` |",
     '',
-    'When generating code for a consumer project, always use the CLI prefix (`ui-*` / `UiXxx`).',
+    "Use the names of the project's distribution. The overlay snippet below is written with copy names; in a package project write `volt` for `ui`.",
     '',
     '## Theme system',
     '',
@@ -248,11 +251,11 @@ function buildSystemContext(): string {
     '',
     '1. Prefer standalone components with signal inputs; avoid NgModules.',
     '2. Use OnPush change detection in new components that extend Volt UI.',
-    "3. Import copied components from `'./ui/<component>'` (or the local barrel), not from `'volt'`.",
+    "3. Match the project's distribution and backend; pass `mode` and `backend` to the tools. Never import from `'volt'`, and never import `ng-primitives` or `@quartz-headless/*` in application code.",
     '4. Use semantic Tailwind utilities (`bg-primary`, `text-foreground`, `rounded-md`) instead of hard-coded `var()` utilities.',
     '5. Boolean inputs must use `booleanAttribute`; number inputs should use `numberAttribute` when appropriate.',
     '6. For overlays, always use the attribute-directive trigger + `<ng-template>` pattern.',
-    '7. Do not invent inputs. If unsure, check the source file under `packages/volt/src/lib/components/<name>/` or call the MCP `get_component` tool.',
+    '7. Do not invent inputs. If unsure, call the MCP `get_component` tool.',
     '8. Do not invent selectors such as `<ui-dialog>` or `<ui-tooltip>`; overlays are directives, not elements.',
     '',
     '## Overlay pattern',
@@ -282,6 +285,7 @@ function buildSystemContext(): string {
     '- **Form value not updating**: ensure the component is a CVA component and `ReactiveFormsModule` is imported.',
     '- **Styles missing**: import `@voltui/components/themes.css` after Tailwind.',
     '- **Dark mode not working**: `provideVoltTheme` toggles the `.dark` class; Tailwind `dark:` variant follows it.',
+    '- **A dialog service or theme scope is ignored**: the app imports both `@voltui/components` and `@voltui/components/quartz`; keep one.',
   ].join('\n');
 }
 
@@ -293,6 +297,16 @@ const projectInfo = {
   describesVersion: LIBRARY_VERSION,
   framework: `Angular ${ANGULAR_SUPPORT}`,
   primitives: 'ng-primitives',
+  backends: {
+    default: 'ng-primitives',
+    available: ['ng-primitives', 'quartz'],
+    note: 'Same selectors, inputs, classes and themes on both. Choose with `backend` in the tools; never mix them in one application.',
+    quartz: {
+      packageImport: '@voltui/components/quartz',
+      packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
+      cli: 'npx @voltui/cli init --base=quartz',
+    },
+  },
   styling: 'Tailwind CSS v4',
   docs: 'https://voltui.dev',
   packages: {
@@ -464,7 +478,7 @@ const backendInput = {
     .enum(['ng-primitives', 'quartz'])
     .optional()
     .describe(
-      'The project\'s headless backend (volt.json "base", or an import from @voltui/components/quartz). "quartz" is experimental; omit for the ng-primitives default.'
+      'The project\'s headless backend (volt.json "base", or an import from @voltui/components/quartz). Omit for the ng-primitives default.'
     ),
 };
 
@@ -729,7 +743,8 @@ export function createMcpServer(): McpServer {
         logging: {},
       },
       instructions:
-        'Volt UI is an Angular component library inspired by shadcn/ui and built on top of ng-primitives. ' +
+        'Volt UI is an Angular component library inspired by shadcn/ui, with two headless backends: ng-primitives (default) and Quartz (opt-in, `@voltui/components/quartz` or `--base=quartz`). ' +
+        "Before writing code, read the project's distribution (package or copy) and backend, and pass them as `mode` and `backend` to the tools. " +
         'Use the tools, resources, and prompts here to generate correct selectors, import paths, and usage examples.',
     }
   );
@@ -992,7 +1007,7 @@ export function createMcpServer(): McpServer {
           .enum(['ng-primitives', 'quartz'])
           .optional()
           .describe(
-            'Only entries verified with this headless backend. Quartz is experimental; ng-primitives is the default and supports every entry.'
+            'Only entries verified with this headless backend. ng-primitives is the default.'
           ),
         limit: z.number().int().min(1).max(20).optional(),
       },
@@ -1172,7 +1187,7 @@ export function createMcpServer(): McpServer {
           .enum(['ng-primitives', 'quartz'])
           .optional()
           .describe(
-            'Headless backend (--base). "quartz" is experimental and only for entries whose find_compositions backends.supported lists it; refused otherwise.'
+            'Headless backend (--base). "quartz" only for entries whose find_compositions backends.supported lists it; refused otherwise.'
           ),
         path: z
           .string()
@@ -1355,18 +1370,34 @@ export function createMcpServer(): McpServer {
           .string()
           .optional()
           .describe('Extra context about what the component should do.'),
+        mode: z
+          .enum(['package', 'copy'])
+          .optional()
+          .describe("The project's distribution; omit for copy-and-own."),
+        ...backendInput,
       },
     },
-    async ({ component, context }) => {
-      const comp = getComponent(component);
-      const example = getUsageExample(component);
+    async ({ component, context, mode = 'copy', backend }) => {
+      const found = getComponent(component);
+      const comp =
+        found &&
+        (backend === 'quartz'
+          ? mode === 'package'
+            ? forQuartz(component, found)
+            : mapStrings(forQuartz(component, found), text =>
+                toQuartzCopyNames(component, distribution.toCopyMode(text))
+              )
+          : forMode(found, mode));
+      const example = getUsageExample(component, mode, backend);
       const isOverlay = overlayComponents.has(component);
       const isCva = cvaComponents.has(component);
 
       const requirements = [
         'Generate a complete, production-ready Angular example using the component above.',
         'Use standalone components and OnPush change detection.',
-        "Import copied components from './ui/<component>' using the `ui-*` / `UiXxx` naming.",
+        mode === 'package'
+          ? `Import from '${backend === 'quartz' ? '@voltui/components/quartz' : '@voltui/components'}' using the \`volt-*\` / \`VoltXxx\` naming.`
+          : "Import copied components from './ui/<component>' using the `ui-*` / `UiXxx` naming.",
         'Use semantic Tailwind utilities such as `bg-primary`, `text-foreground`, `rounded-md`, `shadow-sm`.',
         isOverlay
           ? 'This is an OVERLAY component: use an attribute-directive trigger on a native element and place the overlay content inside an `<ng-template>` that receives a `close` context. Never use a `<ui-' +
@@ -1442,7 +1473,8 @@ export function createMcpServer(): McpServer {
               '1. **Naming conventions** — is the code using `ui-*` / `UiXxx` for copied components and `volt-*` / `VoltXxx` only for imports from `@voltui/components`?',
               '2. **Overlay pattern** — if the issue involves dialog, drawer, popover, tooltip, or dropdown-menu, verify the trigger uses an attribute directive and the content is inside an `<ng-template>` with a `close` context.',
               '3. **Reactive Forms wiring** — if the component is a CVA (checkbox, input, radio, select, switch, textarea, slider, toggle, etc.), verify `ReactiveFormsModule` is imported and the component is bound with `formControlName`.',
-              '4. **Theme setup** — confirm `@voltui/components/themes.css` is imported after Tailwind and `provideVoltTheme` is configured.',
+              '4. **Theme setup** — confirm `@voltui/components/themes.css` (or the local theme files) is imported after Tailwind and `provideVoltTheme` is configured.',
+              '4b. **Headless backend** — confirm the app uses only one of `@voltui/components` and `@voltui/components/quartz`, and that Quartz projects have `@quartz-headless/*` installed.',
               '5. **Component copied** — if the class is not found, the component may not have been copied via `npx @voltui/cli add <name>`.',
               '6. **Standalone / OnPush / signals** — ensure new components are standalone, use OnPush, and prefer signals over zone-based patterns.',
               '',

@@ -128,33 +128,26 @@ export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = ${JSON.
 sync(RESPONSIBILITIES, await prettify(RESPONSIBILITIES, body));
 
 // 3. the catalog inside the single-file prompt: selectors come from the library source
-const camel = name =>
-  name
-    .split('-')
-    .map(p => p[0].toUpperCase() + p.slice(1))
-    .join('');
-/** `volt-card` → `<ui-card>`, `button[voltButton]` → `<button uiButton>`, `[voltDialog]` → `[uiDialog]`. */
-function copyName(selector) {
+/** `volt-card` → `<volt-card>`, `button[voltButton]` → `<button voltButton>`, `[voltDialog]` stays. */
+function templateName(selector) {
   const m = selector.match(/^([a-z][a-z0-9-]*)?((?:\[[^\]]+\])*)$/);
   if (!m) return `\`${selector}\``;
   const [, tag = '', attrs = ''] = m;
-  const renamedAttrs = attrs.replace(/\[volt/g, '[ui');
-  if (tag.startsWith('volt-')) return `\`<${tag.replace(/^volt-/, 'ui-')}>\``;
-  if (tag && renamedAttrs) return `\`<${tag} ${renamedAttrs.slice(1, -1).split('][').join(' ')}>\``;
-  return `\`${renamedAttrs}\``;
+  if (tag && attrs) return `\`<${tag} ${attrs.slice(1, -1).split('][').join(' ')}>\``;
+  return tag ? `\`<${tag}>\`` : `\`${attrs}\``;
 }
 function promptCatalog() {
   const selectors = librarySelectors();
   const rows = catalog
     .filter(c => selectors.has(c.key))
     .map(c => {
-      const names = [...new Set(selectors.get(c.key).map(copyName))].sort();
-      return `| ${c.title} | ${c.status} | \`./ui/${c.key}\` | ${names.join(', ')} |`;
+      const names = [...new Set(selectors.get(c.key).map(templateName))].sort();
+      return `| ${c.title} | ${c.status} | \`${c.key}\` | ${names.join(', ')} |`;
     });
   return [
     '<!-- volt:catalog:start -->',
     '',
-    '| Component | Status | Import (copy mode) | Selectors |',
+    '| Component | Status | CLI name | Selectors |',
     '| --- | --- | --- | --- |',
     ...rows,
     '',

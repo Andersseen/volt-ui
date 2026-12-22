@@ -30,7 +30,7 @@ describe('MCP consumer context', () => {
     expect(pkg.imports.npm).toContain("from '@voltui/components/quartz'");
     expect(pkg.source).toContain("from '@voltui/components/quartz'");
     expect(pkg.source).not.toMatch(/from '@voltui\/components'/);
-    expect(pkg.quartz.status).toBe('experimental');
+    expect(pkg.quartz.status).toBe('stable');
 
     const copy = (
       await call('get_usage_example', { component: 'dialog', mode: 'copy', backend: 'quartz' })
