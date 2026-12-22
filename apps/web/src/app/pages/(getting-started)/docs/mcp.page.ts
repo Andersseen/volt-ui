@@ -4,13 +4,14 @@ import { RouterLink } from '@angular/router';
 import { VoltCard } from 'volt';
 import { Prose } from '@shared/components/prose';
 import { ScrollRegion } from '@shared/components/scroll-region';
+import { AiBackendsNote } from '../../../components/ai/backends-note';
 
 const MCP_URL = 'https://voltui.dev/api/mcp';
 
 @Component({
   selector: 'app-mcp-docs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScrollRegion, VoltCard, Prose, RouterLink],
+  imports: [AiBackendsNote, ScrollRegion, VoltCard, Prose, RouterLink],
   template: `
     <div class="space-y-8 max-w-3xl">
       <!-- Header -->
@@ -18,6 +19,8 @@ const MCP_URL = 'https://voltui.dev/api/mcp';
         <h1 class="text-3xl font-bold tracking-tight">{{ t('guide.mcpPage.title') }}</h1>
         <p class="text-lg text-muted-foreground mt-2">{{ t('guide.mcpPage.lede') }}</p>
       </div>
+
+      <app-ai-backends-note />
 
       <!-- Three options -->
       <div class="space-y-4">
