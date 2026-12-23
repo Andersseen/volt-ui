@@ -10,18 +10,11 @@ Built with signals, Tailwind CSS v4, CVA and [ng-primitives](https://ng-primitiv
 
 <br/>
 
-### ⚡ v1.3 — Async data, Angular 22 and verified behavior
+### Angular components you install from npm or copy into your project
 
-**Volt UI meets real application data.** `volt-combobox` can search a server (`filterMode="manual"`,
-`(queryChange)`, `loading`) and breadcrumbs take your own router anchors (`a[voltBreadcrumbLink]`).
-**Angular 21.2 and 22 are both supported**, each verified against the packed package in an isolated
-project, and every stateful component is exercised in real browsers (Chromium, Firefox, WebKit), not
-only in jsdom. Backwards compatible · **[release notes](./CHANGELOG.md)** ·
-**[upgrade notes](./MIGRATION.md)** · **[versioning policy](https://voltui.dev/docs/versioning)**
-
-The site is available in **English, Spanish and Ukrainian**, and every component now has an
-interactive **[Storybook](https://storybook.voltui.dev)** reference with live controls, all theme
-presets and an accessibility panel.
+Works with **Angular 21.2+ and 22** · documented in **English, Spanish and Ukrainian** ·
+**[what changed in each release](./CHANGELOG.md)** · **[upgrade notes](./MIGRATION.md)** ·
+**[versioning policy](https://voltui.dev/docs/versioning)**
 
 <br/>
 
@@ -73,7 +66,7 @@ There are two first-class ways to use it. Pick per project; both are supported f
 |                                |                                                                                                             |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | ⚡ **Package or copy**         | Import from npm for shared updates, or copy the source with the CLI and own it.                             |
-| ♿ **Accessible by default**   | Keyboard, focus, and ARIA behavior delegated to [ng-primitives](https://ng-primitives.dev).                 |
+| ♿ **Accessibility, tested**   | Keyboard, focus and ARIA, checked in three browsers; [no screen-reader session yet](#accessibility).        |
 | 🎨 **25 theme combinations**   | 5 color × 5 style presets, plus dark mode, driven by Tailwind v4 tokens.                                    |
 | 🧩 **44 components**           | Forms, overlays, feedback, navigation, data display — see the [catalog](#-component-catalog).               |
 | 📚 **Storybook reference**     | Every component's states, controls, themes and API at [storybook.voltui.dev](https://storybook.voltui.dev). |
@@ -247,10 +240,10 @@ surface. Volt maps the active accent surface to `--muted` and its text to `--for
 
 ## 🧩 Component Catalog
 
-**44 components** across every common surface. Every component is labeled `stable` or `beta` —
-see **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**. With the `sidebar` layout that makes the 45 families
-the CLI installs; the [gallery](https://voltui.dev/docs/components) shows 43, because `theme` and `sidebar`
-have their own guides.
+**44 components** across every common surface, each with a page in the
+[gallery](https://voltui.dev/docs/components) and labeled `stable` or `beta` in
+**[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**. The CLI also installs `theme`, the provider they are
+styled by.
 
 <sub>1.0 shipped 42 components, the Answer to the Ultimate Question of Life, the Universe, and
 Everything. 1.1 added <code>alert</code> and <code>spinner</code>, which ruined the joke exactly as
@@ -367,8 +360,9 @@ reference this release shipped against.
 - **Stable** — recommended for production use.
 - **Beta** — usable; may still gain forms / keyboard / a11y / edge-case coverage before
   moving to stable, but its public API won't change outside a major bump.
-- **Experimental** — reserved for future previews. Not currently used — every shipped
-  component is `stable` or `beta` as of `1.0.0`.
+- **Experimental** — may change in a minor. No component carries it; the **Quartz Headless backend**
+  (`@voltui/components/quartz`, `--base=quartz`) does. It is opt-in, and the components it runs keep
+  the API and status above. See [docs/headless-backends.md](./docs/headless-backends.md).
 
 All components remain available through the package and CLI; the status label
 communicates **confidence, not availability**. See
@@ -376,6 +370,17 @@ communicates **confidence, not availability**. See
 semver promise and support policy.
 
 Full status table: **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**.
+
+### Accessibility
+
+Keyboard, focus and ARIA behaviour comes from [ng-primitives](https://ng-primitives.dev) by default.
+
+- **Tested in CI:** roles, names and states in unit tests; keyboard paths and focus in Chromium, Firefox and
+  WebKit; axe (WCAG 2.2 A and AA rules) on every component's page, light and dark, in Chromium; text
+  contrast of the built-in presets (`pnpm check:contrast`).
+- **Not tested yet:** screen readers. No VoiceOver, NVDA or TalkBack session has been run; the
+  [checklist](./docs/quality/manual-a11y-checklist.md) lists what is open. Volt UI claims no WCAG
+  conformance level.
 
 ### Compatibility policy
 
@@ -428,4 +433,4 @@ Built with ⚡ by [Andersseen](https://github.com/Andersseen) · [MIT License](.
 
 ## Applications
 
-This repository ships two sites from one Angular workspace: the documentation at [voltui.dev](https://voltui.dev) (`src/`) and the copyable blocks, layouts and recipes at [recipes.voltui.dev](https://recipes.voltui.dev) (`apps/recipes/`). See [docs/recipes-app.md](docs/recipes-app.md).
+This repository ships two sites from one Angular workspace: the documentation at [voltui.dev](https://voltui.dev) (`apps/web/`) and the copyable blocks, layouts and recipes at [recipes.voltui.dev](https://recipes.voltui.dev) (`apps/recipes/`). See [docs/recipes-app.md](docs/recipes-app.md).

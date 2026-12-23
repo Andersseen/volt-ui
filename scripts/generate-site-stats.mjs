@@ -29,6 +29,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolvePublishedVersion } from './lib/published-version.mjs';
+import { RENDERLESS_FAMILIES } from './lib/component-count.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(root, 'apps/web/src/app/lib/generated/site-stats.ts');
@@ -149,8 +150,15 @@ ${releases
 };
 `;
 
-const components = countDirs('packages/volt/src/lib/components');
-const layouts = countDirs('packages/volt/src/lib/layouts');
+/**
+ * The one public component count: what a visitor can open in the gallery. The library folders plus the
+ * layout ones (`sidebar`), without the families that render nothing (`theme`: a provider and a guide).
+ * product-facts.spec.ts fails when it stops matching the gallery.
+ */
+const components =
+  countDirs('packages/volt/src/lib/components') +
+  countDirs('packages/volt/src/lib/layouts') -
+  RENDERLESS_FAMILIES.length;
 const colorPresets = countCssPresets('packages/volt/src/themes/colors');
 const stylePresets = countCssPresets('packages/volt/src/themes/styles');
 const tests = (withTests ? runTestCount() : null) ?? previousTestCount();
@@ -176,7 +184,6 @@ export const SITE_STATS = {
   /** npm's \`latest\` for @voltui/components, read at build time with the last known value as fallback. */
   publishedVersion: '${publishedVersion}',
   components: ${components},
-  layouts: ${layouts},
   tests: ${tests},
   colorPresets: ${colorPresets},
   stylePresets: ${stylePresets},
@@ -210,7 +217,7 @@ if (process.argv.includes('--check')) {
   }
   if (previous !== contents) {
     console.error(
-      `[site-stats] ${OUTPUT} is stale (source ${version}, published ${publishedVersion}, ${components} components, ${layouts} layouts).\n` +
+      `[site-stats] ${OUTPUT} is stale (source ${version}, published ${publishedVersion}, ${components} components).\n` +
         'Run `pnpm stats` and commit the result.'
     );
     process.exit(1);

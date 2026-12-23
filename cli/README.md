@@ -40,8 +40,8 @@ colours; `init` and `add` say so when no stylesheet loads one:
 ## Choosing a headless backend
 
 The default backend is ng-primitives. `--base=quartz` copies the experimental Quartz Headless
-version of a component instead; `volt init --base=quartz` records the choice. Quartz Headless 0.17
-installs on Angular 21.2+ and 22 with a plain `npm install`. `volt list --base=quartz` lists what has a Quartz implementation; a
+version of a component instead; `volt init --base=quartz` records the choice. It installs on
+Angular 21.2+ and 22 with a plain `npm install`. `volt list --base=quartz` lists what has a Quartz implementation; a
 combination the backend does not support is refused before anything is written.
 
 ## Finding components and compositions

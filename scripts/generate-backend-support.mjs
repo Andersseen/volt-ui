@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RENDERLESS_FAMILIES } from './lib/component-count.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -282,12 +283,14 @@ const ANGULAR_SENTENCE = {
 };
 
 // The sentence the Introduction opens with, in each language, so a coverage claim is never typed.
-const sharedNames = families.filter(([, f]) => f.status === 'shared').length;
+// Counted like every public figure (scripts/lib/component-count.mjs): components, so without `theme`.
+const components = families.filter(([name]) => !RENDERLESS_FAMILIES.includes(name));
+const sharedNames = components.filter(([, f]) => f.status === 'shared').length;
 const covered = counts.separate + sharedNames;
 const COVERAGE = {
-  docs: `The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, \`@voltui/components/quartz\`, has a Quartz Headless version of ${covered} of the ${families.length} component families: ${counts.separate} with their own implementation and ${sharedNames} that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. ${ANGULAR_SENTENCE.docs}`,
-  'docs-es': `Los componentes se construyen sobre [ng-primitives](https://ng-primitives.dev). Un segundo punto de entrada, **experimental**, \`@voltui/components/quartz\`, tiene versión sobre Quartz Headless de ${covered} de las ${families.length} familias de componentes: ${counts.separate} con implementación propia y ${sharedNames} que no necesitan motor headless y comparten el código. Cobertura no significa comportamiento idéntico: [las diferencias registradas](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) enumeran los inputs y nombres que Quartz no tiene. ${ANGULAR_SENTENCE['docs-es']}`,
-  'docs-uk': `Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, \`@voltui/components/quartz\`, має версію на Quartz Headless для ${covered} із ${families.length} родин компонентів: ${counts.separate} з власною реалізацією та ${sharedNames}, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. ${ANGULAR_SENTENCE['docs-uk']}`,
+  docs: `The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, \`@voltui/components/quartz\`, has a Quartz Headless version of ${covered} of the ${components.length} components: ${counts.separate} with their own implementation and ${sharedNames} that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. ${ANGULAR_SENTENCE.docs}`,
+  'docs-es': `Los componentes se construyen sobre [ng-primitives](https://ng-primitives.dev). Un segundo punto de entrada, **experimental**, \`@voltui/components/quartz\`, tiene versión sobre Quartz Headless de ${covered} de los ${components.length} componentes: ${counts.separate} con implementación propia y ${sharedNames} que no necesitan motor headless y comparten el código. Cobertura no significa comportamiento idéntico: [las diferencias registradas](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) enumeran los inputs y nombres que Quartz no tiene. ${ANGULAR_SENTENCE['docs-es']}`,
+  'docs-uk': `Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, \`@voltui/components/quartz\`, має версію на Quartz Headless для ${covered} із ${components.length} компонентів: ${counts.separate} з власною реалізацією та ${sharedNames}, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. ${ANGULAR_SENTENCE['docs-uk']}`,
 };
 const COVERAGE_BLOCK = /<!-- backend-coverage:start -->[\s\S]*?<!-- backend-coverage:end -->/;
 
@@ -296,11 +299,11 @@ const format = async (file, text) =>
   prettier.format(text, { ...(await prettier.resolveConfig(file)), filepath: file });
 
 const summary = `
-/** How many families each classification holds: the numbers every coverage claim is built from. */
+/** How many components (every family but \`theme\`, which renders nothing) each classification holds. */
 export const BACKEND_COVERAGE = ${JSON.stringify({
-  families: families.length,
+  components: components.length,
   quartzImplementations: counts.separate,
-  shared: counts.shared,
+  shared: sharedNames,
   ngPrimitivesOnly: counts['ng-primitives-only'],
 })} as const;
 
@@ -403,7 +406,7 @@ for (const [folder, sentence] of Object.entries(COVERAGE)) {
     console.error('stories/foundations/headless-backends.mdx has no backend-coverage block.');
     process.exit(1);
   }
-  const sentence = `${covered} of the ${families.length} component families work with [Quartz Headless](https://github.com/Andersseen/quartz): ${counts.separate} have their own Quartz implementation and ${sharedNames} use no headless engine and share one source with the default entry point.${counts['ng-primitives-only'] ? ` ${counts['ng-primitives-only']} are ng-primitives only.` : ' None is ng-primitives only.'} The backend stays **experimental**.`;
+  const sentence = `${covered} of the ${components.length} components work with [Quartz Headless](https://github.com/Andersseen/quartz): ${counts.separate} have their own Quartz implementation and ${sharedNames} use no headless engine and share one source with the default entry point.${counts['ng-primitives-only'] ? ` ${counts['ng-primitives-only']} are ng-primitives only.` : ' None is ng-primitives only.'} The backend stays **experimental**.`;
   outputs.push([
     file,
     await format(
@@ -428,7 +431,7 @@ for (const [folder, sentence] of Object.entries(COVERAGE)) {
     process.exit(1);
   }
   const byStatus = status =>
-    families
+    components
       .filter(([, f]) => f.status === status)
       .map(([name]) => name)
       .join(', ');
@@ -438,7 +441,7 @@ for (const [folder, sentence] of Object.entries(COVERAGE)) {
   const sentence = [
     '<!-- package-backends:start — generated by scripts/generate-backend-support.mjs; do not edit -->',
     '',
-    `**${families.length} component families.** The default entry, \`@voltui/components\`, has all of them on ng-primitives. The **experimental** entry \`${'@voltui/components/quartz'}\` covers ${covered} of the ${families.length}: ${counts.separate} with their own Quartz Headless implementation and ${sharedNames} that use no headless engine and are the same source in both entries.${counts['ng-primitives-only'] ? ` ${counts['ng-primitives-only']} are ng-primitives only: ${byStatus('ng-primitives-only')}.` : ' None is ng-primitives only.'}`,
+    `**${components.length} components**, plus the \`theme\` provider. The default entry, \`@voltui/components\`, has all of them on ng-primitives. The **experimental** entry \`${'@voltui/components/quartz'}\` covers ${covered} of the ${components.length}: ${counts.separate} with their own Quartz Headless implementation and ${sharedNames} that use no headless engine and are the same source in both entries.${counts['ng-primitives-only'] ? ` ${counts['ng-primitives-only']} are ng-primitives only: ${byStatus('ng-primitives-only')}.` : ' None is ng-primitives only.'}`,
     '',
     `- Quartz implementations: ${byStatus('separate')}.`,
     `- Shared (no headless engine): ${byStatus('shared')}.`,

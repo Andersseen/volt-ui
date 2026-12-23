@@ -9,8 +9,8 @@ import { axeViolations, open, structureProblems } from './utils/a11y';
  * component is swept without being listed here.
  */
 const LIB = fileURLToPath(new URL('../packages/volt/src/lib/components', import.meta.url));
-// `theme` is a directive with no page of its own; the sidebar layout is not a component page.
-const FAMILIES = readdirSync(LIB).filter(name => name !== 'theme');
+// `theme` is a directive with no page of its own; the sidebar lives in lib/layouts.
+const FAMILIES = [...readdirSync(LIB).filter(name => name !== 'theme'), 'sidebar'];
 
 for (const family of FAMILIES) {
   for (const backend of ['ng-primitives', 'quartz']) {

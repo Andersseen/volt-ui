@@ -341,6 +341,13 @@ export const COMPONENT_GROUPS: ComponentMetadataGroup[] = [
     titleKey: 'catalog.groups.layout',
     components: [
       {
+        name: 'sidebar',
+        labelKey: 'layouts.items.sidebar.label',
+        path: '/docs/components/sidebar',
+        descriptionKey: 'layouts.sidebarDocs.description',
+        stability: 'stable',
+      },
+      {
         name: 'resizable',
         labelKey: 'components.resizable.title',
         path: '/docs/components/resizable',

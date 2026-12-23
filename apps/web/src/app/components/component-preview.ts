@@ -610,6 +610,19 @@ import {
         </volt-empty-state>
       }
 
+      @case ('sidebar') {
+        <div class="flex h-[70px] w-full overflow-hidden rounded-md border border-border">
+          <div class="flex w-16 flex-col gap-1 border-r border-border bg-muted/50 p-1.5">
+            <span class="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium">Home</span>
+            <span class="px-1.5 text-[10px] text-muted-foreground">Orders</span>
+            <span class="px-1.5 text-[10px] text-muted-foreground">Team</span>
+          </div>
+          <div class="grid flex-1 place-items-center text-[10px] text-muted-foreground">
+            Content
+          </div>
+        </div>
+      }
+
       @case ('resizable') {
         <div class="flex h-[70px] w-full overflow-hidden rounded-md border border-border">
           <div class="grid flex-1 place-items-center text-[10px] text-muted-foreground">Left</div>

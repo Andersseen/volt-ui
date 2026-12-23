@@ -9,17 +9,19 @@ import { LandingBackends } from './landing-backends';
 describe('landing backends', () => {
   it('states the coverage and the Angular versions from the generated classification', async () => {
     await render(LandingBackends);
-    const { families, quartzImplementations, shared } = BACKEND_COVERAGE;
+    const { components, quartzImplementations, shared } = BACKEND_COVERAGE;
 
     expect(
       screen.getByRole('heading', {
         name: 'One design system. Two headless backends. Your choice.',
       })
     ).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(`All ${families} component families`))).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(`All ${components} component families`))
+    ).toBeInTheDocument();
     const quartz = screen.getByText(
       new RegExp(
-        `${quartzImplementations + shared} of ${families} families: ${quartzImplementations} with`
+        `${quartzImplementations + shared} of ${components} families: ${quartzImplementations} with`
       )
     );
     expect(quartz).toHaveTextContent(`${shared} that use no engine at all`);

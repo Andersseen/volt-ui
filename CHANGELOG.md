@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   project copied with an older CLI stops and names the file; if you have not edited it, `--force` loses nothing.
 - **Site:** voltui.dev and Recipes render from cached translations instead of asking Glossa on every visit, and stay up when
   Glossa does not answer.
+- **Docs:** one public component count, **44**, derived from the gallery, which now lists Sidebar. The roadmap marks what
+  already shipped with its release and renders its links. The README says which accessibility checks run and that no
+  screen-reader session has been done; the troubleshooting guide only names commands that exist.
 
 ## [1.10.0] - 2026-12-23
 

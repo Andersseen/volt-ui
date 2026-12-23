@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMPONENT_GROUPS } from './component-metadata';
+import { BACKEND_COVERAGE } from '@shared/lib/backend-support.generated';
 import { SITE_STATS } from './generated/site-stats';
 
 /**
@@ -89,21 +90,23 @@ describe('component inventory', () => {
   const components = dirs('packages/volt/src/lib/components');
   const status = statusTable();
 
-  it('SITE_STATS counts the component directories', () => {
-    expect(SITE_STATS.components).toBe(components.length);
+  const cards = COMPONENT_GROUPS.flatMap(group => group.components);
+
+  it('the public count is what the gallery shows: every family but `theme`, which renders nothing', () => {
+    const families = [...components, ...dirs('packages/volt/src/lib/layouts')];
+    expect(cards.map(card => card.name).sort()).toEqual(
+      families.filter(name => name !== 'theme').sort()
+    );
+    expect(SITE_STATS.components).toBe(cards.length);
+    expect(BACKEND_COVERAGE.components).toBe(cards.length);
   });
 
   it('README states the same count', () => {
     const readme = read('README.md');
     const counts = [...readme.matchAll(/\*\*(\d+) components\*\*/g)].map(m => Number(m[1]));
     expect(counts.length).toBeGreaterThan(0);
-    for (const count of counts) expect(count).toBe(components.length);
-    // The CLI counts the sidebar layout too, and the gallery leaves out what has its own guide.
-    const cards = COMPONENT_GROUPS.flatMap(group => group.components).length;
-    expect(readme.replace(/\s+/g, ' ')).toContain(
-      `makes the ${components.length + SITE_STATS.layouts} families the CLI installs`
-    );
-    expect(readme).toContain(`shows ${cards}, because`);
+    for (const count of counts) expect(count).toBe(cards.length);
+    expect(readme).toContain(`badge/components-${cards.length}-`);
   });
 
   it('COMPONENT_STATUS.md has a row for every component, and only real ones', () => {

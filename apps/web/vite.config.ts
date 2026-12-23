@@ -7,7 +7,10 @@ import tailwindcss from '@tailwindcss/vite';
 import { etymaRemoteContract, etymaRemoteValidation } from '@etyma/tooling/vite';
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
-import { catalogSnapshotModule } from '../../packages/shared/i18n/catalog-snapshot.ts';
+import {
+  catalogSnapshotDevPlugin,
+  catalogSnapshotModule,
+} from '../../packages/shared/i18n/catalog-snapshot.ts';
 import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts';
 import { CATALOG } from '../recipes/src/app/lib/catalog.ts';
 import { legacyRouteRules } from '../../packages/shared/legacy-redirects.ts';
@@ -43,6 +46,7 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     componentSourcePlugin(),
+    catalogSnapshotDevPlugin(),
     freshRouteTablePlugin(),
     noMarkdownDepsPlugin(),
     serverModeChunksPlugin(),

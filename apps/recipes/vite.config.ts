@@ -7,7 +7,10 @@ import { etymaRemoteContract, etymaRemoteValidation } from '@etyma/tooling/vite'
 import { defineConfig } from 'vite';
 import { doqPaths } from './src/doq.paths.ts';
 import { resolve } from 'path';
-import { catalogSnapshotModule } from '../../packages/shared/i18n/catalog-snapshot.ts';
+import {
+  catalogSnapshotDevPlugin,
+  catalogSnapshotModule,
+} from '../../packages/shared/i18n/catalog-snapshot.ts';
 import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts';
 import { renamedSectionRouteRules } from '../../packages/shared/legacy-redirects.ts';
 import { RECIPES } from './src/app/lib/recipes-metadata.ts';
@@ -48,6 +51,7 @@ export default defineConfig(({ command }) => ({
     include: ['@analogjs/content > front-matter'],
   },
   plugins: [
+    catalogSnapshotDevPlugin(),
     freshRouteTablePlugin(),
     noMarkdownDepsPlugin(),
     serverModeChunksPlugin(),

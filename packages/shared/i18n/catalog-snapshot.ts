@@ -5,6 +5,7 @@
  *
  * Runs in the Vite config only.
  */
+import type { Plugin } from 'vite';
 import type { CatalogSnapshot } from './catalog-cache.ts';
 import { catalogUrl, I18N_PROJECT } from './project.ts';
 
@@ -28,12 +29,24 @@ async function download(): Promise<string> {
   return `export default JSON.parse(${JSON.stringify(JSON.stringify(snapshot))});`;
 }
 
-/** Nitro's `virtual` option. The dev server gets no snapshot, so it always reads Glossa directly. */
+const MODULE = '#volt/i18n-snapshot';
+/** No snapshot in the dev server, so it always reads Glossa directly. */
+const NONE = 'export default null;';
+
+/** Nitro's `virtual` option: the module the built server imports. */
 export function catalogSnapshotModule(command: 'build' | 'serve') {
   // Nitro bundles twice (prerender and server); both must carry the same catalogs.
   let source: Promise<string> | undefined;
+  return { [MODULE]: () => (command === 'build' ? (source ??= download()) : NONE) };
+}
+
+/** The same module for `vite dev`, which loads the server middleware itself, without Nitro. */
+export function catalogSnapshotDevPlugin(): Plugin {
   return {
-    '#volt/i18n-snapshot': () =>
-      command === 'build' ? (source ??= download()) : 'export default null;',
+    name: 'volt:i18n-snapshot-dev',
+    apply: 'serve',
+    enforce: 'pre',
+    resolveId: id => (id === MODULE ? `\0${MODULE}` : undefined),
+    load: id => (id === `\0${MODULE}` ? NONE : undefined),
   };
 }
