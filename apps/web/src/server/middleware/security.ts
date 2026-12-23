@@ -1,10 +1,4 @@
 import { defineEventHandler, setHeaders } from 'h3';
+import { SECURITY_HEADERS } from '../../../../../packages/shared/security-headers';
 
-export default defineEventHandler(event => {
-  setHeaders(event, {
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'X-Frame-Options': 'DENY',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  });
-});
+export default defineEventHandler(event => setHeaders(event, SECURITY_HEADERS));

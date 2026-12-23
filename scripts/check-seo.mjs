@@ -249,15 +249,18 @@ const missing = await get('/this-page-does-not-exist');
 if (!missing || !/name="robots" content="noindex/.test(missing.text))
   fail('/this-page-does-not-exist', 'no noindex robots meta');
 
-const homepage = await get('/');
-for (const [header, expected] of [
-  ['x-content-type-options', 'nosniff'],
-  ['referrer-policy', 'strict-origin-when-cross-origin'],
-  ['x-frame-options', 'DENY'],
-  ['permissions-policy', 'camera=(), microphone=(), geolocation=()'],
-]) {
-  if (homepage?.headers.get(header)?.toLowerCase() !== expected.toLowerCase())
-    fail('/', `${header} is missing or incorrect`);
+// On Recipes also a guide, which Cloudflare serves as a file: its headers come from `_headers`.
+for (const path of RECIPES ? ['/', '/docs/introduction', '/es/docs/introduction'] : ['/']) {
+  const headers = (await get(path))?.headers;
+  for (const [header, expected] of [
+    ['x-content-type-options', 'nosniff'],
+    ['referrer-policy', 'strict-origin-when-cross-origin'],
+    ['x-frame-options', 'DENY'],
+    ['permissions-policy', 'camera=(), microphone=(), geolocation=()'],
+  ]) {
+    if (headers?.get(header)?.toLowerCase() !== expected.toLowerCase())
+      fail(path, `${header} is missing or incorrect`);
+  }
 }
 // The worker answers 200 for the empty shell whatever status the render sets, so `noindex` above is what
 // keeps it out of the index; the status is not asserted.
