@@ -78,6 +78,7 @@ arreglos compatibles deben llegar en patches de v1; las capacidades aditivas, en
 | 23    | Quartz 0.17 integrado: overlays, listas largas en ambos motores y una sola cola de toasts                 | P2        | L               | 21                   | Hecho con pendientes: plan 23 (AT manual pendiente)                                            |
 | 24    | Los defectos de foco y teclado encontrados están corregidos y Quartz tiene criterios de promoción         | P0        | L               | 23                   | Hecho con pendientes: plan 24 (Quartz experimental, AT manual pendiente)                       |
 | 29    | Instalar, reemplazar un control y paginar funcionan en ambos motores, y lo que falta para v2 está escrito | P0        | L               | 28                   | Hecho con pendientes: plan 29 (v2 no está lista: quartz#92, estabilidad de Quartz y AT manual) |
+| 30    | La primera hora funciona: README, traducciones sin espera, tipos en Select y documentación al día         | P0        | M               | 29                   | Hecho con pendientes: plan 30 (textos en Glossa, portada, Select, AT manual)                   |
 
 S significa una modificación localizada; M requiere varios cambios revisables. No son
 estimaciones de días. Ejecutar una fase por PR cuando sea posible. No hace falta esperar
