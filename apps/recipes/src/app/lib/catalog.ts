@@ -8,6 +8,7 @@ import {
   type BlockSlug,
 } from './blocks-metadata';
 import { LAYOUT_CATEGORIES, LAYOUTS, type LayoutMetadata } from './layouts-metadata';
+import { DEFAULT_FRAME, type PreviewFrame } from './preview-frame';
 import { RECIPES, type RecipeMetadata } from './recipes-metadata';
 
 /**
@@ -49,6 +50,8 @@ export interface CatalogEntry {
   readonly groupId?: string;
   /** Volt components the entry is built from — "related components". */
   readonly atoms: readonly CatalogAtom[];
+  /** How a card frames its live preview. */
+  readonly frame: PreviewFrame;
 }
 
 const fromBlock = (block: BlockMetadata): CatalogEntry => ({
@@ -61,6 +64,7 @@ const fromBlock = (block: BlockMetadata): CatalogEntry => ({
   groupKey: categoryFor(block).labelKey,
   groupId: block.category,
   atoms: block.atoms,
+  frame: block.frame ?? DEFAULT_FRAME,
 });
 
 const fromLayout = (layout: LayoutMetadata): CatalogEntry => ({
@@ -73,6 +77,7 @@ const fromLayout = (layout: LayoutMetadata): CatalogEntry => ({
   groupKey: LAYOUT_CATEGORIES.find(category => category.id === layout.category)?.labelKey,
   groupId: layout.category,
   atoms: layout.atoms,
+  frame: layout.frame ?? DEFAULT_FRAME,
 });
 
 const fromRecipe = (recipe: RecipeMetadata): CatalogEntry => ({
@@ -82,6 +87,7 @@ const fromRecipe = (recipe: RecipeMetadata): CatalogEntry => ({
   path: recipe.path,
   nameKey: recipe.labelKey,
   atoms: recipe.atoms,
+  frame: recipe.frame ?? DEFAULT_FRAME,
 });
 
 export const CATALOG: readonly CatalogEntry[] = [

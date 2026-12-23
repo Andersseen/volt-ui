@@ -6,10 +6,9 @@ import {
   input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LmnFolderIcon, LmnZapIcon } from 'lumen-icons';
 import { VoltBadge, VoltCard, VoltCardDescription, VoltCardHeader, VoltCardTitle } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
-import { BlockThumbnail } from './block-thumbnail';
+import { EntryPreview } from './entry-preview';
 import type { CatalogEntry } from '../lib/catalog';
 import { SAMPLE_CONTENT } from '../lib/sample-content';
 
@@ -26,42 +25,32 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    BlockThumbnail,
+    EntryPreview,
     VoltBadge,
     VoltCard,
     VoltCardHeader,
     VoltCardTitle,
     VoltCardDescription,
-    LmnFolderIcon,
-    LmnZapIcon,
   ],
   host: { class: 'block min-w-0' },
   template: `
     <volt-card
       class="group relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background motion-safe:hover:-translate-y-1"
     >
-      @if (entry().kind === 'blocks') {
-        <div
-          class="thumb relative aspect-[16/9] overflow-hidden border-b border-border bg-background"
-          [class]="large() ? 'lg:aspect-auto lg:flex-1' : ''"
-        >
-          <!-- Out of the flow: the frame sets the height, never the full-size block inside it. -->
-          <app-block-thumbnail class="absolute inset-0" [slug]="entry().slug" />
-        </div>
-      }
+      <div
+        class="thumb relative aspect-[16/9] overflow-hidden border-b border-border"
+        [class]="large() ? 'lg:aspect-auto lg:flex-1' : ''"
+        [attr.data-fit]="entry().frame.fit"
+      >
+        <!-- Out of the flow: the frame sets the height, never the full-size entry inside it. -->
+        <app-entry-preview
+          class="absolute inset-0"
+          [id]="entry().id"
+          [frame]="entry().frame"
+          [eager]="eager()"
+        />
+      </div>
       <volt-card-header class="p-4" [class]="large() ? '' : 'flex-1'">
-        @if (entry().kind !== 'blocks') {
-          <span
-            class="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
-            aria-hidden="true"
-          >
-            @if (entry().kind === 'layouts') {
-              <lmn-folder [size]="16" />
-            } @else {
-              <lmn-zap [size]="16" />
-            }
-          </span>
-        }
         @if (group()) {
           <p class="text-xs font-medium uppercase tracking-wider text-primary">{{ group() }}</p>
         }
@@ -93,9 +82,9 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
       z-index: 1;
     }
 
-    /* Fades the crop line at the bottom of the thumbnail, so a block taller than the frame
+    /* Fades the crop line at the bottom of the thumbnail, so an entry taller than the frame
        reads as continuing rather than as cut off. */
-    .thumb::after {
+    .thumb[data-fit='crop']::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -115,6 +104,9 @@ export class CatalogCard {
 
   /** The card spans two rows of its grid: the preview takes the height the text leaves. */
   readonly large = input<boolean, unknown>(false, { transform: booleanAttribute });
+
+  /** One of the first cards of the page: its preview is in the server's HTML. */
+  readonly eager = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   protected readonly path = computed(() => this.translations.path(this.entry().path));
   protected readonly name = computed(() => this.t(this.entry().nameKey));
