@@ -478,7 +478,10 @@ for (const mode of MODES) {
         ...compilerOptions,
         ...(mode === 'package'
           ? {
-              paths: { '@voltui/components/quartz': [join(LIB, 'types/voltui-components-quartz')] },
+              paths: {
+                '@voltui/components/quartz': [join(LIB, 'types/voltui-components-quartz')],
+                '@voltui/components/shared': [join(LIB, 'types/voltui-components-shared')],
+              },
             }
           : {}),
       },

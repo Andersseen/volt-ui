@@ -3,6 +3,7 @@
   "compilerOptions": {
     "paths": {
       "@voltui/components/quartz": ["../../dist/volt/fesm2022/voltui-components-quartz.mjs"],
+      "@voltui/components/shared": ["../../dist/volt/fesm2022/voltui-components-shared.mjs"],
       "@voltui/components": ["../../dist/volt/fesm2022/voltui-components.mjs"]
     }
   },

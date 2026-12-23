@@ -127,11 +127,30 @@ import {
 } from '@voltui/components/quartz';
 ```
 
-Same class names, selectors, inputs, models and outputs as the main entry point. The entry points compile their own
-copies: do **not** put both implementations of a component in the same Angular `imports` array (two classes, one
-selector), and do not mix the two entry points in one application — services and tokens (`VoltDialogService`, the
-theme scope) are separate instances per entry point. Using the Quartz entry never loads ng-primitives, and the main
-entry never loads Quartz (checked on the production bundles of the packed-tarball consumers).
+Same class names, selectors, inputs, models and outputs as the main entry point. Using the Quartz entry never loads
+ng-primitives, and the main entry never loads Quartz (checked on the production bundles of the packed-tarball consumers).
+
+### Both entry points in one application
+
+Use one entry point per application. Both can be loaded while you move from one to the other, or to compare them, with
+these limits:
+
+| Scope                       | Allowed                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| One component               | Never both implementations of a family in its `imports`: two classes match one selector.                    |
+| One template subtree        | A family and its parts (`volt-tabs` with `volt-tabs-list`, a control with its Form Field) from one entry.   |
+| Different routes or widgets | Yes, one entry per family. A family used from both can repeat a generated id: each entry counts its own.    |
+| Services and tokens         | One instance per entry: `VoltDialogService`, the toast service, the theme scope. Import them with their UI. |
+| One server process          | Yes. Each request has its own application, so ids and services are not shared between requests.             |
+
+The ten families with no headless engine (alert, badge, breadcrumbs, card, empty state, resizable, separator, skeleton,
+spinner, table) are compiled once, in `@voltui/components/shared`, which both entries re-export: they are the same class
+from either one and can be mixed freely. Import them from the entry you use; the shared one is an implementation detail.
+
+In development Angular logs **NG0912** (component id collision) for the 21 components whose metadata is identical in both
+engines, such as `VoltTabsList`, when both entries are loaded in one process; neither entry does it alone. Angular uses
+the id to pick a style renderer, and only Sidebar among them has component styles, the same ones in both. The warnings
+are not suppressed. `pnpm check:package-entries` holds the list, so a new collision fails CI.
 
 ## CLI mode
 

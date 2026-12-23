@@ -102,6 +102,7 @@ export class Case${i} {}
         paths: {
           '@voltui/components': [LIB],
           '@voltui/components/quartz': [join(LIB, 'types/voltui-components-quartz.d.ts')],
+          '@voltui/components/shared': [join(LIB, 'types/voltui-components-shared.d.ts')],
         },
       },
       angularCompilerOptions,

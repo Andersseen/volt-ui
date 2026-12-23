@@ -18,6 +18,7 @@
     "paths": {
       "volt": ["./packages/volt/src/public-api"],
       "@voltui/components": ["./packages/volt/src/public-api"],
+      "@voltui/components/shared": ["./packages/volt/src/package-shared"],
       "volt/quartz": ["./packages/volt/src/quartz-api"],
       "@shared/*": ["./packages/shared/*"]
     }

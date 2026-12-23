@@ -104,6 +104,7 @@
     "check:backend-migration": "node scripts/check-backend-migration.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
     "check:install-commands": "node scripts/check-install-commands.mjs",
+    "check:package-entries": "node scripts/check-package-entries.mjs",
     "check:published": "node scripts/check-published.mjs",
     "generate:compositions": "node scripts/generate-compositions.mjs",
     "generate:backend-support": "node scripts/generate-backend-support.mjs",
