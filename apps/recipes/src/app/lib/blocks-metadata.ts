@@ -125,11 +125,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.hero.tagline',
     motionKey: 'blocks.items.hero.motion',
     frame: { fit: 'crop', width: 1040 },
-    atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
-      { name: 'VoltButton', path: '/docs/components/button' },
-      { name: 'VoltAvatar', path: '/docs/components/avatar' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'hero-split',
@@ -208,8 +204,6 @@ const CATALOG_BLOCKS = [
       { name: 'VoltFormField', path: '/docs/components/form-field' },
       { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltButton', path: '/docs/components/button' },
-      { name: 'VoltAvatar', path: '/docs/components/avatar' },
-      { name: 'VoltBadge', path: '/docs/components/badge' },
     ],
   },
   {
@@ -222,6 +216,7 @@ const CATALOG_BLOCKS = [
     atoms: [
       { name: 'VoltCard', path: '/docs/components/card' },
       { name: 'VoltBadge', path: '/docs/components/badge' },
+      { name: 'VoltToggleGroup', path: '/docs/components/toggle-group' },
     ],
   },
   {
@@ -347,7 +342,11 @@ const CATALOG_BLOCKS = [
     category: 'features',
     taglineKey: 'blocks.items.glowGrid.tagline',
     motionKey: 'blocks.items.glowGrid.motion',
-    atoms: [{ name: 'VoltCard', path: '/docs/components/card' }],
+    atoms: [
+      { name: 'VoltCard', path: '/docs/components/card' },
+      { name: 'VoltBadge', path: '/docs/components/badge' },
+      { name: 'VoltButton', path: '/docs/components/button' },
+    ],
   },
   {
     slug: 'particle-wave',
@@ -410,7 +409,6 @@ const CATALOG_BLOCKS = [
     motionKey: 'blocks.items.services.motion',
     frame: { fit: 'crop', width: 1080 },
     atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
       { name: 'VoltSeparator', path: '/docs/components/separator' },
     ],
@@ -458,10 +456,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.statsBand.tagline',
     motionKey: 'blocks.items.statsBand.motion',
     frame: { fit: 'center', width: 1000 },
-    atoms: [
-      { name: 'VoltCard', path: '/docs/components/card' },
-      { name: 'VoltSeparator', path: '/docs/components/separator' },
-    ],
+    atoms: [{ name: 'VoltSeparator', path: '/docs/components/separator' }],
   },
   {
     slug: 'pricing',
@@ -499,10 +494,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.cta.tagline',
     motionKey: 'blocks.items.cta.motion',
     frame: { fit: 'center', width: 1000 },
-    atoms: [
-      { name: 'VoltButton', path: '/docs/components/button' },
-      { name: 'VoltInput', path: '/docs/components/input' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'cta-newsletter',

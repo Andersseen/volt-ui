@@ -5,6 +5,8 @@
  */
 export const SAMPLE_CONTENT: ReadonlySet<string> = new Set([
   'blocks/hero',
+  'blocks/bento',
+  'blocks/glow-grid',
   'blocks/hero-split',
   'blocks/hero-install',
   'blocks/hero-waitlist',
@@ -13,6 +15,7 @@ export const SAMPLE_CONTENT: ReadonlySet<string> = new Set([
   'blocks/pricing-compare',
   'blocks/stats-band',
   'blocks/logo-cloud',
+  'blocks/services',
   'blocks/cta-newsletter',
   'blocks/footer-columns',
   'blocks/login',

@@ -1,103 +1,149 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import {
-  LmnDatabaseIcon,
-  LmnGlobeIcon,
-  LmnLockIcon,
-  LmnRefreshCwIcon,
-  LmnTerminalIcon,
-  LmnZapIcon,
-} from 'lumen-icons';
-import { VoltCard, VoltCardDescription, VoltCardTitle } from 'volt';
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { LmnCheckIcon, LmnCopyIcon } from 'lumen-icons';
+import { VoltBadge, VoltButton, VoltCard } from 'volt';
 
-type Icon = 'zap' | 'lock' | 'globe' | 'database' | 'terminal' | 'refresh';
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
 
-interface Feature {
-  readonly icon: Icon;
-  readonly title: string;
-  readonly body: string;
-}
+/** The slowest step fills the bar; the others are drawn against it. */
+const STEPS = [
+  { name: 'Install', seconds: 6 },
+  { name: 'Build', seconds: 19 },
+  { name: 'Test', seconds: 11 },
+  { name: 'Release', seconds: 5 },
+];
+
+const COMMAND = 'tramo rollback 481';
 
 /**
- * Six features in a grid whose borders light up around the pointer — one light shared by every card.
+ * One deploy, taken apart: its log, the time each step took, the variables it read, the regions it
+ * reached and the command that undoes it. Every card is a piece of interface with real content.
  *
- * Each card draws a radial gradient at `--x`/`--y` in its own coordinates, clipped to a 1px border
- * by a mask. On pointer move the grid writes each card's offset from the pointer, so a card next to
- * the one you are on catches the edge of the same light; that continuity is what makes six boxes
- * read as one surface. Writes are batched into one animation frame, and the light fades out when the
- * pointer leaves.
+ * The borders share one light. On pointer move the grid writes each card's offset from the pointer,
+ * so the card next to the one you are on catches its edge. Writes are batched in one animation
+ * frame. It only follows a pointer: there is nothing to stop for reduced motion, and no glow on touch.
  *
- * It only reacts to a pointer, so it never moves on its own — nothing to switch off under reduced
- * motion, and on touch there is simply no glow.
+ * To adapt it, keep `glow` on each card and replace what is inside. Connect the log and the timings
+ * to your own data.
  */
 @Component({
   selector: 'app-feature-glow-grid',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    VoltCard,
-    VoltCardTitle,
-    VoltCardDescription,
-    LmnZapIcon,
-    LmnLockIcon,
-    LmnGlobeIcon,
-    LmnDatabaseIcon,
-    LmnTerminalIcon,
-    LmnRefreshCwIcon,
-  ],
+  imports: [VoltBadge, VoltButton, VoltCard, LmnCheckIcon, LmnCopyIcon],
   template: `
     <section class="@container bg-background px-4 py-20 @3xl:px-6 @3xl:py-24">
-      <div class="mx-auto max-w-5xl">
-        <div class="max-w-2xl">
-          <p class="text-sm font-medium text-primary">Platform</p>
-          <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-            Everything a backend needs, nothing it does not
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-3 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+          <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
+            Every deploy, step by step.
           </h2>
-          <p class="mt-4 text-lg text-muted-foreground">
-            Six primitives that compose. Start with one, add the rest when you need them.
-          </p>
+          <p class="font-mono text-sm text-muted-foreground">deploy 482 · main · a41f09c · 41 s</p>
         </div>
 
         <ul
-          class="grid mt-12 gap-4 @xl:grid-cols-2 @4xl:grid-cols-3"
+          aria-label="Deploy 482"
+          class="mt-8 grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-6"
           (pointermove)="track($event)"
           (pointerleave)="fade()"
         >
-          @for (feature of features; track feature.title) {
-            <li>
-              <volt-card class="glow relative h-full p-6 shadow-none">
-                <span
-                  class="mb-5 grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary"
-                  aria-hidden="true"
+          <li class="min-w-0 @2xl:col-span-2 @4xl:col-span-4">
+            <volt-card class="glow relative h-full p-5 shadow-none">
+              <h3 class="text-sm font-medium">Log</h3>
+              <!-- Focusable, so the arrow keys scroll a long line. -->
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="Deploy log"
+                class="mt-4 overflow-x-auto font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:outline-ring"
+              ><code>@for (line of log; track line.at) {<span class="text-muted-foreground">{{ line.at }}</span>  <span [class]="line.done ? 'text-success' : ''">{{ line.text }}</span>
+}</code></pre>
+            </volt-card>
+          </li>
+
+          <li class="min-w-0 @4xl:col-span-2">
+            <volt-card class="glow relative h-full p-5 shadow-none">
+              <h3 class="text-sm font-medium">Time per step</h3>
+              <dl class="mt-4 space-y-4">
+                @for (step of steps; track step.name) {
+                  <div class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-sm">
+                    <dt class="text-muted-foreground">{{ step.name }}</dt>
+                    <dd class="font-mono tabular-nums">{{ step.seconds }} s</dd>
+                    <dd class="col-span-2 h-1.5 rounded-full bg-muted" aria-hidden="true">
+                      <span
+                        class="block h-full rounded-full bg-primary"
+                        [style.width.%]="(step.seconds / slowest) * 100"
+                      ></span>
+                    </dd>
+                  </div>
+                }
+              </dl>
+            </volt-card>
+          </li>
+
+          <li class="min-w-0 @4xl:col-span-2">
+            <volt-card class="glow relative h-full p-5 shadow-none">
+              <h3 class="text-sm font-medium">Variables</h3>
+              <ul class="mt-4 space-y-3">
+                @for (variable of variables; track variable.name) {
+                  <li class="flex items-center justify-between gap-3">
+                    <code class="truncate font-mono text-xs">{{ variable.name }}</code>
+                    <volt-badge variant="outline" class="shrink-0">{{ variable.scope }}</volt-badge>
+                  </li>
+                }
+              </ul>
+            </volt-card>
+          </li>
+
+          <li class="min-w-0 @4xl:col-span-2">
+            <volt-card class="glow relative h-full p-5 shadow-none">
+              <h3 class="text-sm font-medium">Live in</h3>
+              <ul class="mt-4 space-y-3 text-sm">
+                @for (region of regions; track region.city) {
+                  <li class="flex items-center gap-2.5">
+                    <span
+                      class="h-2 w-2 shrink-0 rounded-full bg-success"
+                      aria-hidden="true"
+                    ></span>
+                    {{ region.city }}
+                    <span class="ml-auto font-mono text-xs text-muted-foreground"
+                      >{{ region.ms }} ms</span
+                    >
+                  </li>
+                }
+              </ul>
+            </volt-card>
+          </li>
+
+          <li class="min-w-0 @2xl:col-span-2 @4xl:col-span-2">
+            <volt-card class="glow relative flex h-full flex-col p-5 shadow-none">
+              <h3 class="text-sm font-medium">Undo it</h3>
+              <div class="mt-4 flex items-center gap-2 rounded-lg bg-muted/60 py-1.5 pl-3 pr-1.5">
+                <code class="min-w-0 flex-1 truncate font-mono text-xs">{{ command }}</code>
+                <volt-button
+                  variant="ghost"
+                  size="icon"
+                  [aria-label]="copied() ? 'Copied' : 'Copy rollback command'"
+                  (click)="copy()"
                 >
-                  @switch (feature.icon) {
-                    @case ('zap') {
-                      <lmn-zap [size]="20" />
-                    }
-                    @case ('lock') {
-                      <lmn-lock [size]="20" />
-                    }
-                    @case ('globe') {
-                      <lmn-globe [size]="20" />
-                    }
-                    @case ('database') {
-                      <lmn-database [size]="20" />
-                    }
-                    @case ('terminal') {
-                      <lmn-terminal [size]="20" />
-                    }
-                    @case ('refresh') {
-                      <lmn-refresh-cw [size]="20" />
-                    }
+                  @if (copied()) {
+                    <lmn-check [size]="16" class="text-success" />
+                  } @else {
+                    <lmn-copy [size]="16" />
                   }
-                </span>
-                <volt-card-title class="text-base">
-                  <h3>{{ feature.title }}</h3>
-                </volt-card-title>
-                <volt-card-description class="mt-2 leading-6">{{
-                  feature.body
-                }}</volt-card-description>
-              </volt-card>
-            </li>
-          }
+                </volt-button>
+              </div>
+              <p class="mt-auto pt-4 text-sm text-muted-foreground">
+                Deploy 481 is still built, so going back takes two seconds.
+              </p>
+            </volt-card>
+          </li>
         </ul>
       </div>
     </section>
@@ -133,17 +179,32 @@ export class FeatureGlowGrid {
   private frame = 0;
   private pointer: { x: number; y: number } | null = null;
 
-  protected readonly features: readonly Feature[] = [
-    {
-      icon: 'zap',
-      title: 'Edge functions',
-      body: 'Run code in 300 cities, cold start under 5 ms.',
-    },
-    { icon: 'lock', title: 'Auth', body: 'Passkeys, SSO and magic links behind one call.' },
-    { icon: 'database', title: 'Postgres', body: 'Branch the database with every pull request.' },
-    { icon: 'globe', title: 'Global cache', body: 'Invalidate by tag, everywhere, in a second.' },
-    { icon: 'refresh', title: 'Queues', body: 'Retries, back-off and dead letters by default.' },
-    { icon: 'terminal', title: 'CLI', body: 'Every dashboard action is one command away.' },
+  protected readonly steps = STEPS;
+  protected readonly slowest = Math.max(...STEPS.map(step => step.seconds));
+  protected readonly command = COMMAND;
+  protected readonly copied = signal(false);
+
+  protected readonly log = [
+    { at: '14:02:07', text: 'cloning main at a41f09c', done: false },
+    { at: '14:02:13', text: '142 packages installed from cache', done: false },
+    { at: '14:02:32', text: 'built 38 routes, 212 kB of script', done: false },
+    { at: '14:02:43', text: '394 tests passed', done: false },
+    { at: '14:02:46', text: 'uploading 61 changed files, 480 unchanged', done: false },
+    { at: '14:02:48', text: 'live at https://shop.example.com', done: true },
+  ];
+
+  protected readonly variables = [
+    { name: 'DATABASE_URL', scope: 'Production' },
+    { name: 'MAIL_KEY', scope: 'Production' },
+    { name: 'FEATURE_CHECKOUT', scope: 'Previews' },
+    { name: 'LOG_LEVEL', scope: 'All' },
+  ];
+
+  protected readonly regions = [
+    { city: 'Frankfurt', ms: 18 },
+    { city: 'Montreal', ms: 24 },
+    { city: 'São Paulo', ms: 41 },
+    { city: 'Singapore', ms: 37 },
   ];
 
   constructor() {
@@ -151,6 +212,15 @@ export class FeatureGlowGrid {
     inject(DestroyRef).onDestroy(() => {
       if (this.frame) cancelAnimationFrame(this.frame);
     });
+  }
+
+  protected async copy(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(COMMAND);
+      this.copied.set(true);
+    } catch {
+      // No clipboard access: the command stays on screen to select by hand.
+    }
   }
 
   protected track(event: PointerEvent): void {

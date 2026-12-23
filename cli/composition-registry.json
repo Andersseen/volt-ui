@@ -20,12 +20,12 @@
       "files": [
         {
           "path": "hero-spotlight.ts",
-          "sha256": "f706ec5bf0d4510107a2eddcca1bb157156fa41ae5cdbb4455220a1779bf38b2"
+          "sha256": "c8d8f309b0553992e4ef9c48dd88f2e9b60410938dc2678d061a0e0d9d5239d9"
         }
       ],
       "compositions": [],
-      "components": ["avatar", "badge", "button"],
-      "packages": ["lumen-icons"],
+      "components": ["button"],
+      "packages": [],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -42,7 +42,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "badge", "button"]
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/hero-split",
@@ -57,7 +57,7 @@
       "files": [
         {
           "path": "hero-split.ts",
-          "sha256": "d77d6d0e146a0fc113a0f3742212dab55cdbc893590f3a142997218d5f8a2af1"
+          "sha256": "81cb106489debc56e010a957bee0a6e4a43a2077423ffecd0fbdefebaf9e9747"
         }
       ],
       "compositions": [],
@@ -248,11 +248,11 @@
       "files": [
         {
           "path": "hero-waitlist.ts",
-          "sha256": "d73a1bffd3f37a170dc7756570e9135b001a7cfc6de950bc6951e98f1174bcf3"
+          "sha256": "189d365f030f677f9d5ec60e796a114508b83d449fb50e49640af1fabe077319"
         }
       ],
       "compositions": [],
-      "components": ["avatar", "badge", "button", "form-field", "input"],
+      "components": ["button", "form-field", "input"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -270,7 +270,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "badge", "button", "form-field", "input"]
+      "componentClosure": ["button", "form-field", "input"]
     },
     {
       "id": "blocks/bento",
@@ -285,12 +285,12 @@
       "files": [
         {
           "path": "feature-bento.ts",
-          "sha256": "2b34c26d2b4c22d9fc36e9293febcf02a8df5bf79243f4c868ce6884963605d8"
+          "sha256": "25e2c8a0a18e7582e3e45ccb0be6b960e8e30fe93279455681ce9a3e762a1fac"
         }
       ],
       "compositions": [],
-      "components": ["badge", "card"],
-      "packages": ["lumen-icons"],
+      "components": ["badge", "card", "toggle-group"],
+      "packages": [],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -307,7 +307,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "card"]
+      "componentClosure": ["badge", "card", "toggle-group"]
     },
     {
       "id": "blocks/feature-showcase",
@@ -658,11 +658,11 @@
       "files": [
         {
           "path": "feature-glow-grid.ts",
-          "sha256": "5ed103a364972f0bf0393a24a045e3e8614da4ab1817041ae8ebdb8a47c04d8d"
+          "sha256": "8d90a3019e406f0cf22970bfc9d4974ff43228a3320d93c78416fdcff6a85c2c"
         }
       ],
       "compositions": [],
-      "components": ["card"],
+      "components": ["badge", "button", "card"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -680,7 +680,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["card"]
+      "componentClosure": ["badge", "button", "card"]
     },
     {
       "id": "blocks/particle-wave",
@@ -843,12 +843,12 @@
       "files": [
         {
           "path": "service-list.ts",
-          "sha256": "c67e133aefea5ea83aff709b991a8f49d3e7bf49a1fdc4cba95300e93e47aa5e"
+          "sha256": "79921409e1c9fdd8a0b8244eee2ce9b7574546fc248dc0d0b60fa05c1903ca63"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button", "separator"],
-      "packages": ["lumen-icons"],
+      "components": ["button", "separator"],
+      "packages": [],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -865,7 +865,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button", "separator"]
+      "componentClosure": ["button", "separator"]
     },
     {
       "id": "blocks/service-steps",
@@ -991,11 +991,11 @@
       "files": [
         {
           "path": "stats-band.ts",
-          "sha256": "18da5a007f6f5b8f1c0bc3bf01443b03eeae1f997a43dafd5093d61876d76426"
+          "sha256": "fb1963a94269aa182fa51e478caafe4261001bed5f2c93d7b72910edefabf73d"
         }
       ],
       "compositions": [],
-      "components": ["card", "separator"],
+      "components": ["separator"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -1013,7 +1013,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["card", "separator"]
+      "componentClosure": ["separator"]
     },
     {
       "id": "blocks/pricing",
@@ -1102,12 +1102,12 @@
       "files": [
         {
           "path": "cta-magnetic.ts",
-          "sha256": "b9ff2331df746bc59a469bea1e582a4630dcee2872b104079236de71d057be58"
+          "sha256": "6a7e2d2b43a6a3e28f295fd5dd325a9ffc7cb67f252faebb6be8453c42e80dee"
         }
       ],
       "compositions": [],
-      "components": ["button", "input"],
-      "packages": ["lumen-icons"],
+      "components": ["button"],
+      "packages": [],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -1124,7 +1124,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "input"]
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/cta-newsletter",
@@ -2578,7 +2578,7 @@
       "files": [
         {
           "path": "website-starter.ts",
-          "sha256": "d5e213061fc4f3262960a0bc362e52c4c8336e49e1d115d9d56d8fc3ee18e09f"
+          "sha256": "b1619c4b2c8174a4d219583d0c4ba4a39efe567f4b15208245c988f40267551e"
         },
         {
           "path": "website-starter.routes.ts",
@@ -2592,7 +2592,7 @@
       "compositions": [
         "blocks/contact-faq",
         "blocks/cta-newsletter",
-        "blocks/feature-showcase",
+        "blocks/bento",
         "blocks/footer-columns",
         "blocks/hero",
         "blocks/logo-cloud",
@@ -2619,18 +2619,17 @@
       "backends": ["ng-primitives", "quartz"],
       "componentClosure": [
         "accordion",
-        "avatar",
         "badge",
         "button",
         "card",
         "empty-state",
         "form-field",
         "input",
-        "meter",
         "search",
         "separator",
         "switch",
-        "theme"
+        "theme",
+        "toggle-group"
       ],
       "applicationOwned": {
         "state": [

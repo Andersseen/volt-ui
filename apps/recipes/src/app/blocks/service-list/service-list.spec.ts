@@ -3,12 +3,22 @@ import { describe, expect, it } from 'vitest';
 import { ServiceList } from './service-list';
 
 describe('ServiceList', () => {
-  it('lists every service with a number and a heading', async () => {
+  it('gives every activity a heading and a machine-readable date', async () => {
     const { fixture } = await render(ServiceList);
     const host = fixture.nativeElement as HTMLElement;
 
     expect(host.querySelectorAll('.service')).toHaveLength(4);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
+    expect(
+      Array.from(host.querySelectorAll('time'), time => time.getAttribute('datetime'))
+    ).toEqual(['03-07', '03-14', '03-19', '03-28']);
+  });
+
+  it('says how many places are left, and when there are none', async () => {
+    await render(ServiceList);
+
+    expect(screen.getAllByText(/places free/)).toHaveLength(3);
+    expect(screen.getByText('Full')).toBeInTheDocument();
   });
 
   it('keeps the detail in the document rather than hiding it', async () => {
@@ -36,7 +46,7 @@ describe('ServiceList', () => {
     }
   });
 
-  it('names deliverables under every service', async () => {
+  it('says what to bring to every activity', async () => {
     const { fixture } = await render(ServiceList);
     const host = fixture.nativeElement as HTMLElement;
 

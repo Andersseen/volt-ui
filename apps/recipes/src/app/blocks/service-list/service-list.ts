@@ -1,101 +1,98 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LmnArrowRightIcon } from 'lumen-icons';
-import { VoltBadge, VoltButton, VoltSeparator } from 'volt';
+import { VoltButton, VoltSeparator } from 'volt';
 
-interface Service {
-  readonly number: string;
+// Sample content: the figures, names, quotes and prices in this file are invented.
+// Replace them with your own before you publish.
+
+interface Activity {
+  readonly day: string;
+  readonly weekday: string;
+  /** The same date for `<time>`, as month and day. */
+  readonly date: string;
   readonly title: string;
-  readonly summary: string;
+  readonly room: string;
+  readonly time: string;
+  /** Places still free. Zero shows the activity as full. */
+  readonly places: number;
   readonly detail: string;
-  readonly deliverables: readonly string[];
+  readonly bring: readonly string[];
 }
 
 /**
- * Services as a list that opens under the pointer, rather than four equal cards.
+ * A programme: one row per activity with its date, room and free places. Pointing at a row, or
+ * reaching it with the keyboard, opens its detail.
  *
- * Four cards side by side give every service the same weight and the same three lines,
- * which is how a services section ends up saying nothing. A list can afford one of them
- * being open: the row under the pointer expands to its full detail while the rest dim,
- * so the section reads as one thing at a time and each row gets room for real copy.
+ * The detail opens by animating `grid-template-rows` from `0fr` to `1fr`, so its height never has to be
+ * measured. It is never `display: none`: a screen reader finds it whether the row is open or not. On
+ * touch screens, where nothing can hover, every row stays open.
  *
- * The expansion animates `grid-template-rows` from `0fr` to `1fr`, which is the only way
- * to transition to a height nobody has measured. `max-height` guessing is the usual
- * alternative and it either clips long copy or eases against a number that is far too
- * large, so the animation appears to stall.
- *
- * `:focus-within` opens a row too, so this works for a keyboard, and the detail is never
- * `display: none` — it is present and readable to a screen reader at every moment.
+ * To adapt it, fill `activities` and point each title at its own page.
  */
 @Component({
   selector: 'app-service-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltBadge, VoltButton, VoltSeparator, LmnArrowRightIcon],
+  imports: [VoltButton, VoltSeparator],
   template: `
     <section class="@container bg-background px-4 py-20 @2xl:px-6 @2xl:py-24">
       <div class="mx-auto max-w-5xl">
-        <div class="flex flex-col gap-6 @md:flex-row @2xl:items-end @2xl:justify-between">
-          <div class="max-w-xl">
-            <volt-badge variant="secondary" class="mb-4">What we do</volt-badge>
-            <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-              Four things, done properly, instead of everything.
-            </h2>
-          </div>
-          <volt-button variant="outline" class="group shrink-0">
-            Book a call
-            <lmn-arrow-right
-              slot="trailing"
-              [size]="16"
-              class="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-            />
-          </volt-button>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-5xl">
+            What is on in March
+          </h2>
+          <volt-button variant="outline">Full programme</volt-button>
         </div>
 
         <volt-separator class="mt-10" />
 
         <ul class="service-list">
-          @for (service of services; track service.number) {
+          @for (activity of activities; track activity.date) {
             <li class="service">
-              <div class="flex items-start gap-5 py-7 @2xl:gap-8">
-                <span
-                  class="mt-1 font-mono text-sm tabular-nums text-muted-foreground transition-colors duration-300"
-                >
-                  {{ service.number }}
-                </span>
+              <div
+                class="grid grid-cols-[4.5rem_1fr] gap-x-4 py-6 @2xl:grid-cols-[5rem_1fr_9rem] @2xl:gap-x-8"
+              >
+                <time [attr.datetime]="activity.date" class="service-date">
+                  <span class="block text-4xl font-bold leading-none tabular-nums @2xl:text-5xl">{{
+                    activity.day
+                  }}</span>
+                  <span class="mt-1.5 block text-sm text-muted-foreground">{{
+                    activity.weekday
+                  }}</span>
+                </time>
 
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0">
                   <h3 class="text-xl font-semibold tracking-tight @2xl:text-2xl">
-                    <!-- A link, so the row is reachable by keyboard and :focus-within can
-                         open it without any script. -->
                     <a href="#" class="service-link" (click)="$event.preventDefault()">
-                      {{ service.title }}
+                      {{ activity.title }}
                     </a>
                   </h3>
-                  <p class="mt-2 text-sm text-muted-foreground @2xl:text-base">
-                    {{ service.summary }}
+                  <p class="mt-1.5 text-sm text-muted-foreground @2xl:text-base">
+                    {{ activity.room }}, {{ activity.time }}
                   </p>
 
                   <div class="service-detail">
                     <div class="min-h-0 overflow-hidden">
-                      <p class="pt-4 text-sm leading-6 text-muted-foreground">
-                        {{ service.detail }}
-                      </p>
-                      <ul class="mt-4 flex flex-wrap gap-1.5">
-                        @for (item of service.deliverables; track item) {
-                          <li
-                            class="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground"
-                          >
-                            {{ item }}
-                          </li>
+                      <p class="max-w-prose pt-4 text-sm leading-6">{{ activity.detail }}</p>
+                      <p class="mt-3 text-sm font-medium">Bring</p>
+                      <ul class="mt-1 list-disc pl-5 text-sm leading-6 text-muted-foreground">
+                        @for (item of activity.bring; track item) {
+                          <li>{{ item }}</li>
                         }
                       </ul>
                     </div>
                   </div>
                 </div>
 
-                <lmn-arrow-right
-                  [size]="20"
-                  class="service-arrow mt-1 shrink-0 text-muted-foreground"
-                />
+                <p
+                  class="col-start-2 mt-3 text-sm @2xl:col-start-3 @2xl:mt-1 @2xl:text-right"
+                  [class.text-muted-foreground]="!activity.places"
+                >
+                  @if (activity.places) {
+                    <span class="font-semibold tabular-nums">{{ activity.places }}</span> places
+                    free
+                  } @else {
+                    Full
+                  }
+                </p>
               </div>
 
               @if (!$last) {
@@ -140,77 +137,85 @@ interface Service {
       grid-template-rows: 1fr;
     }
 
+    @media (hover: none) {
+      .service-detail {
+        grid-template-rows: 1fr;
+      }
+    }
+
     .service-link {
       color: inherit;
       text-decoration: none;
       outline-offset: 4px;
     }
 
-    .service-arrow {
-      opacity: 0;
-      translate: -8px 0;
-      transition:
-        opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    .service-date {
+      transition: color 300ms ease;
     }
 
-    .service:hover .service-arrow,
-    .service:focus-within .service-arrow {
-      opacity: 1;
-      translate: none;
-    }
-
-    .service:hover .font-mono,
-    .service:focus-within .font-mono {
+    .service:hover .service-date,
+    .service:focus-within .service-date {
       color: var(--primary);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .service,
-      .service-detail,
-      .service-arrow {
+      .service-date,
+      .service-detail {
         transition: none;
-      }
-
-      .service-arrow {
-        translate: none;
       }
     }
   `,
 })
 export class ServiceList {
-  protected readonly services: readonly Service[] = [
+  protected readonly activities: readonly Activity[] = [
     {
-      number: '01',
-      title: 'Design systems',
-      summary: 'A component library your team actually uses, because they helped decide it.',
+      day: '7',
+      weekday: 'Saturday',
+      date: '03-07',
+      title: 'Print a poster on the old press',
+      room: 'Print room',
+      time: '10:00 to 13:00',
+      places: 4,
       detail:
-        'We audit what you already ship, throw away the half of it that duplicates the other half, and rebuild the rest as tokens and components in your own repository. You end up owning the source, not renting it.',
-      deliverables: ['Token architecture', 'Component library', 'Figma kit', 'Adoption plan'],
+        'Set your own line in wooden type and pull ten copies on the 1911 press. Ages ten and up; under-fourteens come with an adult.',
+      bring: ['A sentence of up to forty letters', 'Clothes that can take ink'],
     },
     {
-      number: '02',
-      title: 'Frontend architecture',
-      summary: 'The decisions that are expensive to change, made once and written down.',
+      day: '14',
+      weekday: 'Saturday',
+      date: '03-14',
+      title: 'Opening of Slow Salt, with Ines Moura',
+      room: 'Boiling house',
+      time: '18:00 to 21:00',
+      places: 62,
       detail:
-        'Routing, state, data fetching, rendering strategy and the boundaries between them. We leave you with a running application and a document explaining why every choice in it was made, so the next engineer does not relitigate all of them.',
-      deliverables: ['Architecture review', 'Reference app', 'Decision records', 'Team workshop'],
+        'Forty years of paper dried by the sea. The artist walks through the room at 18:30 and again at 20:00.',
+      bring: ['Your booking, on paper or on your phone'],
     },
     {
-      number: '03',
-      title: 'Performance',
-      summary: 'Numbers that move, measured on the devices your customers actually hold.',
+      day: '19',
+      weekday: 'Thursday',
+      date: '03-19',
+      title: 'Life drawing, no teacher',
+      room: 'Upper studio',
+      time: '19:00 to 21:00',
+      places: 0,
       detail:
-        'We profile on real hardware and real networks rather than a developer laptop on fibre, fix what the traces point at, and put a budget in CI so the wins stay won after we leave.',
-      deliverables: ['Trace analysis', 'Bundle surgery', 'CI budgets', 'Before and after'],
+        'Two hours, one model, poses from two to thirty minutes. Nobody corrects anybody. Write to us to be told if a place comes free.',
+      bring: ['Paper up to A2', 'Pencil or charcoal, no paint'],
     },
     {
-      number: '04',
-      title: 'Accessibility',
-      summary: 'Conformance you can evidence, not a plugin score in a screenshot.',
+      day: '28',
+      weekday: 'Saturday',
+      date: '03-28',
+      title: 'Walk the salt pans with a biologist',
+      room: 'Meet at the gate',
+      time: '8:30 to 11:00',
+      places: 11,
       detail:
-        'A manual audit against WCAG 2.2 AA with assistive technology, prioritised by how many people each issue blocks, plus the fixes implemented and the regression tests that keep them fixed.',
-      deliverables: ['Manual audit', 'Remediation', 'Automated checks', 'Statement'],
+        'Five flat kilometres along the pans while the waders are on their way north. It goes ahead in light rain.',
+      bring: ['Boots', 'Binoculars, or borrow ours'],
     },
   ];
 }

@@ -1,4 +1,5 @@
-import { render } from '@testing-library/angular';
+import { render, screen } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FeatureBento } from './feature-bento';
 
@@ -29,18 +30,32 @@ describe('FeatureBento', () => {
     expect(cards[0].style.getPropertyValue('--gx')).toBe('');
   });
 
-  it('gives every feature a heading and a body', async () => {
-    const { getByRole, getAllByRole } = await render(FeatureBento);
+  it('gives every card a heading', async () => {
+    await render(FeatureBento);
 
-    expect(getByRole('heading', { level: 2, name: /everything you need/i })).toBeInTheDocument();
-    expect(getAllByRole('heading', { level: 3 })).toHaveLength(5);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/roasted monday/i);
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
   });
 
-  it('only shows the technique tags on the card wide enough to hold them', async () => {
-    const { fixture } = await render(FeatureBento);
-    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.bento-card');
+  it('changes the recipe with the brewing method, and always keeps one chosen', async () => {
+    const user = userEvent.setup();
+    await render(FeatureBento);
+    expect(screen.getByText('Sea salt')).toBeInTheDocument();
 
-    expect(cards[0].querySelectorAll('li').length).toBeGreaterThan(0);
-    expect(cards[1].querySelectorAll('li')).toHaveLength(0);
+    const press = screen.getByRole('radio', { name: 'French press' });
+    await user.click(press);
+    expect(screen.getByText('Breadcrumbs')).toBeInTheDocument();
+    expect(screen.queryByText('Sea salt')).toBeNull();
+
+    await user.click(press);
+    expect(screen.getByText('Breadcrumbs')).toBeInTheDocument();
+  });
+
+  it('says which stop of the route the order is at', async () => {
+    const { fixture } = await render(FeatureBento);
+    const current = (fixture.nativeElement as HTMLElement).querySelectorAll('[aria-current]');
+
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent('Sorting office');
   });
 });
