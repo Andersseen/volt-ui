@@ -96,6 +96,10 @@ La API 1.x solo admite cambios aditivos. Lo que sigue está decidido como direcc
   compilar código 1.x correcto: un `readonly string[]` en modo `multiple` y las lecturas o subclases que llaman a
   `displayWith` con otro tipo. Además `(valueChange)` daría la unión, no `T`, porque un mismo componente sirve para
   selección simple y múltiple. En la 2.0 conviene separar ambos modos antes de tiparlo.
+- **`class` en `volt-button` se aplicará una sola vez.** En 1.x un `class` estático queda en el host y además llega al
+  `<button>` interior, así que un margen o un ancho cuentan dos veces. Se mantiene porque hay código que depende de
+  `ml-auto` o `w-full` en el host. En la 2.0 debe ir solo al botón, como en Select e Input (`forwardClassFromHost`), y el
+  hueco de maquetación será responsabilidad del contenedor. Mientras tanto se recomienda `<button voltButton>`.
 
 ## Instrucciones para el siguiente modelo
 

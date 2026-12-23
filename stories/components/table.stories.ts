@@ -39,6 +39,7 @@ const meta: Meta<VoltTable> = {
   render: () => ({
     props: { invoices: INVOICES, total: INVOICES.reduce((sum, i) => sum + i.amount, 0) },
     template: `
+      <div role="region" aria-label="Recent invoices" tabindex="0" class="overflow-x-auto">
       <volt-table>
         <volt-table-caption>A list of recent invoices.</volt-table-caption>
         <volt-table-header>
@@ -67,7 +68,8 @@ const meta: Meta<VoltTable> = {
             <volt-table-cell class="text-right">\${{ total }}.00</volt-table-cell>
           </volt-table-row>
         </volt-table-footer>
-      </volt-table>`,
+      </volt-table>
+      </div>`,
   }),
 };
 export default meta;

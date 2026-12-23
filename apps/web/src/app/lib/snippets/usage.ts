@@ -9,6 +9,10 @@ import { VoltButton, VoltNativeButton, VoltSpinner } from '@voltui/components';
     <button voltButton type="submit">Save</button>
     <button voltButton variant="outline" type="button">Cancel</button>
 
+    <!-- One element, so class applies once. <volt-button class="…"> keeps a static class on its host
+         and also applies it to the button inside: margins and widths count twice. -->
+    <button voltButton type="button" class="mt-4 w-full">Continue</button>
+
     <!-- Links styled as buttons: a real <a>, never <a><button> -->
     <a voltButton variant="outline" routerLink="/docs">Documentation</a>
     <a voltButton variant="ghost" href="https://github.com/Andersseen/volt-ui" target="_blank" rel="noopener">
@@ -592,7 +596,14 @@ import {
     VoltSelectSeparator,
   ],
   template: \`
-    <volt-select placeholder="Select a fruit" [formControl]="selected">
+    <!-- displayWith labels the trigger: options are not rendered while it is closed, so without it
+         the trigger shows the value ("banana"). aria-label names it; a volt-label also does. -->
+    <volt-select
+      aria-label="Produce"
+      placeholder="Select a fruit"
+      [formControl]="selected"
+      [displayWith]="labelOf"
+    >
       <volt-select-content>
         <volt-select-label>Fruits</volt-select-label>
         <volt-select-item value="apple">Apple</volt-select-item>
@@ -605,7 +616,9 @@ import {
   \`,
 })
 export class MyComponent {
-  selected = new FormControl<string | undefined>(undefined, { nonNullable: true });
+  readonly selected = new FormControl('banana', { nonNullable: true });
+  private readonly labels: Record<string, string> = { apple: 'Apple', banana: 'Banana', carrot: 'Carrot' };
+  readonly labelOf = (value: string) => this.labels[value] ?? value;
 }`;
 
 export const SEPARATOR_USAGE = `import { Component } from '@angular/core';
@@ -1177,25 +1190,29 @@ import {
 @Component({
   imports: [VoltTable, VoltTableHeader, VoltTableBody, VoltTableRow, VoltTableHead, VoltTableCell, VoltTableCaption],
   template: \`
-    <volt-table>
-      <volt-table-caption>A list of your recent invoices.</volt-table-caption>
-      <volt-table-header>
-        <volt-table-row>
-          <volt-table-head>Invoice</volt-table-head>
-          <volt-table-head>Status</volt-table-head>
-          <volt-table-head>Method</volt-table-head>
-          <volt-table-head class="text-right">Amount</volt-table-head>
-        </volt-table-row>
-      </volt-table-header>
-      <volt-table-body>
-        <volt-table-row>
-          <volt-table-cell class="font-medium">INV001</volt-table-cell>
-          <volt-table-cell>Paid</volt-table-cell>
-          <volt-table-cell>Credit Card</volt-table-cell>
-          <volt-table-cell class="text-right">$250.00</volt-table-cell>
-        </volt-table-row>
-      </volt-table-body>
-    </volt-table>
+    <!-- On a narrow screen the table scrolls in its own region instead of widening the page.
+         tabindex and the name let keyboard users reach it and scroll with the arrow keys. -->
+    <div role="region" aria-label="Recent invoices" tabindex="0" class="overflow-x-auto">
+      <volt-table>
+        <volt-table-caption>A list of your recent invoices.</volt-table-caption>
+        <volt-table-header>
+          <volt-table-row>
+            <volt-table-head>Invoice</volt-table-head>
+            <volt-table-head>Status</volt-table-head>
+            <volt-table-head>Method</volt-table-head>
+            <volt-table-head class="text-right">Amount</volt-table-head>
+          </volt-table-row>
+        </volt-table-header>
+        <volt-table-body>
+          <volt-table-row>
+            <volt-table-cell class="font-medium">INV001</volt-table-cell>
+            <volt-table-cell>Paid</volt-table-cell>
+            <volt-table-cell>Credit Card</volt-table-cell>
+            <volt-table-cell class="text-right">$250.00</volt-table-cell>
+          </volt-table-row>
+        </volt-table-body>
+      </volt-table>
+    </div>
   \`,
 })
 export class MyComponent {}`;

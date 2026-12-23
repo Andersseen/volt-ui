@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docs:** one public component count, **44**, derived from the gallery, which now lists Sidebar. The roadmap marks what
   already shipped with its release and renders its links. The README says which accessibility checks run and that no
   screen-reader session has been done; the troubleshooting guide only names commands that exist.
+- **Examples:** Select's shows the text of its initial value (`displayWith`) and has an accessible name; Table's scrolls in a
+  region the keyboard can reach instead of widening a phone screen. Button's says why `class` on `<volt-button>` counts
+  twice and recommends `<button voltButton>`; the behaviour is unchanged in 1.x and noted for 2.0.
 
 ## [1.10.0] - 2026-12-23
 

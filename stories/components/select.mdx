@@ -76,7 +76,14 @@ import {
     VoltSelectSeparator,
   ],
   template: `
-    <volt-select placeholder="Select a fruit" [formControl]="selected">
+    <!-- displayWith labels the trigger: options are not rendered while it is closed, so without it
+         the trigger shows the value ("banana"). aria-label names it; a volt-label also does. -->
+    <volt-select
+      aria-label="Produce"
+      placeholder="Select a fruit"
+      [formControl]="selected"
+      [displayWith]="labelOf"
+    >
       <volt-select-content>
         <volt-select-label>Fruits</volt-select-label>
         <volt-select-item value="apple">Apple</volt-select-item>
@@ -89,14 +96,17 @@ import {
   `,
 })
 export class MyComponent {
-  selected = new FormControl<string | undefined>(undefined, { nonNullable: true });
+  readonly selected = new FormControl('banana', { nonNullable: true });
+  private readonly labels: Record<string, string> = { apple: 'Apple', banana: 'Banana', carrot: 'Carrot' };
+  readonly labelOf = (value: string) => this.labels[value] ?? value;
 }
 ````
 
 ## Accessibility
 
 - Built on the ng-primitives select: keyboard navigation and listbox semantics come from the primitive.
-- Provide `ariaLabel` (or a label) so the trigger has a name.
+- Provide `aria-label` (or a `volt-label` in a `volt-form-field`) so the trigger has a name.
+- Pass `displayWith` when a value differs from its text: the options are not rendered while the popup is closed, so an initial `es` reads "es", not "España".
 
 <table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"via ng-primitives"}</td></tr><tr><td>Focus and overlays</td><td>{"listbox Escape covered in e2e"}</td></tr><tr><td>Forms</td><td>{"full CVA contract"}</td></tr></tbody></table>
 

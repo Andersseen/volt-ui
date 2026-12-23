@@ -3,7 +3,10 @@
 >
   <!-- min-w-0 keeps this a real scroll container: as a flex item it would
        otherwise refuse to shrink below the table and get clipped instead. -->
-  <div class="relative z-10 w-full min-w-0 max-w-2xl overflow-auto">
+  <div
+    class="relative z-10 w-full min-w-0 max-w-2xl overflow-auto"
+    appScrollRegion="Recent invoices"
+  >
     <volt-table>
       <volt-table-caption>A list of your recent invoices.</volt-table-caption>
       <volt-table-header>

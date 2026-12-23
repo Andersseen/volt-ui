@@ -33,6 +33,7 @@ export const RESPONSIBILITIES: Record<string, ComponentResponsibility> = {
       'Submitting, confirming or starting an action: `variant="solid"` for the primary action, `outline` or `ghost` for secondary ones.',
       'Navigation that should look like a button: put `voltButton` on a real `<a>`, never an `<a>` around a `<button>`.',
       'Destructive actions: `variant="destructive"`, ideally behind a confirmation dialog.',
+      'Prefer `<button voltButton>`. On `<volt-button>` a static `class` stays on the host and is also applied to the inner button, so a margin or a width counts twice.',
     ],
     notFor: ['A link to another page that is not styled as an action: use a plain anchor.'],
     related: ['toggle', 'dropdown-menu'],
