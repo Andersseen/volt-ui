@@ -9,7 +9,7 @@ import {
 } from 'volt';
 import { ScrollRegion } from '@shared/components/scroll-region';
 import { injectAppI18n } from '@shared/i18n/i18n';
-import { installCommandFor } from '@shared/lib/install-commands';
+import { copyCommandFor } from '@shared/lib/install-commands';
 import { BackendStore } from '@shared/services/backend-choice';
 import { SOURCE_DEMOS, codeParts, type DemoId, type SourceDemo } from './source-demos';
 
@@ -188,9 +188,7 @@ export class HeroSource {
   protected readonly label = computed(() => this.t(this.demo().labelKey));
   protected readonly code = computed(() => codeParts(this.demo(), this.value(), this.label()));
   /** The same command the hero's copy button writes, for the backend the visitor picked. */
-  protected readonly command = computed(() =>
-    installCommandFor(this.backend(), 'copy', [this.demo().id])
-  );
+  protected readonly command = computed(() => copyCommandFor(this.backend(), [this.demo().id]));
   private readonly backend = inject(BackendStore).backend;
   protected readonly buttonVariant = computed(() => this.value() as ButtonVariant);
   protected readonly badgeVariant = computed(() => this.value() as BadgeVariant);

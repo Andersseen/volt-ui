@@ -17,11 +17,12 @@ import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwar
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { injectVoltId } from '../../volt-ids';
 import { cn } from '../../utils';
+import { VoltControlStatus } from '../../ngp-control-status';
 
 @Component({
   selector: 'volt-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpSwitch, NgpSwitchThumb],
+  imports: [VoltControlStatus, NgpSwitch, NgpSwitchThumb],
   host: {
     '[class]': 'classes()',
   },
@@ -104,6 +105,7 @@ export class VoltSwitch implements ControlValueAccessor {
 
   registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

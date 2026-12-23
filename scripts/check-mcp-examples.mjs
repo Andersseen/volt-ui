@@ -110,6 +110,7 @@ for (const backend of ['ng-primitives', 'quartz']) {
         ? {
             '@voltui/components': [LIB],
             '@voltui/components/quartz': [join(LIB, 'types/voltui-components-quartz.d.ts')],
+            '@voltui/components/shared': [join(LIB, 'types/voltui-components-shared.d.ts')],
           }
         : undefined;
     writeFileSync(

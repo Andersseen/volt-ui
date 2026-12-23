@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-23
+
+### Production hardening (`@voltui/components`, minor; `@voltui/cli`, minor)
+
+- **Fix (both entries): a form control that is replaced takes over its field.** Binding another `FormControl` to a mounted
+  component now updates the value, disabled state, validation and descriptions.
+- **Fix (both entries): a virtualized Select or Combobox stays bounded whatever rows are disabled.** A long run of disabled
+  rows no longer mounts the whole list, and Home, End and arrows reach enabled rows that are not mounted. The Quartz Combobox
+  opens at the selected option, as the default entry does.
+- **Fix (both entries): Pagination works with a page outside the collection.** It shows the nearest page and never rewrites
+  your model. Keyboard focus moves to the current page when Next or Previous disables itself; `pageCount` takes an attribute.
+- **Fix (default entry):** `showDelay`, `hideDelay` and `cooldown` accept numeric attributes on every trigger.
+- **Fix:** using both entries in one application no longer duplicates the ten families that need no headless engine (Alert,
+  Badge, Breadcrumbs, Card, Empty State, Resizable, Separator, Skeleton, Spinner, Table). They compile once, in the new internal
+  entry `@voltui/components/shared`; import from the entries you already use.
+- **CLI: `volt add --install` installs the Angular packages a copied component imports,** at your project's Angular major.
+- **Install commands name the CDK major** (`@angular/cdk@21` on Angular 21). Without it npm stops with ERESOLVE.
+- **Quartz is reported as experimental everywhere,** the MCP server included: 1.9.0 answered `stable` there.
+- **Docs and Recipes:** every hand-written example compiles against the published package; Swap Story no longer throws, and
+  the Recipes search no longer loses characters.
+- **Upgrade note (default entry):** `volt-form-field` no longer hosts ng-primitives' `NgpFormField`. Code that injected
+  `NgpFormField` or used `exportAs: 'ngpFormField'` on it must read Volt's own API.
+- **Upgrade note (copied source):** the shared files `form-control-state.ts`, `virtual-options.ts`, `quartz-ids.ts` and
+  `ngp-thumb-field.ts` changed. Adding a component that needs one to a project copied with an older CLI stops and names the
+  file; if you have not edited it, `--force` loses nothing.
+- **Known limitations:** Quartz stays experimental: quartz#92 (Escape in a hover-opened menu inside a Dialog) is open. In
+  an editable Combobox, Quartz needs Ctrl+Home and Ctrl+End. No screen-reader session has been run on either backend.
+- New documents: `docs/quartz-upstream-requirements.md` and `docs/v2-quartz-readiness.md` (verdict: not ready).
+
+### AI and agent integration (`@voltui/agent`, patch)
+
+- The skills give install commands with the CDK major and describe Quartz as experimental.
+
 ## [1.9.0] - 2026-12-23
 
 ### Native overlay activation and interaction parity (`@voltui/components`, minor; `@voltui/cli`, minor)

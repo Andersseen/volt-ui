@@ -243,6 +243,7 @@ export class VoltRangeSlider implements ControlValueAccessor, AfterViewChecked {
 
   registerOnChange(fn: (value: [number, number]) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

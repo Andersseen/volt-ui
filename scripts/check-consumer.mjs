@@ -601,7 +601,7 @@ export class Catalog {}
 write(join(app, 'examples/package/catalog.ts'), catalog);
 write(join(app, 'examples/copy/catalog.ts'), distribution.toCopyMode(catalog, './ui'));
 for (const mode of ['package', 'copy']) {
-  write(join(app, `examples/${mode}/tsconfig.json`), {
+  const examplesConfig = {
     compilerOptions: { ...compilerOptions, noEmit: true, module: 'preserve' },
     // The documented host imports every directive on purpose: only that one check is relaxed.
     angularCompilerOptions: {
@@ -612,7 +612,13 @@ for (const mode of ['package', 'copy']) {
       },
     },
     include: ['**/*.ts'],
+  };
+  // The guides' code quotes a Recipe with a package of its own, so it waits for that install (4b).
+  write(join(app, `examples/${mode}/tsconfig.json`), {
+    ...examplesConfig,
+    exclude: ['fragments'],
   });
+  write(join(app, `examples/${mode}/tsconfig.guides.json`), examplesConfig);
   exec(join(app, 'node_modules/.bin/ngc'), ['-p', join(app, `examples/${mode}/tsconfig.json`)], {
     cwd: app,
   });
@@ -773,6 +779,8 @@ exec(
 );
 for (const mode of ['package', 'copy']) {
   exec(ngcBin, ['-p', join(app, `compositions/${mode}/tsconfig.json`)], { cwd: app });
+  exec(ngcBin, ['-p', join(app, `examples/${mode}/tsconfig.guides.json`)], { cwd: app });
+  assert(true, `${mode}: the code of the guides compiles too`);
   assert(
     true,
     `${mode}: all ${COMPOSITIONS.length} blocks, layouts and patterns compile (strict templates)`

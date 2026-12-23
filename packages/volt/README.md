@@ -9,14 +9,22 @@ same components into your project.
 
 ## Installation
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 Angular 21.2+ and 22 are supported, and both are tested against the packed package (install, strict
 AOT build, browser contracts). `@angular/cdk` (a peer of `ng-primitives`) and `@angular/router` must be
-at the **same major as `@angular/core`**; npm picks the newest CDK on its own, which an older Angular
-cannot run, so install it explicitly as above.
+at the **same major as `@angular/core`**. Name the CDK's major as above: on its own npm picks the newest
+CDK, whose peers exclude an older Angular, and the install stops with `ERESOLVE`.
 
 Import the theme CSS once in your global stylesheet:
 
@@ -27,9 +35,11 @@ Import the theme CSS once in your global stylesheet:
 Add the theme provider during application bootstrap:
 
 ```typescript
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
+import { App } from './app/app';
 
-bootstrapApplication(AppComponent, {
+bootstrapApplication(App, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],
 });
 ```

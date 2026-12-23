@@ -39,7 +39,11 @@ import {
   VOLT_VIRTUAL_HOST,
   VoltVirtualOptions,
   type VoltVirtualCollection,
+  type VoltVirtualHost,
 } from '../../virtual-options';
+import { ngpVirtualList } from '../../ngp-virtual-list';
+import { VoltControlStatus } from '../../ngp-control-status';
+import { injectFormControlState } from '../../form-control-state';
 
 export type VoltComboboxFilterMode = 'local' | 'manual';
 
@@ -47,6 +51,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
   selector: 'volt-combobox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    VoltControlStatus,
     VoltThemeInherit,
     NgpCombobox,
     NgpComboboxInput,
@@ -64,7 +69,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
       multi: true,
     },
     // The virtual list is this component's own: it must not announce itself to a surrounding select.
-    { provide: VOLT_VIRTUAL_HOST, useValue: null },
+    { provide: VOLT_VIRTUAL_HOST, useExisting: forwardRef(() => VoltCombobox) },
     { provide: VOLT_VIRTUAL_COLLECTION, useExisting: forwardRef(() => VoltCombobox) },
   ],
   host: {
@@ -83,7 +88,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
       [ngpComboboxDropdownContainer]="container()"
       [ngpComboboxDropdownFlip]="flip()"
       [ngpComboboxScrollToOption]="virtual() ? reveal : scrollToOption()"
-      [ngpComboboxOptions]="virtual() ? filteredItems() : allOptions()"
+      [ngpComboboxOptions]="virtualRows.options() ?? allOptions()"
       (ngpComboboxValueChange)="onValueChange($event)"
       (ngpComboboxOpenChange)="onOpenChange($event)"
       class="relative flex h-control-md w-full items-center justify-between rounded-md border-(length:--volt-control-border-width) border-input bg-background shadow-sm transition-colors focus-within:ring-(length:--ring-width) focus-within:ring-ring data-[disabled]:opacity-50"
@@ -207,7 +212,7 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
     <ng-template #defaultTemplate let-item>{{ itemLabel()(item) }}</ng-template>
   `,
 })
-export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection {
+export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, VoltVirtualCollection {
   readonly class = input<string>('');
 
   protected readonly classes = computed(() => cn('block w-full', this.class()));
@@ -287,7 +292,8 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection
   private readonly virtualList = viewChild(VoltVirtualOptions);
   /** The row asked for before the list existed. */
   private readonly pendingReveal = signal<number | null>(null);
-  protected readonly reveal = (index: number): void => {
+  protected readonly reveal = (option: number): void => {
+    const index = this.virtualRows.rowOf(option);
     const list = this.virtualList();
     if (list) list.scrollToIndex(index);
     else this.pendingReveal.set(index);
@@ -311,6 +317,15 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection
 
     return this.items().filter(item => this.itemLabel()(item).toLowerCase().includes(filter));
   });
+  private readonly primitive = viewChild(NgpCombobox);
+  /** The filtered list as ng-primitives has to see it while it is virtualized. */
+  protected readonly virtualRows = ngpVirtualList({
+    items: () => (this.virtual() ? this.filteredItems() : undefined),
+    disabled: () => this.itemDisabled(),
+    selected: () => item => this.isSelected(item),
+    open: () => this.open(),
+    active: () => this.primitive()?.activeDescendantManager,
+  });
   protected readonly isDisabled = computed(() => this.disabled() || this.controlDisabled());
 
   /** What the user typed since the dropdown last closed; '' while the input just shows the selection. */
@@ -326,6 +341,7 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection
   });
   private readonly controlDisabled = signal(false);
   private focusFromLabel = false;
+  private readonly formControlState = injectFormControlState();
   private onChange: (value: unknown) => void = () => {};
   protected onTouched: () => void = () => {};
 
@@ -422,6 +438,7 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection
 
   registerOnChange(fn: (value: unknown) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {
@@ -440,6 +457,29 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualCollection
     if (input) {
       input.nativeElement.value = label;
     }
+  }
+
+  /** @internal The list is a view child, so there is nothing to register. */
+  setVirtualSource(): void {
+    // Read through `virtualList` instead.
+  }
+
+  /** @internal */
+  pinnedRows(): readonly number[] {
+    return this.virtualRows.pinned();
+  }
+
+  /** @internal ng-primitives' number for the option at `index` of the filtered list. */
+  optionNumber(index: number): number {
+    return this.virtualRows.numberOf(index);
+  }
+
+  private isSelected(item: unknown): boolean {
+    const value = this.value();
+    const same = this.compareWith();
+    if (value === undefined) return false;
+    if (!this.multiple()) return same(item, value);
+    return Array.isArray(value) && value.some(entry => same(item, entry));
   }
 
   /** @internal What a virtualized option is a part of: the list as filtered now. */

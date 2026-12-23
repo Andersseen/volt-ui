@@ -1,5 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
+  Injector,
   booleanAttribute,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -118,6 +120,7 @@ type VoltComboboxPlacement =
       [flip]="flipOn()"
       [overlayOptions]="overlayOptions()"
       [virtualSelection]="$any(virtualSelection())"
+      [filter]="keepEvery"
       [offset]="0"
       [matchAnchorWidth]="true"
       [openOnFocus]="openOnFocus()"
@@ -367,6 +370,8 @@ export class VoltCombobox implements ControlValueAccessor {
     else this.pendingReveal.set(index);
   };
   protected readonly optionKey = voltOptionKey;
+  /** `filteredItems` is the answer already; Quartz's default filter would narrow it by the field's text. */
+  protected readonly keepEvery = (): boolean => true;
   protected readonly virtualSelection = computed(() => {
     if (!this.virtual()) return null;
     const label = this.itemLabel();
@@ -416,6 +421,7 @@ export class VoltCombobox implements ControlValueAccessor {
   protected readonly formControl = injectVoltFormControl(() => this.id());
   protected readonly statusHooks = computed(() => statusAttributes(this.formControl.status()));
   private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly injector = inject(Injector);
 
   private onChange: (value: unknown) => void = () => {};
   protected onTouched: () => void = () => {};
@@ -470,6 +476,31 @@ export class VoltCombobox implements ControlValueAccessor {
 
   protected onOpened(): void {
     this.open.set(true);
+    if (!this.typedQuery()) this.activateSelection();
+  }
+
+  /** Quartz opens at the first option; a field that already has a value opens at that value. */
+  private activateSelection(): void {
+    const value = this.value();
+    const chosen = this.multiple() && Array.isArray(value) ? value[0] : value;
+    if (chosen === undefined || chosen === null) return;
+    if (this.virtual()) {
+      const same = this.compareWith();
+      const item = this.filteredItems().find(option => same(chosen, option));
+      if (item !== undefined) this.combobox().activateVirtualOption(voltOptionKey(item));
+      return;
+    }
+    afterNextRender(
+      () => {
+        const input = this.inputRef().nativeElement;
+        const list = input.ownerDocument.getElementById(input.getAttribute('aria-controls') ?? '');
+        const option = list?.querySelector('[role="option"][data-selected]');
+        if (!this.open() || !option) return;
+        this.combobox().setActive(option.id);
+        option.scrollIntoView?.({ block: 'nearest' });
+      },
+      { injector: this.injector }
+    );
   }
 
   protected onClosed(): void {
@@ -484,6 +515,7 @@ export class VoltCombobox implements ControlValueAccessor {
 
   registerOnChange(fn: (value: unknown) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

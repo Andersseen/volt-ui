@@ -6,12 +6,14 @@ import {
   inject,
   Injector,
   Renderer2,
+  signal,
   untracked,
   type Signal,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { forwardDescribedBy } from './host-forwarding';
+import { followNgControl } from './ngp-control-status';
 
 /**
  * Moves a slider's form-field wiring from its host to its thumbs (ng-primitives backend).
@@ -40,7 +42,10 @@ export function injectNgpThumbField(
   effect(onCleanup => {
     const field = formField();
     if (!field) return;
-    untracked(() => field.setFormControl(thumbId, injector.get(NgControl, null)));
+    untracked(() => {
+      const directive = injector.get(NgControl, null);
+      field.setFormControl(thumbId, directive && followNgControl(signal(directive), injector));
+    });
     onCleanup(() => untracked(() => field.removeFormControl(thumbId)));
   });
 

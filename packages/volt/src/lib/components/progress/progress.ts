@@ -54,8 +54,8 @@ export class VoltProgress {
     cn('grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-inset-sm', this.class())
   );
 
-  readonly value = input<number | null, number | null>(null, {
-    transform: numberAttribute as never,
+  readonly value = input<number | null, unknown>(null, {
+    transform: (value: unknown) => (value == null ? null : numberAttribute(value)),
   });
   readonly min = input<number, unknown>(0, { transform: numberAttribute });
   readonly max = input<number, unknown>(100, { transform: numberAttribute });

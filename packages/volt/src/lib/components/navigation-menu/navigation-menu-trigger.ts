@@ -11,6 +11,7 @@ import {
   inject,
   input,
   viewChild,
+  numberAttribute,
 } from '@angular/core';
 import { NgpNavigationMenuItem, NgpNavigationMenuTrigger } from 'ng-primitives/navigation-menu';
 import type { NgpOverlayContent } from 'ng-primitives/portal';
@@ -80,10 +81,10 @@ export class VoltNavigationMenuTrigger {
 
   readonly content = input.required<NgpOverlayContent<unknown>>();
   readonly placement = input<NavigationMenuPlacement>('bottom-start');
-  readonly offset = input<number>(4);
+  readonly offset = input<number, unknown>(4, { transform: numberAttribute });
   readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly cooldown = input<number>(300);
+  readonly cooldown = input<number, unknown>(300, { transform: numberAttribute });
 
   private readonly button = viewChild.required<ElementRef<HTMLButtonElement>>('button');
   private panel: HTMLElement | null = null;

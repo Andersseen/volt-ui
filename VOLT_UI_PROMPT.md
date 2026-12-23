@@ -10,7 +10,7 @@ You are working in an Angular application that consumes **Volt UI** components.
 
 - Components are **standalone**, use **OnPush** and **signals**, and work zoneless.
 - Styling is **Tailwind CSS v4** with semantic tokens such as `bg-primary`, `text-foreground`, `rounded-md`, `shadow-sm`.
-- Behaviour and accessibility come from a **headless backend** that you pick: **ng-primitives** (default) or **Quartz Headless** (opt-in). Selectors, inputs and styling are the same on both.
+- Behaviour and accessibility come from a **headless backend** that you pick: **ng-primitives** (default) or **Quartz Headless** (opt-in, experimental). Selectors, inputs and styling are the same on both.
 - Volt provides UI **atoms** (buttons, inputs, cards, overlays…). The application keeps its own layouts, icons, motion, state and domain components.
 - The supported Angular range is the package's peer dependency; check the project's `package.json`.
 
@@ -37,8 +37,10 @@ The two choices are independent. Read the project; if it has not chosen yet, ask
 ## Install: package
 
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@<your Angular major>
 ```
+
+Name the CDK's major: npm would otherwise add the newest one, which an older Angular cannot install.
 
 Install `@angular/cdk` at the same major as `@angular/core`.
 
@@ -77,12 +79,12 @@ npx @voltui/cli theme add volt-sharp
 
 ## Choosing Quartz instead of ng-primitives
 
-Nothing requires it: ng-primitives is the default and needs no flag. Quartz is the alternative engine, available for every component family, composition and starter, with the same selectors, inputs, models, outputs, classes and themes.
+Nothing requires it: ng-primitives is the default and needs no flag. Quartz is the alternative engine, **experimental**: the component API is the same stable one, but the engine's recorded differences and peer range may change in a minor. It is available for every component family, composition and starter, with the same selectors, inputs, models, outputs, classes and themes.
 
-| Distribution | What changes                                                                                                                                                      |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| package      | `npm install @voltui/components @quartz-headless/core @quartz-headless/primitives`, then import **every** Volt symbol from `@voltui/components/quartz`.           |
-| copy-and-own | `npx @voltui/cli init --base=quartz` records the choice in `volt.json`; `add`, `composition add` and `starter add` follow it (or take `--base=quartz` each time). |
+| Distribution | What changes                                                                                                                                                                              |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| package      | `npm install @voltui/components @angular/cdk@<your Angular major> @quartz-headless/core @quartz-headless/primitives`, then import **every** Volt symbol from `@voltui/components/quartz`. |
+| copy-and-own | `npx @voltui/cli init --base=quartz` records the choice in `volt.json`; `add`, `composition add` and `starter add` follow it (or take `--base=quartz` each time).                         |
 
 ```ts
 // Fragment: same names, different entry point

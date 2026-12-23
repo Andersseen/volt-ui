@@ -6,8 +6,9 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { NgpPaginationButton } from 'ng-primitives/pagination';
+import { injectPaginationState, NgpPaginationButton } from 'ng-primitives/pagination';
 import { paginationButtonVariants, type PaginationButtonVariants } from './variants';
+import { pageTotal } from '../../pagination-state';
 import { cn } from '../../utils';
 
 @Component({
@@ -21,7 +22,7 @@ import { cn } from '../../utils';
     <button
       ngpPaginationButton
       [ngpPaginationButtonPage]="page()"
-      [ngpPaginationButtonDisabled]="disabled()"
+      [ngpPaginationButtonDisabled]="disabled() || empty()"
       [class]="classes()"
       type="button"
     >
@@ -34,9 +35,13 @@ export class VoltPaginationButton {
 
   protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
 
-  readonly page = input.required<number, number>({ transform: numberAttribute });
+  readonly page = input.required<number, unknown>({ transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly variant = input<PaginationButtonVariants['variant']>('default');
+
+  private readonly pagination = injectPaginationState();
+  /** No page to go to while the collection is empty or not loaded. */
+  protected readonly empty = computed(() => pageTotal(this.pagination().pageCount()) === 0);
 
   protected readonly classes = computed(() =>
     paginationButtonVariants({ variant: this.variant() })

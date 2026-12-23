@@ -2,7 +2,7 @@
  * Long option lists, the same for both engines: only the rows on screen are mounted, and keyboard
  * navigation, selection and Forms work over the ones that are not.
  */
-import { Component, signal, type Type } from '@angular/core';
+import { Component, signal, type Type, type WritableSignal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
@@ -40,6 +40,28 @@ function activeOption(control: HTMLElement): HTMLElement | null {
 
 const activeName = (control: HTMLElement) => activeOption(control)?.textContent?.trim();
 
+type Disabled = (city: City) => boolean;
+
+/** Which rows of a collection of `count` are disabled. */
+const DISABLED: Record<string, (count: number) => Disabled> = {
+  none: () => () => false,
+  prefix: count => city => city.id < count / 2,
+  suffix: count => city => city.id >= count / 2,
+  'both ends': count => city => city.id < count * 0.4 || city.id >= count * 0.6,
+  alternating: () => city => city.id % 2 === 0,
+  middle: count => city => city.id > 2 && city.id < count - 3,
+  all: () => () => true,
+};
+
+/** Rows on screen, the overscan at each edge, and the few rows a list keeps for the next key. */
+const MOUNTED_LIMIT = 20;
+
+interface VirtualHost {
+  control: FormControl<City | null>;
+  items: WritableSignal<City[]>;
+  disabled: WritableSignal<(city: unknown) => boolean>;
+}
+
 export function describeVirtualSelectionContract(engine: string, kit: VirtualKit): void {
   function selectHost(items: City[], disabled: (city: City) => boolean = () => false) {
     @Component({
@@ -55,12 +77,12 @@ export function describeVirtualSelectionContract(engine: string, kit: VirtualKit
             <volt-virtual-options
               [items]="items()"
               [itemLabel]="label"
-              [itemDisabled]="disabled"
+              [itemDisabled]="disabled()"
               [itemSize]="30"
               [height]="120"
             >
               <ng-template let-city let-index="index">
-                <volt-select-item [value]="city" [index]="index" [disabled]="disabled(city)">
+                <volt-select-item [value]="city" [index]="index" [disabled]="disabled()(city)">
                   {{ city.name }}
                 </volt-select-item>
               </ng-template>
@@ -73,19 +95,20 @@ export function describeVirtualSelectionContract(engine: string, kit: VirtualKit
       readonly control = new FormControl<City | null>(null);
       readonly items = signal(items);
       readonly label = (city: unknown) => (city as City | null)?.name ?? '';
-      readonly disabled = (city: unknown) => disabled(city as City);
+      readonly disabled = signal((city: unknown) => disabled(city as City));
     }
     return Host;
   }
 
-  function comboboxHost(items: City[]) {
+  function comboboxHost(items: City[], disabled: (city: City) => boolean = () => false) {
     @Component({
       imports: [ReactiveFormsModule, kit.combobox],
       template: `
         <volt-combobox
           [formControl]="control"
-          [items]="items"
+          [items]="items()"
           [itemLabel]="label"
+          [itemDisabled]="disabled()"
           [itemSize]="30"
           virtual
           label="City"
@@ -94,8 +117,9 @@ export function describeVirtualSelectionContract(engine: string, kit: VirtualKit
     })
     class Host {
       readonly control = new FormControl<City | null>(null);
-      readonly items = items;
+      readonly items = signal(items);
       readonly label = (city: unknown) => (city as City | null)?.name ?? '';
+      readonly disabled = signal((city: unknown) => disabled(city as City));
     }
     return Host;
   }
@@ -250,5 +274,252 @@ export function describeVirtualSelectionContract(engine: string, kit: VirtualKit
         ).toBe(999)
       );
     });
+  });
+
+  for (const kind of ['select', 'combobox'] as const) {
+    // An editable field keeps plain Home and End for its caret in Quartz; Ctrl reaches the list in both.
+    const key = (name: 'Home' | 'End') =>
+      kind === 'select' ? `{${name}}` : `{Control>}{${name}}{/Control}`;
+    const host = (items: City[], disabled?: Disabled) =>
+      kind === 'select' ? selectHost(items, disabled) : comboboxHost(items, disabled);
+
+    /** Opens the list from the keyboard, which activates its first enabled row. */
+    async function open(items: City[], disabled?: Disabled) {
+      const user = userEvent.setup();
+      const { fixture } = await render(host(items, disabled));
+      const control = screen.getByRole('combobox', { name: 'City' });
+      if (kind === 'select') {
+        control.focus();
+        await user.keyboard('{Enter}');
+      } else {
+        await user.click(control);
+      }
+      if (items.length) await waitFor(() => expect(rowCount()).toBeGreaterThan(0));
+      // The list takes the keys once it has pointed at a row, one frame after the rows appear.
+      if (items.some(city => !disabled?.(city))) {
+        await waitFor(() => expect(activeOption(control)).not.toBeNull());
+      }
+      return { user, control, fixture, state: fixture.componentInstance as VirtualHost };
+    }
+
+    describe(`${engine}: ${kind} window and logical navigation`, () => {
+      for (const count of [0, 1, 100, 1_000, 10_000]) {
+        for (const [pattern, of] of Object.entries(DISABLED)) {
+          it(`${count} rows, ${pattern} disabled: mounts a bounded window and reaches both enabled ends`, async () => {
+            const items = cities(count);
+            const disabled = of(count);
+            const enabled = items.filter(city => !disabled(city));
+            const { user, control } = await open(items, disabled);
+            const bounded = () => expect(rowCount()).toBeLessThanOrEqual(MOUNTED_LIMIT);
+
+            bounded();
+            if (!enabled.length) {
+              await user.keyboard(`${key('End')}{ArrowDown}${key('Home')}{ArrowUp}`);
+              expect(activeOption(control)).toBeNull();
+              bounded();
+              return;
+            }
+            const first = enabled[0].name;
+            const last = enabled[enabled.length - 1].name;
+            await waitFor(() => expect(activeName(control)).toBe(first));
+
+            await user.keyboard(key('End'));
+            await waitFor(() => expect(activeName(control)).toBe(last));
+            bounded();
+            await user.keyboard('{ArrowDown}');
+            await waitFor(() => expect([first, last]).toContain(activeName(control)));
+
+            await user.keyboard(key('Home'));
+            await waitFor(() => expect(activeName(control)).toBe(first));
+            if (enabled.length > 1) {
+              await user.keyboard('{ArrowDown}');
+              await waitFor(() => expect(activeName(control)).toBe(enabled[1].name));
+            }
+            bounded();
+            const option = activeOption(control)!;
+            const id = Number(option.textContent!.trim().slice('City '.length));
+            expect(option.getAttribute('aria-posinset')).toBe(String(id + 1));
+            expect(option.getAttribute('aria-setsize')).toBe(String(count));
+          });
+        }
+      }
+
+      it('steps over a disabled run longer than the window', async () => {
+        const { user, control } = await open(cities(1_000), city => city.id > 2 && city.id < 900);
+
+        for (let step = 0; step < 3; step++) await user.keyboard('{ArrowDown}');
+        await waitFor(() => expect(activeName(control)).toBe('City 900'));
+        await user.keyboard('{ArrowUp}');
+        await waitFor(() => expect(activeName(control)).toBe('City 2'));
+      });
+
+      it('keeps the active row when rows before it change their disabled state', async () => {
+        const { user, control, fixture, state } = await open(cities(1_000), city => city.id < 500);
+        await user.keyboard('{ArrowDown}');
+        await waitFor(() => expect(activeName(control)).toBe('City 501'));
+
+        state.disabled.set(city => (city as City).id < 100);
+        await fixture.whenStable();
+
+        await waitFor(() => expect(activeName(control)).toBe('City 501'));
+        await user.keyboard(key('Home'));
+        await waitFor(() => expect(activeName(control)).toBe('City 100'));
+      });
+
+      it('never leaves the active reference on a row that became disabled', async () => {
+        const { user, control, fixture, state } = await open(cities(1_000));
+        await user.keyboard('{ArrowDown}{ArrowDown}');
+        await waitFor(() => expect(activeName(control)).toBe('City 2'));
+
+        state.disabled.set(city => (city as City).id === 2);
+        await fixture.whenStable();
+
+        await waitFor(() => expect(activeName(control)).not.toBe('City 2'));
+        await user.keyboard(key('End'));
+        await waitFor(() => expect(activeName(control)).toBe('City 999'));
+      });
+
+      it('opens at a selected row outside the first window, past a disabled prefix', async () => {
+        const user = userEvent.setup();
+        const items = cities(1_000);
+        const { fixture } = await render(host(items, city => city.id < 500));
+        const state = fixture.componentInstance as VirtualHost;
+        state.control.setValue(items[800]);
+        await fixture.whenStable();
+        const control = screen.getByRole('combobox', { name: 'City' });
+
+        await user.click(control);
+
+        await waitFor(() => expect(activeName(control)).toBe('City 800'));
+        expect(rowCount()).toBeLessThanOrEqual(MOUNTED_LIMIT);
+        await user.keyboard('{ArrowDown}');
+        await waitFor(() => expect(activeName(control)).toBe('City 801'));
+      });
+
+      it('replaces the collection while the list is scrolled', async () => {
+        const { user, control, fixture, state } = await open(cities(1_000));
+        await user.keyboard(key('End'));
+        await waitFor(() => expect(activeName(control)).toBe('City 999'));
+
+        state.items.set(cities(50).map(city => ({ id: city.id, name: `Town ${city.id}` })));
+        await fixture.whenStable();
+
+        await waitFor(() =>
+          expect(optionNames().every(name => name?.startsWith('Town'))).toBe(true)
+        );
+        expect(rowCount()).toBeLessThanOrEqual(MOUNTED_LIMIT);
+        await user.keyboard(key('End'));
+        await waitFor(() => expect(activeName(control)).toBe('Town 49'));
+      });
+
+      it('scrolls with the mouse without moving the keyboard position to another row', async () => {
+        const { user, control, fixture, state } = await open(cities(1_000));
+        for (let step = 0; step < 5; step++) await user.keyboard('{ArrowDown}');
+        await waitFor(() => expect(activeName(control)).toBe('City 5'));
+
+        const viewport = document.querySelector<HTMLElement>('[data-virtual-viewport]')!;
+        viewport.scrollTop = 15_000;
+        viewport.dispatchEvent(new Event('scroll'));
+        await fixture.whenStable();
+        expect(optionNames()).toContain('City 501');
+
+        // The reference names the row that is active, or nothing: never a row that only came into view.
+        expect([undefined, 'City 5']).toContain(activeName(control));
+        await user.keyboard('{Enter}');
+        expect([undefined, 5]).toContain(state.control.value?.id);
+      });
+
+      it('selects the row under the pointer, not the one with its number', async () => {
+        const { user, state } = await open(cities(1_000), city => city.id < 500 && city.id !== 3);
+
+        await user.click(screen.getByRole('option', { name: 'City 3' }));
+
+        await waitFor(() => expect(state.control.value?.id).toBe(3));
+      });
+    });
+  }
+
+  it(`${engine}: reads the disabled state of the collection once per change, not per key`, async () => {
+    const user = userEvent.setup();
+    let calls = 0;
+    await render(
+      selectHost(cities(10_000), city => {
+        calls++;
+        return city.id < 100;
+      })
+    );
+    const control = screen.getByRole('combobox', { name: 'City' });
+    control.focus();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(activeName(control)).toBe('City 100'));
+
+    calls = 0;
+    for (let step = 0; step < 20; step++) await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(activeName(control)).toBe('City 120'));
+    // Only the rows that were mounted on the way are asked again.
+    expect(calls).toBeLessThan(1_000);
+  });
+
+  it(`${engine}: a combobox that is not virtualized opens at its selected option too`, async () => {
+    const user = userEvent.setup();
+    @Component({
+      imports: [ReactiveFormsModule, kit.combobox],
+      template: `<volt-combobox [formControl]="control" [items]="items" label="City" />`,
+    })
+    class Host {
+      readonly control = new FormControl('Lviv');
+      readonly items = ['Kyiv', 'Odesa', 'Lviv', 'Dnipro'];
+    }
+    await render(Host);
+    const control = screen.getByRole('combobox', { name: 'City' });
+
+    await user.click(control);
+
+    await waitFor(() => expect(activeName(control)).toBe('Lviv'));
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(activeName(control)).toBe('Dnipro'));
+  });
+
+  it(`${engine}: navigates server results that do not contain the typed text`, async () => {
+    const user = userEvent.setup();
+    @Component({
+      imports: [ReactiveFormsModule, kit.combobox],
+      template: `
+        <volt-combobox
+          [items]="items"
+          [itemLabel]="name"
+          filterMode="manual"
+          virtual
+          label="City"
+        />
+      `,
+    })
+    class Host {
+      readonly items = cities(300);
+      readonly name = (city: unknown) => (city as City).name;
+    }
+    await render(Host);
+    const control = screen.getByRole('combobox', { name: 'City' });
+
+    await user.type(control, 'capital');
+    await waitFor(() => expect(activeName(control)).toBe('City 0'));
+    expect(activeOption(control)!.getAttribute('aria-setsize')).toBe('300');
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(activeName(control)).toBe('City 1'));
+  });
+
+  it(`${engine}: filters past a disabled prefix while open`, async () => {
+    const user = userEvent.setup();
+    await render(comboboxHost(cities(1_000), city => city.id < 500));
+    const control = screen.getByRole('combobox', { name: 'City' });
+    await user.click(control);
+    await waitFor(() => expect(activeName(control)).toBe('City 500'));
+
+    await user.type(control, 'City 99');
+    await waitFor(() => expect(optionNames()).toContain('City 999'));
+    await user.keyboard('{Control>}{Home}{/Control}');
+    await waitFor(() => expect(activeName(control)).toBe('City 990'));
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect((control as HTMLInputElement).value).toBe('City 990'));
   });
 }

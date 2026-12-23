@@ -21,6 +21,7 @@ import { cn } from '../../utils';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { focusRadioFromGroup } from '../../radio-group-focus';
+import { syncNgpControlStatus } from '../../ngp-control-status';
 
 @Component({
   selector: 'volt-radio-group',
@@ -97,6 +98,7 @@ export class VoltRadioGroup implements ControlValueAccessor {
   }
 
   constructor() {
+    syncNgpControlStatus(this.formControlState, this.isDisabled);
     forwardDescribedBy(
       this.ariaDescribedby,
       () => this.host.nativeElement,
@@ -133,6 +135,7 @@ export class VoltRadioGroup implements ControlValueAccessor {
 
   registerOnChange(fn: (value: string | null) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

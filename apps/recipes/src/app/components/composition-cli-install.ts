@@ -10,6 +10,7 @@ import { AvailabilityNote } from '@shared/components/availability-note';
 import { CopyButton } from '@shared/components/copy-button';
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import { BACKEND_STATUS } from '@shared/lib/backend-support.generated';
 import {
   COMPOSITIONS,
   type CompositionBackend,
@@ -86,7 +87,11 @@ import { ScrollRegion } from '@shared/components/scroll-region';
         "
       />
       @if (backend() === 'quartz') {
-        <app-prose class="block text-sm text-muted-foreground" [text]="t('gallery.cli.quartz')" />
+        @if (mode() === 'package') {
+          <code class="block break-words font-mono text-sm text-muted-foreground"
+            >import … from '{{ quartzEntry }}';</code
+          >
+        }
         <!-- The preview above is compiled once, with ng-primitives: the choice changes the command. -->
         <p class="text-sm text-muted-foreground" data-testid="preview-engine-note">
           {{ t('gallery.cli.previewEngine') }}
@@ -106,6 +111,7 @@ import { ScrollRegion } from '@shared/components/scroll-region';
 export class CompositionCliInstall {
   protected readonly t = injectAppI18n().t;
   protected readonly mode = inject(DistributionModeStore).mode;
+  protected readonly quartzEntry = BACKEND_STATUS.quartz.entryPoint;
 
   /** Catalog id: `blocks/hero`, `recipes/settings-form`, `starters/admin`. */
   readonly id = input.required<string>();

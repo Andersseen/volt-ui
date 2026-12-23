@@ -21,7 +21,9 @@ They are applied to the document root as `data-color`, `data-style` and a `.dark
 Import the themes once (see [Installation](?path=/docs/foundations-installation--docs)), then provide a theme at bootstrap:
 
 ```ts
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
+import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],

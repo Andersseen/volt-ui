@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  computed,
+  numberAttribute,
+} from '@angular/core';
 import { NgpAvatarFallback } from 'ng-primitives/avatar';
 import { cn } from '../../utils';
 
@@ -26,5 +32,5 @@ export class VoltAvatarFallback {
     )
   );
 
-  readonly delay = input<number>(0);
+  readonly delay = input<number, unknown>(0, { transform: numberAttribute });
 }

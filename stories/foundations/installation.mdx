@@ -8,9 +8,19 @@ Volt UI needs an Angular application with Tailwind CSS v4. There are two ways to
 
 ## Package mode
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Naming the CDK's major matters: npm would otherwise add the newest one, which an older Angular cannot install.
 
 Import Tailwind and the Volt themes once, in your global stylesheet:
 
@@ -24,6 +34,7 @@ The theme stylesheet registers the compiled component bundle as a Tailwind `@sou
 Import components where you use them:
 
 ```ts
+import { Component } from '@angular/core';
 import { VoltCard, VoltCardContent, VoltNativeButton } from '@voltui/components';
 
 @Component({
@@ -49,13 +60,15 @@ npx @voltui/cli add button card dialog
 The CLI copies the component source into your project (`src/app/ui` by default) and renames `Volt*` to `Ui*` and `volt-*` to `ui-*`. Copied components need these runtime dependencies:
 
 ```bash
-npm install ng-primitives class-variance-authority clsx tailwind-merge
+npm install ng-primitives @angular/cdk@22 class-variance-authority clsx tailwind-merge
 ```
+
+On Angular 21 use `@angular/cdk@21`; `volt add <component> --install` works the versions out for you.
 
 Copied components carry no CSS: the design tokens ship only in `@voltui/components`. Install it for its stylesheet, even if you import no TypeScript from it, and import the same two lines as in package mode.
 
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ## More

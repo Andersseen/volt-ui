@@ -86,8 +86,16 @@ There are two first-class ways to use it. Pick per project; both are supported f
 
 ### Package mode
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 ```css
@@ -101,6 +109,7 @@ on. Importing only `tailwindcss/theme.css` + `utilities.css` leaves native butto
 controls with the browser's own font, padding and colours.
 
 ```ts
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VoltCard, VoltCardContent, VoltNativeButton } from '@voltui/components';
 
@@ -133,6 +142,7 @@ npx @voltui/cli add button card dialog
 Use the copied components from your app:
 
 ```ts
+import { Component } from '@angular/core';
 import { UiButton } from './ui/button';
 
 @Component({
@@ -226,7 +236,9 @@ surface. Volt maps the active accent surface to `--muted` and its text to `--for
 ## 🧩 Component Catalog
 
 **44 components** across every common surface. Every component is labeled `stable` or `beta` —
-see **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**.
+see **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**. With the `sidebar` layout that makes the 45 families
+the CLI installs; the [gallery](https://voltui.dev/docs/components) shows 43, because `theme` and `sidebar`
+have their own guides.
 
 <sub>1.0 shipped 42 components, the Answer to the Ultimate Question of Life, the Universe, and
 Everything. 1.1 added <code>alert</code> and <code>spinner</code>, which ruined the joke exactly as
@@ -256,8 +268,16 @@ promised. We have made peace with that.</sub>
 `@voltui/components` is a first-class way to use Volt: import the same `Volt*` components the CLI
 copies, and get fixes and features through normal semver updates.
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 Import themes once — that single line is all Tailwind v4 needs:
@@ -282,9 +302,11 @@ default padding and `<volt-input class="w-24">` sizes the native input.
 Provide a theme at bootstrap:
 
 ```ts
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
+import { App } from './app/app';
 
-bootstrapApplication(AppComponent, {
+bootstrapApplication(App, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],
 });
 ```

@@ -21,8 +21,10 @@ A short hint shown on hover or keyboard focus.
 
 Install the package and import the parts you use (the full example below also shows services and types):
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ```ts
@@ -83,7 +85,7 @@ The Accessibility panel under each story runs axe-core against that story. It is
 
 Selector: <code>{"volt-tooltip-arrow"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"padding"}</code></td><td><code>{"number | undefined"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"hidden"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"padding"}</code> {"(transform: inline)"}</td><td><code>{"number | undefined"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"hidden"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr></tbody></table>
 
 ### VoltTooltipContent
 
@@ -95,7 +97,7 @@ Selector: <code>{"volt-tooltip-content"}</code>
 
 Selector: <code>{"[voltTooltip]"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"voltTooltip"}</code></td><td><code>{"NgpOverlayContent<unknown> | string | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NgpTooltipPlacement"}</code></td><td><code>{"'top'"}</code></td></tr><tr><td><code>{"offset"}</code></td><td><code>{"NgpOffset"}</code></td><td><code>{"8"}</code></td></tr><tr><td><code>{"delay"}</code></td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr><tr><td><code>{"closeDelay"}</code></td><td><code>{"number"}</code></td><td><code>{"100"}</code></td></tr><tr><td><code>{"flip"}</code></td><td><code>{"NgpFlip"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"shift"}</code></td><td><code>{"NgpShift"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"container"}</code></td><td><code>{"HTMLElement | string | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"showOnOverflow"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"context"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"useTextContent"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"trackPosition"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"position"}</code></td><td><code>{"NgpPosition | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"scrollBehavior"}</code></td><td><code>{"'reposition' | 'close'"}</code></td><td><code>{"'reposition'"}</code></td></tr><tr><td><code>{"cooldown"}</code></td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"voltTooltip"}</code></td><td><code>{"NgpOverlayContent<unknown> | string | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NgpTooltipPlacement"}</code></td><td><code>{"'top'"}</code></td></tr><tr><td><code>{"offset"}</code></td><td><code>{"NgpOffset"}</code></td><td><code>{"8"}</code></td></tr><tr><td><code>{"delay"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr><tr><td><code>{"closeDelay"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"100"}</code></td></tr><tr><td><code>{"flip"}</code></td><td><code>{"NgpFlip"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"shift"}</code></td><td><code>{"NgpShift"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"container"}</code></td><td><code>{"HTMLElement | string | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"showOnOverflow"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"context"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"useTextContent"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"trackPosition"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"position"}</code></td><td><code>{"NgpPosition | null"}</code></td><td><code>{"null"}</code></td></tr><tr><td><code>{"scrollBehavior"}</code></td><td><code>{"'reposition' | 'close'"}</code></td><td><code>{"'reposition'"}</code></td></tr><tr><td><code>{"cooldown"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr></tbody></table>
 
 ## Playground
 

@@ -7,10 +7,10 @@ order: 2
 
 Cada página termina con el panel de **código**. Encima del código, elige cómo usa Volt UI tu proyecto; el código, el botón de copiar y los comandos de instalación siguen esa elección.
 
-| Modo            | Importa Volt desde                | Nombres           | Instalación                                        |
-| --------------- | --------------------------------- | ----------------- | -------------------------------------------------- |
-| **Paquete npm** | `@voltui/components`              | `Volt*`, `volt-*` | `pnpm add @voltui/components` + paquetes indicados |
-| **Copia (CLI)** | `../ui/<componente>` (tus copias) | `Ui*`, `ui-*`     | `npx @voltui/cli add …` + paquetes indicados       |
+| Modo            | Importa Volt desde                | Nombres           | Instalación                                                                                |
+| --------------- | --------------------------------- | ----------------- | ------------------------------------------------------------------------------------------ |
+| **Paquete npm** | `@voltui/components`              | `Volt*`, `volt-*` | `pnpm add @voltui/components @angular/cdk@<versión mayor de Angular>` + paquetes indicados |
+| **Copia (CLI)** | `../ui/<componente>` (tus copias) | `Ui*`, `ui-*`     | `npx @voltui/cli add …` + paquetes indicados                                               |
 
 La elección se mantiene al pasar de una página a otra. Las dos versiones de cada entrada se compilan en CI, en un proyecto limpio, con los paquetes que instala un consumidor.
 
@@ -31,6 +31,7 @@ Usa el botón **Copiar**. Conserva el nombre del archivo y copia en la misma car
 ## 3. Úsalo
 
 ```ts
+import { Component } from '@angular/core';
 import { PricingTiers } from './pricing-tiers/pricing-tiers';
 
 @Component({

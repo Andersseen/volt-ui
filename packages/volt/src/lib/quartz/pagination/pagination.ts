@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { PaginationDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { currentPage, keepPaginationFocus } from '../../pagination-state';
 import { cn } from '../../utils';
 
 type PaginationAction = 'first' | 'previous' | 'next' | 'last';
@@ -33,7 +34,7 @@ type PaginationAction = 'first' | 'previous' | 'next' | 'last';
   hostDirectives: [PaginationDirective],
   host: {
     '[class]': 'classes()',
-    '[attr.data-page]': 'page()',
+    '[attr.data-page]': 'current()',
     '[attr.data-page-count]': 'pageCount()',
     '[attr.data-first-page]': "firstPage() ? '' : null",
     '[attr.data-last-page]': "lastPage() ? '' : null",
@@ -48,26 +49,33 @@ export class VoltPagination {
     cn('flex w-full items-center justify-center gap-1', this.class())
   );
 
-  /** The current page. A static `page="3"` is the initial page; `[(page)]` keeps it in sync. */
+  /**
+   * The current page, a number: `[page]="3"` sets it and `[(page)]` keeps it in sync. A page outside
+   * the collection is shown as the nearest one that exists; `page` itself changes, and `pageChange`
+   * fires, only when the user moves.
+   */
   readonly page = model<number>(1);
   readonly pageCount = input<number, unknown>(0, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   private readonly quartz = inject(PaginationDirective, { self: true });
 
+  protected readonly current = computed(() => currentPage(this.page(), this.pageCount()));
+
   /** On the first page (as the ng-primitives backend counts it: `page <= 1`). */
-  readonly firstPage = computed(() => this.page() <= 1);
+  readonly firstPage = computed(() => this.current() <= 1);
   /** On the last page (`page >= pageCount`). */
-  readonly lastPage = computed(() => this.page() >= this.pageCount());
+  readonly lastPage = computed(() => this.current() >= this.pageCount());
   /** The whole control is disabled (also when there is no page). */
   readonly isDisabled = computed(() => this.quartz.isDisabled());
 
   constructor() {
+    keepPaginationFocus(computed(() => this.quartz.page()));
     // `pageCount` / `disabled` are Volt inputs; the directive reads them as its own.
     overrideQuartzInput(this.quartz, 'pageCount', this.pageCount);
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
     effect(() => {
-      const page = this.page();
+      const page = this.current();
       untracked(() => {
         if (this.quartz.page() !== page) this.quartz.page.set(page);
       });
@@ -80,7 +88,7 @@ export class VoltPagination {
   }
 
   isCurrent(page: number): boolean {
-    return this.page() === page;
+    return this.current() === page;
   }
 
   /** A user action: Quartz applies it, the resulting page becomes Volt's value. */
@@ -88,6 +96,6 @@ export class VoltPagination {
     if (typeof target === 'number') this.quartz.setPage(target, undefined, event);
     else this.quartz[target](event);
     const page = this.quartz.page();
-    if (page !== this.page()) this.page.set(page);
+    if (page !== this.current()) this.page.set(page);
   }
 }

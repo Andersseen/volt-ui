@@ -181,7 +181,10 @@ try {
   before = tree(edited.ui);
   out = volt(NEW, edited.dir, ['add', 'radio'], 1);
   check(
-    same(before, tree(edited.ui)) && !out.includes('not edited since'),
+    // Other helpers the component needs may be untouched and are named as such; this one may not be.
+    same(before, tree(edited.ui)) &&
+      out.includes('volt-ids.ts') &&
+      !/volt-ids\.ts[^\n]*not edited since/.test(out),
     'an edited helper stops the add without claiming it was untouched'
   );
 

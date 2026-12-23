@@ -43,7 +43,7 @@ describe('CompositionCliInstall', () => {
     expect(
       screen.getByText('npx @voltui/cli starter add admin --mode=package --base=quartz')
     ).toBeInTheDocument();
-    expect(screen.getAllByText('@voltui/components/quartz').length).toBeGreaterThan(0);
+    expect(screen.getByText("import … from '@voltui/components/quartz';")).toBeInTheDocument();
     // The preview is not switched by this choice, and the panel says so.
     expect(screen.getByTestId('preview-engine-note')).toHaveTextContent(
       'The live preview on this page always runs on ng-primitives.'

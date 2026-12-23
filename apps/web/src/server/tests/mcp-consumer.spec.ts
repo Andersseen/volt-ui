@@ -296,7 +296,9 @@ describe('MCP version context and compositions', () => {
     expect(body.map((c: { id: string }) => c.id).sort()).toEqual(expected.map(c => c.id).sort());
     expect(
       body.every((c: { install: { package: { command: string } } }) =>
-        c.install.package.command.startsWith('npm install @voltui/components')
+        c.install.package.commandByAngular['Angular 21.2+'].startsWith(
+          'npm install @voltui/components @angular/cdk@21'
+        )
       )
     ).toBe(true);
   });
@@ -401,7 +403,8 @@ describe('MCP version context and compositions', () => {
     // the capabilities that ship it, so an agent can tell whether the consumer's npm version has it.
     expect(asyncSearch.backends.supported).toEqual(['ng-primitives', 'quartz']);
     expect(asyncSearch.backends.unsupported).toEqual({});
-    expect(asyncSearch.backends.quartz.status).toBe('stable');
+    expect(asyncSearch.backends.quartz.backendMaturity).toBe('experimental');
+    expect(asyncSearch.backends.quartz.status).toBe('experimental');
     expect(asyncSearch.backends.quartz.components.id).toBe(
       'components.quartz-composition-coverage'
     );

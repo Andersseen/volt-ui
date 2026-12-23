@@ -24,6 +24,7 @@ import {
   type StarterManifestEntry,
 } from '../../../../../../packages/shared/lib/compositions.generated';
 import { RELEASE_CAPABILITIES } from '../../../../../../packages/shared/lib/release-capabilities';
+import { installByAngular, installCommand, quartzStatus } from './backend';
 import { capabilityReport } from './consumer-context';
 import { createRanker, type Confidence } from './ranking';
 import { COMPOSITION_CUES } from './intent-vocabulary';
@@ -60,7 +61,7 @@ function backendSupport(entry: {
     componentFamilies: entry.componentClosure,
     quartz: quartz
       ? {
-          status: 'stable',
+          ...quartzStatus(),
           packageImport: '@voltui/components/quartz',
           packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
           components: capabilityReport(
@@ -77,7 +78,6 @@ function backendSupport(entry: {
               'cli.composition-backends'
             )
           ),
-          angular: 'Quartz Headless installs on Angular 21.2+ and 22 with strict peer resolution.',
         }
       : {
           status: 'unsupported',
@@ -116,7 +116,9 @@ function cliInstall(
         ...(components.length
           ? [`CLI-copy mode: npx @voltui/cli add ${components.join(' ')}`]
           : []),
-        'package mode: npm install @voltui/components',
+        ...Object.entries(installByAngular('ng-primitives')).map(
+          ([angular, command]) => `package mode, ${angular}: ${command}`
+        ),
       ],
     },
   };
@@ -154,15 +156,14 @@ export function describeComposition(entry: CompositionManifestEntry) {
     backends: backendSupport(entry),
     install: {
       package: {
-        command: ['npm install @voltui/components', ...packages].join(' '),
+        command: installCommand('ng-primitives', packages),
+        commandByAngular: installByAngular('ng-primitives', packages),
         imports: '@voltui/components',
         ...(entry.backends.includes('quartz')
           ? {
               quartz: {
-                command: [
-                  'npm install @voltui/components @quartz-headless/core @quartz-headless/primitives',
-                  ...packages,
-                ].join(' '),
+                command: installCommand('quartz', packages),
+                commandByAngular: installByAngular('quartz', packages),
                 imports: '@voltui/components/quartz',
               },
             }

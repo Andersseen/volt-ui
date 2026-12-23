@@ -24,6 +24,7 @@ import {
 import { textareaVariants, type TextareaVariants } from './variants';
 import { injectVoltId } from '../../volt-ids';
 import { cn } from '../../utils';
+import { VoltControlStatus } from '../../ngp-control-status';
 
 /**
  * Multi-line text input bound with `[(value)]`, `formControl` or `ngModel`.
@@ -34,7 +35,7 @@ import { cn } from '../../utils';
 @Component({
   selector: 'volt-textarea',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpTextarea, VoltAriaInvalid],
+  imports: [VoltControlStatus, NgpTextarea, VoltAriaInvalid],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -140,6 +141,7 @@ export class VoltTextarea implements ControlValueAccessor {
 
   registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

@@ -13,7 +13,7 @@ order: 1
 
 <!-- backend-coverage:start -->
 
-The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 45 of the 45 component families: 34 with their own implementation and 11 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless declares Angular 21 peers, so Angular 22 needs `--legacy-peer-deps` with npm.
+The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 45 of the 45 component families: 34 with their own implementation and 11 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless 0.20.0 installs on Angular 21.2+ and 22 with npm's normal peer resolution.
 
 <!-- backend-coverage:end -->
 
@@ -25,9 +25,19 @@ There are three ways to use Volt UI components in your project:
 
 Install the library directly from npm and import components in your project.
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
 ```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Keep `@angular/cdk` at your application's Angular major: npm would otherwise pick the newest one, which an older Angular cannot install.
 
 ```css
 @import 'tailwindcss';
@@ -73,15 +83,25 @@ Before using Volt UI components, ensure you have the following dependencies inst
 
 Runtime dependencies are included automatically. Import the theme CSS once in your global stylesheet.
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 ### CLI / Copy & Paste — runtime deps
 
 ```bash
-npm install ng-primitives class-variance-authority clsx tailwind-merge
+npm install ng-primitives @angular/cdk@22 class-variance-authority clsx tailwind-merge
 ```
+
+On Angular 21 use `@angular/cdk@21`. `volt add <component> --install` works the versions out for you.
 
 Copied components carry no CSS. Copy the theme as files you own with `volt theme add` (CLI 1.5.0+), so a copy-only application does not depend on `@voltui/components`, and import it after Tailwind:
 

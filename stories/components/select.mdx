@@ -23,8 +23,10 @@ A custom listbox-based select with single and multiple selection, plus a styled 
 
 Install the package and import the parts you use (the full example below also shows services and types):
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ```ts
@@ -118,7 +120,7 @@ Selector: <code>{"volt-select-content"}</code>
 
 Selector: <code>{"volt-select-item"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"value"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"index"}</code></td><td><code>{"number | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"value"}</code></td><td><code>{"unknown"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"index"}</code> {"(transform: inline)"}</td><td><code>{"number | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
 
 ### VoltSelectLabel
 

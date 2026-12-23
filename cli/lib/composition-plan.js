@@ -486,7 +486,11 @@ function planComposition({
           { range: meta.range, tested: null },
         ])
       ),
-      [COMPONENTS_PACKAGE]: { range: requirement.range, tested: null },
+      [COMPONENTS_PACKAGE]: {
+        range: requirement.range,
+        tested: null,
+        angular: Object.keys((manifest.runtime && manifest.runtime.angular) || {}),
+      },
     },
   };
   const sources = [

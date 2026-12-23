@@ -8,6 +8,7 @@ import {
   output,
   untracked,
   viewChild,
+  numberAttribute,
 } from '@angular/core';
 import { ComboboxOptionDirective } from '@quartz-headless/primitives';
 import { cn } from '../../utils';
@@ -48,7 +49,9 @@ export class VoltComboboxOption {
 
   readonly value = input.required<unknown>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly index = input<number | undefined>();
+  readonly index = input<number | undefined, unknown>(undefined, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   /** Set by a virtualized `volt-combobox`: the key of this option in the whole collection. */
   readonly virtualKey = input<string | null>(null);
   /** Emits when the option becomes the active (highlighted) one. */

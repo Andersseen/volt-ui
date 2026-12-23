@@ -5,7 +5,7 @@ verification or for plan 08 (2026-11-27): no VoiceOver, NVDA or TalkBack session
 agent that implemented it, and simulated output is not evidence. Plan 13 (2026-12-03) added rows 19–21;
 no session was run for them either, nor for rows 22–27 (plan 14), 28 (plan 15, 2026-12-04) or 29–31 (plan 21,
 2026-12-11). Rows 32–36 were added by plan 22, 37–38 by plan 23 and 39–44 by plan 24 (2026-12-12), and no session
-was run for any of them. **All 44 rows are open.** Rows are numbered by identity, not by position;
+was run for any of them. Rows 45–47 were added by plan 29 (2026-12-23), also without a session. **All 47 rows are open.** Rows are numbered by identity, not by position;
 `scripts/manual-a11y-checklist.spec.mjs` fails when the count above and the rows below disagree. Automated
 evidence (axe, ARIA assertions, keyboard and focus in three browser engines) is in
 [`headless-contract-verification.md`](headless-contract-verification.md); it does not replace this.
@@ -140,6 +140,17 @@ Fixtures are those of `pnpm test:e2e:contracts`. The admin application (`e2e/qua
 | 42  | Failed save and retry    | Admin app: edit a customer and save (the first save of a session fails), then "Retry"                                                                                       | The error is announced assertively once with its text; the pending state is announced; success is polite                                                           |
 | 43  | Nested overlays          | Admin app: Drawer → Select, then a row menu → delete confirmation; Escape at each depth                                                                                     | One layer closes per Escape; focus returns to what opened that layer                                                                                               |
 | 44  | Keyboard only, no reader | Run the whole admin workflow with the keyboard in Safari, Firefox and Chrome, at 320 px and 1280 px                                                                         | Every step is reachable; focus is always visible and never lost to the page body after a dialog, drawer, menu, select or toast closes                              |
+
+## Plan 29 additions (replaced controls, long lists, pagination) — NOT TESTED
+
+Serve `/two-engine.html#ng-primitives/hardening` and `/two-engine.html#quartz/hardening` with
+`pnpm exec vite --config e2e/consumer/vite.config.ts --port 5185`. Run each row in both, with VoiceOver + Safari and NVDA + Firefox.
+
+| #   | Component             | Steps                                                                                                           | Expected announcement / behaviour                                                                                                    |
+| --- | --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 45  | Replaced form control | Read "Email" (disabled), press "Replace controls", go back to "Email", leave it empty with Tab, return and type | "Dimmed" / "unavailable" at first, then editable; "invalid entry" and "Email is required" once; neither after typing                 |
+| 46  | Disabled ends         | In "Row", open the list, press Ctrl+Home, Ctrl+End, ArrowUp, Enter                                              | "Row 4000, 4001 of 10000", "Row 5999, 6000 of 10000", "Row 5998"; the input then reads "Row 5998"; no silence while the list scrolls |
+| 47  | Pagination end        | Focus "Next page", press Enter to reach the last page                                                           | The new page button is read as the current page; focus is not lost to the page body                                                  |
 
 ## Plan 13 additions (Form Field with Checkbox, Switch and Select) — NOT TESTED
 

@@ -13,6 +13,7 @@ import {
   providePaginationState,
 } from 'ng-primitives/pagination';
 import { mirrorValue } from '../../mirror-value';
+import { currentPage, keepPaginationFocus } from '../../pagination-state';
 import { cn } from '../../utils';
 
 @Component({
@@ -38,9 +39,9 @@ export class VoltPagination {
   );
 
   /**
-   * The current page. A static `page="3"` is the initial page; `[(page)]` keeps it in sync. Volt
-   * owns it and mirrors it into the primitive without ever binding the primitive's own `page`
-   * input, which would pin the component to the first value it was given (see mirror-value.ts).
+   * The current page, a number: `[page]="3"` sets it and `[(page)]` keeps it in sync. A page outside
+   * the collection is shown as the nearest one that exists; `page` itself changes, and `pageChange`
+   * fires, only when the user moves.
    */
   readonly page = model<number>(1);
   readonly pageCount = input<number, unknown>(0, { transform: numberAttribute });
@@ -48,9 +49,14 @@ export class VoltPagination {
 
   private readonly state = injectPaginationState();
 
+  private readonly current = computed(() => currentPage(this.page(), this.pageCount()));
+
   constructor() {
+    keepPaginationFocus(computed(() => this.state().page()));
+    // Volt owns the page and mirrors it into the primitive without ever binding the primitive's own
+    // `page` input, which would pin the component to the first value it was given (mirror-value.ts).
     mirrorValue(
-      this.page,
+      this.current,
       () => {
         const state = this.state();
         return {

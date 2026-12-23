@@ -65,12 +65,15 @@ function common(pkg) {
   }
   if (!pkg.files.includes('README.md')) return null;
   const readme = pkg.read('README.md');
-  if (!readme.startsWith(`# ${pkg.name}\n`)) problem(pkg.name, 'README does not open with its name');
+  if (!readme.startsWith(`# ${pkg.name}\n`))
+    problem(pkg.name, 'README does not open with its name');
   for (const match of readme.match(PINNED) ?? []) {
     problem(pkg.name, `README pins ${match}: use the unversioned name or @latest`);
   }
   for (const { body } of fences(readme)) {
     for (const [, specifier] of body.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
+      // The reader's own root component, where `ng new` puts it: main.ts has to import it.
+      if (specifier === './app/app') continue;
       if (specifier === 'volt' || specifier.startsWith('@shared/') || specifier.startsWith('.')) {
         problem(pkg.name, `README imports the workspace-only path '${specifier}'`);
       }
@@ -104,7 +107,11 @@ function checkComponents(pkg) {
   }
   const quartzRange = manifest.peerDependencies?.['@quartz-headless/primitives'];
   const quartzVersion = /Quartz Headless (\d+\.\d+\.\d+)/.exec(block[0])?.[1];
-  if (!quartzRange || !quartzVersion || !quartzRange.includes(quartzVersion.replace(/\.\d+$/, ''))) {
+  if (
+    !quartzRange ||
+    !quartzVersion ||
+    !quartzRange.includes(quartzVersion.replace(/\.\d+$/, ''))
+  ) {
     problem(pkg.name, `README names Quartz ${quartzVersion}; the peer range is ${quartzRange}`);
   }
   const angular = manifest.peerDependencies?.['@angular/core'] ?? '';

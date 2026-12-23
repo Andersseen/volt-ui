@@ -9,6 +9,7 @@ import {
   input,
   type TemplateRef,
   untracked,
+  numberAttribute,
 } from '@angular/core';
 import { NavigationMenuTriggerDirective } from '@quartz-headless/primitives';
 import { cn } from '../../utils';
@@ -82,7 +83,7 @@ export class VoltNavigationMenuTrigger {
 
   readonly content = input.required<TemplateRef<unknown>>();
   readonly placement = input<NavigationMenuPlacement>('bottom-start');
-  readonly offset = input<number>(4);
+  readonly offset = input<number, unknown>(4, { transform: numberAttribute });
   readonly flip = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 

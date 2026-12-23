@@ -9,69 +9,9 @@ import {
   type Signal,
 } from '@angular/core';
 import { NgControl } from '@angular/forms';
+import { trackControl, type VoltControlStatus } from '../../form-control-state';
 
-/** Forms status of a control: `null` while there is no Forms control to read it from. */
-export interface VoltControlStatus {
-  readonly valid: boolean | null;
-  readonly invalid: boolean | null;
-  readonly pristine: boolean | null;
-  readonly dirty: boolean | null;
-  readonly touched: boolean | null;
-  readonly pending: boolean | null;
-  readonly disabled: boolean | null;
-}
-
-const NO_STATUS: VoltControlStatus = {
-  valid: null,
-  invalid: null,
-  pristine: null,
-  dirty: null,
-  touched: null,
-  pending: null,
-  disabled: null,
-};
-
-function readStatus(control: NgControl | null): VoltControlStatus {
-  if (!control?.control) return NO_STATUS;
-  return {
-    valid: control.valid,
-    invalid: control.invalid,
-    pristine: control.pristine,
-    dirty: control.dirty,
-    touched: control.touched,
-    pending: control.pending,
-    disabled: control.disabled,
-  };
-}
-
-/** A signal of an `NgControl`'s status, refreshed on every event of its control. */
-function trackStatus(
-  control: Signal<NgControl | null>,
-  injector: Injector
-): {
-  status: Signal<VoltControlStatus>;
-  errors: Signal<readonly string[]>;
-} {
-  const version = signal(0);
-  effect(
-    onCleanup => {
-      const subscription = control()?.control?.events.subscribe(() => version.update(v => v + 1));
-      onCleanup(() => subscription?.unsubscribe());
-    },
-    { injector }
-  );
-  return {
-    status: computed(() => {
-      version();
-      return readStatus(control());
-    }),
-    errors: computed(() => {
-      version();
-      const errors = control()?.errors;
-      return errors ? Object.keys(errors) : [];
-    }),
-  };
-}
+export type { VoltControlStatus };
 
 /** The `data-*` status hooks the Volt classes and consumers style a form field's parts with. */
 export function statusAttributes(status: VoltControlStatus | null): Record<string, string | null> {
@@ -109,10 +49,10 @@ export class VoltFormFieldState {
   /** The id of the field's control, the target of its labels' `for`. */
   readonly formControl = computed(() => this.registrations().at(-1)?.id ?? null);
   private readonly ngControl = computed(() => this.registrations().at(-1)?.control ?? null);
-  private readonly tracked = trackStatus(this.ngControl, this.injector);
+  private readonly tracked = trackControl(this.ngControl, this.injector);
   readonly status = this.tracked.status;
   /** Keys of the failing validators. */
-  readonly errors = this.tracked.errors;
+  readonly errors = computed(() => Object.keys(this.tracked.errors() ?? {}));
   /** `true` / `false` with a Forms control, `null` without one (then an error is shown as-is). */
   readonly invalid = computed(() => this.status().invalid);
 
@@ -157,6 +97,7 @@ export function injectVoltFormControl(id: () => string): {
   readonly labelledBy: Signal<string | null>;
   readonly describedBy: Signal<string | null>;
   readonly status: Signal<VoltControlStatus>;
+  readonly directive: Signal<NgControl | null>;
 } {
   const field = injectVoltFormField();
   const injector = inject(Injector);
@@ -172,7 +113,7 @@ export function injectVoltFormControl(id: () => string): {
     });
     onCleanup(() => field?.removeFormControl(current));
   });
-  const { status } = trackStatus(control, injector);
+  const { status } = trackControl(control, injector);
   return {
     field,
     labelledBy: computed(() => {
@@ -184,5 +125,6 @@ export function injectVoltFormControl(id: () => string): {
       return descriptions.length ? descriptions.join(' ') : null;
     }),
     status,
+    directive: control.asReadonly(),
   };
 }

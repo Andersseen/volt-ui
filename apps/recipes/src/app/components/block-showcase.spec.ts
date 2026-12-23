@@ -85,9 +85,9 @@ describe('BlockShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /block source/i })).toBeInTheDocument();
-    // The CLI composition command, the source, and the install command shown above the source.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(3);
-    expect(screen.getByText(/^pnpm add @voltui\/components/)).toBeInTheDocument();
+    // The CLI composition command, the source, and an install command for each Angular major above it.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
+    expect(screen.getAllByText(/^pnpm add @voltui\/components/)).toHaveLength(2);
   });
 });
 
@@ -110,8 +110,8 @@ describe('BlockShowcase with sibling files', () => {
     await render(HostWithData, { providers: [provideRouter([])] });
 
     expect(screen.getByRole('heading', { name: 'contact-map.data.ts' })).toBeInTheDocument();
-    // CLI command, source, install command, and the data file: each copyable on its own.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
+    // CLI command, source, an install command per Angular major, and the data file: each copyable on its own.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(5);
   });
 
   it('copies exactly the complete block it shows, in the package a consumer installs', async () => {

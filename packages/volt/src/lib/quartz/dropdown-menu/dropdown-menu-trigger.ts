@@ -1,4 +1,5 @@
 import {
+  numberAttribute,
   booleanAttribute,
   computed,
   DestroyRef,
@@ -77,8 +78,8 @@ export class VoltDropdownMenuTrigger {
   readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly triggers = input<VoltMenuTriggerType[]>(['click', 'enter', 'arrowkey']);
-  readonly showDelay = input(0);
-  readonly hideDelay = input(0);
+  readonly showDelay = input<number, unknown>(0, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(0, { transform: numberAttribute });
 
   /** The menu opened. */
   readonly opened = output<void>();

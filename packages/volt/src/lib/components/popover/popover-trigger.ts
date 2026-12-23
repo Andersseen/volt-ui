@@ -1,4 +1,4 @@
-import { booleanAttribute, Directive, input, output } from '@angular/core';
+import { numberAttribute, booleanAttribute, Directive, input, output } from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import type { NgpPopoverPlacement } from 'ng-primitives/popover';
 import type { NgpFlip, NgpOffset, NgpOverlayContent, NgpShift } from 'ng-primitives/portal';
@@ -38,8 +38,8 @@ export class VoltPopoverTrigger {
    * is 4 px: the value declared here states it, it does not set it.
    */
   readonly offset = input<NgpOffset>(4);
-  readonly showDelay = input(0);
-  readonly hideDelay = input(0);
+  readonly showDelay = input<number, unknown>(0, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(0, { transform: numberAttribute });
   readonly flip = input<NgpFlip>(true);
   readonly shift = input<NgpShift>(true);
   readonly container = input<HTMLElement | string | null>(null);
@@ -47,7 +47,7 @@ export class VoltPopoverTrigger {
   readonly context = input<unknown>(undefined);
   readonly anchor = input<HTMLElement | null>(null);
   readonly trackPosition = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly cooldown = input(0);
+  readonly cooldown = input<number, unknown>(0, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly closeOnEscape = input<boolean, unknown>(true, { transform: booleanAttribute });

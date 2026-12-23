@@ -34,7 +34,7 @@ If unclear, ask — do not guess, and never add the other mode's folder or impor
 ## Package mode
 
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@<your Angular major>
 ```
 
 Peer dependencies (`@angular/core`, `common`, `forms`, `router`, `cdk`) are declared by the package; install `@angular/cdk` yourself at the same major as `@angular/core`. Import the theme CSS and, optionally,
@@ -76,7 +76,7 @@ right package, keeps compatible versions and never upgrades Angular. Do not inst
 
 ## Headless backend: ng-primitives or Quartz
 
-A separate choice from the mode. ng-primitives is the default; Quartz is opt-in for every family,
+A separate choice from the mode. ng-primitives is the default; Quartz is opt-in and **experimental** (the engine, not the component API) for every family,
 composition and starter, with the same selectors, inputs, classes and themes. Keep what the project
 has; ask when new. Quartz projects have `"base": "quartz"` in `volt.json` or import
 `@voltui/components/quartz`.
@@ -131,7 +131,7 @@ replace `@import 'tailwindcss'` with `theme.css` + `utilities.css` (that drops p
 - Detect the mode first: `@voltui/components` (package: `Volt*`, `volt-*`) or a copied `ui/` folder (copy: `Ui*`, `ui-*`). Never mix them; `'volt'` is not importable in a consumer.
 - Docs and MCP describe the source; check `get_project_info` (`publishedOnNpm`, unreleased capabilities) and pass the installed versions. Never recommend an unpublished version.
 - Page sections, app shells, workflows and whole apps: `find_compositions` first; install with `volt composition add <id> --dry-run` / `volt starter add <name>` when the CLI has it (else its manual fallback), keep customised components, then connect your data, routes and theme yourself.
-- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components`. Backend: ng-primitives by default; Quartz is opt-in (`--base=quartz`, or `@voltui/components/quartz` plus `@quartz-headless/core` and `primitives`); never mix engines.
+- Copy mode: `npx @voltui/cli add <name> [--path=<dir>] [--install] [--track]` (installs only what the copy imports); package mode: `npm install @voltui/components @angular/cdk@<your Angular major>`. Backend: ng-primitives by default; Quartz is opt-in (`--base=quartz`, or `@voltui/components/quartz` plus `@quartz-headless/core` and `primitives`); never mix engines.
 - Before updating an edited copy: `npx @voltui/cli@<version> diff <name>` (read-only, local → that CLI's source); apply hunks by hand, never `--force` over edits.
 - CSS: the full `@import 'tailwindcss'` (with preflight, which Volt is styled on), then one theme: `@voltui/components/themes.css`, or in copy mode the files `volt theme add` wrote (CLI 1.5.0+).
 - Pass the project's mode (`package` | `copy`) to the MCP tools to get matching selectors and imports.

@@ -14,6 +14,7 @@ import {
   signal,
   TemplateRef,
   untracked,
+  numberAttribute,
 } from '@angular/core';
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { TooltipDirective } from '@quartz-headless/primitives';
@@ -80,8 +81,8 @@ export class VoltTooltip {
   readonly shift = input<VoltOverlayShift>(true);
   readonly container = input<VoltOverlayContainer>(null);
   readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
-  readonly delay = input<number>(300);
-  readonly closeDelay = input<number>(100);
+  readonly delay = input<number, unknown>(300, { transform: numberAttribute });
+  readonly closeDelay = input<number, unknown>(100, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   /** The `$implicit` of a template tooltip, delivered as a signal (`let-label`, then `label()`). */
   readonly context = input<unknown>(undefined);

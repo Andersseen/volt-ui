@@ -208,6 +208,7 @@ export class VoltSlider implements ControlValueAccessor, AfterViewChecked {
 
   registerOnChange(fn: (value: number) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

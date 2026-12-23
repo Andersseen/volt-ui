@@ -44,10 +44,15 @@ import {
   type ConsumerVersions,
 } from './mcp/consumer-context';
 import { findCompositions } from './mcp/compositions';
+import { BACKEND_STATUS } from '../../../../../packages/shared/lib/backend-support.generated';
+import { packageInstalls } from '../../../../../packages/shared/lib/install-commands';
 import { createRanker } from './mcp/ranking';
 import {
+  installByAngular,
+  installCommand,
   quartzApi,
   quartzNotes,
+  quartzStatus,
   toQuartzCopyNames,
   toQuartzText,
   usesMissingApi,
@@ -180,14 +185,19 @@ function buildSystemContext(): string {
     '## Detect two independent choices before writing code',
     '',
     '1. Distribution: **package** (`@voltui/components`) or **copy-and-own** (source copied by `@voltui/cli` into `src/app/ui`).',
-    '2. Headless backend: **ng-primitives** (default) or **Quartz Headless** (opt-in; `volt.json` has `"base": "quartz"`, or the code imports `@voltui/components/quartz`). Selectors, inputs, classes and themes are the same on both; neither is required. Never mix them.',
+    '2. Headless backend: **ng-primitives** (default) or **Quartz Headless** (opt-in, ' +
+      BACKEND_STATUS.quartz.maturity +
+      '; `volt.json` has `"base": "quartz"`, or the code imports `@voltui/components/quartz`). Selectors, inputs, classes and themes are the same on both; neither is required. Never mix them.',
     '',
     '## Installation',
     '',
     '### Package',
     '',
     '```bash',
-    'npm install @voltui/components',
+    ...packageInstalls('ng-primitives').flatMap(({ angular, command }) => [
+      `# Angular ${angular}`,
+      command,
+    ]),
     '# Quartz backend only:',
     'npm install @quartz-headless/core @quartz-headless/primitives',
     '```',
@@ -302,8 +312,10 @@ const projectInfo = {
     available: ['ng-primitives', 'quartz'],
     note: 'Same selectors, inputs, classes and themes on both. Choose with `backend` in the tools; never mix them in one application.',
     quartz: {
-      packageImport: '@voltui/components/quartz',
-      packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
+      ...quartzStatus(),
+      packageImport: BACKEND_STATUS.quartz.entryPoint,
+      packages: BACKEND_STATUS.quartz.packages,
+      packageRanges: BACKEND_STATUS.quartz.packageRanges,
       cli: 'npx @voltui/cli init --base=quartz',
     },
   },
@@ -315,7 +327,8 @@ const projectInfo = {
     agent: '@voltui/agent',
   },
   install: {
-    npm: 'npm install @voltui/components',
+    npm: installCommand('ng-primitives'),
+    npmByAngular: installByAngular('ng-primitives'),
     cli: 'npx @voltui/cli init',
     agent: 'npx @voltui/agent',
   },
@@ -743,7 +756,7 @@ export function createMcpServer(): McpServer {
         logging: {},
       },
       instructions:
-        'Volt UI is an Angular component library inspired by shadcn/ui, with two headless backends: ng-primitives (default) and Quartz (opt-in, `@voltui/components/quartz` or `--base=quartz`). ' +
+        'Volt UI is an Angular component library inspired by shadcn/ui, with two headless backends: ng-primitives (default) and Quartz (opt-in, experimental, `@voltui/components/quartz` or `--base=quartz`). ' +
         "Before writing code, read the project's distribution (package or copy) and backend, and pass them as `mode` and `backend` to the tools. " +
         'Use the tools, resources, and prompts here to generate correct selectors, import paths, and usage examples.',
     }

@@ -44,8 +44,18 @@ npx @voltui/cli add input
 
 Або імпортуйте його з пакета:
 
+Для Angular 22:
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
+
+Для Angular 21.2 або новішої версії 21:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Тримайте `@angular/cdk` на тій самій мажорній версії, що й Angular: інакше npm обере найновішу, яку старіший Angular не може встановити.
 
 ::demo[source-input]

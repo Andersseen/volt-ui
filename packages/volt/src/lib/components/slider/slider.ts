@@ -28,6 +28,7 @@ import { injectFormControlState } from '../../form-control-state';
 import { cn } from '../../utils';
 import { injectNgpThumbField } from '../../ngp-thumb-field';
 import { injectVoltId } from '../../volt-ids';
+import { syncNgpControlStatus } from '../../ngp-control-status';
 
 @Component({
   selector: 'volt-slider',
@@ -127,6 +128,7 @@ export class VoltSlider implements ControlValueAccessor {
   protected onTouched: () => void = () => {};
 
   constructor() {
+    syncNgpControlStatus(this.formControlState, this.isDisabled);
     effect(() => {
       this.state().setDisabled(this.isDisabled());
     });
@@ -161,6 +163,7 @@ export class VoltSlider implements ControlValueAccessor {
 
   registerOnChange(fn: (value: number) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

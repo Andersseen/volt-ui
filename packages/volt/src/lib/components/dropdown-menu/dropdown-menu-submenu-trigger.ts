@@ -4,6 +4,7 @@ import {
   Component,
   input,
   computed,
+  numberAttribute,
 } from '@angular/core';
 import { NgpMenuItem, NgpSubmenuTrigger } from 'ng-primitives/menu';
 import type { NgpMenuPlacement } from 'ng-primitives/menu';
@@ -35,7 +36,7 @@ import { cn } from '../../utils';
 export class VoltDropdownMenuSubmenuTrigger {
   readonly submenu = input<NgpOverlayContent<unknown> | undefined>(undefined);
   readonly placement = input<NgpMenuPlacement>('right-start');
-  readonly offset = input<number>(4);
+  readonly offset = input<number, unknown>(4, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** Classes for the inner element, merged over the defaults with `cn()`. */

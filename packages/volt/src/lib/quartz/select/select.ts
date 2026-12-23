@@ -301,6 +301,7 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
 
   registerOnChange(fn: (value: unknown) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

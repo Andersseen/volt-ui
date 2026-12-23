@@ -6,6 +6,7 @@ import {
   output,
   computed,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { NgpComboboxOption } from 'ng-primitives/combobox';
 import { cn } from '../../utils';
@@ -23,7 +24,7 @@ import { VOLT_VIRTUAL_COLLECTION } from '../../virtual-options';
       ngpComboboxOption
       [ngpComboboxOptionValue]="value()"
       [ngpComboboxOptionDisabled]="disabled()"
-      [ngpComboboxOptionIndex]="index()"
+      [ngpComboboxOptionIndex]="number()"
       [attr.aria-posinset]="position()"
       [attr.aria-setsize]="setSize()"
       (ngpComboboxOptionActivated)="activated.emit()"
@@ -40,10 +41,16 @@ export class VoltComboboxOption {
 
   readonly value = input.required<unknown>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly index = input<number | undefined>();
+  readonly index = input<number | undefined, unknown>(undefined, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   readonly activated = output<void>();
 
   private readonly collection = inject(VOLT_VIRTUAL_COLLECTION, { optional: true });
+  protected readonly number = computed(() => {
+    const index = this.index();
+    return index === undefined ? undefined : (this.collection?.optionNumber?.(index) ?? index);
+  });
   // Only for a virtualized list: otherwise the options in the DOM already say where they are.
   protected readonly setSize = computed(() =>
     this.index() === undefined ? null : (this.collection?.virtualSize() ?? null)

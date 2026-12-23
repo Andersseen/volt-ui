@@ -1,4 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  numberAttribute,
+} from '@angular/core';
 import { NgpTooltipArrow } from 'ng-primitives/tooltip';
 
 /*
@@ -23,6 +29,8 @@ import { NgpTooltipArrow } from 'ng-primitives/tooltip';
   `,
 })
 export class VoltTooltipArrow {
-  readonly padding = input<number | undefined>(4);
+  readonly padding = input<number | undefined, unknown>(4, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   readonly hidden = input(false, { transform: booleanAttribute });
 }

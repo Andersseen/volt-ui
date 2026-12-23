@@ -19,6 +19,7 @@ export default defineConfig({
       '@voltui/components/themes.css': resolve(pkg, 'themes.css'),
       '@voltui/components/themes': resolve(pkg, 'themes'),
       '@voltui/components/quartz': resolve(pkg, 'fesm2022/voltui-components-quartz.mjs'),
+      '@voltui/components/shared': resolve(pkg, 'fesm2022/voltui-components-shared.mjs'),
       '@voltui/components': resolve(pkg, 'fesm2022/voltui-components.mjs'),
     },
   },

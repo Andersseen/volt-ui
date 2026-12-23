@@ -23,31 +23,32 @@ describe('landing backends', () => {
       )
     );
     expect(quartz).toHaveTextContent(`${shared} that use no engine at all`);
-    for (const version of BACKEND_ANGULAR.quartz.legacyPeerDeps) {
-      expect(quartz).toHaveTextContent(`Angular ${version} needs --legacy-peer-deps`);
-    }
+    expect(quartz).toHaveTextContent(`Angular ${BACKEND_ANGULAR.quartz.strict.join(', ')}`);
+    expect(quartz).not.toHaveTextContent('legacy-peer-deps');
   });
 
   it('shows the install command of the two choices, and marks them', async () => {
     const user = userEvent.setup();
     const { container } = await render(LandingBackends);
-    const command = () => screen.getByTestId('backends-command');
+    const command = () => screen.getAllByTestId('backends-command');
     const selected = () =>
       [...container.querySelectorAll('app-choice-card[data-selected] volt-card-title')].map(title =>
         title.textContent?.trim()
       );
 
-    expect(command()).toHaveTextContent('npm install @voltui/components @angular/cdk');
+    expect(command()).toHaveLength(2);
+    expect(command()[0]).toHaveTextContent('npm install @voltui/components @angular/cdk@22');
+    expect(command()[1]).toHaveTextContent('npm install @voltui/components @angular/cdk@21');
     expect(selected()).toEqual(['ng-primitives', 'Package']);
 
     await user.click(screen.getByRole('radio', { name: /^Quartz/ }));
-    expect(command()).toHaveTextContent(
-      'npm install @voltui/components @angular/cdk @quartz-headless/core @quartz-headless/primitives'
+    expect(command()[0]).toHaveTextContent(
+      'npm install @voltui/components @angular/cdk@22 @quartz-headless/core @quartz-headless/primitives'
     );
     expect(TestBed.inject(BackendStore).backend()).toBe('quartz');
 
     await user.click(screen.getByRole('radio', { name: /copy/i }));
-    expect(command()).toHaveTextContent(
+    expect(command()[0]).toHaveTextContent(
       'npx @voltui/cli add button dialog form-field --base=quartz'
     );
     expect(selected()).toEqual(['Quartz Headless', 'Copy & own']);

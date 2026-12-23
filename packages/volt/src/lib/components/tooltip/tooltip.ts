@@ -8,6 +8,7 @@ import {
   Renderer2,
   signal,
   untracked,
+  numberAttribute,
 } from '@angular/core';
 import {
   injectTooltipTriggerState,
@@ -74,8 +75,8 @@ export class VoltTooltip {
   readonly voltTooltip = input<NgpOverlayContent<unknown> | string | null>(null);
   readonly placement = input<NgpTooltipPlacement>('top');
   readonly offset = input<NgpOffset>(8);
-  readonly delay = input<number>(300);
-  readonly closeDelay = input<number>(100);
+  readonly delay = input<number, unknown>(300, { transform: numberAttribute });
+  readonly closeDelay = input<number, unknown>(100, { transform: numberAttribute });
   readonly flip = input<NgpFlip>(true);
   readonly shift = input<NgpShift>(true);
   readonly container = input<HTMLElement | string | null>(null);
@@ -86,7 +87,7 @@ export class VoltTooltip {
   readonly trackPosition = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly position = input<NgpPosition | null>(null);
   readonly scrollBehavior = input<'reposition' | 'close'>('reposition');
-  readonly cooldown = input(300);
+  readonly cooldown = input<number, unknown>(300, { transform: numberAttribute });
 
   private readonly triggerState = injectTooltipTriggerState();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

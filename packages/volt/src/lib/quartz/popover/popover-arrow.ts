@@ -1,4 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  numberAttribute,
+} from '@angular/core';
 
 /*
  * Quartz-entry popover arrow. The trigger asks Quartz for the arrow geometry of the open popover and
@@ -21,6 +27,8 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
 })
 export class VoltPopoverArrow {
   /** Minimum gap between the arrow and either end of the surface edge. */
-  readonly padding = input<number | undefined>(4);
+  readonly padding = input<number | undefined, unknown>(4, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   readonly hidden = input(false, { transform: booleanAttribute });
 }

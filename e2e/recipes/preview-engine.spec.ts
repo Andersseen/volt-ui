@@ -29,7 +29,7 @@ for (const viewport of [
       // The preview really is the default engine: its combobox carries ng-primitives' attribute.
       await expect(page.locator('[ngpcombobox]').first()).toBeAttached();
 
-      const command = page.locator('app-composition-cli-install code.font-mono');
+      const command = page.locator('app-composition-cli-install code.font-mono').first();
       await expect(command).not.toContainText('--base=quartz');
       await expect(page.getByTestId('preview-engine-note')).toHaveCount(0);
 

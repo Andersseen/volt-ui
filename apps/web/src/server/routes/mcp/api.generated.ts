@@ -874,6 +874,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'index',
             type: 'number | undefined',
+            default: 'undefined',
           },
         ],
         outputs: [
@@ -2756,6 +2757,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
     quartz: {
       source: 'separate',
       packages: [
+        '@quartz-headless/core',
         '@quartz-headless/primitives',
         'class-variance-authority',
         'clsx',

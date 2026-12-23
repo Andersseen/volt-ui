@@ -609,16 +609,47 @@ export const BACKEND_COVERAGE = {
 } as const;
 
 /**
- * The Angular versions each backend installs on. `strict`: a plain install resolves. `legacyPeerDeps`:
- * Volt supports the version and the suite passes on it, but the Quartz release pinned here declares
- * peers that exclude it, so npm needs --legacy-peer-deps.
+ * The Angular versions each backend installs on with npm's strict peer resolution: the majors both
+ * Volt and, for Quartz, the pinned Quartz release declare.
  */
 export const BACKEND_ANGULAR = {
   'ng-primitives': { peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
+  quartz: { version: '0.20.0', peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
+} as const;
+
+/**
+ * What each backend promises, for everything that has to say it (the MCP, the sites, the docs):
+ * the authored maturity in lib/quartz/backend-status.json with the measured facts beside it.
+ * `maturity` is the engine's; how settled a component's API is, is its own status and the same on both.
+ */
+export const BACKEND_STATUS = {
+  'ng-primitives': {
+    name: 'ng-primitives',
+    maturity: 'stable',
+    default: true,
+    entryPoint: '@voltui/components',
+    packages: ['ng-primitives'],
+    summary: 'The default engine: covered by semver together with the component API.',
+    families: 45,
+    familiesTotal: 45,
+    angular: ['21.2+', '22'],
+    packageRanges: { 'ng-primitives': '^0.132.0' },
+    recordedDifferences: 0,
+  },
   quartz: {
-    version: '0.20.0',
-    peerRange: '^21.2.0 || ^22.0.0',
-    strict: ['21.2+', '22'],
-    legacyPeerDeps: [],
+    name: 'Quartz Headless',
+    maturity: 'experimental',
+    default: false,
+    entryPoint: '@voltui/components/quartz',
+    packages: ['@quartz-headless/core', '@quartz-headless/primitives'],
+    promotionStage: 1,
+    criteria: 'docs/headless-backends.md#promotion-stages',
+    summary:
+      'Opt-in. The component API is the stable Volt one; the engine under it, its recorded differences and its peer range may still change in a minor.',
+    families: 45,
+    familiesTotal: 45,
+    angular: ['21.2+', '22'],
+    packageRanges: { '@quartz-headless/core': '^0.20.0', '@quartz-headless/primitives': '^0.20.0' },
+    recordedDifferences: 41,
   },
 } as const;

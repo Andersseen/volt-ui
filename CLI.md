@@ -143,8 +143,8 @@ together with the versions this release was tested with; the CLI holds no list o
 `--install` follows that table: it runs **one** command in the resolved package (`pnpm add …`,
 `yarn add …`, `bun add …`; for npm workspaces `npm install … --workspace <pkg>` from the root), only
 for `add`/`declare`/`install` entries, then checks that every package now resolves inside its
-range. It never upgrades Angular — a missing `@angular/cdk` or `@angular/router` is added at the
-installed core's version — and never rewrites unrelated dependencies. Anything that would make the
+range. It never upgrades Angular — a missing `@angular/cdk` or `@angular/router`, imported by the copy or a
+peer of what it imports, is added at the installed core's version — and never rewrites unrelated dependencies. Anything that would make the
 install unsafe (an incompatible version, no Angular, an ambiguous manager, no `package.json`) stops
 the command **before the first file is written**. Without `--install`, the CLI prints the exact
 command to run.
@@ -525,7 +525,7 @@ The CLI reports unknown components clearly. Run `volt list` if a component name 
 
 Copied components are styled with Tailwind CSS v4 utilities and Volt's semantic tokens. Either copy
 the theme too (`volt theme add`, see [theme](#theme), CLI 1.5.0+) or import it from the package
-(`npm install @voltui/components` for its CSS, even if you import no TypeScript from it):
+(`npm install @voltui/components @angular/cdk@<your Angular major>` for its CSS, even if you import no TypeScript from it):
 
 ```css
 @import 'tailwindcss';
@@ -535,6 +535,7 @@ the theme too (`volt theme add`, see [theme](#theme), CLI 1.5.0+) or import it f
 ## Usage In Your App
 
 ```ts
+import { Component } from '@angular/core';
 import { UiButton } from './ui/button';
 
 @Component({
