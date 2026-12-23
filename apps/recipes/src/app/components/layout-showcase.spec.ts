@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import en from '@shared/i18n/__fixtures__/en.json';
 import { LayoutShowcase } from './layout-showcase';
@@ -51,8 +52,10 @@ describe('LayoutShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /layout source/i })).toBeInTheDocument();
-    // The CLI composition command, the source, and an install command for each Angular major above it.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
+    // In view: the CLI command and the source. Folded: an install command for each Angular major.
+    expect(screen.getAllByRole('button', { name: /^copy (command|source)$/i })).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Install by hand' }));
+    expect(screen.getAllByRole('button', { name: 'Copy' })).toHaveLength(2);
     expect(screen.getAllByText(/^pnpm add @voltui\/components/)).toHaveLength(2);
   });
 

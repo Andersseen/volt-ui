@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { LAYOUT_CATEGORIES, type LayoutMetadata } from '../lib/layouts-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
-import { PreviewEngine } from './preview-engine';
+import { ShowcasePager } from './showcase-pager';
+import { ShowcasePreview } from './showcase-preview';
 import { VoltAlert, VoltAlertDescription, VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 
@@ -27,7 +28,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ShowcaseHeader,
-    PreviewEngine,
+    ShowcasePager,
+    ShowcasePreview,
     SampleContentNote,
     RouterLink,
     CompositionSource,
@@ -47,12 +49,20 @@ import {
 
       <app-sample-content-note [entryId]="'layouts/' + layout().slug" />
 
-      <div [id]="previewId" class="scroll-mt-24 space-y-2">
+      <app-showcase-preview [id]="previewId" [entryId]="'layouts/' + layout().slug">
         <div class="overflow-hidden rounded-xl border border-border">
           <ng-content />
         </div>
-        <app-preview-engine />
-      </div>
+      </app-showcase-preview>
+
+      <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
+        [entryId]="'layouts/' + layout().slug"
+        [title]="t('gallery.layoutSource')"
+        [code]="code()"
+        [description]="t('gallery.layoutSourceNote')"
+      />
 
       <div class="grid gap-4 sm:grid-cols-2">
         <volt-card class="p-4 shadow-none">
@@ -65,15 +75,6 @@ import {
         </volt-card>
       </div>
 
-      <app-composition-source
-        [id]="useId"
-        class="scroll-mt-24"
-        [entryId]="'layouts/' + layout().slug"
-        [title]="t('gallery.layoutSource')"
-        [code]="code()"
-        [description]="t('gallery.layoutSourceNote')"
-      />
-
       <volt-alert>
         <volt-alert-description>
           {{ t('gallery.layoutUnbrandedNote') }}
@@ -83,6 +84,8 @@ import {
           {{ t('gallery.isTheOtherTab') }}
         </volt-alert-description>
       </volt-alert>
+
+      <app-showcase-pager [entryId]="'layouts/' + layout().slug" />
     </div>
   `,
 })

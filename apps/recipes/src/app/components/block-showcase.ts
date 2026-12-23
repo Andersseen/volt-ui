@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { PreviewEngine } from './preview-engine';
+import { ShowcasePager } from './showcase-pager';
+import { ShowcasePreview } from './showcase-preview';
 import { categoryFor, type BlockMetadata } from '../lib/blocks-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource, type CompositionFile } from './composition-source';
@@ -21,17 +22,15 @@ import {
  * The block itself arrives through `<ng-content>` rather than a `@switch` on the slug, so
  * a page owns its own import and this component never has to know the catalog exists.
  *
- * The preview is a plain bordered box at the column's natural width, not a scaled or
- * iframed one. Tailwind's breakpoints answer to the viewport, so shrinking the frame
- * would show the desktop layout squeezed rather than the mobile layout — a preview that
- * lies about what the visitor would ship.
+ * In the order a visitor works: see it, install it, read the code, then the details.
  */
 @Component({
   selector: 'app-block-showcase',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ShowcaseHeader,
-    PreviewEngine,
+    ShowcasePager,
+    ShowcasePreview,
     SampleContentNote,
     CompositionSource,
     RelatedComponents,
@@ -50,14 +49,23 @@ import {
 
       <app-sample-content-note [entryId]="'blocks/' + block().slug" />
 
-      <!-- overflow-clip, not hidden: hidden makes a scroll container, which stops a block's
+      <app-showcase-preview [id]="previewId" [entryId]="'blocks/' + block().slug">
+        <!-- overflow-clip, not hidden: hidden makes a scroll container, which stops a block's
              position: sticky (scroll-story) from sticking to the page. -->
-      <div [id]="previewId" class="scroll-mt-24 space-y-2">
         <div class="overflow-clip rounded-xl border border-border">
           <ng-content />
         </div>
-        <app-preview-engine />
-      </div>
+      </app-showcase-preview>
+
+      <app-composition-source
+        [id]="useId"
+        class="scroll-mt-24"
+        [entryId]="'blocks/' + block().slug"
+        [title]="t('gallery.blockSource')"
+        [code]="code()"
+        [files]="files()"
+        [description]="t('gallery.blockSourceNote')"
+      />
 
       <div class="grid gap-4 sm:grid-cols-2">
         <volt-card class="p-4 shadow-none">
@@ -70,22 +78,14 @@ import {
         </volt-card>
       </div>
 
-      <app-composition-source
-        [id]="useId"
-        class="scroll-mt-24"
-        [entryId]="'blocks/' + block().slug"
-        [title]="t('gallery.blockSource')"
-        [code]="code()"
-        [files]="files()"
-        [description]="t('gallery.blockSourceNote')"
-      />
-
       <volt-alert>
         <!-- The CSS media query is a literal, so it is passed in rather than translated. -->
         <volt-alert-description>
           {{ t('gallery.blockThemeNote', { reducedMotion: 'prefers-reduced-motion' }) }}
         </volt-alert-description>
       </volt-alert>
+
+      <app-showcase-pager [entryId]="'blocks/' + block().slug" />
     </div>
   `,
 })

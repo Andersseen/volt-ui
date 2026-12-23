@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
  *    `?raw` and shown as code to copy. A `t()` call in there would break the moment it
  *    landed in a consumer's project, which has no Volt docs i18n setup.
  *  - **Specimens** — the live demo projected into `<app-code-panel>`, and the miniatures
- *    in `component-preview` / `entry-preview`. That content is an exhibit of the code
+ *    in `component-preview` / `entry-view`. That content is an exhibit of the code
  *    shown beside it; translating "Apple" while the snippet under it still says `Apple`
  *    reads as a bug rather than as a translation.
  *
@@ -46,7 +46,7 @@ const EXEMPT = [
   'apps/recipes/src/app/starters/',
   // Miniature live renders of every component and block, for the catalog and gallery cards.
   'apps/web/src/app/components/component-preview.ts',
-  'apps/recipes/src/app/components/entry-preview.ts',
+  'apps/recipes/src/app/components/entry-view.ts',
   // Miniatures of a Recipes block, layout and recipe on the landing's signpost: sample data.
   'apps/web/src/app/components/landing/recipes/block-mini.ts',
   'apps/web/src/app/components/landing/recipes/layout-mini.ts',

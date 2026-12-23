@@ -61,9 +61,7 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
           <!-- No component-count badge here: "7 atoms" says little when comparing blocks, and the
                page's "Built from" links name the components, where a developer can act on them. -->
         </div>
-        @if (summary()) {
-          <volt-card-description>{{ summary() }}</volt-card-description>
-        }
+        <volt-card-description>{{ summary() }}</volt-card-description>
         @if (sample()) {
           <volt-badge variant="secondary" class="mt-2 self-start">
             {{ t('gallery.sampleBadge') }}
@@ -115,8 +113,5 @@ export class CatalogCard {
     return this.showGroup() && groupKey ? this.t(groupKey) : '';
   });
   protected readonly sample = computed(() => SAMPLE_CONTENT.has(this.entry().id));
-  protected readonly summary = computed(() => {
-    const { summaryKey } = this.entry();
-    return summaryKey ? this.t(summaryKey) : '';
-  });
+  protected readonly summary = computed(() => this.t(this.entry().summaryKey));
 }

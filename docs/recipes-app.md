@@ -52,7 +52,7 @@ gallery layout adds `CatalogSidebar` from `lg` up, built on `volt-sidebar-item`.
 2. Metadata: an entry in `lib/{blocks,layouts,recipes}-metadata.ts` (slug, path, atoms). `lib/catalog.ts` picks it up; routes, cards, sitemap, SEO and redirects derive from the catalog.
 3. Page: `pages/(gallery)/<kind>/<slug>.page.ts` using `app-block-showcase` / `app-layout-showcase` / `app-recipe-showcase`. It imports its own source with `?raw` and passes it through `toConsumerSource`, so a visitor downloads the code of the page they opened and no other.
 4. Copy: Glossa keys through the `glossa` MCP (`blocks.items.*`, `layouts.items.*`). Recipe names are `recipes.items.*`.
-5. Its card shows the entry itself, live: add its `@case` to `components/entry-preview.ts` and, if it is not at least 664 px tall at a width of 1180, a `frame` in its metadata (`lib/preview-frame.ts`): `crop` with a narrower width, or `center` for a short one. A test fails on a preview that leaves its frame empty. Previews mount near the screen and are removed when far; the first row is in the server's HTML.
+5. Its card shows the entry itself, live: add its `@case` to `components/entry-view.ts` and, if it is not at least 664 px tall at a width of 1180, a `frame` in its metadata (`lib/preview-frame.ts`): `crop` with a narrower width, or `center` for a short one. A test fails on a preview that leaves its frame empty. Previews mount near the screen and are removed when far; the first row is in the server's HTML.
 6. `pnpm generate:compositions` (the manifest and the CLI registry `cli/composition-registry.json`: fails if the page, its preview and its copyable source disagree, the source imports something a consumer lacks, or the entry has no English purpose in `packages/shared/lib/composition-guides.ts`), `pnpm generate:seo-files`, `pnpm check:copied-source` (both modes, CLI copy from the CLI tarball), `pnpm test:e2e:recipes`.
 
 The stable catalog id (`blocks/<slug>`, `layouts/<slug>`, `recipes/<slug>` for patterns) is what
@@ -131,8 +131,6 @@ Environment variables: none required (Glossa catalogs are public). Optional anal
 
 ## Deferred / blocked
 
-- Per-recipe sentence copy on the listing cards: still not written. The three workflow patterns are explained in the
-  `Workflow patterns` guide (`/docs/workflow-patterns`, en/es/uk).
 - A dedicated Glossa project for Recipes. Not needed today: the shared header, footer, switchers and SEO use the same `nav.*`/`seo.*` keys in both apps, and one project means one generated contract. Everything Recipes-only lives under `recipes.*`, so it can move out in one step if Recipes grows its own copy.
 - Recipes-specific OG image (reuses the docs card).
 
