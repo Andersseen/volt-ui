@@ -146,8 +146,8 @@ export class CodeEditor implements OnInit {
         observer.disconnect();
         void this.startEditor();
       },
-      // Early enough that a reader who scrolls to the code finds it ready.
-      { rootMargin: '600px 0px' }
+      // Close, not far ahead: until it is ready the reader has the plain code.
+      { rootMargin: '200px 0px' }
     );
     observer.observe(this.hostElement);
     this.destroyRef.onDestroy(() => observer.disconnect());
