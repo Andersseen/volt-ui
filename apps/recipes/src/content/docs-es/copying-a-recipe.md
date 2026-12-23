@@ -14,6 +14,73 @@ Cada página termina con el panel de **código**. Encima del código, elige cóm
 
 La elección se mantiene al pasar de una página a otra. Las dos versiones de cada entrada se compilan en CI, en un proyecto limpio, con los paquetes que instala un consumidor.
 
+## ¿Primera vez con Volt UI?
+
+Una aplicación Angular nueva no tiene ni Tailwind CSS v4 ni un tema de Volt. Sin ellos, un bloque compila pero se ve sin estilos. Este es el camino completo para un bloque, desde un proyecto vacío; el resto de la guía explica cada parte.
+
+Configura Tailwind CSS una sola vez, desde la raíz del proyecto:
+
+```bash
+npm install -D tailwindcss @tailwindcss/postcss
+```
+
+:::code .postcssrc.json
+
+```json
+{ "plugins": { "@tailwindcss/postcss": {} } }
+```
+
+Añade el bloque y carga un tema después de Tailwind:
+
+:::tabs Modo de distribución
+
+:::tab Paquete npm
+
+```bash
+npx @voltui/cli composition add blocks/hero --mode=package --install
+```
+
+:::code src/styles.css
+
+```css
+@import 'tailwindcss';
+@import '@voltui/components/themes.css';
+```
+
+:::tab Copia (CLI)
+
+```bash
+npx @voltui/cli composition add blocks/hero --mode=copy --install
+npx @voltui/cli theme add volt-sharp
+```
+
+:::code src/styles.css
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+:::
+
+Muéstralo. En cada archivo que añades están el nombre de su clase y su selector:
+
+:::code src/app/app.ts
+
+```ts
+import { Component } from '@angular/core';
+import { HeroSpotlight } from './hero-spotlight/hero-spotlight';
+
+@Component({
+  selector: 'app-root',
+  imports: [HeroSpotlight],
+  template: `<app-hero-spotlight />`,
+})
+export class App {}
+```
+
+Ejecuta `ng serve`: la hero se ve como en su vista previa. No hace falta ninguna línea `@source`: el tema del paquete registra sus propias clases y Tailwind ya lee los archivos de `src/`.
+
 ## 1. Instala lo que necesita
 
 Ejecuta los comandos que aparecen bajo el código. Se leen del propio código, así que no pueden quedarse desactualizados:

@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **CLI: `volt init` and `volt add` say when no stylesheet loads a Volt theme,** with the command and the exact `@import` line.
   Your files are not edited and the exit status does not change.
+- **CLI: `volt composition add` and `volt starter add` do the same,** also for a missing Tailwind CSS v4, and finish with the
+  `import` and the tag that show what was added (`usage` in `--json`). The Tailwind advice now fits the project: the PostCSS
+  plugin and `.postcssrc.json` for the Angular CLI, the Vite plugin for a project with its own Vite config, and your package
+  manager's command.
 - **Docs:** the README's copy-and-own example renders a styled button. CI now rejects a published example with an unused
   component import (NG8113).
 - **Select, Combobox and `volt-virtual-options` take callbacks typed with your own item (both entries).**

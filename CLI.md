@@ -358,6 +358,12 @@ what `.volt-compositions.json` records for those ids, else the project: `@voltui
 and no copied components → package; copied components and no declaration → copy. Anything else stops
 and asks for `--mode`.
 
+**First use.** After writing (and in a `--dry-run`), `add` prints what the project still lacks to show the
+composition with its styles: Tailwind CSS v4 (the packages, `.postcssrc.json`, the `@import`) and a Volt
+theme (`@voltui/components/themes.css` in package mode, a copied one in copy mode). It never edits your
+stylesheet and never changes the exit status. It ends with the `import` and the tag to put on a page;
+`--json` has the same under `usage`.
+
 **Backend** (`--base`, independent of `--mode`). `ng-primitives` is the default and installs every
 composition. `--base=quartz` installs with the experimental Quartz backend — package mode imports
 `@voltui/components/quartz` and the plan adds `@quartz-headless/core` and `@quartz-headless/primitives`;

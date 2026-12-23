@@ -519,14 +519,19 @@ const STYLESHEET_CANDIDATES = [
   'styles.css',
 ];
 
+const VITE_CONFIGS = ['ts', 'mts', 'js', 'mjs'].map(extension => `vite.config.${extension}`);
+/** The files `ng build` reads PostCSS plugins from. */
+const POSTCSS_CONFIGS = ['.postcssrc.json', 'postcss.config.json'];
+
 function detectTailwindSetup(projectRoot = process.cwd()) {
   const packageJsonPath = path.join(projectRoot, 'package.json');
   let hasTailwindDependency = false;
+  let deps = {};
 
   if (fs.existsSync(packageJsonPath)) {
     try {
       const pkg = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
-      const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+      deps = { ...pkg.dependencies, ...pkg.devDependencies };
       hasTailwindDependency = Boolean(deps['tailwindcss']);
     } catch {
       hasTailwindDependency = false;
@@ -541,22 +546,42 @@ function detectTailwindSetup(projectRoot = process.cwd()) {
     stylesheetPath && /@import\s+['"]tailwindcss['"]/.test(fs.readFileSync(stylesheetPath, 'utf-8'))
   );
 
+  // Angular's own builder runs Tailwind through PostCSS and ignores Vite plugins; a project with its
+  // own Vite config (Analog) uses the Vite plugin.
+  const usesVite = VITE_CONFIGS.some(file => fs.existsSync(path.join(projectRoot, file)));
+  const integration = usesVite ? '@tailwindcss/vite' : '@tailwindcss/postcss';
+
   return {
     hasTailwindDependency,
     hasTailwindImport,
     stylesheetPath: stylesheetPath || null,
     configured: hasTailwindDependency && hasTailwindImport,
+    integration,
+    hasIntegration: Boolean(deps[integration]),
+    needsPostcssConfig:
+      !usesVite && !POSTCSS_CONFIGS.some(file => fs.existsSync(path.join(projectRoot, file))),
   };
 }
 
-function formatTailwindGuidance(tailwind) {
+function formatTailwindGuidance(tailwind, manager = 'pnpm') {
   const lines = [
     '⚠️  Tailwind CSS v4 does not look configured in this project.',
     '   Volt UI components rely on Tailwind utility classes to render correctly.',
   ];
 
-  if (!tailwind.hasTailwindDependency) {
-    lines.push('   - Install it: pnpm add -D tailwindcss @tailwindcss/vite');
+  const missing = [
+    ...(tailwind.hasTailwindDependency ? [] : ['tailwindcss']),
+    ...(tailwind.hasIntegration ? [] : [tailwind.integration]),
+  ];
+  if (missing.length > 0) {
+    const install = { npm: 'npm install', yarn: 'yarn add', bun: 'bun add' }[manager] || 'pnpm add';
+    lines.push(`   - Install it: ${install} -D ${missing.join(' ')}`);
+  }
+  if (tailwind.needsPostcssConfig) {
+    lines.push(
+      '   - Create .postcssrc.json next to package.json with:',
+      '       { "plugins": { "@tailwindcss/postcss": {} } }'
+    );
   }
   if (!tailwind.hasTailwindImport) {
     lines.push("   - Add `@import 'tailwindcss';` to your global stylesheet (e.g. src/styles.css)");

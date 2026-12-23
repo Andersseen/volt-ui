@@ -604,7 +604,7 @@ async function main() {
 
     const tailwind = detectTailwindSetup(project.packageDir || process.cwd());
     if (!tailwind.configured) {
-      console.log(`\n${formatTailwindGuidance(tailwind)}`);
+      console.log(`\n${formatTailwindGuidance(tailwind, project.manager.name)}`);
     }
     printThemeNotice(project);
   } else if (command === 'list') {
