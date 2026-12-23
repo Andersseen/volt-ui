@@ -23,6 +23,7 @@ import {
 import { injectVoltId } from '../../volt-ids';
 import { inputVariants, type InputVariants } from './variants';
 import { cn } from '../../utils';
+import { VoltControlStatus } from '../../ngp-control-status';
 
 const HOST_CLASSES = 'block w-full';
 
@@ -35,7 +36,7 @@ const HOST_CLASSES = 'block w-full';
 @Component({
   selector: 'volt-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpInput, VoltAriaInvalid],
+  imports: [VoltControlStatus, NgpInput, VoltAriaInvalid],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -142,6 +143,7 @@ export class VoltInput implements ControlValueAccessor {
 
   registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

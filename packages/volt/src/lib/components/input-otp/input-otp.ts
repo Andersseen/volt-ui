@@ -152,6 +152,7 @@ export class VoltInputOtp implements ControlValueAccessor {
 
   registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

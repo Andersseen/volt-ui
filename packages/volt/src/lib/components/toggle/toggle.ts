@@ -89,6 +89,7 @@ export class VoltToggle implements ControlValueAccessor {
 
   registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

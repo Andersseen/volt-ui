@@ -94,6 +94,7 @@ export class VoltListbox<T = unknown> implements ControlValueAccessor {
 
   registerOnChange(fn: (value: T[]) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {

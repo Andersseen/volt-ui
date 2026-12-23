@@ -16,11 +16,12 @@ import { injectFormControlState } from '../../form-control-state';
 import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { injectVoltId } from '../../volt-ids';
+import { VoltControlStatus } from '../../ngp-control-status';
 
 @Component({
   selector: 'volt-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgpCheckbox],
+  imports: [VoltControlStatus, NgpCheckbox],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -140,6 +141,7 @@ export class VoltCheckbox implements ControlValueAccessor {
 
   registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;
+    this.formControlState.rebind();
   }
 
   registerOnTouched(fn: () => void): void {
