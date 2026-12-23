@@ -12,8 +12,9 @@ description: >
 Dialog, Drawer, Popover, Tooltip and Dropdown Menu share one pattern: an attribute directive on the
 trigger, and the overlay declared in an `<ng-template>` the trigger references. Exact markup:
 MCP `get_usage_example`. It is the same markup on both backends. Avoid `Ngp*`, `inject*` and
-`provide*` helpers: they exist only on ng-primitives (in a dialog, use `inject(VoltDialogRef)`). Some
-open delays and cooldown inputs have no Quartz counterpart.
+`provide*` helpers: they exist only on ng-primitives (in a dialog, use `inject(VoltDialogRef)`).
+Popover and Dropdown Menu take `showDelay` / `hideDelay` (the menu also `triggers`) on both; on
+Quartz the keyboard always opens. Tooltip and Popover cooldowns have no Quartz counterpart.
 
 ## Dialog
 

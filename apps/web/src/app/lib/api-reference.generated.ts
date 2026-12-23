@@ -1338,6 +1338,13 @@ export const DROPDOWN_MENU_API: ComponentApi = {
             default: 'undefined',
           },
           { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
+          {
+            name: 'triggers',
+            type: 'VoltMenuTriggerType[]',
+            default: "['click', 'enter', 'arrowkey']",
+          },
+          { name: 'showDelay', type: 'number', default: '0' },
+          { name: 'hideDelay', type: 'number', default: '0' },
           { name: 'voltDropdownMenu', type: 'TemplateRef<unknown>' },
         ],
         outputs: [
@@ -2265,6 +2272,8 @@ export const POPOVER_API: ComponentApi = {
             default: 'undefined',
           },
           { name: 'anchor', type: 'HTMLElement | null', default: 'null' },
+          { name: 'showDelay', type: 'number', default: '0' },
+          { name: 'hideDelay', type: 'number', default: '0' },
           { name: 'disabled', type: 'boolean', default: 'false', transform: 'booleanAttribute' },
           {
             name: 'closeOnOutsideClick',

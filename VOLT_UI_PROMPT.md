@@ -94,7 +94,7 @@ Rules:
 - **One engine per application.** Do not import from both entry points: services such as `VoltDialogService` and the theme scope are separate instances.
 - Low-level `inject*` / `provide*` / `Ngp*` helpers exist only on ng-primitives. In a dialog, read `inject(VoltDialogRef)`.
 - Date picker: Quartz uses `*voltDatePickerRowRender` / `*voltDatePickerCellRender` instead of `*ngpDatePickerRowRender` / `*ngpDatePickerCellRender`.
-- A few overlay inputs have no Quartz counterpart (tooltip, popover and dropdown delays or cooldown, combobox `scrollToOption` / `allOptions`), and some accept fewer value types. A template that binds a missing input fails to compile; ask the MCP server with `backend: "quartz"`.
+- A few overlay inputs have no Quartz counterpart (overlay cooldown and template context, combobox `scrollToOption` / `allOptions`), and some accept fewer value types. A template that binds a missing input fails to compile; ask the MCP server with `backend: "quartz"`.
 - Switching engines is a change of imports and packages (package) or a fresh copy (copy-and-own), never a rewrite of your templates beyond the points above.
 
 ---

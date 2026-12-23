@@ -146,7 +146,7 @@ import {
 | Backend                               | Entry point                 | Angular, strict install |
 | ------------------------------------- | --------------------------- | ----------------------- |
 | ng-primitives (default)               | `@voltui/components`        | 21.2+ and 22            |
-| Quartz Headless 0.19.0 (experimental) | `@voltui/components/quartz` | 21.2+ and 22            |
+| Quartz Headless 0.20.0 (experimental) | `@voltui/components/quartz` | 21.2+ and 22            |
 
 Covering a family is not identical behaviour. 41 API differences are recorded in 18 families (26 intentional, 15 upstream-limitation): accordion, autofill, combobox, date-picker, dialog, drawer, dropdown-menu, listbox, navigation-menu, popover, radio, range-slider, search, select, slider, toast, toolbar, tooltip. Each one, with its reason, is in [docs/headless-backends.md](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md#audited-api-differences).
 

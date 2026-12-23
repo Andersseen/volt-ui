@@ -293,9 +293,9 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
     ],
     addedExports: ['VoltDropdownMenuPlacement'],
     reason:
-      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement. flip, shift, container, scrollBehavior and the submenu's placement and offset map to Quartz 0.17 overlay options. Quartz has no trigger modes, open delays, template context or reopen cooldown, and no component menus.",
+      "ng-primitives menu state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpMenuPlacement. flip, shift, container, scrollBehavior and the submenu's placement and offset map to Quartz 0.17 overlay options. triggers, showDelay and hideDelay map to Quartz 0.20; keyboard activation cannot be switched off there, so 'enter' and 'arrowkey' have no effect and a list without click, hover or focus also opens on click. Quartz has no template context or reopen cooldown, and no component menus.",
     omittedInputs: {
-      voltDropdownMenu: ['cooldown', 'context', 'triggers', 'showDelay', 'hideDelay'],
+      voltDropdownMenu: ['cooldown', 'context'],
     },
     retypedInputs: {
       voltDropdownMenu: {
@@ -503,9 +503,9 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
     ],
     addedExports: ['VoltPopoverPlacement'],
     reason:
-      "ng-primitives popover state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpPopoverPlacement. flip, shift, container, anchor and scrollBehavior map to Quartz 0.17 overlayOptions and overlayAnchor. Quartz has no delays, template context, position tracking, reopen cooldown, 'block' scroll strategy or alignment-axis offset, and the content is a TemplateRef (not a component type): the missing inputs are not declared, so a template that sets one fails to compile.",
+      "ng-primitives popover state and config APIs re-exported by the default entry. The placement type is Volt's own (Quartz's OverlayPlacement values) instead of ng-primitives' NgpPopoverPlacement. flip, shift, container, anchor and scrollBehavior map to Quartz 0.17 overlayOptions and overlayAnchor. showDelay and hideDelay map to Quartz 0.20. Quartz has no template context, position tracking, reopen cooldown, 'block' scroll strategy or alignment-axis offset, and the content is a TemplateRef (not a component type): the missing inputs are not declared, so a template that sets one fails to compile.",
     omittedInputs: {
-      voltPopover: ['showDelay', 'hideDelay', 'context', 'trackPosition', 'cooldown'],
+      voltPopover: ['context', 'trackPosition', 'cooldown'],
     },
     retypedInputs: {
       voltPopover: {
@@ -616,7 +616,7 @@ export const BACKEND_COVERAGE = {
 export const BACKEND_ANGULAR = {
   'ng-primitives': { peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
   quartz: {
-    version: '0.19.0',
+    version: '0.20.0',
     peerRange: '^21.2.0 || ^22.0.0',
     strict: ['21.2+', '22'],
     legacyPeerDeps: [],

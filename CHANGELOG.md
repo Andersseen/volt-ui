@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-23
+
+### Native overlay activation and interaction parity (`@voltui/components`, minor; `@voltui/cli`, minor)
+
+- **Quartz entry: `[voltPopover]` takes `showDelay` / `hideDelay`; `[voltDropdownMenu]` takes `showDelay`,
+  `hideDelay` and `triggers`,** scheduled by Quartz itself. Defaults are unchanged. The keyboard cannot be switched off
+  there, so `enter` and `arrowkey` have no effect and a list without `click`, `hover` or `focus` also opens on click.
+  See "Delays and triggers" in `docs/headless-backends.md` for how the two engines differ.
+- **Upgrade note (Quartz):** the optional peers are now `@quartz-headless/core` and `@quartz-headless/primitives`
+  `^0.20.0`.
+- **Fix (default entry): a toast that was persistent from the start stays persistent** after keyboard focus enters and
+  leaves it.
+- **Known limitation (Quartz):** Escape on a hover-opened menu inside a modal Dialog, with focus elsewhere in the
+  dialog, closes the menu and the dialog.
+
 ### AI and agent integration (`@voltui/agent`, patch)
 
 - The prompt reference, agent skills and MCP server describe both headless backends (ng-primitives by default, Quartz

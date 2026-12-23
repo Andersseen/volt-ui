@@ -10,7 +10,7 @@ import {
   output,
 } from '@angular/core';
 import type { OverlayPlacement } from '@quartz-headless/core';
-import { MenuTriggerDirective } from '@quartz-headless/primitives';
+import { DEFAULT_MENU_TRIGGERS, MenuTriggerDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
 import type {
   VoltOverlayContainer,
@@ -23,12 +23,23 @@ import { flipEnabled, mainAxisOffset, toOverlayOptions } from '../../quartz-over
 /** Where the menu opens relative to its trigger. */
 export type VoltDropdownMenuPlacement = OverlayPlacement;
 
+/** The vocabulary of the default entry. Quartz knows the first three; see the comment below. */
+type VoltMenuTriggerType = 'click' | 'hover' | 'focus' | 'enter' | 'arrowkey';
+
 /*
  * Quartz Headless backend for `[voltDropdownMenu]`.
  *
  * `[voltDropdownMenu]` takes the menu's `TemplateRef` (required, as Quartz needs one to open).
  * Carried over: the menu template, `placement`, `offset`, `flip`, `shift`, `container`,
- * `scrollBehavior` and `disabled`. Positioning options apply on the next open.
+ * `scrollBehavior`, `disabled`, `triggers`, `showDelay` and `hideDelay`. Positioning options apply
+ * on the next open.
+ *
+ * `triggers` picks what opens the menu besides the keyboard: `click`, `hover` (mouse and pen) and
+ * `focus`. `enter` and `arrowkey` are accepted for compatibility and have no effect, because Quartz
+ * never lets the keyboard be switched off: Enter, Space, ArrowDown, ArrowUp and touch taps always
+ * open. A list with none of the three (`['enter']`, `[]`) therefore also opens on click. Delays
+ * apply to click, hover and focus; arrow keys, Escape, an outside press, a selection, disabling and
+ * destruction are immediate. A pointer leaving waits at least 100 ms, so it can reach the panel.
  * A click, Enter or Space toggles the menu and focuses its first item; ArrowDown / ArrowUp open it on
  * the first / last item; Escape, Tab, a selection or a press outside close it, and focus returns to
  * the trigger. The trigger carries `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`.
@@ -40,9 +51,8 @@ export type VoltDropdownMenuPlacement = OverlayPlacement;
  *
  * Differences: an unbound `scrollBehavior` closes the menu on scroll (Quartz's default; the
  * ng-primitives entry repositions); `'block'` and `alignmentAxis` have no counterpart. Not carried
- * over (no Quartz 0.17 counterpart; a template that sets one fails to compile): `cooldown`,
- * `context`, `triggers` (hover / focus opening), `showDelay`, `hideDelay`, and a component type as
- * the menu.
+ * over (no Quartz 0.20 counterpart; a template that sets one fails to compile): `cooldown`,
+ * `context`, and a component type as the menu.
  */
 @Directive({
   selector: '[voltDropdownMenu]',
@@ -66,6 +76,9 @@ export class VoltDropdownMenuTrigger {
   readonly container = input<VoltOverlayContainer>(null);
   readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
+  readonly triggers = input<VoltMenuTriggerType[]>(['click', 'enter', 'arrowkey']);
+  readonly showDelay = input(0);
+  readonly hideDelay = input(0);
 
   /** The menu opened. */
   readonly opened = output<void>();
@@ -110,6 +123,20 @@ export class VoltDropdownMenuTrigger {
       )
     );
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
+    // Overriding replaces Quartz's input signal, so its own normalization does not run.
+    overrideQuartzInput(
+      this.quartz,
+      'triggers',
+      computed(() => {
+        const modes = this.triggers().filter(
+          (mode): mode is 'click' | 'hover' | 'focus' =>
+            mode === 'click' || mode === 'hover' || mode === 'focus'
+        );
+        return modes.length ? modes : DEFAULT_MENU_TRIGGERS;
+      })
+    );
+    overrideQuartzInput(this.quartz, 'showDelay', this.showDelay);
+    overrideQuartzInput(this.quartz, 'hideDelay', this.hideDelay);
   }
 
   /** Whether the menu is open. */

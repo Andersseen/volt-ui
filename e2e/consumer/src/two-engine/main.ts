@@ -15,6 +15,7 @@ import { DropdownPrimitives, DropdownQuartz } from './dropdown';
 import { OtpPrimitives, OtpQuartz } from './otp';
 import { OverlayOptionsPrimitives, OverlayOptionsQuartz } from './overlay-options';
 import { PointerPrimitives, PointerQuartz } from './pointer';
+import { SchedulingPrimitives, SchedulingQuartz } from './scheduling';
 import { SelectEdgesPrimitives, SelectEdgesQuartz } from './select-edges';
 import { ToastPrimitives, ToastQuartz } from './toast';
 import { TooltipA11yPrimitives, TooltipA11yQuartz } from './tooltip-a11y';
@@ -35,6 +36,7 @@ const SCENARIOS: Record<string, Record<'ng-primitives' | 'quartz', Type<unknown>
   otp: { 'ng-primitives': OtpPrimitives, quartz: OtpQuartz },
   'overlay-options': { 'ng-primitives': OverlayOptionsPrimitives, quartz: OverlayOptionsQuartz },
   pointer: { 'ng-primitives': PointerPrimitives, quartz: PointerQuartz },
+  scheduling: { 'ng-primitives': SchedulingPrimitives, quartz: SchedulingQuartz },
   'select-edges': { 'ng-primitives': SelectEdgesPrimitives, quartz: SelectEdgesQuartz },
   toast: { 'ng-primitives': ToastPrimitives, quartz: ToastQuartz },
   'tooltip-a11y': { 'ng-primitives': TooltipA11yPrimitives, quartz: TooltipA11yQuartz },
