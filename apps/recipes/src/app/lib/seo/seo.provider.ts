@@ -4,7 +4,12 @@ import {
   provideEnvironmentInitializer,
   inject,
 } from '@angular/core';
-import { NavigationEnd, NavigationError, Router } from '@angular/router';
+import {
+  type ActivatedRouteSnapshot,
+  NavigationEnd,
+  NavigationError,
+  Router,
+} from '@angular/router';
 import { filter } from 'rxjs';
 import { injectAppI18n, LOCALES } from '@shared/i18n/i18n';
 import { plainText } from '@shared/seo/paths';
@@ -18,8 +23,8 @@ import {
   type CatalogKind,
 } from '../catalog';
 import { breadcrumbJsonLd, homeJsonLd, type JsonLd } from './json-ld';
-import { DOC_PAGES } from './docs-pages';
-import { seoEntryFor, type SeoEntry } from './seo-catalog';
+import type { DocPage } from './docs-pages';
+import { DOC_PAGES_DATA, docEntry, seoEntryFor, type SeoEntry } from './seo-catalog';
 import { absoluteUrl, barePath, localeOfPath, localizedPath, SITE_NAME } from '../site';
 
 /**
@@ -63,7 +68,7 @@ export function provideSeo(): EnvironmentProviders {
           const path = event.urlAfterRedirects.split(/[?#]/)[0];
           const locale = localeOfPath(path);
           const bare = barePath(path);
-          const entry = seoEntryFor(bare);
+          const entry = seoEntryFor(bare) ?? guideFor(bare, router.routerState.snapshot.root);
 
           if (!entry) {
             keepOutOfIndex(event.urlAfterRedirects);
@@ -83,6 +88,15 @@ export function provideSeo(): EnvironmentProviders {
         });
     }),
   ]);
+}
+
+/** The guide at `path`, from the pages the documentation region put in its route data. */
+function guideFor(path: string, root: ActivatedRouteSnapshot): SeoEntry | undefined {
+  let route = root;
+  while (route.firstChild) route = route.firstChild;
+  const pages = route.data[DOC_PAGES_DATA] as readonly DocPage[] | undefined;
+  const page = pages?.find(candidate => candidate.path === path);
+  return page && docEntry(page);
 }
 
 type T = ReturnType<typeof injectAppI18n>['t'];
@@ -106,10 +120,10 @@ const titled = (name: string): string => `${name} — ${SITE_NAME}`;
 function describe(entry: SeoEntry, t: T, locale: string): { title: string; description: string } {
   switch (entry.kind) {
     case 'doc': {
-      const page = DOC_PAGES.find(candidate => candidate.slug === entry.slug);
+      const { slug, titles, descriptions } = entry.page;
       return {
-        title: titled(page?.titles[locale] ?? page?.titles['en'] ?? entry.slug),
-        description: page?.descriptions[locale] ?? page?.descriptions['en'] ?? homeDescription(t),
+        title: titled(titles[locale] ?? titles['en'] ?? slug),
+        description: descriptions[locale] ?? descriptions['en'] ?? homeDescription(t),
       };
     }
     case 'home':
@@ -163,14 +177,14 @@ function singular(kind: CatalogKind | undefined): 'block' | 'layout' | 'recipe' 
 function structuredData(entry: SeoEntry, locale: string, t: T): JsonLd[] {
   if (entry.kind === 'home') return homeJsonLd(homeDescription(t));
   if (entry.kind === 'doc') {
-    const page = DOC_PAGES.find(candidate => candidate.slug === entry.slug);
+    const { slug, titles } = entry.page;
     return [
       breadcrumbJsonLd(
         [
           { name: SITE_NAME, path: localizedPath('/', locale) },
           { name: t('nav.docs'), path: localizedPath('/docs', locale) },
           {
-            name: page?.titles[locale] ?? page?.titles['en'] ?? entry.slug,
+            name: titles[locale] ?? titles['en'] ?? slug,
             path: localizedPath(entry.path, locale),
           },
         ],

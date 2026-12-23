@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FooterCompact } from '../../../blocks/footer-compact/footer-compact';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FOOTER_COMPACT_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/footer-compact/footer-compact.ts?raw';
 
 @Component({
   selector: 'app-docs-block-footer-compact',
@@ -16,5 +17,5 @@ import { FOOTER_COMPACT_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFooterCompact {
   protected readonly block = blockBySlug('footer-compact');
-  protected readonly code = FOOTER_COMPACT_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

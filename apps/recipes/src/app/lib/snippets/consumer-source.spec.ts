@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import * as blocks from './blocks';
-import * as layouts from './layouts';
-import * as recipes from './recipes';
+import { CATALOG } from '../catalog';
 import {
   externalPackages,
   importSpecifiers,
@@ -16,15 +14,19 @@ import {
  */
 const ALLOWED_PACKAGES = new Set(['@voltui/components', 'lumen-icons', 'angular-movement']);
 
-const SOURCES = [
-  ...Object.entries(blocks),
-  ...Object.entries(layouts),
-  ...Object.entries(recipes),
-] as [string, string][];
+const RAW = import.meta.glob<string>(
+  ['../../{blocks,layouts,patterns}/*/*.ts', '!../../**/*.spec.ts'],
+  { query: '?raw', import: 'default', eager: true }
+);
+
+const SOURCES = Object.entries(RAW).map(([file, raw]): [string, string] => [
+  file.replace('../../', ''),
+  toConsumerSource(raw),
+]);
 
 describe('consumer-ready block, layout and recipe source', () => {
   it('covers every block, layout and recipe', () => {
-    expect(SOURCES.length).toBeGreaterThanOrEqual(23);
+    expect(SOURCES.length).toBeGreaterThanOrEqual(CATALOG.length);
   });
 
   it.each(SOURCES)('%s imports only public packages', (_name, source) => {
@@ -42,7 +44,7 @@ describe('consumer-ready block, layout and recipe source', () => {
   });
 
   it('ships the data file of every block that imports one', () => {
-    const shipped = Object.values(blocks).join('\n');
+    const shipped = SOURCES.map(([, source]) => source).join('\n');
     const dataImport = /import\s*\{([^}]+)\}\s*from\s*'(\.\/[a-z-]+\.data)'/g;
 
     for (const [name, source] of SOURCES) {

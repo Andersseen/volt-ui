@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GalleryTabs } from '../../../blocks/gallery-tabs/gallery-tabs';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { GALLERY_TABS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/gallery-tabs/gallery-tabs.ts?raw';
 
 @Component({
   selector: 'app-docs-block-gallery-tabs',
@@ -16,5 +17,5 @@ import { GALLERY_TABS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockGalleryTabs {
   protected readonly block = blockBySlug('gallery-tabs');
-  protected readonly code = GALLERY_TABS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

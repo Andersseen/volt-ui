@@ -47,7 +47,7 @@ try {
   };
   recipes = {
     site: await vite.ssrLoadModule('/apps/recipes/src/app/lib/site.ts'),
-    catalog: await vite.ssrLoadModule('/apps/recipes/src/app/lib/seo/seo-catalog.ts'),
+    catalog: await vite.ssrLoadModule('/apps/recipes/src/app/lib/seo/seo-index.ts'),
     entries: await vite.ssrLoadModule('/apps/recipes/src/app/lib/catalog.ts'),
     docs: await vite.ssrLoadModule('/apps/recipes/src/app/lib/seo/docs-pages.ts'),
   };

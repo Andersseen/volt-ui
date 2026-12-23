@@ -19,8 +19,8 @@ import { RECIPES, type RecipeMetadata } from './recipes-metadata';
  * metadata modules (`blocks-metadata`, `layouts-metadata`, `recipes-metadata`) stay the place
  * the facts are authored; this module only gives them one shape.
  *
- * Adding an entry (docs/recipes-app.md "Adding a recipe"): author its metadata, add its source to
- * `lib/snippets/`, add its `*.page.ts`. `catalog.spec.ts` fails if any of the three is missing.
+ * Adding an entry (docs/recipes-app.md "Adding a recipe"): author its metadata and add its
+ * `*.page.ts`, which shows its source. `pnpm generate:compositions` fails if either is missing.
  */
 export type CatalogKind = 'blocks' | 'layouts' | 'patterns';
 

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ProfileLayout } from '../../../layouts/profile/profile';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { PROFILE_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/profile/profile.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-profile',
@@ -16,5 +17,5 @@ import { PROFILE_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutProfile {
   protected readonly layout = layoutBySlug('profile');
-  protected readonly code = PROFILE_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

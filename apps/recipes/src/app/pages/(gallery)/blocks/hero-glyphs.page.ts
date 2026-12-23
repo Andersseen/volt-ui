@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroGlyphs } from '../../../blocks/hero-glyphs/hero-glyphs';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { HERO_GLYPHS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/hero-glyphs/hero-glyphs.ts?raw';
 
 @Component({
   selector: 'app-docs-block-hero-glyphs',
@@ -16,5 +17,5 @@ import { HERO_GLYPHS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockHeroGlyphs {
   protected readonly block = blockBySlug('hero-glyphs');
-  protected readonly code = HERO_GLYPHS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppOrders } from '../../../blocks/app-orders/app-orders';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { APP_ORDERS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/app-orders/app-orders.ts?raw';
 
 @Component({
   selector: 'app-docs-block-orders',
@@ -16,5 +17,5 @@ import { APP_ORDERS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockOrders {
   protected readonly block = blockBySlug('orders');
-  protected readonly code = APP_ORDERS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

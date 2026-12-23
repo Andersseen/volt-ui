@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BgGlyphField } from '../../../blocks/bg-glyph-field/bg-glyph-field';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { BG_GLYPH_FIELD_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/bg-glyph-field/bg-glyph-field.ts?raw';
 
 @Component({
   selector: 'app-docs-block-glyph-field',
@@ -16,5 +17,5 @@ import { BG_GLYPH_FIELD_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockGlyphField {
   protected readonly block = blockBySlug('glyph-field');
-  protected readonly code = BG_GLYPH_FIELD_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

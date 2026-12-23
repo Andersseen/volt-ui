@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeatureShowcase } from '../../../blocks/feature-showcase/feature-showcase';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FEATURE_SHOWCASE_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/feature-showcase/feature-showcase.ts?raw';
 
 @Component({
   selector: 'app-docs-block-feature-showcase',
@@ -16,5 +17,5 @@ import { FEATURE_SHOWCASE_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFeatureShowcase {
   protected readonly block = blockBySlug('feature-showcase');
-  protected readonly code = FEATURE_SHOWCASE_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

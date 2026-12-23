@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ContactFaq } from '../../../blocks/contact-faq/contact-faq';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CONTACT_FAQ_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/contact-faq/contact-faq.ts?raw';
 
 @Component({
   selector: 'app-docs-block-contact-faq',
@@ -16,5 +17,5 @@ import { CONTACT_FAQ_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockContactFaq {
   protected readonly block = blockBySlug('contact-faq');
-  protected readonly code = CONTACT_FAQ_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

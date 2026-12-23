@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ScrollStory } from '../../../blocks/scroll-story/scroll-story';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { SCROLL_STORY_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/scroll-story/scroll-story.ts?raw';
 
 @Component({
   selector: 'app-docs-block-scroll-story',
@@ -16,5 +17,5 @@ import { SCROLL_STORY_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockScrollStory {
   protected readonly block = blockBySlug('scroll-story');
-  protected readonly code = SCROLL_STORY_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

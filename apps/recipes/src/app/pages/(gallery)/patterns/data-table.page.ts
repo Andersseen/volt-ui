@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DataTableRecipe } from '../../../patterns/data-table/data-table';
 import { RecipeShowcase } from '../../../components/recipe-showcase';
 import { recipeBySlug } from '../../../lib/recipes-metadata';
-import { DATA_TABLE_RECIPE } from '../../../lib/snippets/recipes';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../patterns/data-table/data-table.ts?raw';
 
 @Component({
   selector: 'app-recipe-data-table',
@@ -16,5 +17,5 @@ import { DATA_TABLE_RECIPE } from '../../../lib/snippets/recipes';
 })
 export default class RecipeDataTablePage {
   protected readonly recipe = recipeBySlug('data-table');
-  protected readonly code = DATA_TABLE_RECIPE;
+  protected readonly code = toConsumerSource(source);
 }

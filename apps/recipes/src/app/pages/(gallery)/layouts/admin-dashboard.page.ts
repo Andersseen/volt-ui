@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AdminDashboardLayout } from '../../../layouts/admin-dashboard/admin-dashboard';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { ADMIN_DASHBOARD_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/admin-dashboard/admin-dashboard.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-admin-dashboard',
@@ -16,5 +17,5 @@ import { ADMIN_DASHBOARD_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutAdminDashboard {
   protected readonly layout = layoutBySlug('admin-dashboard');
-  protected readonly code = ADMIN_DASHBOARD_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

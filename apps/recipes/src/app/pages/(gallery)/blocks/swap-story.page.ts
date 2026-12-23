@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SwapStory } from '../../../blocks/swap-story/swap-story';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { SWAP_STORY_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/swap-story/swap-story.ts?raw';
 
 @Component({
   selector: 'app-docs-block-swap-story',
@@ -16,5 +17,5 @@ import { SWAP_STORY_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockSwapStory {
   protected readonly block = blockBySlug('swap-story');
-  protected readonly code = SWAP_STORY_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

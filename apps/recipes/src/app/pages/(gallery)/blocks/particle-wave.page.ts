@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BgParticleWave } from '../../../blocks/bg-particle-wave/bg-particle-wave';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { BG_PARTICLE_WAVE_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/bg-particle-wave/bg-particle-wave.ts?raw';
 
 @Component({
   selector: 'app-docs-block-particle-wave',
@@ -16,5 +17,5 @@ import { BG_PARTICLE_WAVE_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockParticleWave {
   protected readonly block = blockBySlug('particle-wave');
-  protected readonly code = BG_PARTICLE_WAVE_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

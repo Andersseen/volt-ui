@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ServicePanels } from '../../../blocks/service-panels/service-panels';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { SERVICE_PANELS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/service-panels/service-panels.ts?raw';
 
 @Component({
   selector: 'app-docs-block-service-panels',
@@ -16,5 +17,5 @@ import { SERVICE_PANELS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockServicePanels {
   protected readonly block = blockBySlug('service-panels');
-  protected readonly code = SERVICE_PANELS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

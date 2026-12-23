@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeatureTour } from '../../../blocks/feature-tour/feature-tour';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FEATURE_TOUR_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/feature-tour/feature-tour.ts?raw';
 
 @Component({
   selector: 'app-docs-block-feature-tour',
@@ -16,5 +17,5 @@ import { FEATURE_TOUR_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFeatureTour {
   protected readonly block = blockBySlug('feature-tour');
-  protected readonly code = FEATURE_TOUR_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CtaMagnetic } from '../../../blocks/cta-magnetic/cta-magnetic';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CTA_MAGNETIC_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/cta-magnetic/cta-magnetic.ts?raw';
 
 @Component({
   selector: 'app-docs-block-cta',
@@ -16,5 +17,5 @@ import { CTA_MAGNETIC_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockCta {
   protected readonly block = blockBySlug('cta');
-  protected readonly code = CTA_MAGNETIC_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

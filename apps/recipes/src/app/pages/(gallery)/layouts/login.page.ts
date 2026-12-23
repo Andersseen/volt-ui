@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LoginLayout } from '../../../layouts/login/login';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { LOGIN_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/login/login.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-login',
@@ -16,5 +17,5 @@ import { LOGIN_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutLogin {
   protected readonly layout = layoutBySlug('login');
-  protected readonly code = LOGIN_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

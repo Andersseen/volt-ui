@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BgDotRipple } from '../../../blocks/bg-dot-ripple/bg-dot-ripple';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { BG_DOT_RIPPLE_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/bg-dot-ripple/bg-dot-ripple.ts?raw';
 
 @Component({
   selector: 'app-docs-block-dot-ripple',
@@ -16,5 +17,5 @@ import { BG_DOT_RIPPLE_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockDotRipple {
   protected readonly block = blockBySlug('dot-ripple');
-  protected readonly code = BG_DOT_RIPPLE_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

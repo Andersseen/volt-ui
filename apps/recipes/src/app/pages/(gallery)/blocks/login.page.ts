@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AuthLogin } from '../../../blocks/auth-login/auth-login';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { AUTH_LOGIN_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/auth-login/auth-login.ts?raw';
 
 @Component({
   selector: 'app-docs-block-login',
@@ -16,5 +17,5 @@ import { AUTH_LOGIN_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockLogin {
   protected readonly block = blockBySlug('login');
-  protected readonly code = AUTH_LOGIN_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

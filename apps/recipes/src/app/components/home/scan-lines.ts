@@ -7,6 +7,7 @@ import {
   inject,
   input,
   numberAttribute,
+  signal,
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
@@ -28,12 +29,51 @@ const BEND = 12;
 @Component({
   selector: 'app-scan-lines',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'pointer-events-none absolute inset-0 block', 'aria-hidden': 'true' },
+  host: {
+    class: 'pointer-events-none absolute inset-0 block',
+    'aria-hidden': 'true',
+    '[class.drawn]': 'drawn()',
+  },
   template: `<canvas #canvas class="h-full w-full"></canvas>`,
+  styles: `
+    /* The same lines, still, in CSS: they are in the first paint, and the canvas fades in over them. */
+    :host::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 calc(100% / 27 - 1px),
+        color-mix(in oklch, var(--primary) 16%, transparent) calc(100% / 27 - 1px) calc(100% / 27)
+      );
+    }
+
+    canvas {
+      opacity: 0;
+    }
+
+    :host(.drawn)::before {
+      opacity: 0;
+    }
+
+    :host(.drawn) canvas {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :host::before,
+      canvas {
+        transition: opacity 900ms ease-out;
+      }
+    }
+  `,
 })
 export class ScanLines {
   /** How many lines. */
   readonly count = input(26, { transform: numberAttribute });
+
+  /** The canvas has its first frame: it takes over from the CSS lines. */
+  protected readonly drawn = signal(false);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly document = inject(DOCUMENT);
@@ -236,6 +276,7 @@ export class ScanLines {
 
     start = view.performance.now();
     resize();
+    this.drawn.set(true);
 
     return () => {
       view.cancelAnimationFrame(frame);

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PageHeader } from '../../../blocks/page-header/page-header';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { PAGE_HEADER_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/page-header/page-header.ts?raw';
 
 @Component({
   selector: 'app-docs-block-page-header',
@@ -16,5 +17,5 @@ import { PAGE_HEADER_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockPageHeader {
   protected readonly block = blockBySlug('page-header');
-  protected readonly code = PAGE_HEADER_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeatureCarousel } from '../../../blocks/feature-carousel/feature-carousel';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FEATURE_CAROUSEL_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/feature-carousel/feature-carousel.ts?raw';
 
 @Component({
   selector: 'app-docs-block-feature-carousel',
@@ -16,5 +17,5 @@ import { FEATURE_CAROUSEL_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFeatureCarousel {
   protected readonly block = blockBySlug('feature-carousel');
-  protected readonly code = FEATURE_CAROUSEL_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

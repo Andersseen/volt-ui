@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ChatLayout } from '../../../layouts/chat/chat';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { CHAT_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/chat/chat.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-chat',
@@ -16,5 +17,5 @@ import { CHAT_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutChat {
   protected readonly layout = layoutBySlug('chat');
-  protected readonly code = CHAT_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

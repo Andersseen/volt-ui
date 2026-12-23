@@ -46,7 +46,8 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
  * Read-only syntax-highlighted code view backed by the lazily loaded
  * `vertex-editor-lite` web component.
  *
- * Owns the whole editor lifecycle — script loading, pushing the value in once the
+ * Owns the whole editor lifecycle — loading the script (190 kB compressed) only when the view comes
+ * near the screen, pushing the value in once the
  * element reports `ready`, and following the site's light/dark theme — so callers only
  * pass code and a language. Keeping this in one place is what stops a second copy from
  * drifting onto the wrong theme, which is exactly what happened to the Create Theme
@@ -127,9 +128,23 @@ export class CodeEditor implements OnInit {
     }
   });
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
+    const observer = new IntersectionObserver(
+      entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        void this.startEditor();
+      },
+      // Early enough that a reader who scrolls to the code finds it ready.
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(this.hostElement);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private async startEditor(): Promise<void> {
     await this.editorLoader.loadEditor();
     this.editorLoaded.set(true);
 

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TopNavLayout } from '../../../layouts/top-nav/top-nav';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { TOP_NAV_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/top-nav/top-nav.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-top-nav',
@@ -16,5 +17,5 @@ import { TOP_NAV_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutTopNav {
   protected readonly layout = layoutBySlug('top-nav');
-  protected readonly code = TOP_NAV_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

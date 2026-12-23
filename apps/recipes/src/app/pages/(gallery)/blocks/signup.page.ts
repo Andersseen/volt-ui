@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AuthSignup } from '../../../blocks/auth-signup/auth-signup';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { AUTH_SIGNUP_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/auth-signup/auth-signup.ts?raw';
 
 @Component({
   selector: 'app-docs-block-signup',
@@ -16,5 +17,5 @@ import { AUTH_SIGNUP_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockSignup {
   protected readonly block = blockBySlug('signup');
-  protected readonly code = AUTH_SIGNUP_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }
