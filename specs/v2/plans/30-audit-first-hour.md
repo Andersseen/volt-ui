@@ -118,4 +118,6 @@ Nada se ha movido.
 ## 5. Encontrado de paso
 
 - Los ejemplos de Radio y de Combobox en la web no tienen una etiqueta visible ni un nombre de grupo propio.
+- `check:published` no veía los tipos que el paquete exporta con `export type { … }` y daba por falsas dos afirmaciones ciertas
+  sobre 1.10.0. Corregido.
 - `pnpm dev` dejó de arrancar con el cambio de traducciones de este mismo plan; está corregido y tiene test.
