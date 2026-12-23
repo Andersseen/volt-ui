@@ -980,7 +980,7 @@ write(join(app, 'angular.json'), angularJson);
 for (const [name] of starterApps) {
   exec(ng, ['build', name], { cwd: app });
   for (const [route, text] of [
-    ['', 'Northwind'],
+    ['', 'Harbor Roasters'],
     ['admin', 'Overview'],
     ['admin/settings', 'Save changes'],
     ['admin/invoices', 'Invoices'],
@@ -1251,7 +1251,7 @@ for (const [name] of quartzOnboardingApps) {
 for (const [name] of quartzStarterApps) {
   exec(qng, ['build', name], { cwd: qapp });
   for (const [route, text] of [
-    ['', 'Northwind'],
+    ['', 'Harbor Roasters'],
     ['admin', 'Overview'],
     ['admin/settings', 'Save changes'],
     ['admin/invoices', 'Invoices'],

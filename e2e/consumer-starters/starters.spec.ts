@@ -30,7 +30,7 @@ for (const { name, url } of APPS) {
       page,
     }) => {
       for (const [path, heading] of [
-        [url, /alive|Interfaces/],
+        [url, /washed Sidama/],
         [admin, 'Overview'],
         [new URL('admin/settings', url).href, 'Settings'],
         [new URL('admin/invoices', url).href, 'Invoices'],
@@ -129,18 +129,18 @@ for (const { name, url } of APPS) {
     test('website: one page under one brand; navigation reaches every section', async ({
       page,
     }) => {
-      await open(page, url, /alive|Interfaces/);
+      await open(page, url, /washed Sidama/);
       for (const id of ['product', 'pricing', 'faq', 'start']) {
         await expect(page.locator(`#${id}`)).toBeAttached();
       }
-      await page.getByRole('link', { name: 'Pricing' }).first().click();
+      await page.getByRole('link', { name: 'Plans' }).first().click();
       await expect(page).toHaveURL(/#pricing$/);
       await expect(page.locator('#pricing')).toBeInViewport();
     });
 
     test('website: reduced motion leaves no animation running', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await open(page, url, /alive|Interfaces/);
+      await open(page, url, /washed Sidama/);
       await page.waitForTimeout(500);
       const running = await page.evaluate(
         () =>
@@ -155,7 +155,7 @@ for (const { name, url } of APPS) {
 
     test('website: narrow screens keep the layout inside the viewport', async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 800 });
-      await open(page, url, /alive|Interfaces/);
+      await open(page, url, /washed Sidama/);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth
       );
