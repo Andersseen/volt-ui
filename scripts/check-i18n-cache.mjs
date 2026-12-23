@@ -37,7 +37,7 @@ const LIMIT_MS = 300;
 const FIRST_LIMIT_MS = GLOSSA_DELAY_MS / 2;
 const PAGES =
   app === 'recipes'
-    ? ['/', '/es', '/blocks']
+    ? ['/', '/es', '/blocks', '/blocks/hero']
     : ['/', '/es', '/docs/components/select', '/es/docs/components/button'];
 
 const glossa = new URL(remote.replace('{locale}', 'en'));

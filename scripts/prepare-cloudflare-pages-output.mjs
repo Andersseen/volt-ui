@@ -1,10 +1,19 @@
 #!/usr/bin/env node
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { readFile, writeFile } from 'node:fs/promises';
+import { SECURITY_HEADERS } from '../packages/shared/security-headers.ts';
+import {
+  cleanHeaders,
+  flattenPrerenderedPages,
+  headersFor,
+  routesConfig,
+} from './lib/pages-output.mjs';
 
 /**
  * Prepares one application's Nitro output for Cloudflare Pages: `_routes.json` (which paths bypass the
  * worker) and the `_headers` / `_redirects` files Nitro writes next to the public directory.
+ *
+ * `prerendered` lists the folders whose pages were rendered at build time. Cloudflare serves those files
+ * itself, without starting the worker, so the security headers its middleware sets go in `_headers`.
  *
  *   node scripts/prepare-cloudflare-pages-output.mjs            # Volt UI  -> dist/apps/web/analog
  *   node scripts/prepare-cloudflare-pages-output.mjs --app recipes  # Recipes -> dist/apps/recipes/analog
@@ -29,6 +38,7 @@ const APPS = {
   },
   recipes: {
     nitroDir: 'dist/apps/recipes/analog',
+    prerendered: ['docs', 'es/docs', 'uk/docs'],
     staticRoutes: [
       '/assets/*',
       '/favicon.svg',
@@ -54,31 +64,28 @@ if (!app) {
 }
 
 const outputDir = `${app.nitroDir}/public`;
-const staticRoutes = app.staticRoutes;
 
-async function copyIfExists(from, to) {
-  try {
-    await mkdir(dirname(to), { recursive: true });
-    await copyFile(from, to);
-  } catch (error) {
+const readIfExists = path =>
+  readFile(path, 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error;
-  }
-}
+    return '';
+  });
 
+const pages = await flattenPrerenderedPages(outputDir, app.prerendered ?? []);
+if (app.prerendered && pages.length === 0) {
+  console.error(`No prerendered page under ${outputDir}/{${app.prerendered.join(',')}}.`);
+  process.exit(1);
+}
 await writeFile(
   `${outputDir}/_routes.json`,
-  `${JSON.stringify(
-    {
-      version: 1,
-      include: ['/*'],
-      exclude: staticRoutes,
-    },
-    null,
-    2
-  )}\n`
+  `${JSON.stringify(routesConfig([...app.staticRoutes, ...pages]), null, 2)}\n`
 );
+await writeFile(
+  `${outputDir}/_headers`,
+  cleanHeaders(await readIfExists(`${app.nitroDir}/_headers`)) + headersFor(pages, SECURITY_HEADERS)
+);
+await writeFile(`${outputDir}/_redirects`, await readIfExists(`${app.nitroDir}/_redirects`));
 
-await copyIfExists(`${app.nitroDir}/_headers`, `${outputDir}/_headers`);
-await copyIfExists(`${app.nitroDir}/_redirects`, `${outputDir}/_redirects`);
-
-console.log(`Cloudflare Pages output prepared for ${appName} (${outputDir}).`);
+console.log(
+  `Cloudflare Pages output prepared for ${appName} (${outputDir}, ${pages.length} static pages).`
+);
