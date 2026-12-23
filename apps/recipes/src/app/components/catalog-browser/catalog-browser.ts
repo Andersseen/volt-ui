@@ -229,7 +229,6 @@ import {
       margin-left: 0.4rem;
       font-size: 0.75rem;
       font-variant-numeric: tabular-nums;
-      opacity: 0.65;
     }
   `,
 })

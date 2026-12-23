@@ -917,7 +917,7 @@
       "files": [
         {
           "path": "testimonial-marquee.ts",
-          "sha256": "c4125b77a9abb4a202d20295c501942841c26b4eaa1c1084e72907c005d3bf43"
+          "sha256": "d95e9e54ce5c87cd3f0ddd296eb078a17393f6c6f1f9d3c7bf1417899655faf4"
         }
       ],
       "compositions": [],
@@ -1028,7 +1028,7 @@
       "files": [
         {
           "path": "pricing-tiers.ts",
-          "sha256": "66236e9f9395254519b6e223a8027d29c62821132659ba6a0443d454f7726b70"
+          "sha256": "61bd3c58d71093bc9f9aa8d2a052457ee6523d27b966064b82db92301a99d9e8"
         }
       ],
       "compositions": [],
@@ -1102,7 +1102,7 @@
       "files": [
         {
           "path": "cta-magnetic.ts",
-          "sha256": "d8f5366a07d6d4ecfbbf4a3e2cdb79c7d1326d5d1e5761e6cf58bcb3fcf9ac5a"
+          "sha256": "b9ff2331df746bc59a469bea1e582a4630dcee2872b104079236de71d057be58"
         }
       ],
       "compositions": [],
@@ -1176,7 +1176,7 @@
       "files": [
         {
           "path": "contact-split.ts",
-          "sha256": "e772b878c9068352dad85cbca9b805c64d7c083987d0747cacdcfe0df3b00fff"
+          "sha256": "8bde8b0f3dbba26fb9ee2f883272830a5fcea94db4093057ad04edb9b2a6c36e"
         }
       ],
       "compositions": [],
@@ -1297,7 +1297,7 @@
       "files": [
         {
           "path": "app-dashboard.ts",
-          "sha256": "59ef73b37675d0c632e6f0ca3137d1c6fb0d85797c9d4d85ca8a34c31d33d397"
+          "sha256": "a71e07dbb720fb091a1aa961a2891eb24c5b873514f385f0d2b36028f4672fc8"
         }
       ],
       "compositions": [],
@@ -1498,7 +1498,7 @@
       "files": [
         {
           "path": "navbar-app.ts",
-          "sha256": "da574364b8eb53d37ef5bf8488df2442c62735bf428fc48c0a07a99944af9500"
+          "sha256": "03419c08f72ba1340682e5822bdede7d25abfc7bea2407861b7403448ea64eff"
         }
       ],
       "compositions": [],
@@ -1535,7 +1535,7 @@
       "files": [
         {
           "path": "page-header.ts",
-          "sha256": "f80eac3232005ee7aa72c88def2d6dc41d0c0be7a5fde89d845d0559bf01446d"
+          "sha256": "c1686dc3f5b67e926380d919f0cae4c26acd9a48886063fda108ad5536a79734"
         }
       ],
       "compositions": [],
@@ -1609,7 +1609,7 @@
       "files": [
         {
           "path": "navbar-docs.ts",
-          "sha256": "f76dbf69a37544b541cdcbb362b06592e2f7d36607b462a687ed6deb2e633e09"
+          "sha256": "6e2d04063f61b05d37b35c87be7c071d403787499a69a27a45b6db21cde1a0ae"
         }
       ],
       "compositions": [],
@@ -1851,7 +1851,7 @@
       "files": [
         {
           "path": "top-nav.ts",
-          "sha256": "f09314141bc462b91a8520f309f4464fb7592f8cfe5ea3d8e9c5f31b9cb2c9e7"
+          "sha256": "107b98ecced3d935de79b87fae171546f1a1ba364ffd3f1806a0a022b5c93e3a"
         }
       ],
       "compositions": [],
@@ -1891,7 +1891,7 @@
       "files": [
         {
           "path": "analytics.ts",
-          "sha256": "d94cd926efdaaf7071c6b05d35bab311bc85375a47381a978acce0a49625f58f"
+          "sha256": "541aacf7c895c85a207ce433268d5028b5b6f1864577c4578b172480123b6bca"
         }
       ],
       "compositions": [],
@@ -1931,7 +1931,7 @@
       "files": [
         {
           "path": "sidebar.ts",
-          "sha256": "648d58c6d78bf069e5dec744dab687b4f080624f5ee7f6b68a3e81d56a14d8c6"
+          "sha256": "83763c101e66e3db5af22ac0b8e45d43568099beeecc4e21487041aaafed88ee"
         }
       ],
       "compositions": [],
@@ -2005,7 +2005,7 @@
       "files": [
         {
           "path": "profile.ts",
-          "sha256": "8ee0d87a31bb1070799fe1299aeab97f215e8b6cfa88d8b14527c36a880c82fe"
+          "sha256": "f6a5a9dc530eaa09e3a521fd47927c8ca4ecb4bfffc5166037ad2943a4bbef2d"
         }
       ],
       "compositions": [],
@@ -2079,7 +2079,7 @@
       "files": [
         {
           "path": "chat.ts",
-          "sha256": "49f1c6d7e4a814df60f26a0c9d3146b52747b27956f132292bc5e18fd9cb85ec"
+          "sha256": "e771bd11360cf7e0af41313b2a3dd8bd51227c1c2dddad54fcb51332c29b61a1"
         }
       ],
       "compositions": [],
@@ -2153,7 +2153,7 @@
       "files": [
         {
           "path": "sign-up.ts",
-          "sha256": "d0729c2e4068580f125611bd9f2edb92955f03e37c1324ee21701e457b404fa2"
+          "sha256": "86b535642d7a11c3e807cef127b933d1951fafad5ccf26479aa727888a88dce0"
         }
       ],
       "compositions": [],
@@ -2435,7 +2435,7 @@
       "files": [
         {
           "path": "section-nav.ts",
-          "sha256": "88078b26ce8bd66a7efed65992c463c9b128f1c23a77af8250f8f4d39e05fb98"
+          "sha256": "36eb5b6b22ca15c4ed45a41860383b5f3b0a94c9412fedf1a2bf4465d05b2cef"
         }
       ],
       "compositions": [],
@@ -2477,7 +2477,7 @@
       "files": [
         {
           "path": "admin-starter.ts",
-          "sha256": "c4e76c6090ac2d9f88fa7746602b9355c557313f3dabf36c4803cd9039c2aa3f"
+          "sha256": "9b0e63bf4660d2a44fcbb77e2aab0a113bdc05bef7ad41d32d97ece1681265e9"
         },
         {
           "path": "admin-invoices.ts",
@@ -2485,7 +2485,7 @@
         },
         {
           "path": "admin-overview.ts",
-          "sha256": "f994c3e3101256fdbef2689d3376d5296995eeac022c5d8de8b2717bc89d7a62"
+          "sha256": "1a701b9564dcd6949ac373bc2168742c2ec307cd983f4f831d524c90b03774c3"
         },
         {
           "path": "admin-settings.ts",

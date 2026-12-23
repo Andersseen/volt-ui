@@ -18,10 +18,19 @@ import {
   VoltNavigationMenuTrigger,
 } from 'volt';
 
-interface Panel {
+// Sample content: the figures, names and dates in this file are invented.
+// Replace them with your own before you publish.
+
+interface Request {
+  readonly subject: string;
+  readonly customer: string;
+  readonly waiting: string;
+}
+
+interface Figure {
   readonly title: string;
-  readonly body: string;
-  readonly span: string;
+  readonly value: string;
+  readonly note: string;
 }
 
 /**
@@ -109,11 +118,11 @@ interface Panel {
             <button
               [voltDropdownMenu]="accountMenu"
               class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label="Account menu"
             >
-              <volt-avatar class="h-8 w-8">
+              <volt-avatar class="h-8 w-8" aria-hidden="true">
                 <volt-avatar-fallback class="text-xs">AL</volt-avatar-fallback>
               </volt-avatar>
+              <span class="sr-only">Account menu</span>
             </button>
           </div>
         </div>
@@ -125,15 +134,55 @@ interface Panel {
           <div>
             <h1 class="text-2xl font-bold tracking-tight">Overview</h1>
             <p class="mt-1 text-sm text-muted-foreground">
-              The panels below are the part you replace.
+              Customer requests over the last seven days.
             </p>
           </div>
 
           <div class="grid gap-4 md:grid-cols-3">
-            @for (panel of panels; track panel.title) {
-              <volt-card class="p-5" [class]="panel.span">
-                <h2 class="font-medium tracking-tight">{{ panel.title }}</h2>
-                <p class="mt-2 text-sm leading-6 text-muted-foreground">{{ panel.body }}</p>
+            <!-- Two columns wide, because what it holds is worth twice the space of the panel
+                 beside it. Unequal panels are how a grid says what matters. -->
+            <volt-card class="p-5 md:col-span-2">
+              <h2 class="font-medium tracking-tight">Waiting for a reply</h2>
+              <ul class="mt-3 divide-y divide-border">
+                @for (request of requests; track request.subject) {
+                  <li class="flex items-baseline justify-between gap-4 py-3 text-sm last:pb-0">
+                    <span class="min-w-0">
+                      <span class="block font-medium">{{ request.subject }}</span>
+                      <span class="text-muted-foreground">{{ request.customer }}</span>
+                    </span>
+                    <span class="shrink-0 text-xs text-muted-foreground">{{
+                      request.waiting
+                    }}</span>
+                  </li>
+                }
+              </ul>
+            </volt-card>
+
+            <volt-card class="p-5">
+              <h2 class="font-medium tracking-tight">On duty today</h2>
+              <ul class="mt-3 space-y-3 text-sm">
+                @for (person of onDuty; track person.name) {
+                  <li class="flex items-center gap-3">
+                    <volt-avatar class="h-8 w-8">
+                      <volt-avatar-fallback class="text-xs">{{
+                        person.initials
+                      }}</volt-avatar-fallback>
+                    </volt-avatar>
+                    <span>
+                      <span class="block font-medium">{{ person.name }}</span>
+                      <span class="text-xs text-muted-foreground">{{ person.hours }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+            </volt-card>
+
+            <!-- Three equal panels, for figures with no hierarchy between them. -->
+            @for (figure of figures; track figure.title) {
+              <volt-card class="p-5">
+                <h2 class="text-sm text-muted-foreground">{{ figure.title }}</h2>
+                <p class="mt-1 text-2xl font-semibold tabular-nums">{{ figure.value }}</p>
+                <p class="mt-1 text-xs text-muted-foreground">{{ figure.note }}</p>
               </volt-card>
             }
           </div>
@@ -162,23 +211,20 @@ export class TopNavLayout {
 
   protected readonly accountItems: readonly string[] = ['Profile', 'Settings', 'Sign out'];
 
-  protected readonly panels: readonly Panel[] = [
-    {
-      title: 'Wide panel',
-      body: 'Spans two columns, because the thing it holds is worth twice the space of the one beside it. Unequal panels are how a grid says what matters.',
-      span: 'md:col-span-2',
-    },
-    {
-      title: 'Narrow panel',
-      body: 'A list, a summary, a set of shortcuts — whatever fits in a third.',
-      span: '',
-    },
-    {
-      title: 'Third',
-      body: 'Three equal panels underneath, for content with no hierarchy between it.',
-      span: '',
-    },
-    { title: 'Fourth', body: 'Same weight as the one before it.', span: '' },
-    { title: 'Fifth', body: 'And the one after.', span: '' },
+  protected readonly requests: readonly Request[] = [
+    { subject: 'Change the billing address', customer: 'Lumen Studio', waiting: '4 h' },
+    { subject: 'Export takes too long', customer: 'Harbor Coffee', waiting: '1 h' },
+    { subject: 'Add a second administrator', customer: 'Nadir Books', waiting: '25 min' },
+  ];
+
+  protected readonly onDuty = [
+    { name: 'Olena Koval', initials: 'OK', hours: '8:00 to 14:00' },
+    { name: 'Iker Sanz', initials: 'IS', hours: '14:00 to 20:00' },
+  ];
+
+  protected readonly figures: readonly Figure[] = [
+    { title: 'First reply', value: '38 min', note: 'Median, 12 min faster than last week' },
+    { title: 'Solved', value: '146', note: 'Out of 153 requests' },
+    { title: 'Rated good', value: '94%', note: 'From 88 answers' },
   ];
 }

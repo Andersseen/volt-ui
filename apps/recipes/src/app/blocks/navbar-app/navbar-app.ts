@@ -104,7 +104,6 @@ const DEFAULT_DESTINATIONS: readonly AppDestination[] = [
               variant="ghost"
               type="button"
               class="gap-2 px-1.5"
-              [attr.aria-label]="'Account: ' + person.name"
               (click)="accountAction.emit('open')"
             >
               <volt-avatar class="h-7 w-7" aria-hidden="true">
@@ -112,7 +111,10 @@ const DEFAULT_DESTINATIONS: readonly AppDestination[] = [
                   initialsOf(person)
                 }}</span>
               </volt-avatar>
-              <span class="hidden max-w-32 truncate text-sm @xl:inline">{{ person.name }}</span>
+              <span class="hidden max-w-32 truncate text-sm @xl:inline" aria-hidden="true">{{
+                person.name
+              }}</span>
+              <span class="sr-only">Account: {{ person.name }}</span>
             </button>
           }
         </div>

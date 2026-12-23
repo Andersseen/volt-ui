@@ -1,5 +1,6 @@
 import type { ParamMap } from '@angular/router';
 import type { CatalogEntry, CatalogGroup } from '../../lib/catalog';
+import { SYNONYMS } from './catalog-synonyms';
 
 export type CatalogSort = 'category' | 'name';
 
@@ -45,11 +46,36 @@ const fold = (value: string): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
+const FOLDED_SYNONYMS = SYNONYMS.map(({ words, finds }) => ({
+  words: words.map(fold),
+  finds: finds.map(fold),
+}));
+
+/** Shorter than this, a word being typed is the start of too many others. */
+const MIN_SYNONYM_LENGTH = 4;
+
+/**
+ * The word, and what the catalog calls the same thing. A word still being typed ("testim") and a
+ * plural ("precios", "tablas") reach their group too.
+ */
+const alternatives = (word: string): string[] => [
+  word,
+  ...FOLDED_SYNONYMS.filter(({ words }) =>
+    words.some(
+      synonym =>
+        synonym === word ||
+        (synonym.length >= MIN_SYNONYM_LENGTH && word.startsWith(synonym)) ||
+        (word.length >= MIN_SYNONYM_LENGTH && synonym.startsWith(word))
+    )
+  ).flatMap(({ finds }) => finds),
+];
+
 /**
  * The entries a query selects, in the order it asks for.
  *
  * Text matches the name and summary in the reader's language, the group, and the Volt atoms an
- * entry is built from — someone looking for "switch" wants every block that has one. Every word
+ * entry is built from — someone looking for "switch" wants every block that has one — and the
+ * usual synonyms in the site's languages (catalog-synonyms.ts). Every word
  * must match somewhere, so adding a word narrows the result instead of widening it.
  */
 export function selectEntries(
@@ -57,7 +83,7 @@ export function selectEntries(
   query: CatalogQuery,
   translate: (entry: CatalogEntry) => { name: string; summary: string; group: string }
 ): CatalogEntry[] {
-  const words = fold(query.text).split(/\s+/).filter(Boolean);
+  const words = fold(query.text).split(/\s+/).filter(Boolean).map(alternatives);
 
   const selected = entries.filter(entry => {
     if (query.group && entry.groupId !== query.group) return false;
@@ -67,7 +93,7 @@ export function selectEntries(
     const haystack = fold(
       [name, summary, group, entry.slug, ...entry.atoms.map(atom => atom.name)].join(' ')
     );
-    return words.every(word => haystack.includes(word));
+    return words.every(options => options.some(word => haystack.includes(word)));
   });
 
   if (query.sort === 'name') {

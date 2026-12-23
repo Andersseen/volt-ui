@@ -89,7 +89,7 @@ import { AdminDataSource, type DemoScenario, type Overview } from './admin-start
               <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums">{{ kpi.value }}</p>
               <p
                 class="mt-1 text-xs"
-                [class]="kpi.trend === 'up' ? 'text-success' : 'text-warning'"
+                [class]="kpi.trend === 'up' ? 'text-success' : 'text-destructive'"
               >
                 {{ kpi.change }}
               </p>

@@ -92,11 +92,9 @@ import {
             <volt-checkbox class="mt-0.5" [id]="'signup-terms'" [(checked)]="acceptedTerms" />
             <label for="signup-terms" class="cursor-pointer">
               I agree to the
-              <a href="#" class="text-primary underline-offset-4 hover:underline">terms</a>
+              <a href="#" class="text-primary underline underline-offset-4">terms</a>
               and the
-              <a href="#" class="text-primary underline-offset-4 hover:underline">
-                privacy policy </a
-              >.
+              <a href="#" class="text-primary underline underline-offset-4"> privacy policy </a>.
             </label>
           </div>
 

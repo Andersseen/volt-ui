@@ -10,6 +10,7 @@ import {
 } from 'lumen-icons';
 import {
   VoltAvatar,
+  VoltAvatarFallback,
   VoltBadge,
   VoltCard,
   VoltNativeButton,
@@ -22,6 +23,20 @@ import {
   VoltSidebarItem,
   VoltSidebarService,
 } from 'volt';
+
+// Sample content: the figures, names and dates in this file are invented.
+// Replace them with your own before you publish.
+
+interface Figure {
+  readonly label: string;
+  readonly value: string;
+  readonly note: string;
+}
+
+interface Week {
+  readonly label: string;
+  readonly closed: number;
+}
 
 /**
  * Sidebar shell: a collapsible navigation rail beside the page content, built from the public
@@ -42,6 +57,7 @@ import {
     VoltSidebarHeader,
     VoltSidebarItem,
     VoltAvatar,
+    VoltAvatarFallback,
     VoltBadge,
     VoltCard,
     VoltNativeButton,
@@ -141,18 +157,20 @@ import {
 
         <volt-sidebar-footer>
           <div class="flex items-center gap-3">
-            <volt-avatar initials="JD" fallback="JD" />
+            <volt-avatar>
+              <volt-avatar-fallback>MR</volt-avatar-fallback>
+            </volt-avatar>
             @if (!sidebarService.isCollapsed()) {
               <div class="flex flex-col truncate">
-                <span class="text-sm font-medium">John Doe</span>
-                <span class="text-xs text-muted-foreground">john.doe&#64;example.com</span>
+                <span class="text-sm font-medium">Marta Ruiz</span>
+                <span class="text-xs text-muted-foreground">marta&#64;example.com</span>
               </div>
             }
           </div>
         </volt-sidebar-footer>
       </volt-sidebar>
 
-      <!-- MAIN CONTENT AREA FOR DEMO -->
+      <!-- The content area: sample figures, to be replaced by your own page. -->
       <div class="flex-1 overflow-auto bg-muted/20">
         <div class="h-14 border-b border-border flex items-center px-4 md:px-6">
           <div class="hidden md:flex items-center gap-2 text-sm text-muted-foreground">
@@ -179,18 +197,33 @@ import {
         <div class="p-6">
           <h1 class="mb-4 text-2xl font-semibold tracking-tight">Dashboard</h1>
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <volt-card class="p-6 h-32 flex items-center justify-center">
-              <span class="text-muted-foreground">Widget 1</span>
-            </volt-card>
-            <volt-card class="p-6 h-32 flex items-center justify-center">
-              <span class="text-muted-foreground">Widget 2</span>
-            </volt-card>
-            <volt-card class="p-6 h-32 flex items-center justify-center">
-              <span class="text-muted-foreground">Widget 3</span>
-            </volt-card>
+            @for (figure of figures; track figure.label) {
+              <volt-card class="p-5">
+                <p class="text-sm text-muted-foreground">{{ figure.label }}</p>
+                <p class="mt-1 text-2xl font-semibold tabular-nums">{{ figure.value }}</p>
+                <p class="mt-1 text-xs text-muted-foreground">{{ figure.note }}</p>
+              </volt-card>
+            }
           </div>
-          <volt-card class="mt-4 flex min-h-[400px] items-center justify-center p-6">
-            <span class="text-muted-foreground">Main Content Plot</span>
+
+          <volt-card class="mt-4 p-5">
+            <h2 class="font-medium tracking-tight">Tasks closed per week</h2>
+            <!-- The same figures as text: the bars are only their shape. -->
+            <ol class="mt-6 flex h-40 items-end gap-2 sm:gap-4">
+              @for (week of weeks; track week.label) {
+                <li class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
+                  <span class="text-xs tabular-nums">{{ week.closed }}</span>
+                  <span
+                    class="w-full rounded-t-sm bg-primary"
+                    [style.height.%]="(week.closed / busiest) * 65"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="text-xs whitespace-nowrap text-muted-foreground">{{
+                    week.label
+                  }}</span>
+                </li>
+              }
+            </ol>
           </volt-card>
         </div>
       </div>
@@ -199,4 +232,21 @@ import {
 })
 export class SidebarLayout {
   protected readonly sidebarService = inject(VoltSidebarService);
+
+  protected readonly figures: readonly Figure[] = [
+    { label: 'Open tasks', value: '24', note: '6 due this week' },
+    { label: 'Closed this week', value: '31', note: '9 more than last week' },
+    { label: 'Waiting for review', value: '5', note: 'Oldest: 2 days' },
+  ];
+
+  protected readonly weeks: readonly Week[] = [
+    { label: '3 Nov', closed: 18 },
+    { label: '10 Nov', closed: 24 },
+    { label: '17 Nov', closed: 21 },
+    { label: '24 Nov', closed: 27 },
+    { label: '1 Dec', closed: 22 },
+    { label: '8 Dec', closed: 31 },
+  ];
+  /** The tallest bar; the others are drawn against it. */
+  protected readonly busiest = Math.max(...this.weeks.map(week => week.closed));
 }
