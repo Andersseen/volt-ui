@@ -87,7 +87,7 @@ export class VoltTooltip {
   readonly trackPosition = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly position = input<NgpPosition | null>(null);
   readonly scrollBehavior = input<'reposition' | 'close'>('reposition');
-  readonly cooldown = input(300);
+  readonly cooldown = input<number, unknown>(300, { transform: numberAttribute });
 
   private readonly triggerState = injectTooltipTriggerState();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

@@ -1,4 +1,12 @@
-import { booleanAttribute, Directive, effect, input, output, untracked } from '@angular/core';
+import {
+  numberAttribute,
+  booleanAttribute,
+  Directive,
+  effect,
+  input,
+  output,
+  untracked,
+} from '@angular/core';
 import { injectMenuTriggerState, NgpMenuTrigger, provideMenuConfig } from 'ng-primitives/menu';
 import type { NgpMenuPlacement } from 'ng-primitives/menu';
 import type { NgpFlip, NgpOffset, NgpOverlayContent, NgpShift } from 'ng-primitives/portal';
@@ -53,11 +61,11 @@ export class VoltDropdownMenuTrigger {
   readonly shift = input<NgpShift>(true);
   readonly container = input<HTMLElement | string | null>(null);
   readonly scrollBehavior = input<'reposition' | 'block' | 'close'>('reposition');
-  readonly cooldown = input(0);
+  readonly cooldown = input<number, unknown>(0, { transform: numberAttribute });
   readonly context = input<unknown>(undefined);
   readonly triggers = input<VoltMenuTriggerType[]>(['click', 'enter', 'arrowkey']);
-  readonly showDelay = input(0);
-  readonly hideDelay = input(0);
+  readonly showDelay = input<number, unknown>(0, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(0, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   /** The menu opened. */

@@ -1,4 +1,5 @@
 import {
+  numberAttribute,
   booleanAttribute,
   computed,
   Directive,
@@ -85,8 +86,8 @@ export class VoltPopoverTrigger {
   readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   /** The element the popover is positioned against, instead of the trigger. */
   readonly anchor = input<HTMLElement | null>(null);
-  readonly showDelay = input(0);
-  readonly hideDelay = input(0);
+  readonly showDelay = input<number, unknown>(0, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(0, { transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly closeOnEscape = input<boolean, unknown>(true, { transform: booleanAttribute });
