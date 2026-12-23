@@ -31,6 +31,7 @@ order: 2
 ## 3. Використайте його
 
 ```ts
+import { Component } from '@angular/core';
 import { PricingTiers } from './pricing-tiers/pricing-tiers';
 
 @Component({

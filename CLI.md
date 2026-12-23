@@ -535,6 +535,7 @@ the theme too (`volt theme add`, see [theme](#theme), CLI 1.5.0+) or import it f
 ## Usage In Your App
 
 ```ts
+import { Component } from '@angular/core';
 import { UiButton } from './ui/button';
 
 @Component({

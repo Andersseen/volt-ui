@@ -25,6 +25,9 @@
  *              or listed there as illustrative. An unclassified block fails.
  *   prompt     the code of VOLT_UI_PROMPT.md: whole `ts` modules in both modes, `html` blocks in the
  *              MCP fragment host, `@voltui/cli` commands through the CLI's parser.
+ *   published  every ```ts block of the READMEs, CLI.md, the skills, the Recipes guides and the Storybook
+ *              foundations pages (scripts/lib/published-texts.mjs) that is a component or a `main.ts`
+ *              compiles as shown; the others are excerpts, and what they import from Volt must exist.
  *   config     bash and CSS blocks: every `@voltui/cli` command parses with the CLI's own parser and
  *              names real components, and every `@voltui/components/*.css` import is a shipped file.
  *   blocks     Recipes blocks, layouts and patterns: complete, package mode only; compiled by
@@ -47,6 +50,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { publishedTexts } from './lib/published-texts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -195,6 +199,51 @@ for (const guide of guides.filter(g => !g.fragment)) {
     name: `GUIDE ${guide.page} #${guide.index}`,
     file: `guide-${guide.page}-${guide.index}.ts`,
     source: guide.code,
+  });
+}
+
+// The other published texts. The guides, the prompt and the generated pages are read above or are
+// built from the usage examples; what is left is typed by hand, and a reader copies it as it stands.
+const COVERED = /authoring|VOLT_UI_PROMPT|\.generated\.|stories\/components|^\.agents/;
+const published = [];
+for (const { file, text } of publishedTexts(ROOT).filter(({ file }) => !COVERED.test(file))) {
+  blocks(text).forEach(({ lang, code }, i) => {
+    const where = `${file} block ${i + 1}`;
+    if (lang === 'bash') checkShell(where, code);
+    if (lang === 'css') checkCss(where, code);
+    if (lang !== 'ts' && lang !== 'typescript') return;
+    const whole = /^@Component\(|^bootstrapApplication\(/m.test(code) && !FRAGMENT.test(code);
+    published.push({ where, kind: whole ? 'complete' : 'excerpt (Volt imports checked)' });
+    if (!whole) {
+      for (const [, names, entry] of code.matchAll(
+        /import\s*\{([^}]*)\}\s*from\s*'@voltui\/components(\/quartz)?'/g
+      )) {
+        const known = new Set(Object.keys(VOLT_NAMES.exportOwners));
+        for (const name of names.split(',').map(n => n.replace(/^\s*type\s/, '').trim())) {
+          if (name && !known.has(name))
+            problems.push(`${where}: @voltui/components${entry ?? ''} does not export ${name}`);
+        }
+      }
+      return;
+    }
+    const name = `published-${published.length}`;
+    // A copied component is in `./ui`, next to the reader's own files; `emit` puts it one level up.
+    const copy = /from '\.\/ui\//.test(code);
+    let source = code.replace(/from '\.\/ui\//g, "from '../ui/");
+    // The reader's own root component, and the Recipes entry a guide saves first.
+    source = source.replace(
+      /import \{ (\w+) \} from '\.\/app\/[\w.]+';/,
+      "import { Component as Root } from '@angular/core';\n@Root({ selector: 'app-root', template: '' })\nexport class $1 {}"
+    );
+    for (const [, id] of [...source.matchAll(/from '\.\/([\w-]+)\/\1'/g)]) {
+      const entry = readFileSync(join(ROOT, `apps/recipes/src/app/blocks/${id}/${id}.ts`), 'utf8');
+      fragments.push({
+        file: `${id}/${id}.ts`,
+        mode: 'package',
+        source: entry.replace(/from 'volt'/, "from '@voltui/components'"),
+      });
+    }
+    fragments.push({ file: `${name}.ts`, mode: copy ? 'copy' : 'package', source });
   });
 }
 
@@ -347,6 +396,7 @@ function emit(dir) {
       kind: g.fragment ? 'context fragment (compiled in a host)' : 'complete (both modes)',
       needs: capabilitiesIn(g.code),
     })),
+    published,
     blocks: 'scripts/check-copied-source.mjs (package mode)',
   };
   writeFileSync(join(dir, 'inventory.json'), JSON.stringify(inventory, null, 2));

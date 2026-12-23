@@ -35,7 +35,9 @@ Import the theme CSS once in your global stylesheet:
 Add the theme provider during application bootstrap:
 
 ```typescript
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
+import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],

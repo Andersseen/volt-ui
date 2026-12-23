@@ -31,6 +31,7 @@ Usa el botón **Copiar**. Conserva el nombre del archivo y copia en la misma car
 ## 3. Úsalo
 
 ```ts
+import { Component } from '@angular/core';
 import { PricingTiers } from './pricing-tiers/pricing-tiers';
 
 @Component({

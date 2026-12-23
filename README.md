@@ -109,6 +109,7 @@ on. Importing only `tailwindcss/theme.css` + `utilities.css` leaves native butto
 controls with the browser's own font, padding and colours.
 
 ```ts
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VoltCard, VoltCardContent, VoltNativeButton } from '@voltui/components';
 
@@ -141,6 +142,7 @@ npx @voltui/cli add button card dialog
 Use the copied components from your app:
 
 ```ts
+import { Component } from '@angular/core';
 import { UiButton } from './ui/button';
 
 @Component({
@@ -298,7 +300,9 @@ default padding and `<volt-input class="w-24">` sizes the native input.
 Provide a theme at bootstrap:
 
 ```ts
+import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
+import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],

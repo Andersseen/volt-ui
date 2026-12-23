@@ -31,6 +31,7 @@ Use the **Copy** button. Keep the file name, and copy any supporting file shown 
 ## 3. Use it
 
 ```ts
+import { Component } from '@angular/core';
 import { PricingTiers } from './pricing-tiers/pricing-tiers';
 
 @Component({
