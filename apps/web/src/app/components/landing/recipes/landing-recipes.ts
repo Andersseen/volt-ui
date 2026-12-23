@@ -70,7 +70,9 @@ const SECTIONS: readonly RecipesSection[] = [
             >
               {{ t('landing.recipes.eyebrow') }}
             </volt-badge>
-            <h2 class="title landing-display mt-5 text-balance text-4xl font-bold sm:text-6xl">
+            <h2
+              class="landing-ink landing-display mt-5 text-balance text-4xl font-bold sm:text-6xl"
+            >
               {{ t('landing.recipes.title') }}
             </h2>
             <app-prose
@@ -176,18 +178,6 @@ const SECTIONS: readonly RecipesSection[] = [
         transparent
       );
       filter: blur(50px);
-    }
-
-    /* The same ink-to-primary fade as the hero headline. */
-    .title {
-      background: linear-gradient(
-        to bottom,
-        var(--foreground) 35%,
-        color-mix(in oklch, var(--foreground) 55%, var(--primary))
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
 
     .stretched::after {

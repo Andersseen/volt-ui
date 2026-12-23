@@ -47,7 +47,7 @@ const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
     </volt-badge>
 
     <h1
-      class="hero-title landing-display reveal-up reveal-delay-1 mt-6 text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
+      class="landing-ink landing-display reveal-up reveal-delay-1 mt-6 text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
     >
       {{ t('landing.hero.headline') }}
     </h1>
@@ -120,18 +120,6 @@ const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
     .trust-link:hover {
       color: var(--foreground);
       text-decoration-color: currentColor;
-    }
-
-    /* The headline catches the light: full ink at the top, fading toward the threads below. */
-    .hero-title {
-      background: linear-gradient(
-        to bottom,
-        var(--foreground) 35%,
-        color-mix(in oklch, var(--foreground) 55%, var(--primary))
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
   `,
 })

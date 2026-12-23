@@ -79,6 +79,24 @@
 }
 
 /*
+ * The headline catches the light: full ink at the top, fading toward the primary colour. The gradient
+ * is painted inside the element's box and clipped to its text, and `landing-display` sets lines
+ * tighter than the glyphs: the padding makes room for descenders (g, y, ц) that would be cut, and the
+ * margin gives the space back. e2e/headline-ink.spec.ts compares the result with plain text.
+ */
+@utility landing-ink {
+  margin-bottom: -0.15em;
+  padding-bottom: 0.15em;
+  background: linear-gradient(
+    to bottom,
+    var(--foreground) 35%,
+    color-mix(in oklch, var(--foreground) 55%, var(--primary))
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/*
  * Volt's design tokens (colors + style presets) are NOT duplicated here.
  * This used to be a hand-copied fork of packages/volt/src/themes/ that could
  * (and did) drift from what @voltui/components/themes.css actually ships to

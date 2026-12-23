@@ -13,19 +13,22 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
  * The landing page is a running order, nothing more. Each section owns its own copy,
  * data and motion in `src/app/components/landing/`, so a change to one of them never
  * means reading — or re-testing — the others.
+ *
+ * The order answers a visitor's questions: what is it, what does it look like (real components), why
+ * trust it, how it works. The choice of headless backend has a good default, so it comes last.
  */
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     LandingHero,
-    LandingProofPoints,
-    LandingBackends,
-    LandingPillars,
     LandingShowcase,
+    LandingProofPoints,
+    LandingPillars,
     LandingPlayground,
     LandingSteps,
     LandingRecipes,
+    LandingBackends,
     LandingCta,
   ],
   template: `
@@ -40,13 +43,13 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
     </div>
     <div class="relative z-10 overflow-x-clip">
       <app-landing-hero />
-      <app-landing-proof-points />
-      <app-landing-backends />
-      <app-landing-pillars />
       <app-landing-showcase />
+      <app-landing-proof-points />
+      <app-landing-pillars />
       <app-landing-playground />
       <app-landing-steps />
       <app-landing-recipes />
+      <app-landing-backends />
       <app-landing-cta />
     </div>
   `,
