@@ -45,12 +45,14 @@ const ARROW_VARIABLES = [
  * focus return to the trigger, `aria-expanded` / `aria-controls` and the panel's position.
  *
  * Carried over: the content template (a `TemplateRef`: Quartz renders templates), `placement`,
- * `offset`, `flip`, `shift`, `container`, `anchor`, `scrollBehavior`, `disabled`,
- * `closeOnOutsideClick`, `closeOnEscape` and `openChange`. Positioning options apply on the next
- * open. An unbound `scrollBehavior` closes the popover when its trigger's scroll parent scrolls
+ * `offset`, `flip`, `shift`, `container`, `anchor`, `scrollBehavior`, `disabled`, `showDelay`,
+ * `hideDelay`, `closeOnOutsideClick`, `closeOnEscape` and `openChange`. Positioning options apply
+ * on the next open. The delays are Quartz's own scheduling: they apply to trigger activations
+ * (click, Enter, Space); Escape, an outside press, disabling and destruction are immediate, and a
+ * second activation while one is pending cancels it. An unbound `scrollBehavior` closes the popover when its trigger's scroll parent scrolls
  * (Quartz's default; the ng-primitives entry repositions), and `'block'` and `alignmentAxis` have no
- * counterpart. Not carried over (no Quartz 0.17 counterpart; a template that sets one fails to
- * compile): `showDelay`, `hideDelay`, `context`, `trackPosition` and `cooldown`.
+ * counterpart. Not carried over (no Quartz 0.20 counterpart; a template that sets one fails to
+ * compile): `context`, `trackPosition` and `cooldown`.
  *
  * The arrow is real: Quartz measures its geometry (`arrowSize`), and it is handed to
  * `volt-popover-arrow` as CSS custom properties on the popover panel.
@@ -83,6 +85,8 @@ export class VoltPopoverTrigger {
   readonly scrollBehavior = input<'reposition' | 'close' | undefined>(undefined);
   /** The element the popover is positioned against, instead of the trigger. */
   readonly anchor = input<HTMLElement | null>(null);
+  readonly showDelay = input(0);
+  readonly hideDelay = input(0);
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly closeOnOutsideClick = input<boolean, unknown>(true, { transform: booleanAttribute });
   readonly closeOnEscape = input<boolean, unknown>(true, { transform: booleanAttribute });
@@ -118,6 +122,8 @@ export class VoltPopoverTrigger {
     // Quartz takes `null` for "the trigger itself".
     overrideQuartzInput(this.quartz, 'overlayAnchor', this.anchor);
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
+    overrideQuartzInput(this.quartz, 'showDelay', this.showDelay);
+    overrideQuartzInput(this.quartz, 'hideDelay', this.hideDelay);
     overrideQuartzInput(this.quartz, 'closeOnClickOutside', this.closeOnOutsideClick);
     overrideQuartzInput(this.quartz, 'closeOnEscape', this.closeOnEscape);
     // 8px square, kept 4px from either end of the edge: what `volt-popover-arrow` draws.
