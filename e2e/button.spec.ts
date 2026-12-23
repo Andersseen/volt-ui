@@ -38,9 +38,13 @@ test.describe('Button Demo Page', () => {
     page,
   }) => {
     const command = page.getByTestId('install-command');
-    await expect(command).toHaveText('pnpm add @voltui/components');
+    // One per Angular major: without the CDK's, npm cannot resolve the install on Angular 21.
+    await expect(command).toHaveText([
+      'pnpm add @voltui/components @angular/cdk@22',
+      'pnpm add @voltui/components @angular/cdk@21',
+    ]);
     await page.getByRole('radio', { name: 'CLI copy' }).first().click();
-    await expect(command).toHaveText('npx @voltui/cli add button');
+    await expect(command).toHaveText(['npx @voltui/cli add button']);
     await page.getByRole('radio', { name: 'Quartz (experimental)' }).click();
     await expect(command).toHaveText('npx @voltui/cli add button --base=quartz');
     await page.reload();

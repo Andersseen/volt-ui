@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the Recipes search no longer loses characters.
 - **Upgrade note (default entry):** `volt-form-field` no longer hosts ng-primitives' `NgpFormField`. Code that injected
   `NgpFormField` or used `exportAs: 'ngpFormField'` on it must read Volt's own API.
+- **Upgrade note (copied source):** the shared files `form-control-state.ts`, `virtual-options.ts`, `quartz-ids.ts` and
+  `ngp-thumb-field.ts` changed. Adding a component that needs one to a project copied with an older CLI stops and names the
+  file; if you have not edited it, `--force` loses nothing.
 - **Known limitations:** Quartz stays experimental: quartz#92 (Escape in a hover-opened menu inside a Dialog) is open. In
   an editable Combobox, Quartz needs Ctrl+Home and Ctrl+End. No screen-reader session has been run on either backend.
 - New documents: `docs/quartz-upstream-requirements.md` and `docs/v2-quartz-readiness.md` (verdict: not ready).

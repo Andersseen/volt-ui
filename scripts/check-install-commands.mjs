@@ -55,11 +55,11 @@ const tarball = join(work, `voltui-components-${lib.version}.tgz`);
 const ranges = [...lib.peerDependencies['@angular/core'].matchAll(/\^(\d+)\.\d+\.\d+/g)].map(
   ([range, major]) => ({ range, major })
 );
-/** The commands as documented; a `<your Angular major>` placeholder and the panels' order included. */
+/** The commands as documented, with the major filled in and other placeholders (`<packages>`) left out. */
 const documented = major => {
   const commands = publishedTexts(ROOT)
     .flatMap(({ text }) => packageCommands(text))
-    .map(command => command.replace(/<[^>]+>/g, major))
+    .map(command => command.replace(/<[^>]*major>/g, major).replace(/\s+<[^>]+>/g, ''))
     .filter(command => new RegExp(`@angular/cdk@${major}\\b`).test(command))
     .map(command => command.replace(/^(?:npm (?:install|i)|pnpm add|yarn add)\s+/, ''));
   return [
