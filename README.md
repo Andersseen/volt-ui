@@ -304,9 +304,9 @@ Provide a theme at bootstrap:
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideVoltTheme } from '@voltui/components';
-import { AppComponent } from './app/app.component';
+import { App } from './app/app';
 
-bootstrapApplication(AppComponent, {
+bootstrapApplication(App, {
   providers: [provideVoltTheme({ color: 'volt', style: 'sharp', dark: false })],
 });
 ```
