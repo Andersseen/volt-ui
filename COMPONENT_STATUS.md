@@ -28,7 +28,8 @@ Volt UI is stable (the current version is the one in `packages/volt/package.json
 `volt add` argument are the same 45 names, and this table has one row for each. `theme` is one of them
 although it renders nothing (a provider, a directive and a guide page, not a docs card). One row is not a
 family: `native-select` is the `select[voltNativeSelect]` directive of the **Select** family (same folder,
-`volt add select` installs it), listed for its own status. Counting rule, enforced by
+`volt add select` installs it), listed for its own status. The public figure is **components**, not families: every
+family but `theme`, which is what the gallery, the landing, the README and npm say. Counting rule, enforced by
 `apps/web/src/app/lib/product-facts.spec.ts`: families = rows − sub-capabilities (`native-select`).
 
 | Component       | Status | Forms support                              | Keyboard support                                | Overlay/focus behavior                                                                   | Docs | Tests               |

@@ -121,17 +121,17 @@ export class LandingBackends {
 
   protected readonly defaultBody = computed(() =>
     this.t('landing.backends.ngpBody', {
-      total: BACKEND_COVERAGE.families,
+      total: BACKEND_COVERAGE.components,
       angular: BACKEND_ANGULAR['ng-primitives'].strict.join(', '),
     })
   );
 
   protected readonly quartzBody = computed(() => {
-    const { families, quartzImplementations, shared } = BACKEND_COVERAGE;
+    const { components, quartzImplementations, shared } = BACKEND_COVERAGE;
     const { strict } = BACKEND_ANGULAR.quartz;
     const coverage = this.t('landing.backends.quartzCoverage', {
       covered: quartzImplementations + shared,
-      total: families,
+      total: components,
       own: quartzImplementations,
       shared,
     });

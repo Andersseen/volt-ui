@@ -34,6 +34,7 @@ export const COMPONENT_GUIDES = {
       'Submitting, confirming or starting an action: `variant="solid"` for the primary action, `outline` or `ghost` for secondary ones.',
       'Navigation that should look like a button: put `voltButton` on a real `<a>`, never an `<a>` around a `<button>`.',
       'Destructive actions: `variant="destructive"`, ideally behind a confirmation dialog.',
+      'Prefer `<button voltButton>`. On `<volt-button>` a static `class` stays on the host and is also applied to the inner button, so a margin or a width counts twice.',
     ],
     a11y: [
       'The native attribute form keeps the element you wrote: the focused and announced element is a real `<button>` or `<a>`.',
@@ -146,7 +147,8 @@ export const COMPONENT_GUIDES = {
     ],
     a11y: [
       'Built on the ng-primitives select: keyboard navigation and listbox semantics come from the primitive.',
-      'Provide `ariaLabel` (or a label) so the trigger has a name.',
+      'Provide `aria-label` (or a `volt-label` in a `volt-form-field`) so the trigger has a name.',
+      'Pass `displayWith` when a value differs from its text: the options are not rendered while the popup is closed, so an initial `es` reads "es", not "España".',
     ],
   },
   combobox: {
@@ -437,6 +439,7 @@ export const COMPONENT_GUIDES = {
     when: ['Comparing records across several attributes.'],
     a11y: [
       'Uses native table semantics through ARIA table roles; add a `volt-table-caption` to name the table.',
+      'Wrap a table that can be wider than a phone in `<div role="region" aria-label="…" tabindex="0" class="overflow-x-auto">`: it scrolls there instead of widening the page, and keyboard users can reach it.',
     ],
   },
   alert: {

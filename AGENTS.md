@@ -198,11 +198,17 @@ reads is reached through `t()`** — there is no second convention, and
 
 Translation content is managed by **Glossa**, not this repo:
 
-- Runtime catalogs are fetched from `https://glossa.andersseen.dev/i18n/volt-ui` — see
-  `packages/shared/i18n/i18n.ts` (`defineRemoteI18n` + `createHttpMessageLoader`). Volt UI does not
-  store production translation content locally, and does not have a sync script, client, or
-  cache for it — `@etyma/core`'s HTTP loader talks to Glossa's public delivery endpoint
-  directly.
+- Runtime catalogs come from `https://glossa.andersseen.dev/i18n/volt-ui`. The browser asks it directly
+  (`packages/shared/i18n/i18n.ts`, `defineRemoteI18n` + `createHttpMessageLoader`), only when the visitor
+  switches language. Volt UI does not store production translation content in the repository, and has no
+  sync script or client for it.
+- **No server render waits for Glossa** (`packages/shared/i18n/catalog-cache.ts`, filled by each app's
+  `src/server/middleware/i18n.ts`). A page renders with the worker's memory, else Cloudflare's Cache API
+  (one per data center), else the copy the deployment was built with (`catalog-snapshot.ts`, downloaded from
+  Glossa during `vite build`, never committed). A copy older than 5 minutes is replaced in the background
+  (3 s limit) for the next visitor, so an edit in Glossa shows after about 5 minutes and one visit, and an
+  outage changes nothing. The dev server skips the cache: an edit shows on reload. `pnpm check:i18n-cache`
+  proves it on a built app with a slow and with a failing translation server.
 - The typed message contract (`packages/shared/i18n/etyma.generated.ts`) is generated at `vite dev`/
   `vite build` time by `@etyma/tooling`'s `etymaRemoteContract()` plugin, wired in
   `vite.config.ts`. It carries the exact keys, the `{$variables}` each source message takes,

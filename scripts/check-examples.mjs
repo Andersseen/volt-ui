@@ -213,7 +213,8 @@ for (const { file, text } of publishedTexts(ROOT).filter(({ file }) => !COVERED.
     if (lang === 'css') checkCss(where, code);
     if (lang !== 'ts' && lang !== 'typescript') return;
     const whole = /^@Component\(|^bootstrapApplication\(/m.test(code) && !FRAGMENT.test(code);
-    published.push({ where, kind: whole ? 'complete' : 'excerpt (Volt imports checked)' });
+    const name = `published-${published.length + 1}`;
+    published.push({ where, name, kind: whole ? 'complete' : 'excerpt (Volt imports checked)' });
     if (!whole) {
       for (const [, names, entry] of code.matchAll(
         /import\s*\{([^}]*)\}\s*from\s*'@voltui\/components(\/quartz)?'/g
@@ -226,10 +227,9 @@ for (const { file, text } of publishedTexts(ROOT).filter(({ file }) => !COVERED.
       }
       return;
     }
-    const name = `published-${published.length}`;
     // A copied component is in `./ui`, next to the reader's own files; `emit` puts it one level up.
     const copy = /from '\.\/ui\//.test(code);
-    let source = code.replace(/from '\.\/ui\//g, "from '../ui/");
+    let source = `// ${where}\n${code.replace(/from '\.\/ui\//g, "from '../ui/")}`;
     // The reader's own root component, and the Recipes entry a guide saves first.
     source = source.replace(
       /import \{ (\w+) \} from '\.\/app\/[\w.]+';/,
@@ -453,8 +453,14 @@ const angularCompilerOptions = {
   strictInjectionParameters: true,
   strictInputAccessModifiers: true,
   strictTemplates: true,
-  // Extended diagnostics are errors too (a structural directive used without its import renders
-  // nothing); only "unused standalone imports" is off, because the host imports every directive.
+  // Extended diagnostics are errors too: a structural directive used without its import renders
+  // nothing, and an unused import (NG8113) means the template names a selector the import does not
+  // have, so the reader gets an unstyled element.
+  extendedDiagnostics: { defaultCategory: 'error' },
+};
+/** For the hosts of partial examples, which import every directive whatever the example uses. */
+const hostCompilerOptions = {
+  ...angularCompilerOptions,
   extendedDiagnostics: {
     defaultCategory: 'error',
     checks: { unusedStandaloneImports: 'suppress' },
@@ -463,36 +469,45 @@ const angularCompilerOptions = {
 
 let failed = false;
 for (const mode of MODES) {
-  const tsconfig = join(OUT, mode, 'tsconfig.json');
-  writeFileSync(
-    tsconfig,
-    JSON.stringify(
-      {
-        compilerOptions: {
-          ...compilerOptions,
-          // Package mode: the only mapping a consumer has is the package itself.
-          ...(mode === 'package' ? { paths: { '@voltui/components': [LIB] } } : {}),
-        },
-        angularCompilerOptions,
-        include: ['**/*.ts'],
-      },
-      null,
-      2
-    )
-  );
   console.log(
     `\n▶ ${mode} mode: ${complete.length} complete + ${partial.length} partial + ${fragments.filter(f => f.mode === mode).length} guide fragments (strict templates)`
   );
-  try {
-    execFileSync(join(ROOT, 'node_modules/.bin/ngc'), ['-p', tsconfig], {
-      cwd: ROOT,
-      stdio: 'inherit',
-    });
-    console.log(`✔ every ${mode}-mode example compiles`);
-  } catch {
+  const programs = [
+    ['tsconfig.json', angularCompilerOptions, ['complete/**/*.ts', 'fragments/**/*.ts']],
+    ['tsconfig.partial.json', hostCompilerOptions, ['partial/**/*.ts']],
+  ];
+  let modeFailed = false;
+  for (const [file, angular, include] of programs) {
+    const tsconfig = join(OUT, mode, file);
+    writeFileSync(
+      tsconfig,
+      JSON.stringify(
+        {
+          compilerOptions: {
+            ...compilerOptions,
+            // Package mode: the only mapping a consumer has is the package itself.
+            ...(mode === 'package' ? { paths: { '@voltui/components': [LIB] } } : {}),
+          },
+          angularCompilerOptions: angular,
+          include,
+        },
+        null,
+        2
+      )
+    );
+    try {
+      execFileSync(join(ROOT, 'node_modules/.bin/ngc'), ['-p', tsconfig], {
+        cwd: ROOT,
+        stdio: 'inherit',
+      });
+    } catch {
+      modeFailed = true;
+    }
+  }
+  if (modeFailed) {
     console.error(`✖ ${mode}-mode examples do not compile (sources in ${join(OUT, mode)})`);
     failed = true;
-  }
+  } else console.log(`✔ every ${mode}-mode example compiles`);
 }
 const usageExamples = complete.filter(example => !example.name.startsWith('GUIDE '));
 for (const mode of MODES) {

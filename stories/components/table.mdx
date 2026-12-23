@@ -69,25 +69,29 @@ import {
 @Component({
   imports: [VoltTable, VoltTableHeader, VoltTableBody, VoltTableRow, VoltTableHead, VoltTableCell, VoltTableCaption],
   template: `
-    <volt-table>
-      <volt-table-caption>A list of your recent invoices.</volt-table-caption>
-      <volt-table-header>
-        <volt-table-row>
-          <volt-table-head>Invoice</volt-table-head>
-          <volt-table-head>Status</volt-table-head>
-          <volt-table-head>Method</volt-table-head>
-          <volt-table-head class="text-right">Amount</volt-table-head>
-        </volt-table-row>
-      </volt-table-header>
-      <volt-table-body>
-        <volt-table-row>
-          <volt-table-cell class="font-medium">INV001</volt-table-cell>
-          <volt-table-cell>Paid</volt-table-cell>
-          <volt-table-cell>Credit Card</volt-table-cell>
-          <volt-table-cell class="text-right">$250.00</volt-table-cell>
-        </volt-table-row>
-      </volt-table-body>
-    </volt-table>
+    <!-- On a narrow screen the table scrolls in its own region instead of widening the page.
+         tabindex and the name let keyboard users reach it and scroll with the arrow keys. -->
+    <div role="region" aria-label="Recent invoices" tabindex="0" class="overflow-x-auto">
+      <volt-table>
+        <volt-table-caption>A list of your recent invoices.</volt-table-caption>
+        <volt-table-header>
+          <volt-table-row>
+            <volt-table-head>Invoice</volt-table-head>
+            <volt-table-head>Status</volt-table-head>
+            <volt-table-head>Method</volt-table-head>
+            <volt-table-head class="text-right">Amount</volt-table-head>
+          </volt-table-row>
+        </volt-table-header>
+        <volt-table-body>
+          <volt-table-row>
+            <volt-table-cell class="font-medium">INV001</volt-table-cell>
+            <volt-table-cell>Paid</volt-table-cell>
+            <volt-table-cell>Credit Card</volt-table-cell>
+            <volt-table-cell class="text-right">$250.00</volt-table-cell>
+          </volt-table-row>
+        </volt-table-body>
+      </volt-table>
+    </div>
   `,
 })
 export class MyComponent {}
@@ -96,6 +100,7 @@ export class MyComponent {}
 ## Accessibility
 
 - Uses native table semantics through ARIA table roles; add a `volt-table-caption` to name the table.
+- Wrap a table that can be wider than a phone in `<div role="region" aria-label="…" tabindex="0" class="overflow-x-auto">`: it scrolls there instead of widening the page, and keyboard users can reach it.
 
 <table><thead><tr><th>Aspect</th><th>Behaviour</th></tr></thead><tbody><tr><td>Keyboard</td><td>{"ARIA table semantics"}</td></tr><tr><td>Focus and overlays</td><td>{"n/a"}</td></tr><tr><td>Forms</td><td>{"n/a"}</td></tr></tbody></table>
 

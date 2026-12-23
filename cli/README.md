@@ -22,6 +22,15 @@ Nothing to install globally: run it with `npx @voltui/cli <command>`.
 ```bash
 npx @voltui/cli init                 # prepare src/app/ui (or --path=<dir>)
 npx @voltui/cli add button dialog    # copy components and everything they import
+npx @voltui/cli theme add volt-sharp # copy the default theme into src/styles/volt
+```
+
+Import the theme in your global stylesheet, after Tailwind. Without it the components have no
+colours; `init` and `add` say so when no stylesheet loads one:
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
 ```
 
 `add` copies each component with the components it depends on and prints the packages to install
@@ -31,8 +40,8 @@ npx @voltui/cli add button dialog    # copy components and everything they impor
 ## Choosing a headless backend
 
 The default backend is ng-primitives. `--base=quartz` copies the experimental Quartz Headless
-version of a component instead; `volt init --base=quartz` records the choice. Quartz Headless 0.17
-installs on Angular 21.2+ and 22 with a plain `npm install`. `volt list --base=quartz` lists what has a Quartz implementation; a
+version of a component instead; `volt init --base=quartz` records the choice. It installs on
+Angular 21.2+ and 22 with a plain `npm install`. `volt list --base=quartz` lists what has a Quartz implementation; a
 combination the backend does not support is refused before anything is written.
 
 ## Finding components and compositions

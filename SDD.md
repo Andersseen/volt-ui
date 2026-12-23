@@ -43,7 +43,7 @@ Neither is a fallback for the other. Both are exercised on every change by the s
 ### 2.1 Goals
 
 - Provide a shadcn/ui-like experience for Angular developers.
-- Keep components accessible by default through ng-primitives.
+- Take keyboard, focus and ARIA behaviour from ng-primitives, and test it in real browsers.
 - Make components easy to customize: through `class` and tokens in package mode, and because the source lives in the consumer project in copy-and-own mode.
 - Support multiple visual presets (colors + styles) without changing component code.
 - Offer a first-class CLI for scaffolding and adding components.

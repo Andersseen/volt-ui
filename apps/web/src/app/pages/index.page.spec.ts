@@ -74,6 +74,16 @@ describe('official landing page', () => {
     expect(targets).toContain('/create-theme');
   });
 
+  it('shows real components right after the hero, and the choice of backend last', async () => {
+    const { container } = await render(Home, { providers: [provideRouter([])] });
+    const sections = [...container.querySelectorAll('app-landing-hero, app-landing-hero ~ *')].map(
+      section => section.localName
+    );
+
+    expect(sections.slice(0, 2)).toEqual(['app-landing-hero', 'app-landing-showcase']);
+    expect(sections.slice(-2)).toEqual(['app-landing-backends', 'app-landing-cta']);
+  });
+
   it('names the facts an evaluator checks: license, stability policy and release notes', async () => {
     await render(Home, { providers: [provideRouter([])] });
     const facts = screen.getByRole('list', { name: 'Project facts' });

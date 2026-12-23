@@ -212,7 +212,9 @@ export type VoltComboboxFilterMode = 'local' | 'manual';
     <ng-template #defaultTemplate let-item>{{ itemLabel()(item) }}</ng-template>
   `,
 })
-export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, VoltVirtualCollection {
+export class VoltCombobox<T = unknown>
+  implements ControlValueAccessor, VoltVirtualHost, VoltVirtualCollection
+{
   readonly class = input<string>('');
 
   protected readonly classes = computed(() => cn('block w-full', this.class()));
@@ -230,7 +232,7 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly allowDeselect = input<boolean, unknown>(true, { transform: booleanAttribute });
-  readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
+  readonly compareWith = input<(a: T, b: T) => boolean>(Object.is);
   readonly dropdownPlacement = input<NgpComboboxPlacement>('bottom');
   readonly container = input<string | HTMLElement | null>('body');
   readonly flip = input<NgpFlipInput, NgpFlipInput>(true, {
@@ -248,7 +250,7 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
    * The options to show. With `filterMode="local"` (default) they are narrowed by `itemLabel` as
    * the user types. With `"manual"` they are rendered exactly as supplied.
    */
-  readonly items = input<unknown[]>([]);
+  readonly items = input<T[]>([]);
   /**
    * Who narrows `items` while the user types.
    *
@@ -275,12 +277,12 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
    */
   readonly queryChange = output<string>();
   readonly placeholder = input<string>('Select...');
-  readonly itemLabel = input<(item: unknown) => string>(item =>
+  readonly itemLabel = input<(item: T) => string>(item =>
     typeof item === 'string' ? item : String(item)
   );
-  readonly trackByFn = input<(index: number, item: unknown) => unknown>((_i, item) => item);
+  readonly trackByFn = input<(index: number, item: T) => unknown>((_i, item) => item);
   /** Items that are listed but cannot be chosen. */
-  readonly itemDisabled = input<(item: unknown) => boolean>(() => false);
+  readonly itemDisabled = input<(item: T) => boolean>(() => false);
   /**
    * Mount only the rows on screen, for long lists. Every row is `itemSize` pixels tall; values must
    * be unique. Variable heights, groups and remote pagination are not supported.
@@ -321,7 +323,7 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
   /** The filtered list as ng-primitives has to see it while it is virtualized. */
   protected readonly virtualRows = ngpVirtualList({
     items: () => (this.virtual() ? this.filteredItems() : undefined),
-    disabled: () => this.itemDisabled(),
+    disabled: () => this.itemDisabled() as (item: unknown) => boolean,
     selected: () => item => this.isSelected(item),
     open: () => this.open(),
     active: () => this.primitive()?.activeDescendantManager,
@@ -478,8 +480,8 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
     const value = this.value();
     const same = this.compareWith();
     if (value === undefined) return false;
-    if (!this.multiple()) return same(item, value);
-    return Array.isArray(value) && value.some(entry => same(item, entry));
+    if (!this.multiple()) return same(item as T, value as T);
+    return Array.isArray(value) && value.some(entry => same(item as T, entry as T));
   }
 
   /** @internal What a virtualized option is a part of: the list as filtered now. */
@@ -493,9 +495,9 @@ export class VoltCombobox implements ControlValueAccessor, VoltVirtualHost, Volt
     }
 
     if (Array.isArray(value)) {
-      return value.map(item => this.itemLabel()(item)).join(', ');
+      return value.map(item => this.itemLabel()(item as T)).join(', ');
     }
 
-    return this.itemLabel()(value);
+    return this.itemLabel()(value as T);
   }
 }

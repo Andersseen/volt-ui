@@ -929,7 +929,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'compareWith',
-            type: '(a: unknown, b: unknown) => boolean',
+            type: '(a: T, b: T) => boolean',
             default: 'Object.is',
           },
           {
@@ -959,7 +959,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'items',
-            type: 'unknown[]',
+            type: 'T[]',
             default: '[]',
           },
           {
@@ -999,17 +999,17 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'itemLabel',
-            type: '(item: unknown) => string',
+            type: '(item: T) => string',
             default: "item => typeof item === 'string' ? item : String(item)",
           },
           {
             name: 'trackByFn',
-            type: '(index: number, item: unknown) => unknown',
+            type: '(index: number, item: T) => unknown',
             default: '(_i, item) => item',
           },
           {
             name: 'itemDisabled',
-            type: '(item: unknown) => boolean',
+            type: '(item: T) => boolean',
             default: '() => false',
           },
           {
@@ -3647,7 +3647,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'compareWith',
-            type: '(a: unknown, b: unknown) => boolean',
+            type: '(a: T, b: T) => boolean',
             default: 'Object.is',
           },
           {
@@ -3672,12 +3672,12 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'allOptions',
-            type: 'unknown[] | undefined',
+            type: 'T[] | undefined',
             default: 'undefined',
           },
           {
             name: 'displayWith',
-            type: '(value: unknown) => string',
+            type: '(value: T) => string',
             default: 'value => String(value)',
           },
         ],
@@ -3694,7 +3694,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
         inputs: [
           {
             name: 'items',
-            type: 'readonly unknown[]',
+            type: 'readonly T[]',
             required: true,
           },
           {
@@ -3714,11 +3714,11 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           },
           {
             name: 'itemLabel',
-            type: '(item: unknown) => string',
+            type: '(item: T) => string',
           },
           {
             name: 'itemDisabled',
-            type: '(item: unknown) => boolean',
+            type: '(item: T) => boolean',
             default: '() => false',
           },
           {

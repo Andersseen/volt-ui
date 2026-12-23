@@ -1,74 +1,52 @@
-# Development Troubleshooting
+# Development troubleshooting
 
-## Error 143 / esbuild Memory Issues
+`pnpm dev` starts the docs app with Vite. It regenerates the CLI manifest and the site figures first, and
+nothing else: it does not clear caches, stop other processes or change how files are watched.
 
-If you encounter the error `exit code 143` or esbuild crashes during development, this is typically due to memory constraints.
+## The dev server or a build stops with exit code 143, 137 or "heap out of memory"
 
-### Quick Fixes
+The machine ran out of memory, or the system stopped the process to free some.
 
-#### Option 1: Use the optimized dev script (Recommended)
+1. Close other dev servers, Storybook and Playwright browsers.
+2. Clear the caches and start again:
 
-```bash
-pnpm dev
-```
+   ```bash
+   pnpm clean
+   pnpm dev
+   ```
 
-This script automatically:
+   `pnpm clean` removes `dist` and `node_modules/.cache`. Library builds also cache in `.angular`; it is
+   safe to delete.
 
-- Cleans the Angular cache
-- Sets memory limits for Node.js
-- Kills any existing processes on port 4200
-- Uses polling for more stability
+3. Run one heavy command at a time. `pnpm build:all` builds both sites in parallel; `pnpm build` and
+   `pnpm build:recipes` build one.
 
-#### Option 2: Use the safe start mode
+`.npmrc` already gives every `pnpm` script a 4 GB heap (`node-options=--max-old-space-size=4096`). Raise it
+there if a build reports "heap out of memory" and the machine has memory to spare; a higher limit does not
+help when the system is the one stopping the process.
 
-```bash
-pnpm start:safe
-```
+## The port is in use
 
-This disables live reload and uses polling, which uses less memory.
-
-#### Option 3: Manual cleanup and restart
-
-```bash
-# Clean cache
-pnpm clean
-
-# Or manually:
-rm -rf .angular node_modules/.cache dist
-
-# Start with increased memory
-NODE_OPTIONS='--max-old-space-size=4096' pnpm start
-```
-
-### Prevention
-
-1. **Regularly clean the cache**: Run `pnpm clean` periodically
-2. **Close unused browser tabs**: Each tab consumes memory
-3. **Use the production build for testing**: `pnpm build` uses less memory than dev server
-4. **Limit file watchers**: The `.npmrc` file is already configured with memory settings
-
-### macOS Specific
-
-On macOS, you might need to increase system file watcher limits:
+Vite prints the port it chose. To pick one, or to find what holds it:
 
 ```bash
-# Add to ~/.zshrc or ~/.bash_profile
-export ulimit -n 65536
+pnpm exec vite --config apps/web/vite.config.ts --port 5180
+lsof -i :5173
 ```
 
-### Still Having Issues?
+## Changes are not picked up, or "too many open files" / `ENOSPC`
 
-1. Check system memory usage: `htop` or Activity Monitor
-2. Reduce the number of files being watched by excluding `node_modules` from your IDE
-3. Use VS Code instead of other editors (better file watching)
-4. Consider using Docker for a clean environment
+The system limit on watched files is too low for the repository.
 
-### Build for Production
+- **Linux:** `sudo sysctl fs.inotify.max_user_watches=524288`. To keep it, put
+  `fs.inotify.max_user_watches=524288` in a file under `/etc/sysctl.d/`.
+- **macOS:** `ulimit -n 65536` in the shell that runs `pnpm dev` (add the line to `~/.zshrc` to keep it).
 
-For production builds, use:
+## Production build
 
-```bash
-pnpm build:prod
-```
+`pnpm build` builds the docs site into `dist/analog/public`; `pnpm preview` serves it with Wrangler.
+`pnpm build:prod` is an alias of `pnpm build`.
 
-This uses 8GB memory allocation and production optimizations.
+## Anything else
+
+`specs/GUARDRAILS.md` has a table of known test, build and CLI errors with their fixes.

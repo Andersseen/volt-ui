@@ -98,6 +98,7 @@
     "generate:behavior-matrix": "node scripts/generate-behavior-matrix.mjs",
     "build:all": "turbo run build",
     "typecheck:all": "turbo run typecheck",
+    "check:option-types": "node scripts/check-option-types.mjs",
     "check:examples": "node scripts/check-examples.mjs",
     "check:upgrade": "node scripts/check-upgrade.mjs",
     "check:mcp-examples": "node scripts/check-mcp-examples.mjs",
@@ -114,6 +115,7 @@
     "i18n:snapshots": "node scripts/i18n-snapshots.mjs",
     "check:i18n-snapshots": "node scripts/i18n-snapshots.mjs check",
     "check:i18n-origin": "node scripts/check-i18n-origin.mjs",
+    "check:i18n-cache": "node scripts/check-i18n-cache.mjs",
     "check:workflows": "node scripts/check-workflows.mjs"
   },
   "lint-staged": {

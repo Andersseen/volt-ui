@@ -13,7 +13,7 @@ order: 1
 
 <!-- backend-coverage:start -->
 
-Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, `@voltui/components/quartz`, має версію на Quartz Headless для 45 із 45 родин компонентів: 34 з власною реалізацією та 11, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. Quartz Headless 0.20.0 встановлюється на Angular 21.2+ і 22 зі звичайною перевіркою peer-залежностей npm.
+Компоненти побудовано на [ng-primitives](https://ng-primitives.dev). Друга, **експериментальна** точка входу, `@voltui/components/quartz`, має версію на Quartz Headless для 44 із 44 компонентів: 34 з власною реалізацією та 10, яким не потрібен headless-рушій і які мають спільний код. Покриття не означає однакову поведінку: [зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) перелічують вхідні параметри та назви, яких немає в Quartz. Quartz Headless 0.20.0 встановлюється на Angular 21.2+ і 22 зі звичайною перевіркою peer-залежностей npm.
 
 <!-- backend-coverage:end -->
 

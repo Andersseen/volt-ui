@@ -600,11 +600,11 @@ export const QUARTZ_CONTRACT_EXCEPTIONS: Readonly<Record<string, QuartzContractE
   },
 };
 
-/** How many families each classification holds: the numbers every coverage claim is built from. */
+/** How many components (every family but `theme`, which renders nothing) each classification holds. */
 export const BACKEND_COVERAGE = {
-  families: 45,
+  components: 44,
   quartzImplementations: 34,
-  shared: 11,
+  shared: 10,
   ngPrimitivesOnly: 0,
 } as const;
 
@@ -646,7 +646,7 @@ export const BACKEND_STATUS = {
     criteria: 'docs/headless-backends.md#promotion-stages',
     summary:
       'Opt-in. The component API is the stable Volt one; the engine under it, its recorded differences and its peer range may still change in a minor.',
-    families: 45,
+    families: 44,
     familiesTotal: 45,
     angular: ['21.2+', '22'],
     packageRanges: { '@quartz-headless/core': '^0.20.0', '@quartz-headless/primitives': '^0.20.0' },

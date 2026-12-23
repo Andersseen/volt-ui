@@ -209,9 +209,9 @@ const publishedTypes = (() => {
     .map(f => readFileSync(join(dir, f), 'utf8'))
     .join('\n');
 })();
-/** Names the published entry point exports (`export { A, type B, C as D }` and `export declare …`). */
+/** Names the published entry point exports (`export { A, type B, C as D }`, `export type { E }` and `export declare …`). */
 const publishedExports = new Set();
-for (const m of publishedTypes.matchAll(/export\s*\{([^}]*)\}/g)) {
+for (const m of publishedTypes.matchAll(/export\s*(?:type\s*)?\{([^}]*)\}/g)) {
   for (const part of m[1].split(',')) {
     const name = part
       .trim()

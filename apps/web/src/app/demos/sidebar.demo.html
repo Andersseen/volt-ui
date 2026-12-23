@@ -4,7 +4,13 @@
 >
   <!-- Trigger for Mobile Sidebar -->
   <div class="absolute top-4 left-4 z-10 md:hidden">
-    <button voltButton variant="outline" size="icon" (click)="sidebarService.toggleMobile()">
+    <button
+      voltButton
+      variant="outline"
+      size="icon"
+      aria-label="Open sidebar"
+      (click)="sidebarService.toggleMobile()"
+    >
       <lmn-menu />
     </button>
   </div>
@@ -29,6 +35,7 @@
             variant="ghost"
             size="icon"
             class="h-6 w-6 shrink-0"
+            aria-label="Collapse sidebar"
             (click)="sidebarService.toggleCollapse()"
           >
             <lmn-settings class="h-4 w-4 text-muted-foreground" />
@@ -121,6 +128,7 @@
           variant="ghost"
           size="icon"
           class="h-8 w-8"
+          aria-label="Toggle sidebar"
           (click)="sidebarService.toggleCollapse()"
         >
           <lmn-menu class="h-4 w-4" />

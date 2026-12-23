@@ -44,7 +44,7 @@ const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
           {{ t('recipes.home.badge') }}
         </p>
         <h1
-          class="hero-title landing-display reveal-up reveal-delay-1 mx-auto mt-6 max-w-4xl text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
+          class="landing-ink landing-display reveal-up reveal-delay-1 mx-auto mt-6 max-w-4xl text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
         >
           {{ t('recipes.home.headline') }}
         </h1>
@@ -126,17 +126,6 @@ const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
 
     .hero-fade {
       background: linear-gradient(to bottom, transparent, var(--background));
-    }
-
-    .hero-title {
-      background: linear-gradient(
-        to bottom,
-        var(--foreground) 35%,
-        color-mix(in oklch, var(--foreground) 55%, var(--primary))
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
   `,
 })

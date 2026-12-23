@@ -14,7 +14,15 @@ The npm package `@voltui/components` is mainly for themes, utilities, and advanc
 
 ```bash
 npx @voltui/cli init
-npx @voltui/cli add button
+npx @voltui/cli add button --install
+npx @voltui/cli theme add volt-sharp
+```
+
+Then import the theme in your global stylesheet, after Tailwind:
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
 ```
 
 > **Which version you run.** This file documents the source. `--path`, `--track`, `volt diff` and a
@@ -43,6 +51,11 @@ Creates the target UI directory and an `index.ts` barrel.
 `init` is safe to run again, and in an existing project: a missing directory is created, a missing
 `index.ts` gets the initial barrel, and an existing `index.ts` is left exactly as it is — comments,
 imports, custom exports and formatting included. No other file is touched.
+
+`init` and `add` also read your stylesheets. When Tailwind is missing (`init`) or no stylesheet that
+loads Tailwind reaches a Volt theme (both commands), they print the command and the exact `@import`
+line to add. It is a notice: your stylesheet is not edited and the exit status does not change. A
+theme from the package, a copied one, or your own `--color-primary` token all count.
 
 Default target:
 

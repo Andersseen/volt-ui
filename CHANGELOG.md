@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **CLI: `volt init` and `volt add` say when no stylesheet loads a Volt theme,** with the command and the exact `@import` line.
+  Your files are not edited and the exit status does not change.
+- **Docs:** the README's copy-and-own example renders a styled button. CI now rejects a published example with an unused
+  component import (NG8113).
+- **Select, Combobox and `volt-virtual-options` take callbacks typed with your own item (both entries).**
+  `[itemLabel]="label"` with `label = (country: Country) => country.name` compiles without a conversion, and so do
+  `displayWith`, `compareWith`, `itemDisabled` and `trackByFn`. The type comes from what you bind; `value` stays `unknown`,
+  and code written with `unknown` parameters keeps compiling.
+- **Upgrade note (copied source):** the shared file `virtual-options.ts` changed. Adding a component that needs it to a
+  project copied with an older CLI stops and names the file; if you have not edited it, `--force` loses nothing.
+- **Site:** voltui.dev and Recipes render from cached translations instead of asking Glossa on every visit, and stay up when
+  Glossa does not answer.
+- **Docs:** one public component count, **44**, derived from the gallery, which now lists Sidebar. The roadmap marks what
+  already shipped with its release and renders its links. The README says which accessibility checks run and that no
+  screen-reader session has been done; the troubleshooting guide only names commands that exist.
+- **Examples:** Select's shows the text of its initial value (`displayWith`) and has an accessible name; Table's scrolls in a
+  region the keyboard can reach instead of widening a phone screen. Button's says why `class` on `<volt-button>` counts
+  twice and recommends `<button voltButton>`; the behaviour is unchanged in 1.x and noted for 2.0.
+
 ## [1.10.0] - 2026-12-23
 
 ### Production hardening (`@voltui/components`, minor; `@voltui/cli`, minor)

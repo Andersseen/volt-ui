@@ -38,19 +38,30 @@ const catalogs = new Map(
 );
 
 // `/__stats` says how many catalogs were served, so a job can prove the app under test asked here.
+// `/__control?delay=4000&status=503` makes it slow or broken, for `pnpm check:i18n-cache`.
 let served = 0;
-const server = createServer((request, response) => {
+let delay = 0;
+let status = 200;
+const server = createServer(async (request, response) => {
+  if (request.url?.startsWith('/__control')) {
+    const params = new URL(request.url, 'http://localhost').searchParams;
+    delay = Number(params.get('delay') ?? 0);
+    status = Number(params.get('status') ?? 200);
+    return void response.writeHead(204).end();
+  }
   if (request.url === '/__stats') {
     response.writeHead(200, { 'content-type': 'application/json' });
     return void response.end(JSON.stringify({ served }));
   }
   const locale = /^\/i18n\/volt-ui\/(en|es|uk)\.json$/.exec(request.url ?? '')?.[1];
   if (!locale) return void response.writeHead(404).end();
+  served += 1;
+  if (delay) await new Promise(done => setTimeout(done, delay));
+  if (status !== 200) return void response.writeHead(status).end();
   response.writeHead(200, {
     'content-type': 'application/json; charset=utf-8',
     'access-control-allow-origin': '*',
   });
-  served += 1;
   response.end(catalogs.get(locale));
 });
 

@@ -59,7 +59,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
               <span class="text-sm text-muted-foreground">{{ t('themeStudio.page.badge') }}</span>
             </div>
             <h1
-              class="studio-title landing-display reveal-up reveal-delay-1 mt-6 text-5xl font-bold sm:text-7xl"
+              class="landing-ink landing-display reveal-up reveal-delay-1 mt-6 text-5xl font-bold sm:text-7xl"
             >
               {{ t('themeStudio.page.title') }}
             </h1>
@@ -106,18 +106,6 @@ import { injectAppI18n } from '@shared/i18n/i18n';
     </div>
   `,
   styles: `
-    /* Same title treatment as the landing hero: full ink fading toward the brand color. */
-    .studio-title {
-      background: linear-gradient(
-        to bottom,
-        var(--foreground) 35%,
-        color-mix(in oklch, var(--foreground) 55%, var(--primary))
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
     /* The charge sits to the right of the title; the threads fade before they reach the text. */
     .studio-threads {
       mask-image: radial-gradient(ellipse 55% 80% at 78% 50%, black 25%, transparent 75%);

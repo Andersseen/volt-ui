@@ -18,6 +18,7 @@ Triggers an action or navigates. Use the `voltButton` attribute on a native `<bu
 - Submitting, confirming or starting an action: `variant="solid"` for the primary action, `outline` or `ghost` for secondary ones.
 - Navigation that should look like a button: put `voltButton` on a real `<a>`, never an `<a>` around a `<button>`.
 - Destructive actions: `variant="destructive"`, ideally behind a confirmation dialog.
+- Prefer `<button voltButton>`. On `<volt-button>` a static `class` stays on the host and is also applied to the inner button, so a margin or a width counts twice.
 
 ## Installation
 
@@ -58,6 +59,10 @@ import { VoltButton, VoltNativeButton, VoltSpinner } from '@voltui/components';
     <!-- Native element: the element you write is the one that is focused and announced -->
     <button voltButton type="submit">Save</button>
     <button voltButton variant="outline" type="button">Cancel</button>
+
+    <!-- One element, so class applies once. <volt-button class="…"> keeps a static class on its host
+         and also applies it to the button inside: margins and widths count twice. -->
+    <button voltButton type="button" class="mt-4 w-full">Continue</button>
 
     <!-- Links styled as buttons: a real <a>, never <a><button> -->
     <a voltButton variant="outline" routerLink="/docs">Documentation</a>

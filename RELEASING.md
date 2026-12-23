@@ -146,6 +146,7 @@ tests and CI builds only.
 | `pnpm i18n:snapshots freshness` | read-only against live Glossa: current, stale, unavailable, invalid, missing keys |
 | `pnpm i18n:snapshots refresh`   | downloads all three, validates them all, only then replaces the files             |
 | `pnpm check:i18n-origin`        | which endpoint a built app reads, server and client                               |
+| `pnpm check:i18n-cache`         | a fixtures build in the worker: no page waits for a slow or failing Glossa        |
 
 Pull-request CI builds both apps from the snapshots (`scripts/serve-i18n-fixtures.mjs`). The weekly
 `i18n-freshness.yml` workflow reports drift and blocks nothing.
@@ -153,7 +154,8 @@ Pull-request CI builds both apps from the snapshots (`scripts/serve-i18n-fixture
 **Production.** Deploy jobs build from live Glossa and require it (`check:i18n-origin --expect live`). If Glossa is
 unreachable or serves an invalid catalog, `vite build` fails and nothing is deployed: the previous deployment stays
 live. Recovery is to fix Glossa and re-run CI on `main`. Never deploy a snapshot build. The deployed sites also read
-Glossa at runtime, so an outage affects their copy independently of any build.
+Glossa at runtime, in the background: during an outage they keep the last copy they had, or the one they were built
+with (AGENTS.md, "Site copy and translations"). Only switching language in the browser asks Glossa directly.
 
 ## CI profiles
 

@@ -27,7 +27,7 @@ interface ProofPoint {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Reveal],
   template: `
-    <section class="border-b border-border/60 bg-background">
+    <section class="border-y border-border/60 bg-background">
       <ul
         class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border/60 px-4 sm:grid-cols-4 sm:divide-y-0 sm:px-6"
       >

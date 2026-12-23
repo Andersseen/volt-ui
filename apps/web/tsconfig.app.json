@@ -9,6 +9,7 @@
   "exclude": [
     "src/**/*.spec.ts",
     "../../packages/shared/**/*.spec.ts",
+    "../../packages/shared/i18n/catalog-snapshot.ts",
     "../../packages/shared/vite-plugins.ts"
   ]
 }
