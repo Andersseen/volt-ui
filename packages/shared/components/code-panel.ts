@@ -9,6 +9,10 @@ import {
   signal,
 } from '@angular/core';
 import {
+  VoltAccordion,
+  VoltAccordionContent,
+  VoltAccordionItem,
+  VoltAccordionTrigger,
   VoltNativeButton,
   VoltTabs,
   VoltTabsContent,
@@ -37,6 +41,10 @@ import type { AngularInstall } from '../lib/install-commands';
     CopyButton,
     LmnCheckIcon,
     LmnCopyIcon,
+    VoltAccordion,
+    VoltAccordionContent,
+    VoltAccordionItem,
+    VoltAccordionTrigger,
     VoltTabs,
     VoltTabsList,
     VoltTabsTrigger,
@@ -71,42 +79,8 @@ import type { AngularInstall } from '../lib/install-commands';
         </volt-toggle-group>
       }
 
-      <!-- Install commands for the selected mode, one row each, each copyable on its own. -->
-      @for (row of shownInstalls(); track row.command; let i = $index) {
-        <!-- Wraps: a translated label and a long command do not fit one row on a phone. -->
-        <div
-          class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border"
-        >
-          <span class="text-sm text-muted-foreground">{{
-            isCliCommand(row.command)
-              ? t('ui.codePanel.installCli')
-              : t('ui.codePanel.installPackage')
-          }}</span>
-          @if (row.angular) {
-            <span class="font-mono text-xs text-muted-foreground"
-              >{{ angular }} {{ row.angular }}</span
-            >
-          }
-          <code class="min-w-0 break-words text-sm font-mono text-foreground">{{
-            row.command
-          }}</code>
-          <button
-            voltButton
-            variant="ghost"
-            size="sm"
-            type="button"
-            (click)="copyCliCommand(i)"
-            class="ml-auto h-7 gap-1 px-2 text-muted-foreground"
-          >
-            @if (copiedIndex() === i) {
-              <lmn-check [size]="14" class="text-success" />
-              <span class="text-success">{{ t('ui.copy.copied') }}</span>
-            } @else {
-              <lmn-copy [size]="14" />
-              <span>{{ t('ui.copy.action') }}</span>
-            }
-          </button>
-        </div>
+      @if (!foldNotes()) {
+        <ng-container [ngTemplateOutlet]="installs" />
       }
 
       @if (tabbed()) {
@@ -154,11 +128,71 @@ import type { AngularInstall } from '../lib/install-commands';
         </div>
       }
 
-      <!-- Description slot -->
+      @if (foldNotes()) {
+        <volt-accordion collapsible>
+          <volt-accordion-item value="notes">
+            <volt-accordion-trigger class="text-sm">{{
+              t('recipes.install.manual')
+            }}</volt-accordion-trigger>
+            <volt-accordion-content>
+              <div class="space-y-3">
+                <ng-container [ngTemplateOutlet]="installs" />
+                <ng-container [ngTemplateOutlet]="note" />
+                <ng-content select="[panelNote]" />
+              </div>
+            </volt-accordion-content>
+          </volt-accordion-item>
+        </volt-accordion>
+      } @else {
+        <ng-container [ngTemplateOutlet]="note" />
+      }
+    </div>
+
+    <ng-template #note>
       @if (description()) {
         <p class="text-sm text-muted-foreground">{{ description() }}</p>
       }
-    </div>
+    </ng-template>
+
+    <ng-template #installs>
+      <!-- Install commands for the selected mode, one row each, each copyable on its own. -->
+      @for (row of shownInstalls(); track row.command; let i = $index) {
+        <!-- Wraps: a translated label and a long command do not fit one row on a phone. -->
+        <div
+          class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border"
+        >
+          <span class="text-sm text-muted-foreground">{{
+            isCliCommand(row.command)
+              ? t('ui.codePanel.installCli')
+              : t('ui.codePanel.installPackage')
+          }}</span>
+          @if (row.angular) {
+            <span class="font-mono text-xs text-muted-foreground"
+              >{{ angular }} {{ row.angular }}</span
+            >
+          }
+          <code class="min-w-0 break-words text-sm font-mono text-foreground">{{
+            row.command
+          }}</code>
+          <button
+            voltButton
+            variant="ghost"
+            size="sm"
+            type="button"
+            (click)="copyCliCommand(i)"
+            class="ml-auto h-7 gap-1 px-2 text-muted-foreground"
+          >
+            @if (copiedIndex() === i) {
+              <lmn-check [size]="14" class="text-success" />
+              <span class="text-success">{{ t('ui.copy.copied') }}</span>
+            } @else {
+              <lmn-copy [size]="14" />
+              <span>{{ t('ui.copy.action') }}</span>
+            }
+          </button>
+        </div>
+      }
+    </ng-template>
   `,
 })
 export class CodePanel {
@@ -200,6 +234,12 @@ export class CodePanel {
   readonly installPackages = input<readonly string[]>([]);
   /** Off for a composition's supporting files: the main panel's toggle drives them. */
   readonly showModeToggle = input<boolean, unknown>(true, { transform: booleanAttribute });
+
+  /**
+   * Fold the install commands and the description under the code. For a page that already shows one
+   * command to install everything: these are for whoever takes the source by hand.
+   */
+  readonly foldNotes = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   private readonly modeStore = inject(DistributionModeStore);
   protected readonly mode = this.modeStore.mode;

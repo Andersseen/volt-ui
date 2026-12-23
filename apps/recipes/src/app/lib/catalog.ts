@@ -42,8 +42,8 @@ export interface CatalogEntry {
   readonly path: string;
   /** The name in the reader's language. */
   readonly nameKey: PlainTranslationKey;
-  /** One line for a listing card, when Glossa has one. */
-  readonly summaryKey?: PlainTranslationKey;
+  /** One line for a listing card. */
+  readonly summaryKey: PlainTranslationKey;
   /** The group the entry is filed under on its listing page. */
   readonly groupKey?: PlainTranslationKey;
   /** That group's id, for filtering: one of `groupsOf(kind)`. */
@@ -86,6 +86,7 @@ const fromRecipe = (recipe: RecipeMetadata): CatalogEntry => ({
   slug: recipe.slug,
   path: recipe.path,
   nameKey: recipe.labelKey,
+  summaryKey: recipe.summaryKey,
   atoms: recipe.atoms,
   frame: recipe.frame ?? DEFAULT_FRAME,
 });
@@ -140,3 +141,22 @@ export const KIND_LEDE_KEY = {
   layouts: 'recipes.kinds.layouts',
   patterns: 'recipes.kinds.recipes',
 } as const satisfies Record<CatalogKind, PlainTranslationKey>;
+
+const ISOLATED = '/preview';
+
+/** Where one entry is shown alone, without the site's header and footer (`pages/preview`). */
+export const isolatedPath = (entry: CatalogEntry): string => `${ISOLATED}${entry.path}`;
+
+/** Whether a path without its locale prefix is one of those pages. */
+export const isIsolatedPath = (barePath: string): boolean => barePath.startsWith(`${ISOLATED}/`);
+
+/** The entries before and after this one in its category, in the order the listing shows them. */
+export function neighboursOf(id: string): { previous?: CatalogEntry; next?: CatalogEntry } {
+  const entry = CATALOG.find(candidate => candidate.id === id);
+  if (!entry) return {};
+  const group = CATALOG.filter(
+    candidate => candidate.kind === entry.kind && candidate.groupId === entry.groupId
+  );
+  const index = group.indexOf(entry);
+  return { previous: group[index - 1], next: group[index + 1] };
+}

@@ -5,6 +5,9 @@ import { COMPOSITIONS } from '@shared/lib/compositions.generated';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { CompositionCliInstall } from './composition-cli-install';
 
+/** The backend and the flags are folded: opens them, as a visitor who needs them does. */
+const openOptions = () => userEvent.click(screen.getByRole('button', { name: 'Advanced options' }));
+
 describe('CompositionCliInstall', () => {
   // The mode and backend are remembered between visits; each test is a first visit.
   beforeEach(() => localStorage.clear());
@@ -27,6 +30,23 @@ describe('CompositionCliInstall', () => {
     expect(screen.getByText('volt composition diff recipes/settings-form')).toBeInTheDocument();
   });
 
+  it('shows one selector and one command, with everything else folded', async () => {
+    const { fixture } = await render(CompositionCliInstall, { inputs: { id: 'blocks/hero' } });
+
+    expect(screen.getAllByRole('radiogroup')).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Copy command' })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Advanced options' })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+    await userEvent.click(screen.getByRole('radio', { name: 'CLI copy' }));
+    await fixture.whenStable();
+    expect(
+      screen.getByText('npx @voltui/cli composition add blocks/hero --mode=copy')
+    ).toBeInTheDocument();
+  });
+
   it('uses the starter command for a starter', async () => {
     await render(CompositionCliInstall, { inputs: { id: 'starters/admin' } });
     expect(
@@ -37,6 +57,7 @@ describe('CompositionCliInstall', () => {
 
   it('offers Quartz only for an entry whose closure supports it, and adds --base=quartz', async () => {
     const { fixture } = await render(CompositionCliInstall, { inputs: { id: 'starters/admin' } });
+    await openOptions();
     expect(screen.getByRole('radio', { name: 'ng-primitives (default)' })).toBeChecked();
     await userEvent.click(screen.getByRole('radio', { name: 'Quartz (experimental)' }));
     await fixture.whenStable();
@@ -59,6 +80,7 @@ describe('CompositionCliInstall', () => {
     'offers Quartz for %s, which the later Quartz families unblocked',
     async id => {
       const { fixture } = await render(CompositionCliInstall, { inputs: { id } });
+      await openOptions();
       await userEvent.click(screen.getByRole('radio', { name: 'Quartz (experimental)' }));
       await fixture.whenStable();
       expect(
@@ -79,6 +101,7 @@ describe('CompositionCliInstall', () => {
     entry.unsupported = { quartz: [{ component: 'toast', reason: 'imports ng-primitives/toast' }] };
     try {
       await render(CompositionCliInstall, { inputs: { id: 'recipes/async-search' } });
+      await openOptions();
       expect(screen.queryByRole('radio', { name: 'Quartz (experimental)' })).toBeNull();
       expect(screen.getByText('toast')).toBeInTheDocument();
       expect(

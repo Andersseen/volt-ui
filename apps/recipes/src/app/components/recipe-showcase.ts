@@ -4,7 +4,8 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import type { RecipeMetadata } from '../lib/recipes-metadata';
 import { RelatedComponents } from './related-components';
 import { CompositionSource } from './composition-source';
-import { PreviewEngine } from './preview-engine';
+import { ShowcasePager } from './showcase-pager';
+import { ShowcasePreview } from './showcase-preview';
 
 import { SampleContentNote } from './sample-content-note';
 import {
@@ -24,7 +25,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ShowcaseHeader,
-    PreviewEngine,
+    ShowcasePager,
+    ShowcasePreview,
     SampleContentNote,
     CompositionSource,
     RelatedComponents,
@@ -34,23 +36,18 @@ import {
     <div class="space-y-8">
       <app-showcase-header
         [title]="t(recipe().labelKey)"
+        [tagline]="t(recipe().summaryKey)"
         [trail]="trail()"
         [useLabel]="t('gallery.use.pattern')"
       />
 
       <app-sample-content-note [entryId]="'recipes/' + recipe().slug" />
 
-      <div [id]="previewId" class="scroll-mt-24 space-y-2">
+      <app-showcase-preview [id]="previewId" [entryId]="'recipes/' + recipe().slug">
         <div class="rounded-xl border border-border bg-background/50 p-6 md:p-10">
           <ng-content />
         </div>
-        <app-preview-engine />
-      </div>
-
-      <volt-card class="p-4 shadow-none">
-        <h2 class="text-sm font-medium">{{ t('gallery.builtFrom') }}</h2>
-        <app-related-components [atoms]="recipe().atoms" />
-      </volt-card>
+      </app-showcase-preview>
 
       <app-composition-source
         [id]="useId"
@@ -59,6 +56,13 @@ import {
         [title]="t('ui.codePanel.usage')"
         [code]="code()"
       />
+
+      <volt-card class="p-4 shadow-none">
+        <h2 class="text-sm font-medium">{{ t('gallery.builtFrom') }}</h2>
+        <app-related-components [atoms]="recipe().atoms" />
+      </volt-card>
+
+      <app-showcase-pager [entryId]="'recipes/' + recipe().slug" />
     </div>
   `,
 })

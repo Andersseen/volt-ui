@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { VoltCard } from 'volt';
-import { LmnFolderIcon, LmnGridIcon, LmnZapIcon } from 'lumen-icons';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import {
   CATALOG_KINDS,
@@ -18,83 +16,47 @@ import {
  * The question a visitor brings is "which of these do I want?", and the three names alone do
  * not answer it: a block, a layout and a recipe can all contain a form. The difference is what
  * you get — a finished section, a bare structure, or behaviour over time — so that is what each
- * card says. The current catalog is marked rather than hidden, so the comparison stays whole.
+ * line says. The current catalog is marked rather than hidden, so the comparison stays whole.
+ * Plain lines, not cards: they sit above the search, which must stay on the first screen.
  */
 @Component({
   selector: 'app-catalog-kinds',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, VoltCard, LmnFolderIcon, LmnGridIcon, LmnZapIcon],
+  imports: [RouterLink],
   host: { class: 'block' },
   template: `
     <nav [attr.aria-label]="t('recipes.kinds.heading')">
-      <h2 class="text-sm font-medium text-muted-foreground">{{ t('recipes.kinds.heading') }}</h2>
-      <ul class="mt-3 grid grid-cols-3 gap-2 md:gap-3">
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 md:grid md:grid-cols-3">
         @for (kind of kinds(); track kind.id) {
-          <li>
-            <volt-card
-              class="kind group relative flex h-full flex-col gap-2 p-3 transition-colors hover:border-primary/50 md:flex-row md:gap-3 md:p-4"
-              [attr.data-current]="kind.id === current() ? '' : null"
+          <li
+            class="kind text-sm leading-6 text-muted-foreground md:border-l-2 md:pl-3"
+            [attr.data-current]="kind.id === current() ? '' : null"
+          >
+            <a
+              [routerLink]="kind.path"
+              [attr.aria-current]="kind.id === current() ? 'page' : null"
+              class="font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >{{ kind.title }}</a
             >
-              <span
-                class="badge flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:text-primary"
-                aria-hidden="true"
-              >
-                @switch (kind.id) {
-                  @case ('blocks') {
-                    <lmn-grid [size]="16" />
-                  }
-                  @case ('layouts') {
-                    <lmn-folder [size]="16" />
-                  }
-                  @case ('patterns') {
-                    <lmn-zap [size]="16" />
-                  }
-                }
-              </span>
-              <span class="min-w-0">
-                <span
-                  class="flex flex-wrap items-center gap-x-2 text-sm font-medium text-foreground md:text-base"
-                >
-                  <a
-                    [routerLink]="kind.path"
-                    [attr.aria-current]="kind.id === current() ? 'page' : null"
-                    class="stretched focus-visible:outline-none"
-                    >{{ kind.title }}</a
-                  >
-                  <span class="text-xs font-normal tabular-nums text-muted-foreground">
-                    {{ kind.count }}
-                  </span>
-                </span>
-                <!-- On a phone the three names fit in a row; the sentences need the room of md. -->
-                <span class="mt-1 hidden text-sm leading-6 text-muted-foreground md:block">
-                  {{ kind.body }}
-                </span>
-              </span>
-            </volt-card>
+            <span class="ml-1.5 text-xs tabular-nums">{{ kind.count }}</span>
+            <!-- On a phone the three names fit in a row; the sentences need the room of md. -->
+            <span class="hidden md:block">{{ kind.body }}</span>
           </li>
         }
       </ul>
     </nav>
   `,
   styles: `
-    /* The whole card is the link's target, without nesting markup inside an <a>. */
-    .stretched::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
+    .kind {
+      border-color: var(--border);
     }
-    .stretched:focus-visible::after {
-      box-shadow: 0 0 0 2px var(--ring);
-    }
-
     .kind[data-current] {
-      border-color: color-mix(in oklch, var(--primary) 60%, transparent);
-      background: color-mix(in oklch, var(--primary) 6%, var(--card));
+      border-color: var(--primary);
     }
-    .kind[data-current] .badge {
-      background: var(--primary);
-      color: var(--primary-foreground);
+    .kind[data-current] a {
+      text-decoration-line: underline;
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 2px;
     }
   `,
 })

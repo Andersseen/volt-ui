@@ -6,9 +6,8 @@
  * | Block  | a finished section    |
  * | Recipe | behaviour over time   |
  *
- * `labelKey` is the recipe's name in the reader's language. The sentence-length copy around it
- * (what it teaches, when to use it) is in the Workflow patterns guide for the three workflow patterns;
- * card copy is still deferred (docs/recipes-app.md "Deferred").
+ * `labelKey` is the recipe's name in the reader's language and `summaryKey` one sentence on what it
+ * does. What it teaches and when to use it is in the Workflow patterns guide.
  */
 import type { PlainTranslationKey } from '@shared/i18n/i18n';
 import type { PreviewFrame } from './preview-frame';
@@ -22,6 +21,8 @@ export interface RecipeAtom {
 export interface RecipeMetadata {
   readonly slug: string;
   readonly labelKey: PlainTranslationKey;
+  /** One sentence on what it does, on its card and under its title. */
+  readonly summaryKey: PlainTranslationKey;
   readonly path: string;
   /** Volt components the recipe is assembled from, linked back to their own docs. */
   readonly atoms: readonly RecipeAtom[];
@@ -41,6 +42,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'settings-form',
     labelKey: 'recipes.items.settingsForm',
+    summaryKey: 'recipes.summaries.settingsForm',
     path: '/patterns/settings-form',
     frame: { fit: 'crop', width: 940 },
     atoms: [
@@ -56,6 +58,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'async-search',
     labelKey: 'recipes.items.asyncSearch',
+    summaryKey: 'recipes.summaries.asyncSearch',
     path: '/patterns/async-search',
     frame: { fit: 'center', width: 640 },
     atoms: [
@@ -68,6 +71,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'data-table',
     labelKey: 'recipes.items.dataTable',
+    summaryKey: 'recipes.summaries.dataTable',
     path: '/patterns/data-table',
     frame: { fit: 'center', width: 900 },
     atoms: [
@@ -82,6 +86,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'live-playground',
     labelKey: 'recipes.items.livePlayground',
+    summaryKey: 'recipes.summaries.livePlayground',
     path: '/patterns/live-playground',
     frame: { fit: 'center', width: 1000 },
     atoms: [
@@ -95,6 +100,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'component-explorer',
     labelKey: 'recipes.items.componentExplorer',
+    summaryKey: 'recipes.summaries.componentExplorer',
     path: '/patterns/component-explorer',
     frame: { fit: 'center', width: 960 },
     atoms: [
@@ -108,6 +114,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
   {
     slug: 'section-nav',
     labelKey: 'recipes.items.sectionNav',
+    summaryKey: 'recipes.summaries.sectionNav',
     path: '/patterns/section-nav',
     frame: { fit: 'center', width: 940 },
     atoms: [atom('VoltSeparator', 'separator')],

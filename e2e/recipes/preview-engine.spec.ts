@@ -33,6 +33,11 @@ for (const viewport of [
       await expect(command).not.toContainText('--base=quartz');
       await expect(page.getByTestId('preview-engine-note')).toHaveCount(0);
 
+      // The backend is one of the folded options, next to the command it changes.
+      await page
+        .locator('app-composition-cli-install volt-accordion-trigger button')
+        .last()
+        .click();
       await page.getByRole('radio', { name: copy.quartz }).click();
       await expect(command).toContainText('--base=quartz');
       await expect(page.getByTestId('preview-engine-note')).toBeVisible();

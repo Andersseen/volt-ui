@@ -56,6 +56,23 @@ describe('BlockShowcase', () => {
     ).toBeTruthy();
   });
 
+  it('goes from seeing the block to installing it, its code and its details', async () => {
+    const { container } = await renderHost();
+    const order = [
+      ...container.querySelectorAll(
+        'app-showcase-preview, app-composition-cli-install, app-code-panel, app-related-components, app-showcase-pager'
+      ),
+    ].map(el => el.localName);
+
+    expect(order).toEqual([
+      'app-showcase-preview',
+      'app-composition-cli-install',
+      'app-code-panel',
+      'app-related-components',
+      'app-showcase-pager',
+    ]);
+  });
+
   it('labels each copy button with what it copies', async () => {
     await renderHost();
 
@@ -86,8 +103,10 @@ describe('BlockShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /block source/i })).toBeInTheDocument();
-    // The CLI composition command, the source, and an install command for each Angular major above it.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
+    // In view: the CLI command and the source. Folded: an install command for each Angular major.
+    expect(screen.getAllByRole('button', { name: /^copy (command|source)$/i })).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Install by hand' }));
+    expect(screen.getAllByRole('button', { name: 'Copy' })).toHaveLength(2);
     expect(screen.getAllByText(/^pnpm add @voltui\/components/)).toHaveLength(2);
   });
 });
@@ -111,8 +130,8 @@ describe('BlockShowcase with sibling files', () => {
     await render(HostWithData, { providers: [provideRouter([])] });
 
     expect(screen.getByRole('heading', { name: 'contact-map.data.ts' })).toBeInTheDocument();
-    // CLI command, source, an install command per Angular major, and the data file: each copyable on its own.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(5);
+    // CLI command, source and the data file: each copyable on its own.
+    expect(screen.getAllByRole('button', { name: /^copy (command|source)$/i })).toHaveLength(3);
   });
 
   it('copies exactly the complete block it shows, in the package a consumer installs', async () => {

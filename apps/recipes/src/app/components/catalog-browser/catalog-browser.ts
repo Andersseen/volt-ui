@@ -34,8 +34,8 @@ import {
  * A single long scroll stops working once a catalog has more than a handful of entries: the
  * visitor arrives with a need ("a pricing table", "something with a switch") and should get to
  * it without reading every card. So the listing leads with a search that also matches the Volt
- * atoms an entry is built from and the categories (chips, or a labelled select on a phone), and
- * keeps the "which catalog do I want" explainer below the results.
+ * atoms an entry is built from and the categories (chips, or a labelled select on a phone). One line
+ * per catalog above it answers "is this the right one?" before the visitor searches the wrong one.
  *
  * The query lives in the URL, not in component state: a filtered view can be shared, survives
  * a reload, works with the back button and is rendered by the server exactly as the browser will
@@ -69,6 +69,8 @@ import {
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{{ t(titleKey()) }}</h1>
         <p class="mt-4 text-lg leading-8 text-muted-foreground">{{ t(ledeKey()) }}</p>
       </header>
+
+      <app-catalog-kinds [current]="kind()" />
 
       <div class="space-y-4">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -219,13 +221,6 @@ import {
         </div>
       }
 
-      <!--
-        The blocks / layouts / patterns explainer comes after the results: it answers "is this the
-        right catalog?", which matters once the visitor has looked, and it used to push the search
-        and the categories below the first screen.
-      -->
-      <app-catalog-kinds [current]="kind()" />
-
       <ng-content />
     </div>
   `,
@@ -333,7 +328,7 @@ export class CatalogBrowser {
   private describe(entry: CatalogEntry) {
     return {
       name: this.t(entry.nameKey),
-      summary: entry.summaryKey ? this.t(entry.summaryKey) : '',
+      summary: this.t(entry.summaryKey),
       group: entry.groupKey ? this.t(entry.groupKey) : '',
     };
   }

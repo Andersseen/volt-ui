@@ -21,9 +21,9 @@ export interface CompositionFile {
  * Package mode is the source as authored (`@voltui/components`, `Volt*`, `volt-*`). Copy mode is
  * the same text through the transform the docs site and `pnpm check:copied-source` use: `Ui*`,
  * `ui-*`, imports from `../ui/<component>` (the composition lives in `src/app/<folder>/`, the
- * components in `src/app/ui/`, where `volt add` writes them). The panel shows and copies one value,
- * the supporting files follow the same toggle, and the install commands change with it. Above it,
- * `volt composition add <id>` installs the same files (and the components) in one step.
+ * components in `src/app/ui/`, where `volt add` writes them). The toggle and the one command
+ * that installs everything (`volt composition add <id>`) come first; the source, the supporting files
+ * and the manual install commands, folded under the code, follow the same choice.
  */
 @Component({
   selector: 'app-composition-source',
@@ -31,9 +31,10 @@ export interface CompositionFile {
   imports: [CodePanel, CompositionCliInstall, Prose],
   template: `
     <!-- One command for everything below; the manual source stays the reference. -->
-    <app-composition-cli-install [id]="entryId()" />
+    <app-composition-cli-install class="block" [id]="entryId()" />
 
     <app-code-panel
+      class="block"
       [title]="title()"
       [code]="code()"
       [packageCommands]="installs()"
@@ -42,17 +43,22 @@ export interface CompositionFile {
       [installPackages]="packages()"
       uiDir="../ui"
       distribution
-    />
-    @if (mode() === 'copy') {
-      <app-prose
-        class="block text-sm text-muted-foreground"
-        [text]="t('gallery.copyPlacement', { folder: folder() })"
-      />
-    }
+      foldNotes
+      [showModeToggle]="false"
+    >
+      @if (mode() === 'copy') {
+        <app-prose
+          panelNote
+          class="block text-sm text-muted-foreground"
+          [text]="t('gallery.copyPlacement', { folder: folder() })"
+        />
+      }
+    </app-code-panel>
 
     <!-- Files the composition imports beside itself (generated data), copied along with it. -->
     @for (file of files(); track file.name) {
       <app-code-panel
+        class="block"
         [title]="file.name"
         [code]="file.code"
         uiDir="../ui"
@@ -62,7 +68,7 @@ export interface CompositionFile {
       />
     }
   `,
-  host: { class: 'block space-y-8' },
+  host: { class: 'block space-y-10' },
 })
 export class CompositionSource {
   private readonly translations = injectAppI18n();
