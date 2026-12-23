@@ -2,14 +2,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
+import type { BlockSlug } from '../../lib/blocks-metadata';
 import { BlockThumbnail } from '../block-thumbnail';
 
 /** The three blocks on the shelf: route slug and the file a visitor would copy, left to right. */
-const SHELF = [
+export const SHELF = [
   { slug: 'hero', file: 'hero-spotlight.ts', featured: false },
   { slug: 'pricing', file: 'pricing-tiers.ts', featured: true },
   { slug: 'bento', file: 'feature-bento.ts', featured: false },
-] as const;
+] as const satisfies readonly { slug: BlockSlug; file: string; featured: boolean }[];
 
 /** Three live previews with the middle card raised. On narrow screens only the middle appears. */
 @Component({

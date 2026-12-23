@@ -6,7 +6,8 @@ import { LandingSectionHeader } from '@shared/components/section-header';
 import { Reveal } from '@shared/components/reveal';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
 import { MOTION } from '@shared/lib/motion';
-import { entriesOf } from '../../lib/catalog';
+import type { BlockSlug } from '../../lib/blocks-metadata';
+import { blockEntry } from '../../lib/catalog';
 import { CatalogCard } from '../catalog-card';
 
 interface BlockPromise {
@@ -25,7 +26,21 @@ const PROMISES: readonly BlockPromise[] = [
   },
 ];
 
-/** Blocks: what every one of them promises, then four of them, large enough to read. */
+/**
+ * The first blocks a visitor sees after the hero, picked by hand: full sections that look like nothing
+ * else on the page. No thin bar (navigation, footer), which leaves its frame empty, and none of the
+ * three on the hero's shelf. Two are large; the grid places the others beside them in pairs.
+ */
+export const FEATURED_BLOCKS = [
+  { slug: 'hero-product', large: true },
+  { slug: 'light-threads', large: false },
+  { slug: 'service-panels', large: false },
+  { slug: 'feature-showcase', large: false },
+  { slug: 'dashboard', large: true },
+  { slug: 'contact-map', large: false },
+] as const satisfies readonly { slug: BlockSlug; large: boolean }[];
+
+/** Blocks: what every one of them promises, then a few of them, two large enough to read. */
 @Component({
   selector: 'app-home-blocks',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -74,9 +89,17 @@ const PROMISES: readonly BlockPromise[] = [
         }
       </ul>
 
-      <div class="mt-14 grid gap-6 md:grid-cols-2">
-        @for (entry of featured; track entry.id; let i = $index) {
-          <app-catalog-card [appReveal]="i * stagger" [entry]="entry" />
+      <div
+        class="mt-14 grid gap-6 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3"
+        data-testid="home-featured"
+      >
+        @for (block of featured; track block.entry.id; let i = $index) {
+          <app-catalog-card
+            [appReveal]="(i % 3) * stagger"
+            [entry]="block.entry"
+            [large]="block.large"
+            [class]="block.placement"
+          />
         }
       </div>
 
@@ -97,6 +120,13 @@ export class HomeBlocks {
   protected readonly path = this.translations.path;
 
   protected readonly promises = PROMISES;
-  protected readonly featured = entriesOf('blocks').slice(0, 4);
+  protected readonly featured = FEATURED_BLOCKS.map(({ slug, large }, index) => ({
+    entry: blockEntry(slug),
+    large,
+    // The first large card opens on the left, the second on the right.
+    placement: large
+      ? `md:col-span-2 lg:row-span-2 ${index === 0 ? 'lg:col-start-1' : 'lg:col-start-2'}`
+      : '',
+  }));
   protected readonly stagger = MOTION.stagger;
 }

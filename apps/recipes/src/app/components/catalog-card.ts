@@ -43,11 +43,13 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
       @if (entry().kind === 'blocks') {
         <div
           class="thumb relative aspect-[16/9] overflow-hidden border-b border-border bg-background"
+          [class]="large() ? 'lg:aspect-auto lg:flex-1' : ''"
         >
-          <app-block-thumbnail [slug]="entry().slug" />
+          <!-- Out of the flow: the frame sets the height, never the full-size block inside it. -->
+          <app-block-thumbnail class="absolute inset-0" [slug]="entry().slug" />
         </div>
       }
-      <volt-card-header class="flex-1 p-4">
+      <volt-card-header class="p-4" [class]="large() ? '' : 'flex-1'">
         @if (entry().kind !== 'blocks') {
           <span
             class="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
@@ -110,6 +112,9 @@ export class CatalogCard {
   readonly entry = input.required<CatalogEntry>();
   /** Name the entry's category above its title — for a flat list, where no heading does. */
   readonly showGroup = input<boolean, unknown>(false, { transform: booleanAttribute });
+
+  /** The card spans two rows of its grid: the preview takes the height the text leaves. */
+  readonly large = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   protected readonly path = computed(() => this.translations.path(this.entry().path));
   protected readonly name = computed(() => this.t(this.entry().nameKey));

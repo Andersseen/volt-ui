@@ -40,28 +40,23 @@ describe('blocks catalog', () => {
     }
   });
 
-  it('keeps the page-section groups in the order a page is assembled', () => {
-    const headings = BLOCK_GROUPS.map(group => group.headingKey);
-    const footer = headings.indexOf('blocks.categories.footer.label');
-
-    // Navbar to footer, top to bottom, the way you would build the page.
-    expect(headings[0]).toBe('blocks.categories.navigation.label');
-    expect(headings[1]).toBe('blocks.categories.hero.label');
-    expect(headings.indexOf('blocks.categories.features.label')).toBeGreaterThan(1);
-    expect(footer).toBeGreaterThan(headings.indexOf('blocks.categories.cta.label'));
-  });
-
-  it('keeps whole-page categories after the sections that make up a page', () => {
-    const headings = BLOCK_GROUPS.map(group => group.headingKey);
-    const footer = headings.indexOf('blocks.categories.footer.label');
-
-    // Neither a login nor a dashboard is a section of a landing page, so neither belongs
-    // in that sequence.
-    const wholeScreens = ['blocks.categories.auth.label', 'blocks.categories.app.label'] as const;
-
-    for (const wholeScreen of wholeScreens) {
-      expect(headings.indexOf(wholeScreen)).toBeGreaterThan(footer);
-    }
+  it('opens with the sections people look for and leaves the thin bars for the end', () => {
+    expect(BLOCK_GROUPS.map(group => group.headingKey.split('.')[2])).toEqual([
+      'hero',
+      'features',
+      'backgrounds',
+      'services',
+      'proof',
+      'pricing',
+      'cta',
+      'contact',
+      'app',
+      'auth',
+      'navigation',
+      'footer',
+    ]);
+    // The listing follows BLOCKS, the sidebar follows the groups: both orders have to agree.
+    expect(BLOCKS).toEqual(BLOCK_GROUPS.flatMap(group => group.blocks));
   });
 
   it('mirrors the layouts that have a finished counterpart', () => {

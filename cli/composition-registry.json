@@ -8,228 +8,6 @@
   },
   "compositions": [
     {
-      "id": "blocks/navbar-marketing",
-      "kind": "blocks",
-      "slug": "navbar-marketing",
-      "folder": "navbar-marketing",
-      "group": "navigation",
-      "name": "Navbar marketing",
-      "description": "Marketing navigation: brand, links and one call to action, with a disclosure menu on small screens.",
-      "url": "https://recipes.voltui.dev/blocks/navbar-marketing",
-      "source": "blocks/navbar-marketing",
-      "files": [
-        {
-          "path": "navbar-marketing.ts",
-          "sha256": "f17650f8c27a03fce38ec1e2b24ffae06d807191effcc126150e3b61e6ff8324"
-        }
-      ],
-      "compositions": [],
-      "components": ["button"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button"]
-    },
-    {
-      "id": "blocks/navbar-app",
-      "kind": "blocks",
-      "slug": "navbar-app",
-      "folder": "navbar-app",
-      "group": "navigation",
-      "name": "Navbar app",
-      "description": "Application top bar: workspace, destinations, contextual actions and the signed-in account in one compact bar.",
-      "url": "https://recipes.voltui.dev/blocks/navbar-app",
-      "source": "blocks/navbar-app",
-      "files": [
-        {
-          "path": "navbar-app.ts",
-          "sha256": "da574364b8eb53d37ef5bf8488df2442c62735bf428fc48c0a07a99944af9500"
-        }
-      ],
-      "compositions": [],
-      "components": ["avatar", "button"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "button"]
-    },
-    {
-      "id": "blocks/page-header",
-      "kind": "blocks",
-      "slug": "page-header",
-      "folder": "page-header",
-      "group": "navigation",
-      "name": "Page header",
-      "description": "Page header with breadcrumbs, title, description and wired actions for dashboards, settings and detail pages.",
-      "url": "https://recipes.voltui.dev/blocks/page-header",
-      "source": "blocks/page-header",
-      "files": [
-        {
-          "path": "page-header.ts",
-          "sha256": "f80eac3232005ee7aa72c88def2d6dc41d0c0be7a5fde89d845d0559bf01446d"
-        }
-      ],
-      "compositions": [],
-      "components": ["breadcrumbs", "button"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["breadcrumbs", "button"]
-    },
-    {
-      "id": "blocks/header-editorial",
-      "kind": "blocks",
-      "slug": "header-editorial",
-      "folder": "header-editorial",
-      "group": "navigation",
-      "name": "Header editorial",
-      "description": "Editorial header: category, title, standfirst and metadata for articles, guides and case studies.",
-      "url": "https://recipes.voltui.dev/blocks/header-editorial",
-      "source": "blocks/header-editorial",
-      "files": [
-        {
-          "path": "header-editorial.ts",
-          "sha256": "845d1c04fe778b1fbcedf41cb996af3206ac3c08cd064eece149d1aab1fd9571"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/footer-compact",
-      "kind": "blocks",
-      "slug": "footer-compact",
-      "folder": "footer-compact",
-      "group": "footer",
-      "name": "Footer compact",
-      "description": "Compact footer: brand, ownership line and links on one row, wrapping cleanly on narrow screens.",
-      "url": "https://recipes.voltui.dev/blocks/footer-compact",
-      "source": "blocks/footer-compact",
-      "files": [
-        {
-          "path": "footer-compact.ts",
-          "sha256": "c4aafd06bc5b24db1ae7fa5fe6faac5b61b257c63b23a345e46b78db0bb369b2"
-        }
-      ],
-      "compositions": [],
-      "components": ["separator"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["separator"]
-    },
-    {
-      "id": "blocks/footer-curtain",
-      "kind": "blocks",
-      "slug": "footer-curtain",
-      "folder": "footer-curtain",
-      "group": "footer",
-      "name": "Footer curtain",
-      "description": "A footer revealed behind the page as it lifts away like a curtain (static with reduced motion).",
-      "url": "https://recipes.voltui.dev/blocks/footer-curtain",
-      "source": "blocks/footer-curtain",
-      "files": [
-        {
-          "path": "footer-curtain.ts",
-          "sha256": "7dd20c13dca17aff22fe26e00d1ff19d217de43d78809d1400e6b4f4382e2c22"
-        }
-      ],
-      "compositions": [],
-      "components": ["button", "separator", "tooltip"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "separator", "tooltip"]
-    },
-    {
       "id": "blocks/hero",
       "kind": "blocks",
       "slug": "hero",
@@ -458,24 +236,24 @@
       "componentClosure": ["button"]
     },
     {
-      "id": "blocks/particle-wave",
+      "id": "blocks/hero-waitlist",
       "kind": "blocks",
-      "slug": "particle-wave",
-      "folder": "bg-particle-wave",
-      "group": "backgrounds",
-      "name": "Particle wave",
-      "description": "Decorative section background: ribbons of particles that swell slowly across it.",
-      "url": "https://recipes.voltui.dev/blocks/particle-wave",
-      "source": "blocks/bg-particle-wave",
+      "slug": "hero-waitlist",
+      "folder": "hero-waitlist",
+      "group": "hero",
+      "name": "Hero waitlist",
+      "description": "Waitlist hero whose one job is an email address: validated on submit, confirmed out loud.",
+      "url": "https://recipes.voltui.dev/blocks/hero-waitlist",
+      "source": "blocks/hero-waitlist",
       "files": [
         {
-          "path": "bg-particle-wave.ts",
-          "sha256": "31cadcc618ce532b22a9918820e184331a88717bcfb4fcfd482837c0f63f45a2"
+          "path": "hero-waitlist.ts",
+          "sha256": "d73a1bffd3f37a170dc7756570e9135b001a7cfc6de950bc6951e98f1174bcf3"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button"],
-      "packages": [],
+      "components": ["avatar", "badge", "button", "form-field", "input"],
+      "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -492,81 +270,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/light-threads",
-      "kind": "blocks",
-      "slug": "light-threads",
-      "folder": "bg-light-threads",
-      "group": "backgrounds",
-      "name": "Light threads",
-      "description": "Decorative section background: threads of light converging on one point, in SVG and CSS.",
-      "url": "https://recipes.voltui.dev/blocks/light-threads",
-      "source": "blocks/bg-light-threads",
-      "files": [
-        {
-          "path": "bg-light-threads.ts",
-          "sha256": "97dafd7ade1e1c2d8b334e8c771ccf1a42634487ca40abd180ccb866c022e356"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/glyph-field",
-      "kind": "blocks",
-      "slug": "glyph-field",
-      "folder": "bg-glyph-field",
-      "group": "backgrounds",
-      "name": "Glyph field",
-      "description": "Decorative grid of code glyphs that lights up around the pointer.",
-      "url": "https://recipes.voltui.dev/blocks/glyph-field",
-      "source": "blocks/bg-glyph-field",
-      "files": [
-        {
-          "path": "bg-glyph-field.ts",
-          "sha256": "f5ac1b07a479a5c5a9a1fd6b49c077cb755b2e8fdbe15fa1905f1ab4c7e8f5dd"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
+      "componentClosure": ["avatar", "badge", "button", "form-field", "input"]
     },
     {
       "id": "blocks/bento",
@@ -942,6 +646,191 @@
       "componentClosure": ["button", "card", "select", "slider", "toggle-group"]
     },
     {
+      "id": "blocks/glow-grid",
+      "kind": "blocks",
+      "slug": "glow-grid",
+      "folder": "feature-glow-grid",
+      "group": "features",
+      "name": "Glow grid",
+      "description": "Six feature cards whose borders catch one light that follows the pointer across all of them.",
+      "url": "https://recipes.voltui.dev/blocks/glow-grid",
+      "source": "blocks/feature-glow-grid",
+      "files": [
+        {
+          "path": "feature-glow-grid.ts",
+          "sha256": "5ed103a364972f0bf0393a24a045e3e8614da4ab1817041ae8ebdb8a47c04d8d"
+        }
+      ],
+      "compositions": [],
+      "components": ["card"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["card"]
+    },
+    {
+      "id": "blocks/particle-wave",
+      "kind": "blocks",
+      "slug": "particle-wave",
+      "folder": "bg-particle-wave",
+      "group": "backgrounds",
+      "name": "Particle wave",
+      "description": "Decorative section background: ribbons of particles that swell slowly across it.",
+      "url": "https://recipes.voltui.dev/blocks/particle-wave",
+      "source": "blocks/bg-particle-wave",
+      "files": [
+        {
+          "path": "bg-particle-wave.ts",
+          "sha256": "31cadcc618ce532b22a9918820e184331a88717bcfb4fcfd482837c0f63f45a2"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
+      "id": "blocks/light-threads",
+      "kind": "blocks",
+      "slug": "light-threads",
+      "folder": "bg-light-threads",
+      "group": "backgrounds",
+      "name": "Light threads",
+      "description": "Decorative section background: threads of light converging on one point, in SVG and CSS.",
+      "url": "https://recipes.voltui.dev/blocks/light-threads",
+      "source": "blocks/bg-light-threads",
+      "files": [
+        {
+          "path": "bg-light-threads.ts",
+          "sha256": "97dafd7ade1e1c2d8b334e8c771ccf1a42634487ca40abd180ccb866c022e356"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
+      "id": "blocks/glyph-field",
+      "kind": "blocks",
+      "slug": "glyph-field",
+      "folder": "bg-glyph-field",
+      "group": "backgrounds",
+      "name": "Glyph field",
+      "description": "Decorative grid of code glyphs that lights up around the pointer.",
+      "url": "https://recipes.voltui.dev/blocks/glyph-field",
+      "source": "blocks/bg-glyph-field",
+      "files": [
+        {
+          "path": "bg-glyph-field.ts",
+          "sha256": "f5ac1b07a479a5c5a9a1fd6b49c077cb755b2e8fdbe15fa1905f1ab4c7e8f5dd"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
+      "id": "blocks/dot-ripple",
+      "kind": "blocks",
+      "slug": "dot-ripple",
+      "folder": "bg-dot-ripple",
+      "group": "backgrounds",
+      "name": "Dot ripple",
+      "description": "Decorative dotted surface with rings of light travelling out from the middle.",
+      "url": "https://recipes.voltui.dev/blocks/dot-ripple",
+      "source": "blocks/bg-dot-ripple",
+      "files": [
+        {
+          "path": "bg-dot-ripple.ts",
+          "sha256": "be9b47caac2315cd181221bf1dc6ac4cf7d03f7d679d8d361715e29daaf101b9"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
       "id": "blocks/services",
       "kind": "blocks",
       "slug": "services",
@@ -977,6 +866,43 @@
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["badge", "button", "separator"]
+    },
+    {
+      "id": "blocks/service-steps",
+      "kind": "blocks",
+      "slug": "service-steps",
+      "folder": "service-steps",
+      "group": "services",
+      "name": "Service steps",
+      "description": "How an engagement runs, as numbered steps joined by a line — a column on phones, a row on desktop.",
+      "url": "https://recipes.voltui.dev/blocks/service-steps",
+      "source": "blocks/service-steps",
+      "files": [
+        {
+          "path": "service-steps.ts",
+          "sha256": "c3f5c805013bfc4cbf7cb7e5dddf97058b985009b1abe5d8fbb2688f7ee4099e"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
     },
     {
       "id": "blocks/testimonials",
@@ -1016,6 +942,80 @@
       "componentClosure": ["avatar", "card"]
     },
     {
+      "id": "blocks/logo-cloud",
+      "kind": "blocks",
+      "slug": "logo-cloud",
+      "folder": "logo-cloud",
+      "group": "proof",
+      "name": "Logo cloud",
+      "description": "Customer logos that settle into place as the section arrives.",
+      "url": "https://recipes.voltui.dev/blocks/logo-cloud",
+      "source": "blocks/logo-cloud",
+      "files": [
+        {
+          "path": "logo-cloud.ts",
+          "sha256": "6dec8b086d21808c98806de8b11e0edfbbd578c93460a7f379fbfebd7f1c1d66"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
+      "id": "blocks/stats-band",
+      "kind": "blocks",
+      "slug": "stats-band",
+      "folder": "stats-band",
+      "group": "proof",
+      "name": "Stats band",
+      "description": "Figures that count up once, the first time they are scrolled into view.",
+      "url": "https://recipes.voltui.dev/blocks/stats-band",
+      "source": "blocks/stats-band",
+      "files": [
+        {
+          "path": "stats-band.ts",
+          "sha256": "18da5a007f6f5b8f1c0bc3bf01443b03eeae1f997a43dafd5093d61876d76426"
+        }
+      ],
+      "compositions": [],
+      "components": ["card", "separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["card", "separator"]
+    },
+    {
       "id": "blocks/pricing",
       "kind": "blocks",
       "slug": "pricing",
@@ -1051,6 +1051,117 @@
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
       "componentClosure": ["badge", "button", "card", "switch"]
+    },
+    {
+      "id": "blocks/pricing-compare",
+      "kind": "blocks",
+      "slug": "pricing-compare",
+      "folder": "pricing-compare",
+      "group": "pricing",
+      "name": "Pricing compare",
+      "description": "Plan comparison: every plan against every feature in a real table, with one plan highlighted.",
+      "url": "https://recipes.voltui.dev/blocks/pricing-compare",
+      "source": "blocks/pricing-compare",
+      "files": [
+        {
+          "path": "pricing-compare.ts",
+          "sha256": "be8f8ac8889d90aefe2e5591306a5edf22ca3a4a3cbe2d1822bb698acc830d24"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button", "table", "toggle-group"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button", "table", "toggle-group"]
+    },
+    {
+      "id": "blocks/cta",
+      "kind": "blocks",
+      "slug": "cta",
+      "folder": "cta-magnetic",
+      "group": "cta",
+      "name": "Cta",
+      "description": "Closing call to action with a rotating gradient border.",
+      "url": "https://recipes.voltui.dev/blocks/cta",
+      "source": "blocks/cta-magnetic",
+      "files": [
+        {
+          "path": "cta-magnetic.ts",
+          "sha256": "d8f5366a07d6d4ecfbbf4a3e2cdb79c7d1326d5d1e5761e6cf58bcb3fcf9ac5a"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "input"]
+    },
+    {
+      "id": "blocks/cta-newsletter",
+      "kind": "blocks",
+      "slug": "cta-newsletter",
+      "folder": "cta-newsletter",
+      "group": "cta",
+      "name": "Cta newsletter",
+      "description": "Closing newsletter sign-up band with a visible label, a hint and an error wired by the form field.",
+      "url": "https://recipes.voltui.dev/blocks/cta-newsletter",
+      "source": "blocks/cta-newsletter",
+      "files": [
+        {
+          "path": "cta-newsletter.ts",
+          "sha256": "7872149ba26d35fd07495e972e7fa17846ce426752a4a9a779c3a871d3cb7946"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "form-field", "input"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "form-field", "input"]
     },
     {
       "id": "blocks/contact",
@@ -1137,23 +1248,23 @@
       "componentClosure": ["alert", "badge", "button", "card", "form-field", "input", "textarea"]
     },
     {
-      "id": "blocks/cta",
+      "id": "blocks/contact-faq",
       "kind": "blocks",
-      "slug": "cta",
-      "folder": "cta-magnetic",
-      "group": "cta",
-      "name": "Cta",
-      "description": "Closing call to action with a rotating gradient border.",
-      "url": "https://recipes.voltui.dev/blocks/cta",
-      "source": "blocks/cta-magnetic",
+      "slug": "contact-faq",
+      "folder": "contact-faq",
+      "group": "contact",
+      "name": "Contact faq",
+      "description": "FAQ: searchable questions in an accessible accordion, with a person to ask when the answer is missing.",
+      "url": "https://recipes.voltui.dev/blocks/contact-faq",
+      "source": "blocks/contact-faq",
       "files": [
         {
-          "path": "cta-magnetic.ts",
-          "sha256": "d8f5366a07d6d4ecfbbf4a3e2cdb79c7d1326d5d1e5761e6cf58bcb3fcf9ac5a"
+          "path": "contact-faq.ts",
+          "sha256": "dfafa6668328bf93bf61eac98e926f7ab213edcf494962836af557edc76a1a61"
         }
       ],
       "compositions": [],
-      "components": ["button", "input"],
+      "components": ["accordion", "badge", "button", "card", "empty-state", "input", "search"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1171,81 +1282,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "input"]
-    },
-    {
-      "id": "blocks/login",
-      "kind": "blocks",
-      "slug": "login",
-      "folder": "auth-login",
-      "group": "auth",
-      "name": "Login",
-      "description": "Login screen: a marketing panel beside the credential form.",
-      "url": "https://recipes.voltui.dev/blocks/login",
-      "source": "blocks/auth-login",
-      "files": [
-        {
-          "path": "auth-login.ts",
-          "sha256": "b79bc7e9da640fb1ab59e2154fa5bd101e863a3df108ddbbcbfeb72740a018be"
-        }
-      ],
-      "compositions": [],
-      "components": ["avatar", "button", "checkbox", "form-field", "input", "separator"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "button", "checkbox", "form-field", "input", "separator"]
-    },
-    {
-      "id": "blocks/footer",
-      "kind": "blocks",
-      "slug": "footer",
-      "folder": "footer-sitemap",
-      "group": "footer",
-      "name": "Footer",
-      "description": "Footer with four link columns, a newsletter field and a live status line.",
-      "url": "https://recipes.voltui.dev/blocks/footer",
-      "source": "blocks/footer-sitemap",
-      "files": [
-        {
-          "path": "footer-sitemap.ts",
-          "sha256": "f32216680d663d269c6c9880ee76d91258eb4322d4d1c100ad6006d42fb54b9e"
-        }
-      ],
-      "compositions": [],
-      "components": ["button", "input", "separator"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "input", "separator"]
+      "componentClosure": ["accordion", "badge", "button", "card", "empty-state", "input", "search"]
     },
     {
       "id": "blocks/dashboard",
@@ -1285,23 +1322,23 @@
       "componentClosure": ["avatar", "badge", "button", "card", "sidebar", "toggle-group"]
     },
     {
-      "id": "blocks/navbar-docs",
+      "id": "blocks/orders",
       "kind": "blocks",
-      "slug": "navbar-docs",
-      "folder": "navbar-docs",
-      "group": "navigation",
-      "name": "Navbar docs",
-      "description": "Documentation header: brand, version, search and section tabs over a breadcrumb trail, with reading progress.",
-      "url": "https://recipes.voltui.dev/blocks/navbar-docs",
-      "source": "blocks/navbar-docs",
+      "slug": "orders",
+      "folder": "app-orders",
+      "group": "app",
+      "name": "Orders",
+      "description": "Admin orders screen: search, a status filter, the table and a running total that always agree.",
+      "url": "https://recipes.voltui.dev/blocks/orders",
+      "source": "blocks/app-orders",
       "files": [
         {
-          "path": "navbar-docs.ts",
-          "sha256": "f76dbf69a37544b541cdcbb362b06592e2f7d36607b462a687ed6deb2e633e09"
+          "path": "app-orders.ts",
+          "sha256": "cb349155171adbe4bcdead7413fa0047463db0a97594404c98926a25bd42eefb"
         }
       ],
       "compositions": [],
-      "components": ["badge", "breadcrumbs", "input", "button", "search", "select"],
+      "components": ["badge", "button", "empty-state", "input", "search", "table", "toggle-group"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1319,26 +1356,34 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "breadcrumbs", "button", "input", "search", "select"]
+      "componentClosure": [
+        "badge",
+        "button",
+        "empty-state",
+        "input",
+        "search",
+        "table",
+        "toggle-group"
+      ]
     },
     {
-      "id": "blocks/hero-waitlist",
+      "id": "blocks/login",
       "kind": "blocks",
-      "slug": "hero-waitlist",
-      "folder": "hero-waitlist",
-      "group": "hero",
-      "name": "Hero waitlist",
-      "description": "Waitlist hero whose one job is an email address: validated on submit, confirmed out loud.",
-      "url": "https://recipes.voltui.dev/blocks/hero-waitlist",
-      "source": "blocks/hero-waitlist",
+      "slug": "login",
+      "folder": "auth-login",
+      "group": "auth",
+      "name": "Login",
+      "description": "Login screen: a marketing panel beside the credential form.",
+      "url": "https://recipes.voltui.dev/blocks/login",
+      "source": "blocks/auth-login",
       "files": [
         {
-          "path": "hero-waitlist.ts",
-          "sha256": "d73a1bffd3f37a170dc7756570e9135b001a7cfc6de950bc6951e98f1174bcf3"
+          "path": "auth-login.ts",
+          "sha256": "b79bc7e9da640fb1ab59e2154fa5bd101e863a3df108ddbbcbfeb72740a018be"
         }
       ],
       "compositions": [],
-      "components": ["avatar", "badge", "button", "form-field", "input"],
+      "components": ["avatar", "button", "checkbox", "form-field", "input", "separator"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1356,340 +1401,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "badge", "button", "form-field", "input"]
-    },
-    {
-      "id": "blocks/dot-ripple",
-      "kind": "blocks",
-      "slug": "dot-ripple",
-      "folder": "bg-dot-ripple",
-      "group": "backgrounds",
-      "name": "Dot ripple",
-      "description": "Decorative dotted surface with rings of light travelling out from the middle.",
-      "url": "https://recipes.voltui.dev/blocks/dot-ripple",
-      "source": "blocks/bg-dot-ripple",
-      "files": [
-        {
-          "path": "bg-dot-ripple.ts",
-          "sha256": "be9b47caac2315cd181221bf1dc6ac4cf7d03f7d679d8d361715e29daaf101b9"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/glow-grid",
-      "kind": "blocks",
-      "slug": "glow-grid",
-      "folder": "feature-glow-grid",
-      "group": "features",
-      "name": "Glow grid",
-      "description": "Six feature cards whose borders catch one light that follows the pointer across all of them.",
-      "url": "https://recipes.voltui.dev/blocks/glow-grid",
-      "source": "blocks/feature-glow-grid",
-      "files": [
-        {
-          "path": "feature-glow-grid.ts",
-          "sha256": "5ed103a364972f0bf0393a24a045e3e8614da4ab1817041ae8ebdb8a47c04d8d"
-        }
-      ],
-      "compositions": [],
-      "components": ["card"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["card"]
-    },
-    {
-      "id": "blocks/service-steps",
-      "kind": "blocks",
-      "slug": "service-steps",
-      "folder": "service-steps",
-      "group": "services",
-      "name": "Service steps",
-      "description": "How an engagement runs, as numbered steps joined by a line — a column on phones, a row on desktop.",
-      "url": "https://recipes.voltui.dev/blocks/service-steps",
-      "source": "blocks/service-steps",
-      "files": [
-        {
-          "path": "service-steps.ts",
-          "sha256": "c3f5c805013bfc4cbf7cb7e5dddf97058b985009b1abe5d8fbb2688f7ee4099e"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/logo-cloud",
-      "kind": "blocks",
-      "slug": "logo-cloud",
-      "folder": "logo-cloud",
-      "group": "proof",
-      "name": "Logo cloud",
-      "description": "Customer logos that settle into place as the section arrives.",
-      "url": "https://recipes.voltui.dev/blocks/logo-cloud",
-      "source": "blocks/logo-cloud",
-      "files": [
-        {
-          "path": "logo-cloud.ts",
-          "sha256": "6dec8b086d21808c98806de8b11e0edfbbd578c93460a7f379fbfebd7f1c1d66"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
-    },
-    {
-      "id": "blocks/stats-band",
-      "kind": "blocks",
-      "slug": "stats-band",
-      "folder": "stats-band",
-      "group": "proof",
-      "name": "Stats band",
-      "description": "Figures that count up once, the first time they are scrolled into view.",
-      "url": "https://recipes.voltui.dev/blocks/stats-band",
-      "source": "blocks/stats-band",
-      "files": [
-        {
-          "path": "stats-band.ts",
-          "sha256": "18da5a007f6f5b8f1c0bc3bf01443b03eeae1f997a43dafd5093d61876d76426"
-        }
-      ],
-      "compositions": [],
-      "components": ["card", "separator"],
-      "packages": [],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["card", "separator"]
-    },
-    {
-      "id": "blocks/pricing-compare",
-      "kind": "blocks",
-      "slug": "pricing-compare",
-      "folder": "pricing-compare",
-      "group": "pricing",
-      "name": "Pricing compare",
-      "description": "Plan comparison: every plan against every feature in a real table, with one plan highlighted.",
-      "url": "https://recipes.voltui.dev/blocks/pricing-compare",
-      "source": "blocks/pricing-compare",
-      "files": [
-        {
-          "path": "pricing-compare.ts",
-          "sha256": "be8f8ac8889d90aefe2e5591306a5edf22ca3a4a3cbe2d1822bb698acc830d24"
-        }
-      ],
-      "compositions": [],
-      "components": ["badge", "button", "table", "toggle-group"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button", "table", "toggle-group"]
-    },
-    {
-      "id": "blocks/contact-faq",
-      "kind": "blocks",
-      "slug": "contact-faq",
-      "folder": "contact-faq",
-      "group": "contact",
-      "name": "Contact faq",
-      "description": "FAQ: searchable questions in an accessible accordion, with a person to ask when the answer is missing.",
-      "url": "https://recipes.voltui.dev/blocks/contact-faq",
-      "source": "blocks/contact-faq",
-      "files": [
-        {
-          "path": "contact-faq.ts",
-          "sha256": "dfafa6668328bf93bf61eac98e926f7ab213edcf494962836af557edc76a1a61"
-        }
-      ],
-      "compositions": [],
-      "components": ["accordion", "badge", "button", "card", "empty-state", "input", "search"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["accordion", "badge", "button", "card", "empty-state", "input", "search"]
-    },
-    {
-      "id": "blocks/cta-newsletter",
-      "kind": "blocks",
-      "slug": "cta-newsletter",
-      "folder": "cta-newsletter",
-      "group": "cta",
-      "name": "Cta newsletter",
-      "description": "Closing newsletter sign-up band with a visible label, a hint and an error wired by the form field.",
-      "url": "https://recipes.voltui.dev/blocks/cta-newsletter",
-      "source": "blocks/cta-newsletter",
-      "files": [
-        {
-          "path": "cta-newsletter.ts",
-          "sha256": "7872149ba26d35fd07495e972e7fa17846ce426752a4a9a779c3a871d3cb7946"
-        }
-      ],
-      "compositions": [],
-      "components": ["button", "form-field", "input"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "form-field", "input"]
-    },
-    {
-      "id": "blocks/footer-columns",
-      "kind": "blocks",
-      "slug": "footer-columns",
-      "folder": "footer-columns",
-      "group": "footer",
-      "name": "Footer columns",
-      "description": "Footer with brand, four columns of links and the legal row — an accordion on phones, columns on desktop.",
-      "url": "https://recipes.voltui.dev/blocks/footer-columns",
-      "source": "blocks/footer-columns",
-      "files": [
-        {
-          "path": "footer-columns.ts",
-          "sha256": "f8bfaabb1bec9c0f848b1094dd8a271f1bee8c0b6f41e3c84dbc6a90fdcc2f1a"
-        }
-      ],
-      "compositions": [],
-      "components": ["accordion", "badge", "button", "separator"],
-      "packages": ["lumen-icons"],
-      "requires": {
-        "@voltui/components": {
-          "version": "1.0.0",
-          "capabilities": []
-        }
-      },
-      "requiresByBackend": {
-        "quartz": {
-          "@voltui/components": {
-            "version": "1.4.1",
-            "capabilities": ["components.quartz-application"]
-          }
-        }
-      },
-      "modes": ["package", "copy"],
-      "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["accordion", "badge", "button", "separator"]
+      "componentClosure": ["avatar", "button", "checkbox", "form-field", "input", "separator"]
     },
     {
       "id": "blocks/signup",
@@ -1737,23 +1449,23 @@
       ]
     },
     {
-      "id": "blocks/orders",
+      "id": "blocks/navbar-marketing",
       "kind": "blocks",
-      "slug": "orders",
-      "folder": "app-orders",
-      "group": "app",
-      "name": "Orders",
-      "description": "Admin orders screen: search, a status filter, the table and a running total that always agree.",
-      "url": "https://recipes.voltui.dev/blocks/orders",
-      "source": "blocks/app-orders",
+      "slug": "navbar-marketing",
+      "folder": "navbar-marketing",
+      "group": "navigation",
+      "name": "Navbar marketing",
+      "description": "Marketing navigation: brand, links and one call to action, with a disclosure menu on small screens.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-marketing",
+      "source": "blocks/navbar-marketing",
       "files": [
         {
-          "path": "app-orders.ts",
-          "sha256": "cb349155171adbe4bcdead7413fa0047463db0a97594404c98926a25bd42eefb"
+          "path": "navbar-marketing.ts",
+          "sha256": "f17650f8c27a03fce38ec1e2b24ffae06d807191effcc126150e3b61e6ff8324"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button", "empty-state", "input", "search", "table", "toggle-group"],
+      "components": ["button"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1771,15 +1483,303 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": [
-        "badge",
-        "button",
-        "empty-state",
-        "input",
-        "search",
-        "table",
-        "toggle-group"
-      ]
+      "componentClosure": ["button"]
+    },
+    {
+      "id": "blocks/navbar-app",
+      "kind": "blocks",
+      "slug": "navbar-app",
+      "folder": "navbar-app",
+      "group": "navigation",
+      "name": "Navbar app",
+      "description": "Application top bar: workspace, destinations, contextual actions and the signed-in account in one compact bar.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-app",
+      "source": "blocks/navbar-app",
+      "files": [
+        {
+          "path": "navbar-app.ts",
+          "sha256": "da574364b8eb53d37ef5bf8488df2442c62735bf428fc48c0a07a99944af9500"
+        }
+      ],
+      "compositions": [],
+      "components": ["avatar", "button"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["avatar", "button"]
+    },
+    {
+      "id": "blocks/page-header",
+      "kind": "blocks",
+      "slug": "page-header",
+      "folder": "page-header",
+      "group": "navigation",
+      "name": "Page header",
+      "description": "Page header with breadcrumbs, title, description and wired actions for dashboards, settings and detail pages.",
+      "url": "https://recipes.voltui.dev/blocks/page-header",
+      "source": "blocks/page-header",
+      "files": [
+        {
+          "path": "page-header.ts",
+          "sha256": "f80eac3232005ee7aa72c88def2d6dc41d0c0be7a5fde89d845d0559bf01446d"
+        }
+      ],
+      "compositions": [],
+      "components": ["breadcrumbs", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["breadcrumbs", "button"]
+    },
+    {
+      "id": "blocks/header-editorial",
+      "kind": "blocks",
+      "slug": "header-editorial",
+      "folder": "header-editorial",
+      "group": "navigation",
+      "name": "Header editorial",
+      "description": "Editorial header: category, title, standfirst and metadata for articles, guides and case studies.",
+      "url": "https://recipes.voltui.dev/blocks/header-editorial",
+      "source": "blocks/header-editorial",
+      "files": [
+        {
+          "path": "header-editorial.ts",
+          "sha256": "845d1c04fe778b1fbcedf41cb996af3206ac3c08cd064eece149d1aab1fd9571"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "button"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "button"]
+    },
+    {
+      "id": "blocks/navbar-docs",
+      "kind": "blocks",
+      "slug": "navbar-docs",
+      "folder": "navbar-docs",
+      "group": "navigation",
+      "name": "Navbar docs",
+      "description": "Documentation header: brand, version, search and section tabs over a breadcrumb trail, with reading progress.",
+      "url": "https://recipes.voltui.dev/blocks/navbar-docs",
+      "source": "blocks/navbar-docs",
+      "files": [
+        {
+          "path": "navbar-docs.ts",
+          "sha256": "f76dbf69a37544b541cdcbb362b06592e2f7d36607b462a687ed6deb2e633e09"
+        }
+      ],
+      "compositions": [],
+      "components": ["badge", "breadcrumbs", "input", "button", "search", "select"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["badge", "breadcrumbs", "button", "input", "search", "select"]
+    },
+    {
+      "id": "blocks/footer-compact",
+      "kind": "blocks",
+      "slug": "footer-compact",
+      "folder": "footer-compact",
+      "group": "footer",
+      "name": "Footer compact",
+      "description": "Compact footer: brand, ownership line and links on one row, wrapping cleanly on narrow screens.",
+      "url": "https://recipes.voltui.dev/blocks/footer-compact",
+      "source": "blocks/footer-compact",
+      "files": [
+        {
+          "path": "footer-compact.ts",
+          "sha256": "c4aafd06bc5b24db1ae7fa5fe6faac5b61b257c63b23a345e46b78db0bb369b2"
+        }
+      ],
+      "compositions": [],
+      "components": ["separator"],
+      "packages": [],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["separator"]
+    },
+    {
+      "id": "blocks/footer-curtain",
+      "kind": "blocks",
+      "slug": "footer-curtain",
+      "folder": "footer-curtain",
+      "group": "footer",
+      "name": "Footer curtain",
+      "description": "A footer revealed behind the page as it lifts away like a curtain (static with reduced motion).",
+      "url": "https://recipes.voltui.dev/blocks/footer-curtain",
+      "source": "blocks/footer-curtain",
+      "files": [
+        {
+          "path": "footer-curtain.ts",
+          "sha256": "7dd20c13dca17aff22fe26e00d1ff19d217de43d78809d1400e6b4f4382e2c22"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "separator", "tooltip"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "separator", "tooltip"]
+    },
+    {
+      "id": "blocks/footer",
+      "kind": "blocks",
+      "slug": "footer",
+      "folder": "footer-sitemap",
+      "group": "footer",
+      "name": "Footer",
+      "description": "Footer with four link columns, a newsletter field and a live status line.",
+      "url": "https://recipes.voltui.dev/blocks/footer",
+      "source": "blocks/footer-sitemap",
+      "files": [
+        {
+          "path": "footer-sitemap.ts",
+          "sha256": "f32216680d663d269c6c9880ee76d91258eb4322d4d1c100ad6006d42fb54b9e"
+        }
+      ],
+      "compositions": [],
+      "components": ["button", "input", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["button", "input", "separator"]
+    },
+    {
+      "id": "blocks/footer-columns",
+      "kind": "blocks",
+      "slug": "footer-columns",
+      "folder": "footer-columns",
+      "group": "footer",
+      "name": "Footer columns",
+      "description": "Footer with brand, four columns of links and the legal row — an accordion on phones, columns on desktop.",
+      "url": "https://recipes.voltui.dev/blocks/footer-columns",
+      "source": "blocks/footer-columns",
+      "files": [
+        {
+          "path": "footer-columns.ts",
+          "sha256": "f8bfaabb1bec9c0f848b1094dd8a271f1bee8c0b6f41e3c84dbc6a90fdcc2f1a"
+        }
+      ],
+      "compositions": [],
+      "components": ["accordion", "badge", "button", "separator"],
+      "packages": ["lumen-icons"],
+      "requires": {
+        "@voltui/components": {
+          "version": "1.0.0",
+          "capabilities": []
+        }
+      },
+      "requiresByBackend": {
+        "quartz": {
+          "@voltui/components": {
+            "version": "1.4.1",
+            "capabilities": ["components.quartz-application"]
+          }
+        }
+      },
+      "modes": ["package", "copy"],
+      "backends": ["ng-primitives", "quartz"],
+      "componentClosure": ["accordion", "badge", "button", "separator"]
     },
     {
       "id": "layouts/admin-dashboard",
