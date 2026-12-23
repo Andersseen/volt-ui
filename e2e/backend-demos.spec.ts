@@ -234,8 +234,8 @@ test.describe('overlays work on the site with Quartz', () => {
     await open(page, 'toast', '?backend=quartz');
     await expect(demo(page)).toHaveAttribute('data-demo-engine', 'quartz');
     await demo(page).getByRole('button', { name: 'Show toast' }).click();
-    // The toast and its live-region announcement both carry the title.
-    await expect(page.getByText('Changes saved').first()).toBeVisible();
+    // In the live region, not anywhere on the page: the demo's source code carries the title too.
+    await expect(page.getByRole('status').getByText('Changes saved').first()).toBeVisible();
   });
 });
 

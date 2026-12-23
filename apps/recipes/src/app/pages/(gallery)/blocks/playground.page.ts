@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ConfigPlayground } from '../../../blocks/config-playground/config-playground';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CONFIG_PLAYGROUND_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/config-playground/config-playground.ts?raw';
 
 @Component({
   selector: 'app-docs-block-playground',
@@ -16,5 +17,5 @@ import { CONFIG_PLAYGROUND_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockPlayground {
   protected readonly block = blockBySlug('playground');
-  protected readonly code = CONFIG_PLAYGROUND_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LogoCloud } from '../../../blocks/logo-cloud/logo-cloud';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { LOGO_CLOUD_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/logo-cloud/logo-cloud.ts?raw';
 
 @Component({
   selector: 'app-docs-block-logo-cloud',
@@ -16,5 +17,5 @@ import { LOGO_CLOUD_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockLogoCloud {
   protected readonly block = blockBySlug('logo-cloud');
-  protected readonly code = LOGO_CLOUD_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

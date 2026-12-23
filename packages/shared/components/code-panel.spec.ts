@@ -2,14 +2,42 @@ import { Component } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BUTTON_USAGE } from '../../../apps/web/src/app/lib/snippets/usage';
 import { EditorLoaderService } from '../services/editor-loader.service';
 import { CodeEditor } from './code-editor';
 import { CodePanel } from './code-panel';
 
+/** An observer the test drives: `report(true)` says the code is near the screen. */
+const stubViewport = (nearFromTheStart: boolean) => {
+  let report: (near: boolean) => void = () => undefined;
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(callback: IntersectionObserverCallback) {
+        report = near =>
+          callback(
+            [{ isIntersecting: near } as IntersectionObserverEntry],
+            this as unknown as IntersectionObserver
+          );
+      }
+      observe() {
+        if (nearFromTheStart) report(true);
+      }
+      unobserve() {}
+      disconnect() {}
+    }
+  );
+  return { report: (near: boolean) => report(near) };
+};
+
 describe('CodePanel', () => {
+  beforeEach(() => {
+    stubViewport(true);
+  });
+
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.useRealTimers();
     vi.restoreAllMocks();
     document.documentElement.classList.remove('dark');
@@ -30,6 +58,24 @@ describe('CodePanel', () => {
     expect(screen.getByRole('heading', { name: 'Component Source' })).toBeInTheDocument();
     expect(screen.getByText('npx @voltui/cli add answer')).toBeInTheDocument();
     expect(screen.getByText('A documented example.')).toBeInTheDocument();
+  });
+
+  it('downloads the editor only once the code is near the screen', async () => {
+    const viewport = stubViewport(false);
+    const loadEditor = vi.fn().mockResolvedValue(undefined);
+    await render(CodePanel, {
+      componentInputs: { code: 'const answer = 42;' },
+      providers: [{ provide: EditorLoaderService, useValue: { loadEditor } }],
+    });
+
+    viewport.report(false);
+    expect(loadEditor).not.toHaveBeenCalled();
+
+    viewport.report(true);
+    await vi.waitFor(() =>
+      expect(document.querySelector('vertex-editor-lite')).toBeInTheDocument()
+    );
+    expect(loadEditor).toHaveBeenCalledOnce();
   });
 
   it('copies the CLI command and resets its feedback', async () => {

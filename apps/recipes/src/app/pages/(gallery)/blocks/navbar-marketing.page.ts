@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NavbarMarketing } from '../../../blocks/navbar-marketing/navbar-marketing';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { NAVBAR_MARKETING_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/navbar-marketing/navbar-marketing.ts?raw';
 
 @Component({
   selector: 'app-docs-block-navbar-marketing',
@@ -16,5 +17,5 @@ import { NAVBAR_MARKETING_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockNavbarMarketing {
   protected readonly block = blockBySlug('navbar-marketing');
-  protected readonly code = NAVBAR_MARKETING_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

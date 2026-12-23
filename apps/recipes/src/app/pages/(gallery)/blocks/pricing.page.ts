@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PricingTiers } from '../../../blocks/pricing-tiers/pricing-tiers';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { PRICING_TIERS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/pricing-tiers/pricing-tiers.ts?raw';
 
 @Component({
   selector: 'app-docs-block-pricing',
@@ -16,5 +17,5 @@ import { PRICING_TIERS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockPricing {
   protected readonly block = blockBySlug('pricing');
-  protected readonly code = PRICING_TIERS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SignUpLayout } from '../../../layouts/sign-up/sign-up';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { SIGN_UP_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/sign-up/sign-up.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-sign-up',
@@ -16,5 +17,5 @@ import { SIGN_UP_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutSignUp {
   protected readonly layout = layoutBySlug('sign-up');
-  protected readonly code = SIGN_UP_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

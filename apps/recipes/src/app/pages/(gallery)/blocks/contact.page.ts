@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ContactSplit } from '../../../blocks/contact-split/contact-split';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CONTACT_SPLIT_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/contact-split/contact-split.ts?raw';
 
 @Component({
   selector: 'app-docs-block-contact',
@@ -16,5 +17,5 @@ import { CONTACT_SPLIT_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockContact {
   protected readonly block = blockBySlug('contact');
-  protected readonly code = CONTACT_SPLIT_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

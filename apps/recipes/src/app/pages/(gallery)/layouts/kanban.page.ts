@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { KanbanLayout } from '../../../layouts/kanban/kanban';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { KANBAN_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/kanban/kanban.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-kanban',
@@ -16,5 +17,5 @@ import { KANBAN_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutKanban {
   protected readonly layout = layoutBySlug('kanban');
-  protected readonly code = KANBAN_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { StatsBand } from '../../../blocks/stats-band/stats-band';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { STATS_BAND_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/stats-band/stats-band.ts?raw';
 
 @Component({
   selector: 'app-docs-block-stats-band',
@@ -16,5 +17,5 @@ import { STATS_BAND_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockStatsBand {
   protected readonly block = blockBySlug('stats-band');
-  protected readonly code = STATS_BAND_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

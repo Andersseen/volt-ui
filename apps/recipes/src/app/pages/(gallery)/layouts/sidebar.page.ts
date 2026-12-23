@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SidebarLayout } from '../../../layouts/sidebar/sidebar';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { SIDEBAR_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/sidebar/sidebar.ts?raw';
 
 /**
  * The sidebar is a library layout component (`volt-sidebar`); this page shows a consumer shell built
@@ -21,5 +22,5 @@ import { SIDEBAR_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class LayoutSidebarPage {
   protected readonly layout = layoutBySlug('sidebar');
-  protected readonly code = SIDEBAR_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

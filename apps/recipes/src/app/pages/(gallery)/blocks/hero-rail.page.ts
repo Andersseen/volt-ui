@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroRail } from '../../../blocks/hero-rail/hero-rail';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { HERO_RAIL_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/hero-rail/hero-rail.ts?raw';
 
 @Component({
   selector: 'app-docs-block-hero-rail',
@@ -16,5 +17,5 @@ import { HERO_RAIL_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockHeroRail {
   protected readonly block = blockBySlug('hero-rail');
-  protected readonly code = HERO_RAIL_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

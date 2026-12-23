@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { CONTACT_MAP_BLOCK, CONTACT_MAP_DATA } from '../lib/snippets/blocks';
+import { toConsumerSource } from '../lib/snippets/consumer-source';
+import source from '../blocks/contact-map/contact-map.ts?raw';
+import dataSource from '../blocks/contact-map/contact-map.data.ts?raw';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { CompositionSource } from './composition-source';
 
@@ -10,8 +12,8 @@ const setup = () =>
     inputs: {
       entryId: 'blocks/contact-map',
       title: 'Block source',
-      code: CONTACT_MAP_BLOCK,
-      files: [{ name: 'contact-map.data.ts', code: CONTACT_MAP_DATA }],
+      code: toConsumerSource(source),
+      files: [{ name: 'contact-map.data.ts', code: dataSource }],
     },
   });
 

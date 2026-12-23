@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ContactMap } from '../../../blocks/contact-map/contact-map';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CONTACT_MAP_BLOCK, CONTACT_MAP_DATA } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/contact-map/contact-map.ts?raw';
+import dataSource from '../../../blocks/contact-map/contact-map.data.ts?raw';
 
 @Component({
   selector: 'app-docs-block-contact-map',
@@ -16,6 +18,6 @@ import { CONTACT_MAP_BLOCK, CONTACT_MAP_DATA } from '../../../lib/snippets/block
 })
 export default class DocsBlockContactMap {
   protected readonly block = blockBySlug('contact-map');
-  protected readonly code = CONTACT_MAP_BLOCK;
-  protected readonly files = [{ name: 'contact-map.data.ts', code: CONTACT_MAP_DATA }];
+  protected readonly code = toConsumerSource(source);
+  protected readonly files = [{ name: 'contact-map.data.ts', code: dataSource }];
 }

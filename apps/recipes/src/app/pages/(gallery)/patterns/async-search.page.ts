@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AsyncSearchRecipe } from '../../../patterns/async-search/async-search';
 import { RecipeShowcase } from '../../../components/recipe-showcase';
 import { recipeBySlug } from '../../../lib/recipes-metadata';
-import { ASYNC_SEARCH_RECIPE } from '../../../lib/snippets/recipes';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../patterns/async-search/async-search.ts?raw';
 
 @Component({
   selector: 'app-recipe-async-search',
@@ -16,5 +17,5 @@ import { ASYNC_SEARCH_RECIPE } from '../../../lib/snippets/recipes';
 })
 export default class RecipeAsyncSearchPage {
   protected readonly recipe = recipeBySlug('async-search');
-  protected readonly code = ASYNC_SEARCH_RECIPE;
+  protected readonly code = toConsumerSource(source);
 }

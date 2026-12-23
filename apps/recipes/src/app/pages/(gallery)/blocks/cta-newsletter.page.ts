@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CtaNewsletter } from '../../../blocks/cta-newsletter/cta-newsletter';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { CTA_NEWSLETTER_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/cta-newsletter/cta-newsletter.ts?raw';
 
 @Component({
   selector: 'app-docs-block-cta-newsletter',
@@ -16,5 +17,5 @@ import { CTA_NEWSLETTER_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockCtaNewsletter {
   protected readonly block = blockBySlug('cta-newsletter');
-  protected readonly code = CTA_NEWSLETTER_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeaderEditorial } from '../../../blocks/header-editorial/header-editorial';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { HEADER_EDITORIAL_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/header-editorial/header-editorial.ts?raw';
 
 @Component({
   selector: 'app-docs-block-header-editorial',
@@ -16,5 +17,5 @@ import { HEADER_EDITORIAL_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockHeaderEditorial {
   protected readonly block = blockBySlug('header-editorial');
-  protected readonly code = HEADER_EDITORIAL_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FooterCurtain } from '../../../blocks/footer-curtain/footer-curtain';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FOOTER_CURTAIN_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/footer-curtain/footer-curtain.ts?raw';
 
 @Component({
   selector: 'app-docs-block-footer-curtain',
@@ -16,5 +17,5 @@ import { FOOTER_CURTAIN_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFooterCurtain {
   protected readonly block = blockBySlug('footer-curtain');
-  protected readonly code = FOOTER_CURTAIN_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

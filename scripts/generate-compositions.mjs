@@ -8,7 +8,7 @@
  *
  * For each entry of the Recipes catalog (apps/recipes/src/app/lib/catalog.ts) it finds the page
  * (`pages/(gallery)/<kind>/<slug>.page.ts`), the composition folder the page renders, and the
- * snippet the page displays and copies. It FAILS — it never skips an entry — when:
+ * source it imports with `?raw`, which is what it displays and copies. It FAILS — it never skips an entry — when:
  *   - an entry has no page, or the page renders no composition from `src/app/<kind>/<folder>/`;
  *   - the source the page displays is not the composition it renders (preview ≠ copy);
  *   - a composition imports anything a consumer does not have: the app (`@shared/*`, a relative
@@ -81,30 +81,10 @@ try {
   await vite.close();
 }
 
-const SNIPPET_MODULE = { blocks: 'blocks', layouts: 'layouts', patterns: 'recipes' };
 const read = file => readFileSync(file, 'utf8');
-
-/** `{ CONST_NAME: '<folder>/<file>.ts' }` for one lib/snippets module, from its `?raw` imports. */
-function snippetFiles(kind) {
-  const source = read(join(APP, 'lib/snippets', `${SNIPPET_MODULE[kind]}.ts`));
-  const raw = Object.fromEntries(
-    [...source.matchAll(/import (\w+) from '\.\.\/\.\.\/[a-z]+\/([^']+)\?raw';/g)].map(m => [
-      m[1],
-      m[2],
-    ])
-  );
-  const out = {};
-  for (const m of source.matchAll(/export const (\w+) = (?:toConsumerSource\()?(\w+)\)?;/g)) {
-    if (raw[m[2]]) out[m[1]] = raw[m[2]];
-  }
-  return out;
-}
 
 const problems = [];
 const entries = [];
-const snippets = Object.fromEntries(
-  ['blocks', 'layouts', 'patterns'].map(kind => [kind, snippetFiles(kind)])
-);
 
 for (const entry of catalog.CATALOG) {
   const where = `${entry.id} (${entry.path})`;
@@ -131,13 +111,12 @@ for (const entry of catalog.CATALOG) {
 
   // What the page displays (and so what the copy button copies) must be the rendered folder.
   const displayed = [
-    ...pageSource.matchAll(/import \{([^}]+)\} from '\.\.\/\.\.\/\.\.\/lib\/snippets\/\w+'/g),
-  ]
-    .flatMap(m => m[1].split(',').map(s => s.trim()))
-    .filter(Boolean)
-    .map(name => snippets[entry.kind][name]);
-  if (!displayed.length || displayed.some(file => !file)) {
-    problems.push(`${where}: the page does not display its source from lib/snippets`);
+    ...pageSource.matchAll(
+      new RegExp(`import \\w+ from '\\.\\./\\.\\./\\.\\./${entry.kind}/([^']+)\\?raw';`, 'g')
+    ),
+  ].map(m => m[1]);
+  if (!displayed.length) {
+    problems.push(`${where}: the page does not import its composition's source with ?raw`);
     continue;
   }
   const off = displayed.filter(file => !file.startsWith(`${folder}/`));

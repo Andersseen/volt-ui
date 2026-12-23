@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SettingsLayout } from '../../../layouts/settings/settings';
 import { LayoutShowcase } from '../../../components/layout-showcase';
 import { layoutBySlug } from '../../../lib/layouts-metadata';
-import { SETTINGS_LAYOUT } from '../../../lib/snippets/layouts';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../layouts/settings/settings.ts?raw';
 
 @Component({
   selector: 'app-docs-layout-settings',
@@ -16,5 +17,5 @@ import { SETTINGS_LAYOUT } from '../../../lib/snippets/layouts';
 })
 export default class DocsLayoutSettings {
   protected readonly layout = layoutBySlug('settings');
-  protected readonly code = SETTINGS_LAYOUT;
+  protected readonly code = toConsumerSource(source);
 }

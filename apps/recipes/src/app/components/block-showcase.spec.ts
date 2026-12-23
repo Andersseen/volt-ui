@@ -5,7 +5,8 @@ import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CodeEditor } from '@shared/components/code-editor';
-import { HERO_SPOTLIGHT_BLOCK } from '../lib/snippets/blocks';
+import { toConsumerSource } from '../lib/snippets/consumer-source';
+import heroSource from '../blocks/hero-spotlight/hero-spotlight.ts?raw';
 import en from '@shared/i18n/__fixtures__/en.json';
 import { BlockShowcase } from './block-showcase';
 import { blockBySlug } from '../lib/blocks-metadata';
@@ -123,7 +124,7 @@ describe('BlockShowcase with sibling files', () => {
     })
     class RealBlock {
       readonly block = blockBySlug('hero');
-      readonly code = HERO_SPOTLIGHT_BLOCK;
+      readonly code = toConsumerSource(heroSource);
     }
     const { fixture, container } = await render(RealBlock, { providers: [provideRouter([])] });
     const shown = fixture.debugElement.query(By.directive(CodeEditor)).componentInstance.code();

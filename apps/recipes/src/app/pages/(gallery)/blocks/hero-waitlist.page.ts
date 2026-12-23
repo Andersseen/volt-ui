@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroWaitlist } from '../../../blocks/hero-waitlist/hero-waitlist';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { HERO_WAITLIST_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/hero-waitlist/hero-waitlist.ts?raw';
 
 @Component({
   selector: 'app-docs-block-hero-waitlist',
@@ -16,5 +17,5 @@ import { HERO_WAITLIST_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockHeroWaitlist {
   protected readonly block = blockBySlug('hero-waitlist');
-  protected readonly code = HERO_WAITLIST_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

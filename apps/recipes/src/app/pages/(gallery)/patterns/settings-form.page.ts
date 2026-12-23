@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SettingsFormRecipe } from '../../../patterns/settings-form/settings-form';
 import { RecipeShowcase } from '../../../components/recipe-showcase';
 import { recipeBySlug } from '../../../lib/recipes-metadata';
-import { SETTINGS_FORM_RECIPE } from '../../../lib/snippets/recipes';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../patterns/settings-form/settings-form.ts?raw';
 
 @Component({
   selector: 'app-recipe-settings-form',
@@ -16,5 +17,5 @@ import { SETTINGS_FORM_RECIPE } from '../../../lib/snippets/recipes';
 })
 export default class RecipeSettingsFormPage {
   protected readonly recipe = recipeBySlug('settings-form');
-  protected readonly code = SETTINGS_FORM_RECIPE;
+  protected readonly code = toConsumerSource(source);
 }

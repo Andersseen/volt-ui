@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FooterSitemap } from '../../../blocks/footer-sitemap/footer-sitemap';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FOOTER_SITEMAP_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/footer-sitemap/footer-sitemap.ts?raw';
 
 @Component({
   selector: 'app-docs-block-footer',
@@ -16,5 +17,5 @@ import { FOOTER_SITEMAP_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFooter {
   protected readonly block = blockBySlug('footer');
-  protected readonly code = FOOTER_SITEMAP_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

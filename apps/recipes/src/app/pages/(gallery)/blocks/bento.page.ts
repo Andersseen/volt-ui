@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeatureBento } from '../../../blocks/feature-bento/feature-bento';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FEATURE_BENTO_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/feature-bento/feature-bento.ts?raw';
 
 @Component({
   selector: 'app-docs-block-bento',
@@ -16,5 +17,5 @@ import { FEATURE_BENTO_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockBento {
   protected readonly block = blockBySlug('bento');
-  protected readonly code = FEATURE_BENTO_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

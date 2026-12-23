@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NavbarDocs } from '../../../blocks/navbar-docs/navbar-docs';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { NAVBAR_DOCS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/navbar-docs/navbar-docs.ts?raw';
 
 @Component({
   selector: 'app-docs-block-navbar-docs',
@@ -16,5 +17,5 @@ import { NAVBAR_DOCS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockNavbarDocs {
   protected readonly block = blockBySlug('navbar-docs');
-  protected readonly code = NAVBAR_DOCS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }

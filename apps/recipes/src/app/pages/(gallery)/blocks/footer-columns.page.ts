@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FooterColumns } from '../../../blocks/footer-columns/footer-columns';
 import { BlockShowcase } from '../../../components/block-showcase';
 import { blockBySlug } from '../../../lib/blocks-metadata';
-import { FOOTER_COLUMNS_BLOCK } from '../../../lib/snippets/blocks';
+import { toConsumerSource } from '../../../lib/snippets/consumer-source';
+import source from '../../../blocks/footer-columns/footer-columns.ts?raw';
 
 @Component({
   selector: 'app-docs-block-footer-columns',
@@ -16,5 +17,5 @@ import { FOOTER_COLUMNS_BLOCK } from '../../../lib/snippets/blocks';
 })
 export default class DocsBlockFooterColumns {
   protected readonly block = blockBySlug('footer-columns');
-  protected readonly code = FOOTER_COLUMNS_BLOCK;
+  protected readonly code = toConsumerSource(source);
 }
