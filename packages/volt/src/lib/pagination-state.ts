@@ -1,4 +1,4 @@
-import { afterRenderEffect, ElementRef, inject, type Signal } from '@angular/core';
+import { afterNextRender, afterRenderEffect, ElementRef, inject, type Signal } from '@angular/core';
 
 /*
  * The page a `volt-pagination` works with, the same for both engines.
@@ -23,15 +23,30 @@ export function pageTotal(count: number): number {
  * Next, Previous, First and Last disable themselves at the end they reach, and a browser drops focus
  * from a control that becomes disabled: a keyboard reader would start again from the top of the page.
  * Focus moves to the current page button, or to the navigation when that page has no button.
+ *
+ * `page` is the engine's page, not the consumer's: the engine disables the button after it has taken
+ * the new page. The read phase comes after every attribute that render writes. By then Chromium has
+ * already blurred the button (it does so as `disabled` is written) and Firefox still reports it as the
+ * active element, so both are looked for.
  */
 export function keepPaginationFocus(page: Signal<number>): void {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  afterRenderEffect(() => {
-    page();
-    const active = host.ownerDocument.activeElement;
-    if (!active?.matches('button:disabled') || !host.contains(active)) return;
-    const current = host.querySelector<HTMLElement>('button[aria-current="page"]:not(:disabled)');
-    if (!current && !host.hasAttribute('tabindex')) host.setAttribute('tabindex', '-1');
-    (current ?? host).focus();
+  let blurredByDisabling = false;
+  afterNextRender(() => {
+    host.addEventListener('focusin', () => (blurredByDisabling = false));
+    host.addEventListener('focusout', event => {
+      blurredByDisabling = (event.target as HTMLElement).matches('button:disabled');
+    });
+  });
+  afterRenderEffect({
+    read: () => {
+      page();
+      const { activeElement: active, body } = host.ownerDocument;
+      const stuck = !!active?.matches('button:disabled') && host.contains(active);
+      if (!stuck && !(blurredByDisabling && active === body)) return;
+      const current = host.querySelector<HTMLElement>('button[aria-current="page"]:not(:disabled)');
+      if (!current && !host.hasAttribute('tabindex')) host.setAttribute('tabindex', '-1');
+      (current ?? host).focus();
+    },
   });
 }

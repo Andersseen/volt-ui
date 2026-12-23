@@ -52,7 +52,7 @@ export class VoltPagination {
   private readonly current = computed(() => currentPage(this.page(), this.pageCount()));
 
   constructor() {
-    keepPaginationFocus(this.current);
+    keepPaginationFocus(computed(() => this.state().page()));
     // Volt owns the page and mirrors it into the primitive without ever binding the primitive's own
     // `page` input, which would pin the component to the first value it was given (mirror-value.ts).
     mirrorValue(

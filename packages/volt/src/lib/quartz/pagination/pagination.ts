@@ -70,7 +70,7 @@ export class VoltPagination {
   readonly isDisabled = computed(() => this.quartz.isDisabled());
 
   constructor() {
-    keepPaginationFocus(this.current);
+    keepPaginationFocus(computed(() => this.quartz.page()));
     // `pageCount` / `disabled` are Volt inputs; the directive reads them as its own.
     overrideQuartzInput(this.quartz, 'pageCount', this.pageCount);
     overrideQuartzInput(this.quartz, 'disabled', this.disabled);
