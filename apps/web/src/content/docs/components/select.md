@@ -156,8 +156,18 @@ npx @voltui/cli add select
 
 Or import it from the package:
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Keep `@angular/cdk` at your application's Angular major: npm would otherwise pick the newest one, which an older Angular cannot install.
 
 ::demo[source-select]

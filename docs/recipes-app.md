@@ -102,7 +102,7 @@ list the backends from the generated metadata.
 Every block, layout and pattern page shows its source as the npm package or as a CLI copy, through the transform the
 docs site uses (`packages/shared/lib/distribution.ts`); `components/composition-source.ts` renders it. What is shown is
 what is copied, the supporting files follow the same switch, and the install commands change with it: package mode
-`pnpm add @voltui/components <packages>`; copy mode `npx @voltui/cli add <components>` then `pnpm add <packages>`, with
+`pnpm add @voltui/components @angular/cdk@<Angular major> <packages>`; copy mode `npx @voltui/cli add <components>` then `pnpm add <packages>`, with
 the files in `src/app/<folder>/` importing `../ui/<component>`. The choice is one in-memory store
 (`packages/shared/services/distribution-mode.ts`), shared across pages; the server always renders package mode.
 

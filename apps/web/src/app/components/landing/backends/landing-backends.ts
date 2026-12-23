@@ -4,7 +4,7 @@ import { ImplementationPicker } from '@shared/components/implementation-picker';
 import { LandingSectionHeader } from '@shared/components/section-header';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { BACKEND_ANGULAR, BACKEND_COVERAGE } from '@shared/lib/backend-support.generated';
-import { installCommandFor } from '@shared/lib/install-commands';
+import { installsFor } from '@shared/lib/install-commands';
 import { BackendStore } from '@shared/services/backend-choice';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { InstallCommand } from '../hero/install-command';
@@ -13,6 +13,7 @@ import { ChoiceCard } from './choice-card';
 /** Proper nouns: the same word in every language. */
 const NG_PRIMITIVES = 'ng-primitives';
 const QUARTZ = 'Quartz Headless';
+const ANGULAR = 'Angular';
 
 /**
  * One design system, two headless backends: the two independent choices a consumer makes (the
@@ -79,7 +80,14 @@ const QUARTZ = 'Quartz Headless';
           <div class="min-w-0 space-y-4">
             <app-implementation-picker />
             <p class="text-sm font-medium">{{ t('landing.backends.commandLabel') }}</p>
-            <app-install-command [command]="command()" data-testid="backends-command" />
+            @for (install of installs(); track install.command) {
+              @if (install.angular) {
+                <p class="font-mono text-xs text-muted-foreground">
+                  {{ angular }} {{ install.angular }}
+                </p>
+              }
+              <app-install-command [command]="install.command" data-testid="backends-command" />
+            }
           </div>
           <ul class="min-w-0 space-y-3 text-sm leading-6 text-muted-foreground">
             @for (point of points; track point) {
@@ -99,6 +107,7 @@ export class LandingBackends {
 
   protected readonly ngPrimitives = NG_PRIMITIVES;
   protected readonly quartz = QUARTZ;
+  protected readonly angular = ANGULAR;
   protected readonly backend = inject(BackendStore).backend;
   protected readonly mode = inject(DistributionModeStore).mode;
 
@@ -108,7 +117,7 @@ export class LandingBackends {
     'landing.backends.liveDemos',
   ] as const;
 
-  protected readonly command = computed(() => installCommandFor(this.backend(), this.mode()));
+  protected readonly installs = computed(() => installsFor(this.backend(), this.mode()));
 
   protected readonly defaultBody = computed(() =>
     this.t('landing.backends.ngpBody', {
@@ -119,19 +128,14 @@ export class LandingBackends {
 
   protected readonly quartzBody = computed(() => {
     const { families, quartzImplementations, shared } = BACKEND_COVERAGE;
-    const { strict, legacyPeerDeps } = BACKEND_ANGULAR.quartz;
+    const { strict } = BACKEND_ANGULAR.quartz;
     const coverage = this.t('landing.backends.quartzCoverage', {
       covered: quartzImplementations + shared,
       total: families,
       own: quartzImplementations,
       shared,
     });
-    const angular = legacyPeerDeps.length
-      ? this.t('landing.backends.quartzAngularGap', {
-          strict: strict.join(', '),
-          legacy: legacyPeerDeps.join(', '),
-        })
-      : this.t('landing.backends.quartzAngular', { strict: strict.join(', ') });
+    const angular = this.t('landing.backends.quartzAngular', { strict: strict.join(', ') });
     return `${coverage} ${angular}`;
   });
 }

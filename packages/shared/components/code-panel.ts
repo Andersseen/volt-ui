@@ -25,6 +25,7 @@ import { LmnCheckIcon, LmnCopyIcon } from 'lumen-icons';
 import { CodeEditor } from './code-editor';
 import { CopyButton } from './copy-button';
 import { injectAppI18n } from '../i18n/i18n';
+import type { AngularInstall } from '../lib/install-commands';
 
 @Component({
   selector: 'app-code-panel',
@@ -71,15 +72,24 @@ import { injectAppI18n } from '../i18n/i18n';
       }
 
       <!-- Install commands for the selected mode, one row each, each copyable on its own. -->
-      @for (command of shownCliCommands(); track command; let i = $index) {
+      @for (row of shownInstalls(); track row.command; let i = $index) {
         <!-- Wraps: a translated label and a long command do not fit one row on a phone. -->
         <div
           class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border"
         >
           <span class="text-sm text-muted-foreground">{{
-            isCliCommand(command) ? t('ui.codePanel.installCli') : t('ui.codePanel.installPackage')
+            isCliCommand(row.command)
+              ? t('ui.codePanel.installCli')
+              : t('ui.codePanel.installPackage')
           }}</span>
-          <code class="min-w-0 break-words text-sm font-mono text-foreground">{{ command }}</code>
+          @if (row.angular) {
+            <span class="font-mono text-xs text-muted-foreground"
+              >{{ angular }} {{ row.angular }}</span
+            >
+          }
+          <code class="min-w-0 break-words text-sm font-mono text-foreground">{{
+            row.command
+          }}</code>
           <button
             voltButton
             variant="ghost"
@@ -165,6 +175,8 @@ export class CodePanel {
   readonly title = input<string>('');
   readonly code = input.required<string>();
   readonly cliCommand = input<string>('');
+  /** Package mode: one command for each Angular major the package supports (`packageInstalls`). */
+  readonly packageCommands = input<readonly AngularInstall[]>([]);
   readonly description = input<string>('');
   /**
    * The main copy button's text (`Copy source`). Empty means the usual one: "Copy example" for a
@@ -209,7 +221,13 @@ export class CodePanel {
    * every component the source imports (the CLI resolves their own dependencies and lists the npm
    * packages they need), then any other package the source imports.
    */
-  protected readonly shownCliCommands = computed(() => {
+  protected readonly angular = 'Angular';
+  protected readonly shownInstalls = computed<readonly AngularInstall[]>(() => {
+    const packageMode = !this.distribution() || this.mode() === 'package';
+    if (packageMode && this.packageCommands().length) return this.packageCommands();
+    return this.shownCliCommands().map(command => ({ angular: '', command }));
+  });
+  private readonly shownCliCommands = computed(() => {
     if (!this.distribution() || this.mode() === 'package') {
       return this.cliCommand() ? [this.cliCommand()] : [];
     }
@@ -241,7 +259,7 @@ export class CodePanel {
   }
 
   async copyCliCommand(index = 0) {
-    const command = this.shownCliCommands()[index];
+    const command = this.shownInstalls()[index]?.command;
     if (!command) return;
 
     try {

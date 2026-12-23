@@ -3,6 +3,8 @@ import { CodePanel } from '@shared/components/code-panel';
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { COMPOSITIONS } from '@shared/lib/compositions.generated';
+import { packageInstalls } from '@shared/lib/install-commands';
+import { BackendStore } from '@shared/services/backend-choice';
 import { DistributionModeStore } from '@shared/services/distribution-mode';
 import { externalPackages } from '../lib/snippets/consumer-source';
 import { CompositionCliInstall } from './composition-cli-install';
@@ -34,7 +36,7 @@ export interface CompositionFile {
     <app-code-panel
       [title]="title()"
       [code]="code()"
-      [cliCommand]="packageCommand()"
+      [packageCommands]="installs()"
       [description]="description()"
       [copyLabel]="t('ui.copy.source')"
       [installPackages]="packages()"
@@ -66,6 +68,7 @@ export class CompositionSource {
   private readonly translations = injectAppI18n();
   protected readonly t = this.translations.t;
   protected readonly mode = inject(DistributionModeStore).mode;
+  private readonly backend = inject(BackendStore).backend;
 
   /** Catalog id (`blocks/hero`): names the folder the copy goes into. */
   readonly entryId = input.required<string>();
@@ -89,7 +92,7 @@ export class CompositionSource {
     ),
   ]);
 
-  protected readonly packageCommand = computed(() =>
-    ['pnpm add', '@voltui/components', ...this.packages()].join(' ')
+  protected readonly installs = computed(() =>
+    packageInstalls(this.backend(), this.packages(), 'pnpm add')
   );
 }

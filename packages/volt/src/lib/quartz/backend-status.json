@@ -1,0 +1,21 @@
+{
+  "$comment": "The one authored statement of what each headless backend promises. scripts/generate-backend-support.mjs adds the measured facts (coverage, versions, recorded differences) and writes BACKEND_STATUS; the MCP, the READMEs, the docs and the sites read that, and the same script fails when a published text contradicts it. A component's status (COMPONENT_STATUS.md) says how settled its API is; this says how settled the engine under it is.",
+  "ng-primitives": {
+    "name": "ng-primitives",
+    "maturity": "stable",
+    "default": true,
+    "entryPoint": "@voltui/components",
+    "packages": ["ng-primitives"],
+    "summary": "The default engine: covered by semver together with the component API."
+  },
+  "quartz": {
+    "name": "Quartz Headless",
+    "maturity": "experimental",
+    "default": false,
+    "entryPoint": "@voltui/components/quartz",
+    "packages": ["@quartz-headless/core", "@quartz-headless/primitives"],
+    "promotionStage": 1,
+    "criteria": "docs/headless-backends.md#promotion-stages",
+    "summary": "Opt-in. The component API is the stable Volt one; the engine under it, its recorded differences and its peer range may still change in a minor."
+  }
+}

@@ -22,8 +22,10 @@ A site navigation bar whose items can open rich submenu panels.
 
 Install the package and import the parts you use (the full example below also shows services and types):
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ```ts
@@ -166,13 +168,13 @@ Selector: <code>{"volt-navigation-menu-list"}</code>
 
 Selector: <code>{"volt-navigation-menu-trigger"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"content"}</code> {"(required)"}</td><td><code>{"NgpOverlayContent<unknown>"}</code></td><td>—</td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NavigationMenuPlacement"}</code></td><td><code>{"'bottom-start'"}</code></td></tr><tr><td><code>{"offset"}</code></td><td><code>{"number"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"flip"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"cooldown"}</code></td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"content"}</code> {"(required)"}</td><td><code>{"NgpOverlayContent<unknown>"}</code></td><td>—</td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NavigationMenuPlacement"}</code></td><td><code>{"'bottom-start'"}</code></td></tr><tr><td><code>{"offset"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"flip"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"true"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"cooldown"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"300"}</code></td></tr></tbody></table>
 
 ### VoltNavigationMenu
 
 Selector: <code>{"volt-navigation-menu"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"variant"}</code></td><td><code>{"VoltNavigationMenuVariant"}</code></td><td><code>{"'subtle'"}</code></td></tr><tr><td><code>{"layout"}</code></td><td><code>{"VoltNavigationMenuLayout"}</code></td><td><code>{"'inline'"}</code></td></tr><tr><td><code>{"orientation"}</code></td><td><code>{"'horizontal' | 'vertical'"}</code></td><td><code>{"'horizontal'"}</code></td></tr><tr><td><code>{"showDelay"}</code></td><td><code>{"number"}</code></td><td><code>{"200"}</code></td></tr><tr><td><code>{"hideDelay"}</code></td><td><code>{"number"}</code></td><td><code>{"150"}</code></td></tr><tr><td><code>{"value"}</code></td><td><code>{"string | null"}</code></td><td><code>{"null"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr><tr><td><code>{"variant"}</code></td><td><code>{"VoltNavigationMenuVariant"}</code></td><td><code>{"'subtle'"}</code></td></tr><tr><td><code>{"layout"}</code></td><td><code>{"VoltNavigationMenuLayout"}</code></td><td><code>{"'inline'"}</code></td></tr><tr><td><code>{"orientation"}</code></td><td><code>{"'horizontal' | 'vertical'"}</code></td><td><code>{"'horizontal'"}</code></td></tr><tr><td><code>{"showDelay"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"200"}</code></td></tr><tr><td><code>{"hideDelay"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"150"}</code></td></tr><tr><td><code>{"value"}</code></td><td><code>{"string | null"}</code></td><td><code>{"null"}</code></td></tr></tbody></table>
 
 <table><thead><tr><th>Output</th><th>Emits</th></tr></thead><tbody><tr><td><code>{"valueChange"}</code></td><td><code>{"string | null"}</code></td></tr></tbody></table>
 

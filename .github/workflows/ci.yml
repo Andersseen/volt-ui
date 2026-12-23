@@ -169,6 +169,10 @@ jobs:
       - name: Tarballs carry accurate README files and help
         run: pnpm check:package-docs
 
+      # The commands the READMEs and guides give, run in clean Angular 21.2 and 22 projects.
+      - name: Check documented install commands
+        run: pnpm check:install-commands --no-build
+
       - name: Install Playwright Chromium
         uses: ./.github/actions/setup-playwright
 

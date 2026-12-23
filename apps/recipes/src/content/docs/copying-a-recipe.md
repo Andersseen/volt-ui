@@ -7,10 +7,10 @@ order: 2
 
 Each page ends with the **source** panel. Above the code, choose how your project uses Volt UI; the code, the copy button and the install commands all follow that choice.
 
-| Mode            | Imports Volt from                 | Names             | Install                                         |
-| --------------- | --------------------------------- | ----------------- | ----------------------------------------------- |
-| **npm package** | `@voltui/components`              | `Volt*`, `volt-*` | `pnpm add @voltui/components` + listed packages |
-| **CLI copy**    | `../ui/<component>` (your copies) | `Ui*`, `ui-*`     | `npx @voltui/cli add …` + listed packages       |
+| Mode            | Imports Volt from                 | Names             | Install                                                                           |
+| --------------- | --------------------------------- | ----------------- | --------------------------------------------------------------------------------- |
+| **npm package** | `@voltui/components`              | `Volt*`, `volt-*` | `pnpm add @voltui/components @angular/cdk@<your Angular major>` + listed packages |
+| **CLI copy**    | `../ui/<component>` (your copies) | `Ui*`, `ui-*`     | `npx @voltui/cli add …` + listed packages                                         |
 
 The choice is kept while you move between pages. Both versions of every entry are compiled in CI, in a clean project, against the packages a consumer installs.
 

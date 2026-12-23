@@ -70,7 +70,8 @@ describe('MCP agent tasks', () => {
       mode: 'package',
       backend: 'quartz',
     });
-    expect(select.quartz.status).toBe('stable');
+    expect(select.quartz.backendMaturity).toBe('experimental');
+    expect(select.quartz.status).toBe('experimental');
     expect(JSON.stringify(select.quartz)).toContain('Angular 21.2+ and 22');
   });
 

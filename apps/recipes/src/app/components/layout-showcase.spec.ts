@@ -51,9 +51,9 @@ describe('LayoutShowcase', () => {
     await renderHost();
 
     expect(screen.getByRole('heading', { name: /layout source/i })).toBeInTheDocument();
-    // The CLI composition command, the source, and the install command shown above the source.
-    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(3);
-    expect(screen.getByText(/^pnpm add @voltui\/components/)).toBeInTheDocument();
+    // The CLI composition command, the source, and an install command for each Angular major above it.
+    expect(screen.getAllByRole('button', { name: /copy/i })).toHaveLength(4);
+    expect(screen.getAllByText(/^pnpm add @voltui\/components/)).toHaveLength(2);
   });
 
   it('points at the blocks gallery for anyone who wanted a finished section', async () => {

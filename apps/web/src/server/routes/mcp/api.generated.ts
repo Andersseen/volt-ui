@@ -874,6 +874,7 @@ export const COMPONENT_API: Record<string, McpComponentApi> = {
           {
             name: 'index',
             type: 'number | undefined',
+            default: 'undefined',
           },
         ],
         outputs: [

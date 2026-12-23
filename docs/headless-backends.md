@@ -108,8 +108,10 @@ blocked day.
 
 ## Package mode
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components @quartz-headless/core @quartz-headless/primitives
+npm install @voltui/components @angular/cdk@22 @quartz-headless/core @quartz-headless/primitives
 ```
 
 Import **every** Volt symbol of a Quartz application from `@voltui/components/quartz` — the Quartz implementations and

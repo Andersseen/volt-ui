@@ -75,9 +75,19 @@ export class App {}
 
 Встановіть пакет і Angular CDK — обов'язкову peer-залежність, якої новий Angular-застосунок ще не має. Решта пакетів часу виконання приходить разом із `@voltui/components`:
 
+Для Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
 ```
+
+Для Angular 21.2 або новішої версії 21:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Тримайте `@angular/cdk` на тій самій мажорній версії, що й Angular: інакше npm обере найновішу, яку старіший Angular не може встановити.
 
 Імпортуйте тему один раз, після Tailwind:
 
@@ -116,7 +126,7 @@ export class App {}
 
 ## Headless-бекенд
 
-ng-primitives — бекенд за замовчуванням, він охоплює всі компоненти на Angular 21.2+ і 22. Quartz Headless — **експериментальний**. Щоб спробувати його, додайте `--base=quartz` до `volt init` і `volt add` або встановіть `@quartz-headless/core` і `@quartz-headless/primitives` поруч із пакетом та імпортуйте з `@voltui/components/quartz`. Quartz Headless оголошує peer-залежності Angular 21, тож для Angular 22 npm потребує `--legacy-peer-deps`. [Зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) показують, чого в ньому ще немає.
+ng-primitives — бекенд за замовчуванням, він охоплює всі компоненти на Angular 21.2+ і 22. Quartz Headless — **експериментальний**. Щоб спробувати його, додайте `--base=quartz` до `volt init` і `volt add` або встановіть `@quartz-headless/core` і `@quartz-headless/primitives` поруч із пакетом та імпортуйте з `@voltui/components/quartz`. Quartz Headless підтримує ті самі версії Angular. [Зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) показують, чого в ньому ще немає.
 
 ## Наступні кроки
 

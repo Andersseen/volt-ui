@@ -3,12 +3,12 @@ import { MoveEnterDirective, MoveTapDirective } from 'angular-movement';
 import { LmnCheckIcon, LmnCopyIcon, LmnTerminalIcon } from 'lumen-icons';
 import { VoltButton, VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
-import { installCommandFor } from '@shared/lib/install-commands';
+import { copyCommandFor } from '@shared/lib/install-commands';
 import { TAP_PRESS } from '@shared/lib/motion';
 import { BackendStore } from '@shared/services/backend-choice';
 
 /** The install command the hero advertises (default backend) and its copy button writes to the clipboard. */
-export const INSTALL_COMMAND = installCommandFor('ng-primitives', 'copy');
+export const INSTALL_COMMAND = copyCommandFor('ng-primitives');
 
 /** The install command on a card, with a copy button that confirms for a moment. */
 @Component({
@@ -76,9 +76,7 @@ export class InstallCommand {
   readonly command = input<string>('');
   private readonly backends = inject(BackendStore);
   protected readonly backend = this.backends.backend;
-  protected readonly shown = computed(
-    () => this.command() || installCommandFor(this.backend(), 'copy')
-  );
+  protected readonly shown = computed(() => this.command() || copyCommandFor(this.backend()));
   protected readonly press = TAP_PRESS;
   readonly copied = signal(false);
 

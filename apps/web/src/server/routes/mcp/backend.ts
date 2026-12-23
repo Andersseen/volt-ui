@@ -9,6 +9,8 @@
  */
 import EXCEPTIONS from '../../../../../../packages/volt/src/lib/quartz/contract-exceptions.json';
 import type { McpComponentApi } from './api.generated';
+import { BACKEND_STATUS } from '../../../../../../packages/shared/lib/backend-support.generated';
+import { packageInstalls } from '../../../../../../packages/shared/lib/install-commands';
 
 export type Backend = 'ng-primitives' | 'quartz';
 
@@ -100,22 +102,54 @@ export function quartzApi<T extends Pick<McpComponentApi, 'imports' | 'directive
   return { imports: [...new Set(imports)], directives };
 }
 
+/** The package-mode command for the newest Angular; `installByAngular` has every supported major. */
+export const installCommand = (
+  backend: 'ng-primitives' | 'quartz',
+  extra: readonly string[] = []
+): string => packageInstalls(backend, extra)[0].command;
+
+/** One install command per Angular major: `@angular/cdk` has to match the application's. */
+export function installByAngular(
+  backend: 'ng-primitives' | 'quartz',
+  extra: readonly string[] = []
+): Record<string, string> {
+  return Object.fromEntries(
+    packageInstalls(backend, extra).map(({ angular, command }) => [`Angular ${angular}`, command])
+  );
+}
+
+/**
+ * Two different facts an agent must not merge: the component API is the same stable one on both
+ * backends, and the engine under it has its own maturity (backend-status.json).
+ */
+export function quartzStatus() {
+  const { maturity, angular, summary } = BACKEND_STATUS.quartz;
+  return {
+    componentApi: 'the same as the default backend; see the component status',
+    // `status` is what callers have read since 1.8; it is the engine's, like `backendMaturity`.
+    status: maturity,
+    backendMaturity: maturity,
+    maturityNote: summary,
+    angular: `Installs on Angular ${angular.join(' and ')} with npm's normal peer resolution.`,
+  };
+}
+
 /** What a caller must know before using the family with Quartz. */
 export function quartzNotes(key: string, api: McpComponentApi) {
   const exception = exceptionFor(key);
   return {
-    status: 'stable' as const,
+    ...quartzStatus(),
     implementation:
       api.quartz?.source === 'shared'
         ? 'the same engine-free source as the default backend'
         : 'a Quartz Headless implementation with the same selectors, inputs, models and outputs',
     packageImport: QUARTZ_ENTRY,
     install: {
-      package: 'npm install @voltui/components @quartz-headless/core @quartz-headless/primitives',
+      package: installCommand('quartz'),
+      packageByAngular: installByAngular('quartz'),
       /** What a CLI copy of this component imports. */
       copyPackages: api.quartz?.packages ?? [],
     },
-    angular: 'Quartz Headless installs on Angular 21.2+ and 22 with strict peer resolution.',
     ...(exception
       ? {
           differences: {

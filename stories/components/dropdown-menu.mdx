@@ -21,8 +21,10 @@ A menu of actions opened from a trigger, with labels, separators and submenus.
 
 Install the package and import the parts you use (the full example below also shows services and types):
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ```ts
@@ -131,7 +133,7 @@ Selector: <code>{"volt-dropdown-menu-separator"}</code>
 
 Selector: <code>{"volt-dropdown-menu-submenu-trigger"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"submenu"}</code></td><td><code>{"NgpOverlayContent<unknown> | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NgpMenuPlacement"}</code></td><td><code>{"'right-start'"}</code></td></tr><tr><td><code>{"offset"}</code></td><td><code>{"number"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"submenu"}</code></td><td><code>{"NgpOverlayContent<unknown> | undefined"}</code></td><td><code>{"undefined"}</code></td></tr><tr><td><code>{"placement"}</code></td><td><code>{"NgpMenuPlacement"}</code></td><td><code>{"'right-start'"}</code></td></tr><tr><td><code>{"offset"}</code> {"(transform: numberAttribute)"}</td><td><code>{"number"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"disabled"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr><tr><td><code>{"class"}</code></td><td><code>{"string"}</code></td><td><code>{"''"}</code></td></tr></tbody></table>
 
 ### VoltDropdownMenuTrigger
 

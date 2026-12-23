@@ -21,8 +21,10 @@ A floating panel anchored to a trigger, for rich, non-modal content.
 
 Install the package and import the parts you use (the full example below also shows services and types):
 
+On Angular 22 (on Angular 21.2+ use `@angular/cdk@21`):
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
 
 ```ts
@@ -83,7 +85,7 @@ The Accessibility panel under each story runs axe-core against that story. It is
 
 Selector: <code>{"volt-popover-arrow"}</code>
 
-<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"padding"}</code></td><td><code>{"number | undefined"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"hidden"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr></tbody></table>
+<table><thead><tr><th>Input</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td><code>{"padding"}</code> {"(transform: inline)"}</td><td><code>{"number | undefined"}</code></td><td><code>{"4"}</code></td></tr><tr><td><code>{"hidden"}</code> {"(transform: booleanAttribute)"}</td><td><code>{"boolean"}</code></td><td><code>{"false"}</code></td></tr></tbody></table>
 
 ### VoltPopoverContent
 

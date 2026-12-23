@@ -11,6 +11,7 @@ import {
 import { VoltBadge, VoltToggleGroup, VoltToggleGroupItem } from 'volt';
 import { CodeEditor } from '@shared/components/code-editor';
 import { CopyButton } from '@shared/components/copy-button';
+import { copyCommandFor, packageInstalls } from '@shared/lib/install-commands';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { QUARTZ_ENTRY_POINT } from '@shared/lib/backend-support.generated';
 import { BackendStore } from '@shared/services/backend-choice';
@@ -42,12 +43,23 @@ import { COMPONENT_SOURCES } from '../lib/component-source';
         </div>
       </div>
 
-      <div class="flex items-center gap-2 rounded-lg border border-border bg-muted/50 p-3">
-        <code class="min-w-0 flex-1 break-words font-mono text-sm" data-testid="install-command">{{
-          command()
-        }}</code>
-        <app-copy-button [code]="command()" [label]="t('ui.copy.command')" />
-      </div>
+      @for (install of installs(); track install.command) {
+        <div
+          class="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/50 p-3"
+        >
+          @if (install.angular) {
+            <span class="font-mono text-xs text-muted-foreground"
+              >{{ angular }} {{ install.angular }}</span
+            >
+          }
+          <code
+            class="min-w-0 flex-1 break-words font-mono text-sm"
+            data-testid="install-command"
+            >{{ install.command }}</code
+          >
+          <app-copy-button [code]="install.command" [label]="t('ui.copy.command')" />
+        </div>
+      }
       @if (!copy()) {
         <code class="block break-words font-mono text-sm text-muted-foreground"
           >import … from '{{ entryPoint() }}';</code
@@ -124,13 +136,13 @@ export class ComponentSourceViewer {
   protected readonly entryPoint = computed(() =>
     this.backend() === 'quartz' ? QUARTZ_ENTRY_POINT : '@voltui/components'
   );
-  protected readonly command = computed(() => {
-    const quartz = this.backend() === 'quartz';
-    if (this.copy()) return `npx @voltui/cli add ${this.name()}${quartz ? ' --base=quartz' : ''}`;
-    return quartz
-      ? 'pnpm add @voltui/components @quartz-headless/core @quartz-headless/primitives'
-      : 'pnpm add @voltui/components';
-  });
+  protected readonly angular = 'Angular';
+  /** One command to copy, or one for each Angular major the package supports. */
+  protected readonly installs = computed(() =>
+    this.copy()
+      ? [{ angular: '', command: copyCommandFor(this.backend(), [this.name()]) }]
+      : packageInstalls(this.backend(), [], 'pnpm add')
+  );
 
   private readonly implementation = computed(() =>
     this.source.hasValue() ? this.source.value().backends[this.backend()] : undefined

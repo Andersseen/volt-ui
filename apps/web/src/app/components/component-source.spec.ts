@@ -7,7 +7,8 @@ import { ComponentSourceViewer } from './component-source';
 import { componentSource } from '../../../../../scripts/lib/component-source.mjs';
 
 const view = (name: string) => render(ComponentSourceViewer, { inputs: { name } });
-const command = () => screen.getByTestId('install-command').textContent?.trim();
+const commands = () =>
+  screen.getAllByTestId('install-command').map(element => element.textContent?.trim());
 const files = () => screen.queryAllByRole('radio').map(el => el.textContent?.trim());
 
 describe('component source', () => {
@@ -17,18 +18,21 @@ describe('component source', () => {
     await view('dialog');
     await waitFor(() => expect(files()).toContain('dialog/dialog.ts'));
     expect(files().every(file => file?.startsWith('dialog/'))).toBe(true);
-    expect(command()).toBe('pnpm add @voltui/components');
+    expect(commands()).toEqual([
+      'pnpm add @voltui/components @angular/cdk@22',
+      'pnpm add @voltui/components @angular/cdk@21',
+    ]);
 
     TestBed.inject(DistributionModeStore).set('copy');
     await waitFor(() => expect(files()).toContain('utils.ts'));
-    expect(command()).toBe('npx @voltui/cli add dialog');
+    expect(commands()).toEqual(['npx @voltui/cli add dialog']);
   });
 
   it('follows the selected backend', async () => {
     await view('dialog');
     TestBed.inject(DistributionModeStore).set('copy');
     TestBed.inject(BackendStore).set('quartz');
-    await waitFor(() => expect(command()).toBe('npx @voltui/cli add dialog --base=quartz'));
+    await waitFor(() => expect(commands()).toEqual(['npx @voltui/cli add dialog --base=quartz']));
   });
 
   it('transforms with the CLI itself, per backend', async () => {

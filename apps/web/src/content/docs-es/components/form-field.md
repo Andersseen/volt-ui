@@ -126,8 +126,18 @@ npx @voltui/cli add form-field
 
 O impórtalo desde el paquete:
 
+En Angular 22:
+
 ```bash
-npm install @voltui/components
+npm install @voltui/components @angular/cdk@22
 ```
+
+En Angular 21.2 o una versión 21 posterior:
+
+```bash
+npm install @voltui/components @angular/cdk@21
+```
+
+Mantén `@angular/cdk` en la misma versión mayor que Angular: si no, npm elige la más reciente, que un Angular anterior no puede instalar.
 
 ::demo[source-form-field]

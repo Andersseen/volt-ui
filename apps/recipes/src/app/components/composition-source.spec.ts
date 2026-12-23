@@ -18,7 +18,11 @@ const setup = () =>
 describe('CompositionSource', () => {
   it('package mode installs the package and every other package the files import', async () => {
     await setup();
-    expect(screen.getByText('pnpm add @voltui/components lumen-icons')).toBeInTheDocument();
+    for (const major of [22, 21]) {
+      expect(
+        screen.getByText(`pnpm add @voltui/components @angular/cdk@${major} lumen-icons`)
+      ).toBeInTheDocument();
+    }
     expect(screen.queryByText(/src\/app\/contact-map/)).toBeNull();
   });
 

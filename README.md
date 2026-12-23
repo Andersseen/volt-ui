@@ -86,8 +86,16 @@ There are two first-class ways to use it. Pick per project; both are supported f
 
 ### Package mode
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 ```css
@@ -256,8 +264,16 @@ promised. We have made peace with that.</sub>
 `@voltui/components` is a first-class way to use Volt: import the same `Volt*` components the CLI
 copies, and get fixes and features through normal semver updates.
 
+On Angular 22:
+
 ```bash
-npm install @voltui/components @angular/cdk
+npm install @voltui/components @angular/cdk@22
+```
+
+On Angular 21.2 or a later 21 release:
+
+```bash
+npm install @voltui/components @angular/cdk@21
 ```
 
 Import themes once — that single line is all Tailwind v4 needs:
