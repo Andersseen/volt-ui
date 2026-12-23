@@ -1,0 +1,63 @@
+{
+  "$comment": "Behaviour (not API) that differs between the engines, one line per family, with the same classes as contract-exceptions.json plus `confirmed-defect` (an open bug with an issue). The parity matrix of docs/headless-backends.md is generated from both files; details are under \"Known differences\" there. A family without a line here was found equivalent by the shared contracts, or is one source.",
+  "families": {
+    "accordion": {
+      "class": "intentional",
+      "note": "Quartz adds arrow keys, Home and End between headers and `aria-disabled` on an open panel that cannot close."
+    },
+    "avatar": { "class": "intentional", "note": "The Quartz fallback honours `delay`." },
+    "combobox": {
+      "class": "upstream-limitation",
+      "note": "Quartz takes plain Home and End for the caret (use Ctrl) and unmarks the selected option while the typed text differs from it."
+    },
+    "date-picker": { "class": "intentional", "note": "Quartz always renders six weeks." },
+    "dialog": {
+      "class": "intentional",
+      "note": "The dialog role is on Quartz's wrapper; the rest of the page is `inert`."
+    },
+    "drawer": { "class": "intentional", "note": "Same as Dialog." },
+    "dropdown-menu": {
+      "class": "confirmed-defect",
+      "issue": "https://github.com/Andersseen/quartz/issues/92",
+      "note": "Escape on a hover-opened menu inside a modal Dialog closes both layers."
+    },
+    "listbox": {
+      "class": "intentional",
+      "note": "Quartz sets the active descendant before the list is focused."
+    },
+    "navigation-menu": {
+      "class": "intentional",
+      "note": "Quartz follows the disclosure pattern, ng-primitives the menu pattern."
+    },
+    "popover": {
+      "class": "intentional",
+      "note": "Escape cancels a pending open and an outside press ignores `hideDelay`; the first frame is unpositioned."
+    },
+    "progress": { "class": "intentional", "note": "Quartz repairs an empty or inverted range." },
+    "radio": {
+      "class": "intentional",
+      "note": "Disabled items are natively `disabled`; a removed checked radio is checked again when it returns."
+    },
+    "select": {
+      "class": "intentional",
+      "note": "Quartz moves focus into the list; ng-primitives keeps it on the trigger."
+    },
+    "slider": { "class": "intentional", "note": "Decimal steps snap exactly with Quartz." },
+    "tabs": {
+      "class": "intentional",
+      "note": "Quartz mirrors the arrow keys in right-to-left pages; a value no tab has selects nothing."
+    },
+    "toggle": {
+      "class": "intentional",
+      "note": "A disabled toggle leaves the tab order with Quartz."
+    },
+    "toggle-group": {
+      "class": "intentional",
+      "note": "Disabled items are natively `disabled`; a single group given several values keeps the first."
+    },
+    "tooltip": {
+      "class": "upstream-limitation",
+      "note": "An unbound Quartz tooltip hides on scroll instead of repositioning."
+    }
+  }
+}

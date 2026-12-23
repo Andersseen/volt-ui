@@ -236,7 +236,9 @@ surface. Volt maps the active accent surface to `--muted` and its text to `--for
 ## 🧩 Component Catalog
 
 **44 components** across every common surface. Every component is labeled `stable` or `beta` —
-see **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**.
+see **[COMPONENT_STATUS.md](./COMPONENT_STATUS.md)**. With the `sidebar` layout that makes the 45 families
+the CLI installs; the [gallery](https://voltui.dev/docs/components) shows 43, because `theme` and `sidebar`
+have their own guides.
 
 <sub>1.0 shipped 42 components, the Answer to the Ultimate Question of Life, the Universe, and
 Everything. 1.1 added <code>alert</code> and <code>spinner</code>, which ruined the joke exactly as

@@ -98,6 +98,12 @@ describe('component inventory', () => {
     const counts = [...readme.matchAll(/\*\*(\d+) components\*\*/g)].map(m => Number(m[1]));
     expect(counts.length).toBeGreaterThan(0);
     for (const count of counts) expect(count).toBe(components.length);
+    // The CLI counts the sidebar layout too, and the gallery leaves out what has its own guide.
+    const cards = COMPONENT_GROUPS.flatMap(group => group.components).length;
+    expect(readme.replace(/\s+/g, ' ')).toContain(
+      `makes the ${components.length + SITE_STATS.layouts} families the CLI installs`
+    );
+    expect(readme).toContain(`shows ${cards}, because`);
   });
 
   it('COMPONENT_STATUS.md has a row for every component, and only real ones', () => {
