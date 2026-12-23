@@ -95,12 +95,33 @@ test('a rejected HEX value is reported to the field and to the page', async ({ p
 
 test('the exported stylesheet scrolls from the keyboard', async ({ page }) => {
   await open(page, '/create-theme');
-  await page.locator('app-theme-studio-output').scrollIntoViewIfNeeded();
+  const output = page.locator('app-theme-studio-output');
+  await output.scrollIntoViewIfNeeded();
+  // The plain code scrolls too, but the editor replaces it a moment after it comes near.
+  await expect(output.locator('.cm-scroller')).toHaveAttribute('role', 'region');
   const code = page.getByRole('region', { name: 'CSS' });
   await code.focus();
   await expect(code).toBeFocused();
   await page.keyboard.press('PageDown');
   await expect.poll(() => code.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+});
+
+test('the editor keeps the focus the plain code had', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>(resolve => (release = resolve));
+  await page.route(/web-editor-lite/, async route => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/create-theme');
+  const output = page.locator('app-theme-studio-output');
+  await output.scrollIntoViewIfNeeded();
+
+  const plain = output.locator('pre[role="region"]').first();
+  await plain.focus();
+  await expect(plain).toBeFocused();
+  release();
+  await expect(output.locator('.cm-scroller')).toBeFocused();
 });
 
 test('the skip link is the first stop and moves focus into the content', async ({

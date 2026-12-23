@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { EditorLoaderService } from '../services/editor-loader.service';
 import { injectAppI18n } from '../i18n/i18n';
+import { ScrollRegion } from './scroll-region';
 
 /**
  * CodeMirror's default light highlight style paints strings `#085` (4.21:1) and escapes `#e40`
@@ -47,8 +48,8 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
  * `vertex-editor-lite` web component.
  *
  * Owns the whole editor lifecycle — loading the script (190 kB compressed) only when the view comes
- * near the screen, pushing the value in once the
- * element reports `ready`, and following the site's light/dark theme — so callers only
+ * near the screen, showing the plain code until then, pushing the value in once the element reports
+ * `ready`, and following the site's light/dark theme — so callers only
  * pass code and a language. Keeping this in one place is what stops a second copy from
  * drifting onto the wrong theme, which is exactly what happened to the Create Theme
  * page while it hand-rolled its own `<pre>` block.
@@ -56,6 +57,7 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
 @Component({
   selector: 'app-code-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ScrollRegion],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     @if (editorLoaded()) {
@@ -69,9 +71,12 @@ export type CodeEditorLanguage = 'typescript' | 'javascript' | 'css' | 'html' | 
         [style.overflow]="'auto'"
       ></vertex-editor-lite>
     } @else {
-      <div class="flex items-center justify-center" [style.height]="height()">
-        <div class="animate-pulse text-muted-foreground">{{ t('ui.codeEditor.loading') }}</div>
-      </div>
+      <!-- The code itself, plain, until the editor arrives: there is nothing to wait for. -->
+      <pre
+        class="m-0 overflow-auto px-4 py-1 font-mono text-sm text-foreground"
+        [appScrollRegion]="ariaLabel() || t('ui.codePanel.componentSource')"
+        [style.height]="height()"
+        >{{ code() }}</pre>
     }
   `,
 })
@@ -95,6 +100,9 @@ export class CodeEditor implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
   private readonly readyListenerAttached = new WeakSet<HTMLElement>();
+
+  /** The plain code had the focus when the editor replaced it: the editor takes it over. */
+  private keepFocus = false;
 
   private readonly syncEditorEffect = afterRenderEffect(() => {
     const code = this.code();
@@ -122,6 +130,7 @@ export class CodeEditor implements OnInit {
             editor,
             this.ariaLabel() || this.t('ui.codePanel.componentSource')
           );
+          if (this.keepFocus) this.focusScroller(editor);
         },
         { once: true }
       );
@@ -146,12 +155,18 @@ export class CodeEditor implements OnInit {
 
   private async startEditor(): Promise<void> {
     await this.editorLoader.loadEditor();
+    this.keepFocus = this.hostElement.contains(this.document.activeElement);
     this.editorLoaded.set(true);
 
     this.syncThemeFromDocument();
     const observer = new MutationObserver(() => this.syncThemeFromDocument());
     observer.observe(document.documentElement, { attributeFilter: ['class'] });
     this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private focusScroller(editor: HTMLElement): void {
+    this.keepFocus = false;
+    editor.shadowRoot?.querySelector<HTMLElement>('.cm-scroller')?.focus();
   }
 
   private syncThemeFromDocument(): void {

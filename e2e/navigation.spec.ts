@@ -201,6 +201,8 @@ test.describe('Site navigation', () => {
       expect(headings[index].level).toBeLessThanOrEqual(headings[index - 1].level + 1);
     }
 
+    // The editor loads when the reader gets near it; until then the code is plain text.
+    await page.locator('app-component-source').scrollIntoViewIfNeeded();
     const sourceEditor = page.locator('app-component-source vertex-editor-lite');
     await expect
       .poll(() =>
