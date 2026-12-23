@@ -85,132 +85,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/patterns"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/navbar-marketing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/navbar-marketing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/navbar-marketing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/navbar-app</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/navbar-app</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/navbar-app</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/page-header</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/page-header</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/page-header</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/header-editorial</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/header-editorial</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/header-editorial</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/footer-compact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/footer-compact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/footer-compact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/footer-curtain</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/footer-curtain</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/footer-curtain</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
-  </url>
-  <url>
     <loc>https://recipes.voltui.dev/blocks/hero</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero"/>
@@ -337,67 +211,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-glyphs"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/particle-wave</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
+    <loc>https://recipes.voltui.dev/blocks/hero-waitlist</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/particle-wave</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
+    <loc>https://recipes.voltui.dev/es/blocks/hero-waitlist</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/particle-wave</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/light-threads</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/light-threads</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/light-threads</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/glyph-field</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/glyph-field</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/glyph-field</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/hero-waitlist</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/bento</loc>
@@ -610,235 +442,88 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/playground"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/services</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
+    <loc>https://recipes.voltui.dev/blocks/glow-grid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/services</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
+    <loc>https://recipes.voltui.dev/es/blocks/glow-grid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/services</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/glow-grid</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/testimonials</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <loc>https://recipes.voltui.dev/blocks/particle-wave</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/testimonials</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <loc>https://recipes.voltui.dev/es/blocks/particle-wave</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/testimonials</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/particle-wave</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/particle-wave"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/particle-wave"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <loc>https://recipes.voltui.dev/blocks/light-threads</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <loc>https://recipes.voltui.dev/es/blocks/light-threads</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/light-threads</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/light-threads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/light-threads"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
+    <loc>https://recipes.voltui.dev/blocks/glyph-field</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
+    <loc>https://recipes.voltui.dev/es/blocks/glyph-field</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/contact-map</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/contact-map</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/contact-map</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/cta</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/cta</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/cta</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/login</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/login</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/login</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/footer</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/footer</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/footer</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/dashboard</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/dashboard</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/dashboard</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/navbar-docs</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/navbar-docs</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/navbar-docs</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/blocks/hero-waitlist</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/es/blocks/hero-waitlist</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
-  </url>
-  <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/hero-waitlist</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/hero-waitlist"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/hero-waitlist"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/glyph-field</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glyph-field"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glyph-field"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/dot-ripple</loc>
@@ -862,25 +547,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dot-ripple"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/glow-grid</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <loc>https://recipes.voltui.dev/blocks/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/glow-grid</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <loc>https://recipes.voltui.dev/es/blocks/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/glow-grid</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/glow-grid"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/glow-grid"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/services"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/service-steps</loc>
@@ -902,6 +587,27 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/service-steps"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/service-steps"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/service-steps"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/testimonials"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/logo-cloud</loc>
@@ -946,6 +652,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/stats-band"/>
   </url>
   <url>
+    <loc>https://recipes.voltui.dev/blocks/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing"/>
+  </url>
+  <url>
     <loc>https://recipes.voltui.dev/blocks/pricing-compare</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/pricing-compare"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/pricing-compare"/>
@@ -967,25 +694,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/pricing-compare"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/contact-faq</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <loc>https://recipes.voltui.dev/blocks/cta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/contact-faq</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <loc>https://recipes.voltui.dev/es/blocks/cta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/contact-faq</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/cta</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/cta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/cta-newsletter</loc>
@@ -1009,25 +736,130 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/cta-newsletter"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/footer-columns</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <loc>https://recipes.voltui.dev/blocks/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/footer-columns</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <loc>https://recipes.voltui.dev/es/blocks/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/footer-columns</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/contact-map</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/contact-map</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/contact-map</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-map"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/contact-faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/contact-faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/contact-faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/contact-faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/contact-faq"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/dashboard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/dashboard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/dashboard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/dashboard"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/orders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/orders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/orders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/login</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/login</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/login</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/login"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/login"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/blocks/signup</loc>
@@ -1051,25 +883,193 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/signup"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/blocks/orders</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+    <loc>https://recipes.voltui.dev/blocks/navbar-marketing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/es/blocks/orders</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+    <loc>https://recipes.voltui.dev/es/blocks/navbar-marketing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
   </url>
   <url>
-    <loc>https://recipes.voltui.dev/uk/blocks/orders</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/orders"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/orders"/>
+    <loc>https://recipes.voltui.dev/uk/blocks/navbar-marketing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-marketing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-marketing"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/navbar-app</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/navbar-app</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/navbar-app</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-app"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-app"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/page-header</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/page-header</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/page-header</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/page-header"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/page-header"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/header-editorial</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/header-editorial</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/header-editorial</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/header-editorial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/header-editorial"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/navbar-docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/navbar-docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/navbar-docs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/navbar-docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/navbar-docs"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/footer-compact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/footer-compact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/footer-compact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-compact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-compact"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/footer-curtain</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/footer-curtain</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/footer-curtain</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-curtain"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-curtain"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/footer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/footer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/footer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/blocks/footer-columns</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/es/blocks/footer-columns</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+  </url>
+  <url>
+    <loc>https://recipes.voltui.dev/uk/blocks/footer-columns</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recipes.voltui.dev/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://recipes.voltui.dev/es/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://recipes.voltui.dev/uk/blocks/footer-columns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recipes.voltui.dev/blocks/footer-columns"/>
   </url>
   <url>
     <loc>https://recipes.voltui.dev/layouts/admin-dashboard</loc>

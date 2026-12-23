@@ -10,7 +10,7 @@ import { HeroShelf } from './hero-shelf';
 
 import { ScanLines } from './scan-lines';
 
-const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'navigation'] as const;
+const HOME_CATEGORIES = ['features', 'hero', 'pricing', 'backgrounds'] as const;
 
 /**
  * The first screen: the promise, centred, over a shelf of three real blocks, with a field of lines
@@ -135,7 +135,7 @@ export class HomeHero {
   protected readonly t = this.translations.t;
   protected readonly path = this.translations.path;
 
-  /** Features, hero, pricing and navigation: the sections people look for first. */
+  /** The sections people look for first, and the one that shows best what a block can do. */
   protected readonly categories = HOME_CATEGORIES.map(id => {
     const category = BLOCK_CATEGORIES.find(entry => entry.id === id);
     if (!category) throw new Error(`Unknown block category on the home page: ${id}`);

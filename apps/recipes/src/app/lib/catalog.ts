@@ -1,5 +1,12 @@
 import type { PlainTranslationKey } from '@shared/i18n/i18n';
-import { BLOCK_CATEGORIES, BLOCKS, categoryFor, type BlockMetadata } from './blocks-metadata';
+import {
+  BLOCK_CATEGORIES,
+  BLOCKS,
+  blockBySlug,
+  categoryFor,
+  type BlockMetadata,
+  type BlockSlug,
+} from './blocks-metadata';
 import { LAYOUT_CATEGORIES, LAYOUTS, type LayoutMetadata } from './layouts-metadata';
 import { RECIPES, type RecipeMetadata } from './recipes-metadata';
 
@@ -85,6 +92,9 @@ export const CATALOG: readonly CatalogEntry[] = [
 
 export const entriesOf = (kind: CatalogKind): readonly CatalogEntry[] =>
   CATALOG.filter(entry => entry.kind === kind);
+
+/** One block by its slug, for a hand-picked selection. */
+export const blockEntry = (slug: BlockSlug): CatalogEntry => fromBlock(blockBySlug(slug));
 
 export interface CatalogGroup {
   readonly id: string;
