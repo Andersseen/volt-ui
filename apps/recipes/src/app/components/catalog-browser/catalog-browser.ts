@@ -188,7 +188,7 @@ import {
           </volt-button>
         </volt-empty-state>
       } @else if (sections()) {
-        @for (section of sections()!; track section.id) {
+        @for (section of sections()!; track section.id; let firstSection = $first) {
           <section class="space-y-5" [attr.aria-labelledby]="'group-' + section.id">
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border pb-3">
               <h2 [id]="'group-' + section.id" class="text-xl font-semibold tracking-tight">
@@ -202,8 +202,8 @@ import {
               class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
               [class]="kind() === 'layouts' ? 'sm:auto-rows-fr' : ''"
             >
-              @for (entry of section.entries; track entry.id) {
-                <app-catalog-card [entry]="entry" />
+              @for (entry of section.entries; track entry.id; let i = $index) {
+                <app-catalog-card [entry]="entry" [eager]="firstSection && i < firstRow" />
               }
             </div>
           </section>
@@ -213,8 +213,8 @@ import {
           class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
           [class]="kind() === 'blocks' ? '' : 'sm:auto-rows-fr'"
         >
-          @for (entry of results(); track entry.id) {
-            <app-catalog-card [entry]="entry" [showGroup]="true" />
+          @for (entry of results(); track entry.id; let i = $index) {
+            <app-catalog-card [entry]="entry" [showGroup]="true" [eager]="i < firstRow" />
           }
         </div>
       }
@@ -252,6 +252,9 @@ export class CatalogBrowser {
    */
   protected readonly chip =
     'rounded-full border border-border px-3.5 data-[selected]:border-primary';
+
+  /** The cards of the widest row: the server renders their previews, the rest wait to be near. */
+  protected readonly firstRow = 3;
 
   readonly kind = input.required<CatalogKind>();
   readonly titleKey = input.required<PlainTranslationKey>();

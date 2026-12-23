@@ -54,7 +54,7 @@ test.describe('Blocks gallery', () => {
 
     const focusableInsideThumbnails = await page.evaluate(
       () =>
-        [...document.querySelectorAll('app-block-thumbnail')]
+        [...document.querySelectorAll('app-entry-preview')]
           .flatMap(thumb => [...thumb.querySelectorAll('button, a[href], input')])
           .filter(el => {
             (el as HTMLElement).focus();
@@ -162,7 +162,7 @@ test.describe('Blocks gallery cards', () => {
     // Server-rendered HTML shows before hydration; interact only once the page is live.
 
     await page.waitForLoadState('networkidle');
-    await page.locator('app-block-thumbnail').first().waitFor();
+    await page.locator('app-entry-preview').first().waitFor();
 
     // The thumbnails render whole blocks, and some blocks contain their own links. An
     // <a> inside an <a> is invalid, and the parser rewrites it — which desynchronises the
@@ -182,27 +182,83 @@ test.describe('Blocks gallery cards', () => {
       await page.goto('/');
       await page.waitForLoadState('networkidle');
 
-      const thumbnails = page.locator('app-catalog-card app-block-thumbnail');
+      const thumbnails = page.locator('app-catalog-card app-entry-preview');
       await expect(thumbnails.first()).toBeVisible();
       for (const thumbnail of await thumbnails.all()) {
+        // A preview is only mounted near the screen.
+        await thumbnail.scrollIntoViewIfNeeded();
         const [frame, stage] = await Promise.all([
           thumbnail.boundingBox(),
-          thumbnail.locator('.stage').boundingBox(),
+          thumbnail.locator('> .stage').boundingBox(),
         ]);
-        // The block is laid out at 1180px and scaled to the frame: no strip of empty card beside
-        // it, and no card stretched to the stage's width (which left the scale at 1 on phones).
+        // The block is laid out at a desktop width and scaled to the frame: no strip of empty card
+        // beside it, and no card stretched to the stage's width (which left the scale at 1 on
+        // phones). A short block is centred, with a 4% margin on each side.
+        const inset = (await thumbnail.getAttribute('data-fit')) === 'center' ? 0.08 : 0;
         expect(frame!.width).toBeLessThanOrEqual(width);
-        expect(Math.abs(stage!.width - frame!.width)).toBeLessThan(2);
+        expect(Math.abs(stage!.width - frame!.width * (1 - inset))).toBeLessThan(2);
       }
     });
   }
+
+  for (const route of ['/blocks', '/layouts', '/patterns']) {
+    test(`shows every entry of ${route} filling its frame`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(route);
+      await page.waitForLoadState('networkidle');
+
+      const cards = page.locator('app-catalog-card');
+      expect(await cards.count()).toBeGreaterThan(0);
+      for (const card of await cards.all()) {
+        await card.scrollIntoViewIfNeeded();
+        const preview = card.locator('app-entry-preview');
+        // Its own stage: some blocks have an element of that class too.
+        const stage = preview.locator('> .stage');
+        await expect(stage).not.toBeEmpty();
+        const name = await card.locator('a.stretched').innerText();
+        // A preview framed as tall must reach the other edge: otherwise its card has an empty strip.
+        // One framed as short must fit whole. Its metadata says which, so a block that changes
+        // height fails here.
+        await expect
+          .poll(
+            async () => {
+              const [frame, box] = await Promise.all([preview.boundingBox(), stage.boundingBox()]);
+              const fits = box!.height <= frame!.height + 1;
+              return (await preview.getAttribute('data-fit')) === 'center'
+                ? fits
+                : box!.height >= frame!.height - 1;
+            },
+            { message: name }
+          )
+          .toBe(true);
+      }
+    });
+  }
+
+  test('mounts only the previews near the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/blocks');
+    await page.waitForLoadState('networkidle');
+
+    // All 47 blocks at once were 4,250 elements, with every animation running.
+    expect(await page.locator('body *').count()).toBeLessThan(2125);
+    const previews = page.locator('app-catalog-card app-entry-preview');
+    await expect(previews.last().locator('> .stage')).toHaveCount(0);
+
+    // The frame keeps its size while empty, so nothing moves when the block arrives.
+    const before = await previews.last().boundingBox();
+    await previews.last().scrollIntoViewIfNeeded();
+    await expect(previews.last().locator('> .stage')).not.toBeEmpty();
+    const after = await previews.last().boundingBox();
+    expect(after!.height).toBeCloseTo(before!.height, 0);
+  });
 
   test('keeps the whole card clickable from the thumbnail', async ({ page }) => {
     await page.goto('/blocks');
     // Server-rendered HTML shows before hydration; interact only once the page is live.
     await page.waitForLoadState('networkidle');
 
-    const thumbnail = page.locator('app-block-thumbnail').first();
+    const thumbnail = page.locator('app-entry-preview').first();
     await thumbnail.waitFor();
     await thumbnail.click({ position: { x: 40, y: 40 }, force: true });
 

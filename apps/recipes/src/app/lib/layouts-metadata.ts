@@ -1,4 +1,5 @@
 import type { PlainTranslationKey } from '@shared/i18n/i18n';
+import type { PreviewFrame } from './preview-frame';
 
 /**
  * The layouts catalog.
@@ -27,6 +28,8 @@ export interface LayoutMetadata {
   readonly structureKey: PlainTranslationKey;
   /** Volt components the layout is assembled from, linked back to their own docs. */
   readonly atoms: readonly LayoutAtom[];
+  /** How its card frames it; `DEFAULT_FRAME` when left out. */
+  readonly frame?: PreviewFrame;
 }
 
 export interface LayoutAtom {
@@ -59,6 +62,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'shells',
     taglineKey: 'layouts.items.adminDashboard.tagline',
     structureKey: 'layouts.items.adminDashboard.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltSidebar', 'sidebar'),
       atom('VoltCard', 'card'),
@@ -74,6 +78,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'shells',
     taglineKey: 'layouts.items.topNav.tagline',
     structureKey: 'layouts.items.topNav.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltNavigationMenu', 'navigation-menu'),
       atom('VoltAvatar', 'avatar'),
@@ -88,6 +93,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'shells',
     taglineKey: 'layouts.items.analytics.tagline',
     structureKey: 'layouts.items.analytics.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltCard', 'card'),
       atom('VoltSelect', 'select'),
@@ -102,6 +108,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'shells',
     taglineKey: 'layouts.items.sidebar.tagline',
     structureKey: 'layouts.items.sidebar.structure',
+    frame: { fit: 'crop', width: 1060 },
     atoms: [atom('VoltSidebar', 'sidebar'), atom('VoltAvatar', 'avatar')],
   },
   {
@@ -111,6 +118,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'account',
     taglineKey: 'layouts.items.settings.tagline',
     structureKey: 'layouts.items.settings.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltInput', 'input'),
       atom('VoltSwitch', 'switch'),
@@ -125,6 +133,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'account',
     taglineKey: 'layouts.items.profile.tagline',
     structureKey: 'layouts.items.profile.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltAvatar', 'avatar'),
       atom('VoltTabs', 'tabs'),
@@ -139,6 +148,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'productivity',
     taglineKey: 'layouts.items.kanban.tagline',
     structureKey: 'layouts.items.kanban.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [atom('VoltCard', 'card'), atom('VoltAvatar', 'avatar'), atom('VoltBadge', 'badge')],
   },
   {
@@ -148,6 +158,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'productivity',
     taglineKey: 'layouts.items.chat.tagline',
     structureKey: 'layouts.items.chat.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltAvatar', 'avatar'),
       atom('VoltInput', 'input'),
@@ -162,6 +173,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'auth',
     taglineKey: 'layouts.items.login.tagline',
     structureKey: 'layouts.items.login.structure',
+    frame: { fit: 'crop', width: 1060 },
     atoms: [
       atom('VoltFormField', 'form-field'),
       atom('VoltInput', 'input'),
@@ -176,6 +188,7 @@ export const LAYOUTS: readonly LayoutMetadata[] = [
     category: 'auth',
     taglineKey: 'layouts.items.signUp.tagline',
     structureKey: 'layouts.items.signUp.structure',
+    frame: { fit: 'crop', width: 1130 },
     atoms: [
       atom('VoltFormField', 'form-field'),
       atom('VoltInput', 'input'),

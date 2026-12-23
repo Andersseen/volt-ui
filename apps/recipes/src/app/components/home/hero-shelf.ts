@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { VoltCard } from 'volt';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import type { BlockSlug } from '../../lib/blocks-metadata';
-import { BlockThumbnail } from '../block-thumbnail';
+import { blockEntry } from '../../lib/catalog';
+import { EntryPreview } from '../entry-preview';
 
 /** The three blocks on the shelf: route slug and the file a visitor would copy, left to right. */
 export const SHELF = [
@@ -16,7 +17,7 @@ export const SHELF = [
 @Component({
   selector: 'app-hero-shelf',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, VoltCard, BlockThumbnail],
+  imports: [RouterLink, VoltCard, EntryPreview],
   host: { class: 'block' },
   template: `
     <ul class="grid gap-4 md:grid-cols-3">
@@ -25,8 +26,13 @@ export const SHELF = [
           <volt-card
             class="window group relative overflow-hidden rounded-xl bg-background p-0 transition-colors hover:border-primary focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring motion-reduce:transition-none"
           >
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <app-block-thumbnail [slug]="block.slug" />
+            <div class="relative aspect-[16/9] overflow-hidden">
+              <app-entry-preview
+                class="absolute inset-0"
+                [id]="block.entry.id"
+                [frame]="block.entry.frame"
+                eager
+              />
             </div>
             <div
               class="flex items-center justify-between gap-2 border-t border-border/70 bg-muted/40 px-3 py-2 font-mono text-[11px] text-muted-foreground"
@@ -64,5 +70,5 @@ export const SHELF = [
 })
 export class HeroShelf {
   protected readonly path = injectAppI18n().path;
-  protected readonly shelf = SHELF;
+  protected readonly shelf = SHELF.map(block => ({ ...block, entry: blockEntry(block.slug) }));
 }

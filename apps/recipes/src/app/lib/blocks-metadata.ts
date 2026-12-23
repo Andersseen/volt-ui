@@ -1,4 +1,5 @@
 import type { PlainTranslationKey } from '@shared/i18n/i18n';
+import type { PreviewFrame } from './preview-frame';
 
 /**
  * The blocks catalog.
@@ -34,6 +35,8 @@ export interface BlockMetadata {
   readonly motionKey: PlainTranslationKey;
   /** Volt components the block is built from, linked back to their own docs. */
   readonly atoms: readonly BlockAtom[];
+  /** How its card frames it; `DEFAULT_FRAME` when left out. */
+  readonly frame?: PreviewFrame;
 }
 
 export interface BlockAtom {
@@ -121,6 +124,7 @@ const CATALOG_BLOCKS = [
     category: 'hero',
     taglineKey: 'blocks.items.hero.tagline',
     motionKey: 'blocks.items.hero.motion',
+    frame: { fit: 'crop', width: 1040 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -199,6 +203,7 @@ const CATALOG_BLOCKS = [
     category: 'hero',
     taglineKey: 'blocks.items.heroWaitlist.tagline',
     motionKey: 'blocks.items.heroWaitlist.motion',
+    frame: { fit: 'crop', width: 1024 },
     atoms: [
       { name: 'VoltFormField', path: '/docs/components/form-field' },
       { name: 'VoltInput', path: '/docs/components/input' },
@@ -287,6 +292,7 @@ const CATALOG_BLOCKS = [
     category: 'features',
     taglineKey: 'blocks.items.sourcePreview.tagline',
     motionKey: 'blocks.items.sourcePreview.motion',
+    frame: { fit: 'center', width: 1080 },
     atoms: [
       { name: 'VoltAlert', path: '/docs/components/alert' },
       { name: 'VoltCard', path: '/docs/components/card' },
@@ -316,6 +322,7 @@ const CATALOG_BLOCKS = [
     category: 'features',
     taglineKey: 'blocks.items.featureCarousel.tagline',
     motionKey: 'blocks.items.featureCarousel.motion',
+    frame: { fit: 'crop', width: 1040 },
     atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
@@ -349,6 +356,7 @@ const CATALOG_BLOCKS = [
     category: 'backgrounds',
     taglineKey: 'blocks.items.particleWave.tagline',
     motionKey: 'blocks.items.particleWave.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -361,6 +369,7 @@ const CATALOG_BLOCKS = [
     category: 'backgrounds',
     taglineKey: 'blocks.items.lightThreads.tagline',
     motionKey: 'blocks.items.lightThreads.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -373,6 +382,7 @@ const CATALOG_BLOCKS = [
     category: 'backgrounds',
     taglineKey: 'blocks.items.glyphField.tagline',
     motionKey: 'blocks.items.glyphField.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -385,6 +395,7 @@ const CATALOG_BLOCKS = [
     category: 'backgrounds',
     taglineKey: 'blocks.items.dotRipple.tagline',
     motionKey: 'blocks.items.dotRipple.motion',
+    frame: { fit: 'center', width: 1040 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -397,6 +408,7 @@ const CATALOG_BLOCKS = [
     category: 'services',
     taglineKey: 'blocks.items.services.tagline',
     motionKey: 'blocks.items.services.motion',
+    frame: { fit: 'crop', width: 1080 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -410,6 +422,7 @@ const CATALOG_BLOCKS = [
     category: 'services',
     taglineKey: 'blocks.items.serviceSteps.tagline',
     motionKey: 'blocks.items.serviceSteps.motion',
+    frame: { fit: 'center', width: 1080 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -434,6 +447,7 @@ const CATALOG_BLOCKS = [
     category: 'proof',
     taglineKey: 'blocks.items.logoCloud.tagline',
     motionKey: 'blocks.items.logoCloud.motion',
+    frame: { fit: 'center', width: 940 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -446,6 +460,7 @@ const CATALOG_BLOCKS = [
     category: 'proof',
     taglineKey: 'blocks.items.statsBand.tagline',
     motionKey: 'blocks.items.statsBand.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltCard', path: '/docs/components/card' },
       { name: 'VoltSeparator', path: '/docs/components/separator' },
@@ -486,6 +501,7 @@ const CATALOG_BLOCKS = [
     category: 'cta',
     taglineKey: 'blocks.items.cta.tagline',
     motionKey: 'blocks.items.cta.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltButton', path: '/docs/components/button' },
       { name: 'VoltInput', path: '/docs/components/input' },
@@ -498,6 +514,7 @@ const CATALOG_BLOCKS = [
     category: 'cta',
     taglineKey: 'blocks.items.ctaNewsletter.tagline',
     motionKey: 'blocks.items.ctaNewsletter.motion',
+    frame: { fit: 'center', width: 900 },
     atoms: [
       { name: 'VoltFormField', path: '/docs/components/form-field' },
       { name: 'VoltInput', path: '/docs/components/input' },
@@ -511,6 +528,7 @@ const CATALOG_BLOCKS = [
     category: 'contact',
     taglineKey: 'blocks.items.contact.tagline',
     motionKey: 'blocks.items.contact.motion',
+    frame: { fit: 'crop', width: 1040 },
     atoms: [
       { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltTextarea', path: '/docs/components/textarea' },
@@ -542,6 +560,7 @@ const CATALOG_BLOCKS = [
     category: 'contact',
     taglineKey: 'blocks.items.contactFaq.tagline',
     motionKey: 'blocks.items.contactFaq.motion',
+    frame: { fit: 'crop', width: 1040 },
     atoms: [
       { name: 'VoltAccordion', path: '/docs/components/accordion' },
       { name: 'VoltSearch', path: '/docs/components/search' },
@@ -590,6 +609,7 @@ const CATALOG_BLOCKS = [
     category: 'auth',
     taglineKey: 'blocks.items.login.tagline',
     motionKey: 'blocks.items.login.motion',
+    frame: { fit: 'crop', width: 1120 },
     atoms: [
       { name: 'VoltFormField', path: '/docs/components/form-field' },
       { name: 'VoltInput', path: '/docs/components/input' },
@@ -621,6 +641,7 @@ const CATALOG_BLOCKS = [
     category: 'navigation',
     taglineKey: 'blocks.items.navbarMarketing.tagline',
     motionKey: 'blocks.items.navbarMarketing.motion',
+    frame: { fit: 'center', width: 700 },
     atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
@@ -630,6 +651,7 @@ const CATALOG_BLOCKS = [
     category: 'navigation',
     taglineKey: 'blocks.items.navbarApp.tagline',
     motionKey: 'blocks.items.navbarApp.motion',
+    frame: { fit: 'center', width: 780 },
     atoms: [
       { name: 'VoltButton', path: '/docs/components/button' },
       { name: 'VoltAvatar', path: '/docs/components/avatar' },
@@ -642,6 +664,7 @@ const CATALOG_BLOCKS = [
     category: 'navigation',
     taglineKey: 'blocks.items.pageHeader.tagline',
     motionKey: 'blocks.items.pageHeader.motion',
+    frame: { fit: 'center', width: 700 },
     atoms: [
       { name: 'VoltBreadcrumbs', path: '/docs/components/breadcrumbs' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -654,6 +677,7 @@ const CATALOG_BLOCKS = [
     category: 'navigation',
     taglineKey: 'blocks.items.headerEditorial.tagline',
     motionKey: 'blocks.items.headerEditorial.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -666,6 +690,7 @@ const CATALOG_BLOCKS = [
     category: 'navigation',
     taglineKey: 'blocks.items.navbarDocs.tagline',
     motionKey: 'blocks.items.navbarDocs.motion',
+    frame: { fit: 'center', width: 780 },
     atoms: [
       { name: 'VoltBreadcrumbs', path: '/docs/components/breadcrumbs' },
       { name: 'VoltSelect', path: '/docs/components/select' },
@@ -682,6 +707,7 @@ const CATALOG_BLOCKS = [
     category: 'footer',
     taglineKey: 'blocks.items.footerCompact.tagline',
     motionKey: 'blocks.items.footerCompact.motion',
+    frame: { fit: 'center', width: 700 },
     atoms: [{ name: 'VoltSeparator', path: '/docs/components/separator' }],
   },
   {
@@ -691,6 +717,7 @@ const CATALOG_BLOCKS = [
     category: 'footer',
     taglineKey: 'blocks.items.footerCurtain.tagline',
     motionKey: 'blocks.items.footerCurtain.motion',
+    frame: { fit: 'crop-end', width: 1180 },
     atoms: [
       { name: 'VoltButton', path: '/docs/components/button' },
       { name: 'VoltSeparator', path: '/docs/components/separator' },
@@ -704,6 +731,7 @@ const CATALOG_BLOCKS = [
     category: 'footer',
     taglineKey: 'blocks.items.footer.tagline',
     motionKey: 'blocks.items.footer.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltButton', path: '/docs/components/button' },
@@ -717,6 +745,7 @@ const CATALOG_BLOCKS = [
     category: 'footer',
     taglineKey: 'blocks.items.footerColumns.tagline',
     motionKey: 'blocks.items.footerColumns.motion',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       { name: 'VoltAccordion', path: '/docs/components/accordion' },
       { name: 'VoltSeparator', path: '/docs/components/separator' },

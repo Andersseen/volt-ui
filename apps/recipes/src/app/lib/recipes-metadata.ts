@@ -11,6 +11,7 @@
  * card copy is still deferred (docs/recipes-app.md "Deferred").
  */
 import type { PlainTranslationKey } from '@shared/i18n/i18n';
+import type { PreviewFrame } from './preview-frame';
 
 export interface RecipeAtom {
   readonly name: string;
@@ -24,6 +25,8 @@ export interface RecipeMetadata {
   readonly path: string;
   /** Volt components the recipe is assembled from, linked back to their own docs. */
   readonly atoms: readonly RecipeAtom[];
+  /** How its card frames it; `DEFAULT_FRAME` when left out. */
+  readonly frame?: PreviewFrame;
 }
 
 const atom = (name: string, slug: string): RecipeAtom => ({
@@ -39,6 +42,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'settings-form',
     labelKey: 'recipes.items.settingsForm',
     path: '/patterns/settings-form',
+    frame: { fit: 'crop', width: 940 },
     atoms: [
       atom('VoltSelect', 'select'),
       atom('VoltFormField', 'form-field'),
@@ -53,6 +57,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'async-search',
     labelKey: 'recipes.items.asyncSearch',
     path: '/patterns/async-search',
+    frame: { fit: 'center', width: 640 },
     atoms: [
       atom('VoltCombobox', 'combobox'),
       atom('VoltFormField', 'form-field'),
@@ -64,6 +69,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'data-table',
     labelKey: 'recipes.items.dataTable',
     path: '/patterns/data-table',
+    frame: { fit: 'center', width: 900 },
     atoms: [
       atom('VoltTable', 'table'),
       atom('VoltPagination', 'pagination'),
@@ -77,6 +83,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'live-playground',
     labelKey: 'recipes.items.livePlayground',
     path: '/patterns/live-playground',
+    frame: { fit: 'center', width: 1000 },
     atoms: [
       atom('VoltAlert', 'alert'),
       atom('VoltToggleGroup', 'toggle-group'),
@@ -89,6 +96,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'component-explorer',
     labelKey: 'recipes.items.componentExplorer',
     path: '/patterns/component-explorer',
+    frame: { fit: 'center', width: 960 },
     atoms: [
       atom('VoltToggleGroup', 'toggle-group'),
       atom('VoltButton', 'button'),
@@ -101,6 +109,7 @@ export const RECIPES: readonly RecipeMetadata[] = [
     slug: 'section-nav',
     labelKey: 'recipes.items.sectionNav',
     path: '/patterns/section-nav',
+    frame: { fit: 'center', width: 940 },
     atoms: [atom('VoltSeparator', 'separator')],
   },
 ];
