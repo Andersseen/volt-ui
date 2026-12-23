@@ -6,6 +6,7 @@ import {
   input,
   model,
   signal,
+  numberAttribute,
 } from '@angular/core';
 import { NavigationMenuDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
@@ -65,8 +66,8 @@ export class VoltNavigationMenu {
   );
 
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
-  readonly showDelay = input<number>(200);
-  readonly hideDelay = input<number>(150);
+  readonly showDelay = input<number, unknown>(200, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(150, { transform: numberAttribute });
   readonly value = model<string | null>(null);
 
   /** Triggers by item value: their placement, offset and flip apply to their own submenu. */

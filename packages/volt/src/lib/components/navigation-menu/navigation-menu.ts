@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, model, computed } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  model,
+  computed,
+  numberAttribute,
+} from '@angular/core';
 import { NgpNavigationMenu, provideNavigationMenuState } from 'ng-primitives/navigation-menu';
 import { cn } from '../../utils';
 import {
@@ -48,7 +55,7 @@ export class VoltNavigationMenu {
   );
 
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
-  readonly showDelay = input<number>(200);
-  readonly hideDelay = input<number>(150);
+  readonly showDelay = input<number, unknown>(200, { transform: numberAttribute });
+  readonly hideDelay = input<number, unknown>(150, { transform: numberAttribute });
   readonly value = model<string | null>(null);
 }

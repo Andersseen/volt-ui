@@ -6,6 +6,7 @@ import {
   input,
   viewChild,
   type TemplateRef,
+  numberAttribute,
 } from '@angular/core';
 import type { OverlayPlacement } from '@quartz-headless/core';
 import { MenuItemDirective } from '@quartz-headless/primitives';
@@ -47,7 +48,7 @@ export class VoltDropdownMenuSubmenuTrigger {
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   /** Side the submenu opens on; unbound, the inline end (left in right-to-left). */
   readonly placement = input<OverlayPlacement | undefined>(undefined);
-  readonly offset = input<number>(4);
+  readonly offset = input<number, unknown>(4, { transform: numberAttribute });
   /** Classes for the inner element, merged over the defaults with `cn()`. */
   readonly class = input<string>('');
 

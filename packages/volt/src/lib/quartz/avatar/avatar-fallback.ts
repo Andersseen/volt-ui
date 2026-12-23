@@ -6,6 +6,7 @@ import {
   inject,
   input,
   signal,
+  numberAttribute,
 } from '@angular/core';
 import { cn } from '../../utils';
 import { VoltAvatar } from './avatar';
@@ -32,7 +33,7 @@ export class VoltAvatarFallback {
     )
   );
 
-  readonly delay = input<number>(0);
+  readonly delay = input<number, unknown>(0, { transform: numberAttribute });
 
   private readonly elapsed = signal(false);
   protected readonly visible = computed(() => this.elapsed() && this.avatar.status() !== 'loaded');

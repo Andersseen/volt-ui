@@ -240,6 +240,100 @@ export function describePaginationContract(label: string, imports: Imports): voi
       expect(changed).toHaveBeenCalledTimes(2);
     });
 
+    it('treats a page that arrived as text as the number it is', async () => {
+      const changed = vi.fn();
+      await render(template, {
+        imports,
+        componentProperties: { page: '2' as never, count: 5, changed },
+      });
+      expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-current', 'page');
+
+      await user().click(screen.getByRole('button', { name: 'Next page' }));
+
+      expect(changed.mock.calls).toEqual([[3]]);
+    });
+
+    it('takes a static page count and button page, as every numeric input does', async () => {
+      await render(
+        `<volt-pagination pageCount="3"><volt-pagination-button page="1" /><volt-pagination-button page="3" /></volt-pagination>`,
+        { imports }
+      );
+      await user().click(screen.getByRole('button', { name: '3' }));
+      expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('works from the last page when the collection shrinks, without rewriting the model', async () => {
+      const changed = vi.fn();
+      const { fixture, container } = await render(template, {
+        imports,
+        componentProperties: { page: 9, count: 10, changed },
+      });
+      const host = fixture.componentInstance as unknown as { page: number; count: number };
+      host.count = 3;
+      fixture.changeDetectorRef.markForCheck();
+      await fixture.whenStable();
+
+      expect(host.page).toBe(9);
+      expect(changed).not.toHaveBeenCalled();
+      expect(container.querySelector('volt-pagination')).toHaveAttribute('data-page', '3');
+      expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-current', 'page');
+      expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+
+      await user().click(screen.getByRole('button', { name: 'Anterior' }));
+      expect(changed.mock.calls).toEqual([[2]]);
+    });
+
+    for (const page of [0, -4, Number.NaN]) {
+      it(`starts at the first page when page is ${page}`, async () => {
+        const changed = vi.fn();
+        await render(template, { imports, componentProperties: { page, count: 3, changed } });
+        expect(screen.getByRole('button', { name: 'Anterior' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
+        await user().click(screen.getByRole('button', { name: 'Next page' }));
+        expect(changed.mock.calls).toEqual([[2]]);
+      });
+    }
+
+    it('has nothing to press while there are no pages', async () => {
+      const changed = vi.fn();
+      await render(template, { imports, componentProperties: { page: 1, count: 0, changed } });
+      for (const button of screen.getAllByRole('button')) expect(button).toBeDisabled();
+      expect(changed).not.toHaveBeenCalled();
+    });
+
+    it('does not emit for the current page or for a programmatic change', async () => {
+      const changed = vi.fn();
+      const { fixture } = await render(template, {
+        imports,
+        componentProperties: { page: 2, count: 3, changed },
+      });
+      await user().click(screen.getByRole('button', { name: '2' }));
+      (fixture.componentInstance as unknown as { page: number }).page = 3;
+      fixture.changeDetectorRef.markForCheck();
+      await fixture.whenStable();
+      expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-current', 'page');
+      expect(changed).not.toHaveBeenCalled();
+    });
+
+    for (const [name, page, control, landing] of [
+      ['Next', 2, 'Next page', '3'],
+      ['Last', 1, 'Last page', '3'],
+      ['Previous', 2, 'Anterior', '1'],
+      ['First', 3, 'First page', '1'],
+    ] as const) {
+      it(`keeps keyboard focus in the navigation when ${name} disables itself`, async () => {
+        const { fixture } = await render(template, {
+          imports,
+          componentProperties: { page, count: 3, changed: vi.fn() },
+        });
+        screen.getByRole('button', { name: control }).focus();
+        await user().keyboard('{Enter}');
+        await fixture.whenStable();
+        expect(screen.getByRole('button', { name: control })).toBeDisabled();
+        expect(screen.getByRole('button', { name: landing })).toHaveFocus();
+      });
+    }
+
     it('a disabled pagination disables every button', async () => {
       await render(
         `<volt-pagination [pageCount]="3" disabled><volt-pagination-button [page]="1" /><volt-pagination-next /></volt-pagination>`,

@@ -44,7 +44,7 @@ export class VoltPaginationButton {
 
   protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
 
-  readonly page = input.required<number, number>({ transform: numberAttribute });
+  readonly page = input.required<number, unknown>({ transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly variant = input<PaginationButtonVariants['variant']>('default');
 

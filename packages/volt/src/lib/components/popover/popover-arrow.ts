@@ -1,4 +1,10 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  numberAttribute,
+} from '@angular/core';
 import { NgpPopoverArrow } from 'ng-primitives/popover';
 
 @Component({
@@ -15,6 +21,8 @@ import { NgpPopoverArrow } from 'ng-primitives/popover';
   `,
 })
 export class VoltPopoverArrow {
-  readonly padding = input<number | undefined>(4);
+  readonly padding = input<number | undefined, unknown>(4, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   readonly hidden = input(false, { transform: booleanAttribute });
 }
