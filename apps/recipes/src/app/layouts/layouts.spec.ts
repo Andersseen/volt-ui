@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
 import { TestBed } from '@angular/core/testing';
 import { VoltSidebarService } from 'volt';
 import { provideRouter } from '@angular/router';
@@ -108,6 +109,21 @@ describe('admin dashboard layout', () => {
     const region = screen.getByRole('region', { name: 'Recent orders' });
     expect(region).toHaveAttribute('tabindex', '0');
     expect(region.querySelector('[role="table"], table')).not.toBeNull();
+  });
+
+  it('filters the table by text and by status, and says how many rows are left', async () => {
+    const user = userEvent.setup();
+    await renderLayout(AdminDashboardLayout);
+    expect(screen.getByRole('status')).toHaveTextContent('4 of 4');
+
+    await user.click(screen.getByRole('radio', { name: 'Completed' }));
+    expect(screen.getByRole('status')).toHaveTextContent('2 of 4');
+
+    await user.type(screen.getByRole('textbox', { name: 'Filter orders' }), 'anna');
+    expect(screen.getByRole('status')).toHaveTextContent('1 of 4');
+
+    await user.type(screen.getByRole('textbox', { name: 'Filter orders' }), 'zzz');
+    expect(screen.getByText('No order matches these filters.')).toBeInTheDocument();
   });
 
   it('keeps link names when the sidebar collapses to icons', async () => {

@@ -59,6 +59,23 @@ The stable catalog id (`blocks/<slug>`, `layouts/<slug>`, `recipes/<slug>` for p
 `volt composition add` installs; never rename one — agents and consumers' `.volt-compositions.json`
 records refer to it.
 
+### What goes in a comment
+
+A composition is copied with its comments, so they speak to whoever adapts it: what to replace, what breaks if a
+line goes, and how it behaves for a keyboard, a screen reader or reduced motion. Reasons that only concern this
+gallery stay out of the source and are kept here:
+
+- **A block is finished, a layout is a structure.** A block has a brand, sample data and motion. A layout has none of
+  them: no logo, no external asset, no chart library, "Your app" as the name.
+- **Where both galleries cover a subject, they answer different needs.** Login: the block is a branded card to embed,
+  the layout a whole page with single sign-on. Sign-up: one card in one step, or a page in two steps. Dashboard: the
+  sales panel of one shop, or an admin structure with filters over a table. Footers: a shop (columns) or documentation
+  (sitemap).
+- **The sample brands** are Fieldline (project work), Tramo (deploys), Harbor Roasters (coffee by post) and Saltworks
+  (an art centre). A new block takes one of them and says something concrete about it.
+- Drag and drop is left out of the kanban layout, and state handling out of the settings layout, because both are
+  behaviour: they belong in patterns.
+
 ## Installing with the CLI (`volt composition`, `volt starter`)
 
 The CLI ships the whole catalog. `scripts/generate-compositions.mjs` writes `cli/composition-registry.json`

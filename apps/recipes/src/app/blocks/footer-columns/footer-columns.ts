@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LmnGithubIcon, LmnMessageCircleIcon, LmnShareIcon } from 'lumen-icons';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   VoltAccordion,
   VoltAccordionContent,
   VoltAccordionItem,
   VoltAccordionTrigger,
-  VoltBadge,
+  VoltButton,
+  VoltInput,
   VoltNativeButton,
   VoltSeparator,
 } from 'volt';
@@ -19,15 +19,13 @@ interface Column {
 }
 
 /**
- * A full site footer: brand, four columns of links, a status line and the legal row.
+ * A shop footer: a newsletter field, what delivery costs, four columns of links and the legal row. For
+ * a documentation footer with a version and a status line, use the sitemap footer.
  *
- * Four columns of six links are 24 tap targets stacked on a phone, most of which nobody wants. So
- * below `@3xl` the columns become a Volt accordion — four headings, open the one you need — and from
- * `@3xl` up they are plain lists side by side. Both are rendered and the container query shows one,
- * which keeps the server render identical at every width and needs no resize listener. The hidden
- * copy is `display: none`, so it is out of the accessibility tree and the tab order.
+ * In a narrow footer the columns become an accordion. Both versions are in the page and the container
+ * query shows one of them, so the server renders the same HTML at every width.
  *
- * The status dot pulses gently; under reduced motion it is a still dot.
+ * To adapt it, fill `columns` and `delivery`, and send the address to your list from `subscribe`.
  */
 @Component({
   selector: 'app-footer-columns',
@@ -37,38 +35,53 @@ interface Column {
     VoltAccordionContent,
     VoltAccordionItem,
     VoltAccordionTrigger,
-    VoltBadge,
+    VoltButton,
+    VoltInput,
     VoltNativeButton,
     VoltSeparator,
-    LmnGithubIcon,
-    LmnMessageCircleIcon,
-    LmnShareIcon,
   ],
   template: `
     <footer class="@container border-t border-border bg-muted/30">
       <div class="mx-auto max-w-6xl px-4 py-14 @3xl:px-6">
-        <div class="grid gap-10 @3xl:grid-cols-[16rem_1fr]">
+        <div class="grid gap-10 @3xl:grid-cols-2 @3xl:gap-16">
           <div>
-            <a href="#" class="inline-flex items-center gap-2 font-semibold tracking-tight">
-              <span
-                class="grid h-7 w-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
-                aria-hidden="true"
-                >H</span
-              >
-              Harbor Roasters
-            </a>
-            <p class="mt-3 text-sm leading-6 text-muted-foreground">
-              Coffee roasted on Mondays and posted on Tuesdays, from a shed on the east quay.
-            </p>
-            <a
-              href="#"
-              class="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-            >
-              <span class="status h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-              Next roast: Monday
-            </a>
+            <p class="text-2xl font-semibold tracking-tight">Harbor Roasters</p>
+            <form class="mt-5 max-w-md" (submit)="subscribe($event)">
+              <label class="text-sm" for="shop-footer-email">
+                Hear about each roast on Friday
+              </label>
+              <div class="mt-2 flex gap-2">
+                <div class="flex-1">
+                  <volt-input
+                    [id]="'shop-footer-email'"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <volt-button type="submit" class="shrink-0">Subscribe</volt-button>
+              </div>
+              <p class="mt-2 min-h-5 text-sm text-muted-foreground" role="status">
+                @if (subscribed()) {
+                  Check your inbox to confirm the address.
+                }
+              </p>
+            </form>
           </div>
 
+          <dl class="divide-y divide-border self-start text-sm">
+            @for (option of delivery; track option.where) {
+              <div class="flex justify-between gap-4 py-2.5">
+                <dt>{{ option.where }}</dt>
+                <dd class="text-right text-muted-foreground">{{ option.terms }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+
+        <volt-separator class="my-10" />
+
+        <div>
           <!-- Narrow: one accordion. -->
           <volt-accordion type="single" collapsible class="@3xl:hidden">
             @for (column of columns; track column.title) {
@@ -113,46 +126,26 @@ interface Column {
         <div
           class="flex flex-col gap-4 text-sm text-muted-foreground @2xl:flex-row @2xl:items-center @2xl:justify-between"
         >
-          <p class="flex flex-wrap items-center gap-2">
-            © {{ year }} Harbor Roasters
-            <volt-badge variant="outline">Open Saturdays</volt-badge>
-          </p>
+          <p>© {{ year }} Harbor Roasters, East Quay 4. Open on Saturdays.</p>
           <div class="flex items-center gap-1">
             <a href="#" voltButton variant="ghost" size="sm" class="font-normal">Privacy</a>
             <a href="#" voltButton variant="ghost" size="sm" class="font-normal">Terms</a>
-            <volt-separator orientation="vertical" class="mx-1 h-5" />
-            <a href="#" voltButton variant="ghost" size="icon" aria-label="GitHub">
-              <lmn-github [size]="20" />
-            </a>
-            <a href="#" voltButton variant="ghost" size="icon" aria-label="Community forum">
-              <lmn-message-circle [size]="20" />
-            </a>
-            <a href="#" voltButton variant="ghost" size="icon" aria-label="RSS feed">
-              <lmn-share [size]="20" />
-            </a>
           </div>
         </div>
       </div>
     </footer>
   `,
-  styles: `
-    .status {
-      box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 60%, transparent);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .status {
-        animation: pulse 2.4s ease-out infinite;
-      }
-    }
-    @keyframes pulse {
-      to {
-        box-shadow: 0 0 0 6px transparent;
-      }
-    }
-  `,
 })
 export class FooterColumns {
   protected readonly year = new Date().getFullYear();
+
+  protected readonly subscribed = signal(false);
+
+  protected readonly delivery = [
+    { where: 'Letterbox, mainland', terms: 'Free, two days' },
+    { where: 'Islands', terms: '$4, four days' },
+    { where: 'Collect on Saturday', terms: 'Free, 10:00 to 14:00' },
+  ];
 
   protected readonly columns: readonly Column[] = [
     { title: 'Shop', links: ['This month', 'Single origin', 'Blends', 'Decaf', 'Equipment'] },
@@ -163,4 +156,9 @@ export class FooterColumns {
     { title: 'Help', links: ['Delivery', 'Returns', 'Grind guide', 'Your account', 'Contact'] },
     { title: 'Roastery', links: ['Visit us', 'Our growers', 'Cafés', 'Jobs', 'Journal'] },
   ];
+
+  protected subscribe(event: Event): void {
+    event.preventDefault();
+    this.subscribed.set(true);
+  }
 }

@@ -30,8 +30,7 @@ import {
  *   - Stale responses lose. Every search takes a ticket; a response only lands if its ticket is
  *     still the latest. Typing "an" then "ang" can finish as "ang", "an", and the list must still
  *     say "ang". (An AbortController is the same idea at the network layer; the ticket is what
- *     protects you when your data source cannot be aborted.) This lives in YOUR code on purpose:
- *     a UI atom should not own request policy.
+ *     protects you when your data source cannot be aborted.)
  *   - The selection is kept by id, in its own signal. New result arrays contain new objects, and
  *     a failed or empty search must not erase the person already chosen.
  *   - `(queryChange)` is the typed text only. Choosing an option writes its label back into the

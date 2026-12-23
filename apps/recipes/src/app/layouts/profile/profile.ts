@@ -33,15 +33,10 @@ interface ActivityEntry {
 }
 
 /**
- * Profile: an identity header over tabbed detail.
+ * Profile: a header that says who this is and holds the actions, over tabs that change the detail.
  *
- * The split is the whole idea. The header answers "who is this and what can I do about
- * them", and it stays put; the tabs answer "what do you want to know", and they are the
- * only thing that changes. Putting the actions inside a tab hides them two thirds of the
- * time, which is how you end up with three "Message" buttons.
- *
- * Tabs earn their place here — unlike on the settings layout — because these are views of
- * one subject rather than a growing list of unrelated sections.
+ * Keep the actions in the header, so they are reachable from every tab. Tabs suit a few views of one
+ * subject; for a growing list of sections, use the settings layout.
  */
 @Component({
   selector: 'app-profile-layout',

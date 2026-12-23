@@ -31,21 +31,12 @@ interface Message {
 }
 
 /**
- * Chat: three regions, three different scroll behaviours.
+ * Chat with three regions: the conversation list and the thread each scroll on their own, and the
+ * composer stays in place.
  *
- * That is the entire reason this layout is worth copying. The conversation list scrolls
- * on its own; the thread scrolls on its own and starts at the bottom, because a
- * conversation you open halfway up is a conversation you have to scroll before you can
- * read it; and the composer never moves, because a composer that scrolls away is one you
- * hunt for every time you want to reply.
- *
- * Each scrolling region is a flex child with `min-h-0`. Without it a flex item refuses to
- * shrink below its content, the panes grow instead of scrolling, and the composer is
- * pushed off the bottom of the screen.
- *
- * Scrolling the thread to the bottom happens in `afterNextRender`, which never runs on the
- * server — there is no scroll position to set during server rendering, and reaching for
- * the element there would fail.
+ * Every scrolling region is a flex child with `min-h-0`. Keep it: without it the panes grow instead of
+ * scrolling and the composer leaves the screen. The thread opens at its last message, from
+ * `afterNextRender`, so nothing runs on the server.
  */
 @Component({
   selector: 'app-chat-layout',

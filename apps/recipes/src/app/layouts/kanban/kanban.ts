@@ -14,21 +14,14 @@ interface Column {
 }
 
 /**
- * Kanban board: the two-axis scrolling problem, solved.
+ * Kanban board: the board scrolls sideways through its columns and each column scrolls its own cards.
  *
- * A board scrolls sideways through its columns, and each column scrolls its own cards
- * vertically. Getting that wrong is the usual failure — one scroll container for
- * everything, so the header scrolls away and a long column drags the whole board with it.
+ * The board is a horizontally scrolling row of fixed-width columns. In each column only the card list
+ * scrolls, with `min-h-0` so it can shrink; the column's header and footer sit outside that list and
+ * stay in view.
  *
- * The arrangement that works: the board is a horizontally scrolling flex row of
- * fixed-width columns; each column is a flex column whose card list is the only part that
- * scrolls, with `min-h-0` so it can actually shrink below its content. Column headers and
- * footers stay put because they are outside that scroller.
- *
- * No drag and drop here on purpose. That is a behaviour with real decisions in it —
- * pointer versus keyboard, where a dropped card lands, what gets announced — and burying
- * a particular answer inside a layout would make it the wrong starting point for anyone
- * who needs a different one.
+ * There is no drag and drop. If you add it, decide first how the keyboard moves a card and what a
+ * screen reader hears.
  */
 @Component({
   selector: 'app-kanban-layout',

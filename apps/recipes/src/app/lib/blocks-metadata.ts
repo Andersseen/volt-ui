@@ -598,12 +598,12 @@ const CATALOG_BLOCKS = [
     category: 'auth',
     taglineKey: 'blocks.items.login.tagline',
     motionKey: 'blocks.items.login.motion',
-    frame: { fit: 'crop', width: 1120 },
+    frame: { fit: 'crop', width: 1000 },
     atoms: [
+      { name: 'VoltCard', path: '/docs/components/card' },
       { name: 'VoltFormField', path: '/docs/components/form-field' },
       { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltButton', path: '/docs/components/button' },
-      { name: 'VoltAvatar', path: '/docs/components/avatar' },
     ],
   },
   {
@@ -722,8 +722,7 @@ const CATALOG_BLOCKS = [
     motionKey: 'blocks.items.footer.motion',
     frame: { fit: 'center', width: 1000 },
     atoms: [
-      { name: 'VoltInput', path: '/docs/components/input' },
-      { name: 'VoltButton', path: '/docs/components/button' },
+      { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltSeparator', path: '/docs/components/separator' },
     ],
   },
@@ -734,12 +733,12 @@ const CATALOG_BLOCKS = [
     category: 'footer',
     taglineKey: 'blocks.items.footerColumns.tagline',
     motionKey: 'blocks.items.footerColumns.motion',
-    frame: { fit: 'center', width: 1000 },
+    frame: { fit: 'center', width: 1100 },
     atoms: [
       { name: 'VoltAccordion', path: '/docs/components/accordion' },
-      { name: 'VoltSeparator', path: '/docs/components/separator' },
-      { name: 'VoltBadge', path: '/docs/components/badge' },
+      { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltButton', path: '/docs/components/button' },
+      { name: 'VoltSeparator', path: '/docs/components/separator' },
     ],
   },
 ] as const satisfies readonly BlockMetadata[];

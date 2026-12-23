@@ -23,12 +23,23 @@ describe('FooterColumns', () => {
     }
   });
 
-  it('names its icon-only links and prints the current year', async () => {
+  it('confirms a subscription in place, without navigating', async () => {
+    const { fixture } = await render(FooterColumns);
+    const submitted = new Event('submit', { bubbles: true, cancelable: true });
+
+    expect(screen.getByLabelText('Hear about each roast on Friday')).toBeInTheDocument();
+    (fixture.nativeElement as HTMLElement).querySelector('form')!.dispatchEvent(submitted);
+    await fixture.whenStable();
+
+    expect(submitted.defaultPrevented).toBe(true);
+    expect(screen.getByRole('status')).toHaveTextContent(/check your inbox/i);
+  });
+
+  it('says what delivery costs and prints the current year', async () => {
     await render(FooterColumns);
 
-    for (const name of ['GitHub', 'Community forum', 'RSS feed']) {
-      expect(screen.getByRole('link', { name })).toBeInTheDocument();
-    }
+    expect(screen.getByText('Islands')).toBeInTheDocument();
+    expect(screen.getByText('$4, four days')).toBeInTheDocument();
     expect(
       screen.getByText(new RegExp(`© ${new Date().getFullYear()} Harbor Roasters`))
     ).toBeTruthy();

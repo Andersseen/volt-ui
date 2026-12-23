@@ -42,8 +42,7 @@ import {
  * RECIPE — Data table with loading, sort, filter, pagination, empty and error states.
  *
  * Volt gives you the table's structure and styling. Everything that makes a list *behave* is a
- * few signals here, and that is the point: there is no `VoltDataTable`, because the logic is
- * small, specific to your data, and yours to change.
+ * few signals here, yours to change.
  *
  * Read the template top to bottom as a state machine:
  *
