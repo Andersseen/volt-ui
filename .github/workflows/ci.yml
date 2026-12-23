@@ -173,6 +173,10 @@ jobs:
       - name: Check the package entry points together
         run: pnpm check:package-entries
 
+      # Bundle weight per scenario; fails when a one-engine application ships the other engine.
+      - name: Measure bundles and check engine isolation
+        run: pnpm check:bundles
+
       # The commands the READMEs and guides give, run in clean Angular 21.2 and 22 projects.
       - name: Check documented install commands
         run: pnpm check:install-commands --no-build
