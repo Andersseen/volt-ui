@@ -129,14 +129,26 @@ export class ExampleComponent {}
 
 ### Copy-and-own mode
 
-Initialize a local UI folder, then add components:
+The application needs Tailwind CSS v4. Initialize a local UI folder, then add components and a theme:
 
 ```bash
 # Scaffold ./src/app/ui
 npx @voltui/cli init
 
-# Add components (dependencies are copied automatically)
-npx @voltui/cli add button card dialog
+# Add components (dependencies are copied automatically) and install the packages they import
+npx @voltui/cli add button card dialog --install
+
+# Copy the default theme into ./src/styles/volt
+npx @voltui/cli theme add volt-sharp
+```
+
+The CLI never edits your stylesheet. Import the theme after Tailwind; without it the components have
+no colours:
+
+```css
+/* src/styles.css */
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
 ```
 
 Use the copied components from your app:
@@ -148,7 +160,7 @@ import { UiButton } from './ui/button';
 @Component({
   selector: 'app-example',
   imports: [UiButton],
-  template: `<button uiButton type="submit">Save</button>`,
+  template: `<ui-button type="submit">Save</ui-button>`,
 })
 export class ExampleComponent {}
 ```

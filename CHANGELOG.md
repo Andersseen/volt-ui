@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **CLI: `volt init` and `volt add` say when no stylesheet loads a Volt theme,** with the command and the exact `@import` line.
+  Your files are not edited and the exit status does not change.
+- **Docs:** the README's copy-and-own example renders a styled button. CI now rejects a published example with an unused
+  component import (NG8113).
+
 ## [1.10.0] - 2026-12-23
 
 ### Production hardening (`@voltui/components`, minor; `@voltui/cli`, minor)

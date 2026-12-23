@@ -25,6 +25,7 @@ const { DiffError, diffComponents, formatReport } = require('../lib/diff');
 const { ProvenanceError } = require('../lib/provenance');
 const { runCompositionCommand } = require('../lib/composition-cli');
 const { runThemeCommand } = require('../lib/theme-cli');
+const { themeNotice } = require('../lib/theme-setup');
 const {
   installBlockers,
   describeEntry,
@@ -203,6 +204,12 @@ function printDependencies(plan) {
   entries.forEach(entry => console.log(`  ${describeEntry(entry)}`));
 }
 
+/** Says so when no stylesheet loads a theme: the copy would render unstyled. Never fails a command. */
+function printThemeNotice(project) {
+  const notice = themeNotice(project.packageDir || process.cwd());
+  if (notice) console.log(`\n${notice}`);
+}
+
 function addCommand(plan, displayDir, extra = '') {
   return `volt add ${plan.requested.join(' ')} --path=${displayDir}${extra}${
     plan.base !== DEFAULT_BASE ? ` --base=${plan.base}` : ''
@@ -259,6 +266,7 @@ function runAdd({ componentNames, targetDir, displayDir, manifest, project, sele
           : '\n🔎 Runtime dependencies would be installed: nothing — every package is already installed in range.'
       );
     }
+    printThemeNotice(project);
     return;
   }
 
@@ -326,6 +334,7 @@ function runAdd({ componentNames, targetDir, displayDir, manifest, project, sele
           `     ${manual}`
       );
     }
+    printThemeNotice(project);
     return;
   }
   if (assessment.incompatible.length > 0 || assessment.missingAngular.length > 0) {
@@ -341,6 +350,7 @@ function runAdd({ componentNames, targetDir, displayDir, manifest, project, sele
     console.log(`  ${plan.installCommand}`);
     console.log(`\n  Or run: ${addCommand(plan, displayDir, ' --install')}`);
   }
+  printThemeNotice(project);
 }
 
 function printHelp() {
@@ -596,6 +606,7 @@ async function main() {
     if (!tailwind.configured) {
       console.log(`\n${formatTailwindGuidance(tailwind)}`);
     }
+    printThemeNotice(project);
   } else if (command === 'list') {
     if (positionals.length > 0) {
       fail(
