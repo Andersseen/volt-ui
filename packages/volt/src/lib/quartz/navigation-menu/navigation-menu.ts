@@ -9,6 +9,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NavigationMenuDirective } from '@quartz-headless/primitives';
+import type { OverlayPlacement } from '@quartz-headless/core';
 import { overrideQuartzInput } from '../../quartz-ids';
 import { cn } from '../../utils';
 import {
@@ -19,7 +20,7 @@ import {
 
 /** What a trigger contributes to its submenu's overlay, read when that submenu opens. */
 export interface VoltNavigationMenuPanelOptions {
-  readonly placement: () => string;
+  readonly placement: () => OverlayPlacement;
   readonly offset: () => number;
   readonly flip: () => boolean;
 }
