@@ -34,6 +34,8 @@ export interface VoltVirtualSource {
 /** Implemented by the list hosts that accept a `volt-virtual-options`. */
 export interface VoltVirtualHost {
   setVirtualSource(source: VoltVirtualSource | null): void;
+  /** Rows to keep mounted outside the window, for an engine that reads a row's state from the DOM. */
+  pinnedRows?(): readonly number[];
 }
 
 export const VOLT_VIRTUAL_HOST = new InjectionToken<VoltVirtualHost | null>('VOLT_VIRTUAL_HOST');
@@ -41,6 +43,8 @@ export const VOLT_VIRTUAL_HOST = new InjectionToken<VoltVirtualHost | null>('VOL
 /** How large the whole list is when only some of its options are mounted, else null. */
 export interface VoltVirtualCollection {
   virtualSize(): number | null;
+  /** The engine's own number for the option at `index`, when it does not count disabled rows. */
+  optionNumber?(index: number): number;
 }
 
 export const VOLT_VIRTUAL_COLLECTION = new InjectionToken<VoltVirtualCollection>(
@@ -69,26 +73,15 @@ interface VirtualRow {
   readonly index: number;
 }
 
-/**
- * The rows to mount: the window the viewport shows, plus the disabled rows at either end and the
- * first and last enabled ones, so a jump to Home or End knows which rows it may not land on.
- */
-export function virtualRows(
+/** The rows to mount: the window the viewport shows, plus the few the host asks to keep. */
+function virtualRows(
   items: readonly unknown[],
   start: number,
   end: number,
-  disabled: (item: unknown) => boolean
+  pinned: readonly number[]
 ): VirtualRow[] {
-  const indexes = new Set<number>();
+  const indexes = new Set<number>(pinned.filter(index => index < items.length));
   for (let index = start; index < end; index++) indexes.add(index);
-  for (let index = 0; index < items.length; index++) {
-    indexes.add(index);
-    if (!disabled(items[index])) break;
-  }
-  for (let index = items.length - 1; index >= 0; index--) {
-    indexes.add(index);
-    if (!disabled(items[index])) break;
-  }
   return [...indexes].sort((a, b) => a - b).map(index => ({ item: items[index], index }));
 }
 
@@ -157,6 +150,7 @@ export class VoltVirtualOptions implements VoltVirtualSource {
 
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly injector = inject(Injector);
+  private readonly host = inject(VOLT_VIRTUAL_HOST, { optional: true });
   private readonly offset = signal(0);
 
   protected readonly totalHeight = computed(() => this.items().length * this.itemSize());
@@ -167,16 +161,15 @@ export class VoltVirtualOptions implements VoltVirtualSource {
     const top = Math.min(this.offset(), Math.max(0, this.totalHeight() - this.viewportHeight()));
     const start = Math.max(0, Math.floor(top / size) - this.overscan());
     const end = Math.min(count, Math.ceil((top + this.height()) / size) + this.overscan());
-    return virtualRows(this.items(), start, end, this.itemDisabled());
+    return virtualRows(this.items(), start, end, this.host?.pinnedRows?.() ?? []);
   });
 
   protected readonly key = voltOptionKey;
 
   constructor() {
-    const host = inject(VOLT_VIRTUAL_HOST, { optional: true });
-    host?.setVirtualSource(this);
+    this.host?.setVirtualSource(this);
     const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => host?.setVirtualSource(null));
+    destroyRef.onDestroy(() => this.host?.setVirtualSource(null));
     // A list that is taken out of the document and put back (a popup reopening) comes back
     // scrolled to the top: restore the offset the rows were rendered for.
     afterNextRender(() => {

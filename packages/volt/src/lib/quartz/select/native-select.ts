@@ -1,4 +1,11 @@
-import { booleanAttribute, computed, Directive, input } from '@angular/core';
+import {
+  booleanAttribute,
+  computed,
+  Directive,
+  input,
+  type AfterContentChecked,
+} from '@angular/core';
+import { injectReplacementCheck } from '../../form-control-state';
 import { injectVoltInteractions } from '../../interactions';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
@@ -29,7 +36,7 @@ import { injectVoltFormControl, statusAttributes } from '../form-field/form-fiel
     '[attr.data-disabled]': "isDisabled() ? '' : null",
   },
 })
-export class VoltNativeSelect {
+export class VoltNativeSelect implements AfterContentChecked {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly class = input<string>('');
   /** The element's id; generated when omitted, so `<volt-label>` and `<label for>` can name it. */
@@ -38,6 +45,7 @@ export class VoltNativeSelect {
   private readonly generatedId = injectVoltId('volt-native-select');
   protected readonly controlId = computed(() => this.id() || this.generatedId);
   protected readonly formControl = injectVoltFormControl(() => this.controlId());
+  private readonly checkReplacement = injectReplacementCheck(this.formControl.directive);
   protected readonly status = computed(() => statusAttributes(this.formControl.status()));
   protected readonly isDisabled = computed(
     () => this.disabled() || !!this.formControl.status().disabled
@@ -57,5 +65,9 @@ export class VoltNativeSelect {
       focusVisible: true,
       disabled: this.isDisabled,
     });
+  }
+
+  ngAfterContentChecked(): void {
+    this.checkReplacement();
   }
 }

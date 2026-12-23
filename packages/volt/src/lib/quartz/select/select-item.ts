@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  numberAttribute,
 } from '@angular/core';
 import { SelectDirective, SelectOptionDirective } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
@@ -57,7 +58,9 @@ export class VoltSelectItem {
   readonly value = input<unknown>(undefined);
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Position in the whole collection. Needed only when the list is virtualized. */
-  readonly index = input<number | undefined>(undefined);
+  readonly index = input<number | undefined, unknown>(undefined, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
 
   private readonly select = inject(VOLT_VIRTUAL_HOST, { optional: true }) as VoltSelect | null;
   private readonly quartz = inject<SelectDirective<unknown>>(SelectDirective, { optional: true });

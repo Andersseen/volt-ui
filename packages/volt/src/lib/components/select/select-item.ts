@@ -5,6 +5,7 @@ import {
   input,
   computed,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { NgpSelectOption } from 'ng-primitives/select';
 import { forwardClassFromHost } from '../../host-forwarding';
@@ -21,7 +22,7 @@ import type { VoltSelect } from './select';
       ngpSelectOption
       [ngpSelectOptionValue]="value()"
       [ngpSelectOptionDisabled]="disabled()"
-      [ngpSelectOptionIndex]="index()"
+      [ngpSelectOptionIndex]="number()"
       [attr.aria-posinset]="position()"
       [attr.aria-setsize]="size()"
       [attr.aria-disabled]="disabled() ? 'true' : null"
@@ -51,10 +52,16 @@ export class VoltSelectItem {
   private readonly select = inject(VOLT_VIRTUAL_HOST, { optional: true }) as VoltSelect | null;
   readonly value = input<unknown>(undefined);
   /** Position in the whole collection. Needed only when the list is virtualized. */
-  readonly index = input<number | undefined>(undefined);
+  readonly index = input<number | undefined, unknown>(undefined, {
+    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+  });
   protected readonly position = computed(() => {
     const index = this.index();
     return index === undefined ? null : index + 1;
+  });
+  protected readonly number = computed(() => {
+    const index = this.index();
+    return index === undefined ? undefined : (this.select?.optionNumber(index) ?? index);
   });
   protected readonly size = computed(() =>
     this.index() === undefined ? null : (this.select?.logicalSize() ?? null)

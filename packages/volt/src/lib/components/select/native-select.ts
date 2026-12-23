@@ -1,5 +1,13 @@
-import { booleanAttribute, computed, Directive, input } from '@angular/core';
+import {
+  booleanAttribute,
+  computed,
+  Directive,
+  input,
+  type AfterContentChecked,
+} from '@angular/core';
 import { NgpNativeSelect, provideNativeSelectState } from 'ng-primitives/select';
+import { injectFormControlState, injectReplacementCheck } from '../../form-control-state';
+import { syncNgpControlStatus } from '../../ngp-control-status';
 import { cn } from '../../utils';
 
 @Directive({
@@ -15,7 +23,7 @@ import { cn } from '../../utils';
     '[class]': 'classes()',
   },
 })
-export class VoltNativeSelect {
+export class VoltNativeSelect implements AfterContentChecked {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly class = input<string>('');
 
@@ -25,4 +33,15 @@ export class VoltNativeSelect {
       this.class()
     )
   );
+
+  private readonly formControlState = injectFormControlState();
+  private readonly checkReplacement = injectReplacementCheck(this.formControlState.directive);
+
+  constructor() {
+    syncNgpControlStatus(this.formControlState, this.disabled);
+  }
+
+  ngAfterContentChecked(): void {
+    this.checkReplacement();
+  }
 }
