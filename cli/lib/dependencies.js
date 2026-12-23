@@ -44,6 +44,12 @@ function requiredDependencies({ sources, manifest, base, defaultBase = 'ng-primi
       packages.add(spec.slice(0, spec.lastIndexOf('@')));
     }
   }
+  // The Angular packages those need as peers, at the application's version (see the manifest).
+  for (const name of packages) {
+    for (const peer of (runtime.packages[name] && runtime.packages[name].angular) || []) {
+      framework.add(peer);
+    }
+  }
   const packageList = [...packages].sort().map(name => {
     const meta = runtime.packages[name];
     return { name, range: meta ? meta.range : null, tested: meta ? meta.tested : null };

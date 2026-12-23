@@ -373,6 +373,20 @@ describe('--install policy', () => {
     expect(calls()[0].args).toContain('clsx@^2.0.0');
   });
 
+  it('adds the Angular peers of what the copy imports at the app version', () => {
+    // Button imports ng-primitives, whose peer @angular/cdk npm would add at its newest version:
+    // on Angular 21 that is CDK 22, and the install stops with ERESOLVE.
+    const old = join(root, 'angular-21');
+    angularApp(old);
+    write(join(old, 'package-lock.json'), '{}');
+    installed(old, '@angular/core', '21.2.14');
+    installed(old, '@angular/common', '21.2.14');
+    installed(old, '@angular/forms', '21.2.14');
+    const result = volt(old, ['add', 'button', '--install']);
+    expect(result.status, result.out).toBe(0);
+    expect(calls()[0].args).toContain('@angular/cdk@~21.2.0');
+  });
+
   it('adds a missing Angular package at the app version, never a newer Angular', () => {
     // Sidebar imports @angular/router, which this app does not have.
     const result = volt(app, ['add', 'sidebar', '--install']);

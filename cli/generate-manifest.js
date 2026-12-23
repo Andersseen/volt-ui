@@ -85,6 +85,18 @@ function installedVersion(pkg) {
   return null;
 }
 
+/**
+ * The Angular packages `pkg` needs beside it. A copy often imports none of them, yet they have to be
+ * in the application at its own major: npm adds a missing peer at its newest version (`@angular/cdk`
+ * 22 under Angular 21), whose own peers then stop the install.
+ */
+function angularPeers(pkg) {
+  const file = path.join(CHECKOUT, 'node_modules', pkg, 'package.json');
+  const { peerDependencies = {} } = JSON.parse(fs.readFileSync(file, 'utf-8'));
+  const names = Object.keys(peerDependencies).filter(name => name.startsWith('@angular/'));
+  return names.length ? { angular: names.sort() } : {};
+}
+
 class ManifestError extends Error {}
 
 /**
@@ -255,6 +267,7 @@ async function buildManifest() {
     packages[pkg] = {
       range: declared[pkg],
       tested,
+      ...angularPeers(pkg),
       ...(libPackage.peerDependencies?.[pkg] ? { peer: true } : {}),
       ...(optional[pkg]?.optional ? { optional: true } : {}),
     };
