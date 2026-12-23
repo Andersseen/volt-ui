@@ -144,6 +144,10 @@ jobs:
       - name: Compile every copyable example in both distribution modes
         run: pnpm check:examples
 
+      # `(country: Country) => country.name` in Select and Combobox, and the untyped code before it.
+      - name: Compile typed option callbacks against both entries
+        run: pnpm check:option-types
+
       - name: Compile what the MCP server hands an agent (both modes, both backends)
         run: pnpm check:mcp-examples
 

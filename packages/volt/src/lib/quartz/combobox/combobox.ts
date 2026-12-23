@@ -283,7 +283,7 @@ type VoltComboboxPlacement =
     <ng-template #defaultTemplate let-item>{{ itemLabel()(item) }}</ng-template>
   `,
 })
-export class VoltCombobox implements ControlValueAccessor {
+export class VoltCombobox<T = unknown> implements ControlValueAccessor {
   readonly class = input<string>('');
 
   protected readonly classes = computed(() => cn('block w-full', this.class()));
@@ -301,7 +301,7 @@ export class VoltCombobox implements ControlValueAccessor {
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
   readonly allowDeselect = input<boolean, unknown>(true, { transform: booleanAttribute });
-  readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
+  readonly compareWith = input<(a: T, b: T) => boolean>(Object.is);
   readonly dropdownPlacement = input<VoltComboboxPlacement>('bottom');
   readonly flip = input<VoltOverlayFlip | string>(true);
   /** Element (or selector) the popup is rendered into; `'body'` is Quartz's own layer. */
@@ -320,7 +320,7 @@ export class VoltCombobox implements ControlValueAccessor {
    * The options to show. With `filterMode="local"` (default) they are narrowed by `itemLabel` as
    * the user types. With `"manual"` they are rendered exactly as supplied.
    */
-  readonly items = input<unknown[]>([]);
+  readonly items = input<T[]>([]);
   /**
    * Who narrows `items` while the user types.
    *
@@ -347,12 +347,12 @@ export class VoltCombobox implements ControlValueAccessor {
    */
   readonly queryChange = output<string>();
   readonly placeholder = input<string>('Select...');
-  readonly itemLabel = input<(item: unknown) => string>(item =>
+  readonly itemLabel = input<(item: T) => string>(item =>
     typeof item === 'string' ? item : String(item)
   );
-  readonly trackByFn = input<(index: number, item: unknown) => unknown>((_i, item) => item);
+  readonly trackByFn = input<(index: number, item: T) => unknown>((_i, item) => item);
   /** Items that are listed but cannot be chosen. */
-  readonly itemDisabled = input<(item: unknown) => boolean>(() => false);
+  readonly itemDisabled = input<(item: T) => boolean>(() => false);
   /**
    * Mount only the rows on screen, for long lists. Every row is `itemSize` pixels tall; values must
    * be unique. Variable heights, groups and remote pagination are not supported.
@@ -486,7 +486,7 @@ export class VoltCombobox implements ControlValueAccessor {
     if (chosen === undefined || chosen === null) return;
     if (this.virtual()) {
       const same = this.compareWith();
-      const item = this.filteredItems().find(option => same(chosen, option));
+      const item = this.filteredItems().find(option => same(chosen as T, option));
       if (item !== undefined) this.combobox().activateVirtualOption(voltOptionKey(item));
       return;
     }
@@ -549,7 +549,7 @@ export class VoltCombobox implements ControlValueAccessor {
 
   private getValueLabel(value: unknown): string {
     if (value === undefined || value === null) return '';
-    if (Array.isArray(value)) return value.map(item => this.itemLabel()(item)).join(', ');
-    return this.itemLabel()(value);
+    if (Array.isArray(value)) return value.map(item => this.itemLabel()(item as T)).join(', ');
+    return this.itemLabel()(value as T);
   }
 }

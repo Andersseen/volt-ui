@@ -131,7 +131,7 @@ import { injectVoltId } from '../../volt-ids';
     </ng-template>
   `,
 })
-export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
+export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtualHost {
   protected readonly select = inject<SelectDirective<unknown>>(SelectDirective, { self: true });
   protected readonly formControlState = injectFormControlState();
   /** Quartz numbers trigger ids with a module-level counter; this one is application-scoped. */
@@ -156,7 +156,7 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   /** Exposes `aria-required` on the trigger. With `formControl`/`ngModel` it also adds Angular's required validator. */
   readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
+  readonly compareWith = input<(a: T, b: T) => boolean>(Object.is);
   readonly dropdownPlacement = input<OverlayPlacement>('bottom-start');
   /** `true` / `false`, their string spellings, or fallback placements and edge padding. */
   readonly flip = input<VoltOverlayFlip | string>(true);
@@ -165,8 +165,8 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
   /** Scrolls a virtualized list to an index. A `volt-virtual-options` provides its own. */
   readonly scrollToOption = input<((index: number) => void) | undefined>(undefined);
   /** The whole collection, when only part of it is rendered. */
-  readonly allOptions = input<unknown[] | undefined>(undefined);
-  readonly displayWith = input<(value: unknown) => string>(value => String(value));
+  readonly allOptions = input<T[] | undefined>(undefined);
+  readonly displayWith = input<(value: T) => string>(value => String(value));
 
   private readonly virtualSource = signal<VoltVirtualSource | null>(null);
   private readonly logicalOptions = computed(
@@ -183,7 +183,7 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
       items: items.map(value => ({
         key: voltOptionKey(value),
         value,
-        label: label(value),
+        label: label(value as T),
         disabled: disabled?.(value) ?? false,
       })),
       scrollToIndex: (index: number) =>
@@ -268,10 +268,10 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
 
   protected displayValue(value: unknown): string {
     if (Array.isArray(value)) {
-      return value.map(item => this.displayWith()(item)).join(', ');
+      return value.map(item => this.displayWith()(item as T)).join(', ');
     }
 
-    return this.displayWith()(value);
+    return this.displayWith()(value as T);
   }
 
   private commit(value: unknown): void {

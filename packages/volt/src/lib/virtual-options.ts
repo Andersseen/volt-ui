@@ -24,10 +24,10 @@ import {
 } from '@angular/core';
 
 /** What a list host (`volt-select`, `volt-combobox`) reads from a virtual list inside it. */
-export interface VoltVirtualSource {
-  readonly items: Signal<readonly unknown[]>;
-  readonly itemLabel: Signal<((item: unknown) => string) | undefined>;
-  readonly itemDisabled: Signal<(item: unknown) => boolean>;
+export interface VoltVirtualSource<T = unknown> {
+  readonly items: Signal<readonly T[]>;
+  readonly itemLabel: Signal<((item: T) => string) | undefined>;
+  readonly itemDisabled: Signal<(item: T) => boolean>;
   scrollToIndex(index: number): void;
 }
 
@@ -130,9 +130,9 @@ function virtualRows(
     </div>
   `,
 })
-export class VoltVirtualOptions implements VoltVirtualSource {
+export class VoltVirtualOptions<T = unknown> implements VoltVirtualSource<T> {
   /** The whole collection, already filtered and ordered. Values must be unique. */
-  readonly items = input.required<readonly unknown[]>();
+  readonly items = input.required<readonly T[]>();
   /** Height of every row, in pixels. */
   readonly itemSize = input<number, unknown>(36, { transform: numberAttribute });
   /** Largest height of the scrolling area, in pixels. */
@@ -140,8 +140,8 @@ export class VoltVirtualOptions implements VoltVirtualSource {
   /** Rows mounted beyond each edge of the visible area. */
   readonly overscan = input<number, unknown>(4, { transform: numberAttribute });
   /** Text of an item, for typeahead over rows that are not mounted. */
-  readonly itemLabel = input<(item: unknown) => string>();
-  readonly itemDisabled = input<(item: unknown) => boolean>(() => false);
+  readonly itemLabel = input<(item: T) => string>();
+  readonly itemDisabled = input<(item: T) => boolean>(() => false);
 
   private readonly projected = contentChild(TemplateRef);
   /** For a component that renders this one and cannot project its template. */
@@ -167,7 +167,8 @@ export class VoltVirtualOptions implements VoltVirtualSource {
   protected readonly key = voltOptionKey;
 
   constructor() {
-    this.host?.setVirtualSource(this);
+    // The host reads values back from its engine, which does not type them.
+    this.host?.setVirtualSource(this as unknown as VoltVirtualSource);
     const destroyRef = inject(DestroyRef);
     destroyRef.onDestroy(() => this.host?.setVirtualSource(null));
     // A list that is taken out of the document and put back (a popup reopening) comes back

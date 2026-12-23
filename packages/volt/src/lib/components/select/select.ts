@@ -105,7 +105,7 @@ const HOST_CLASSES = 'block w-full';
     </ng-template>
   `,
 })
-export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
+export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtualHost {
   protected readonly formControlState = injectFormControlState();
 
   readonly placeholder = input('Select an option');
@@ -127,7 +127,7 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
   readonly multiple = input<boolean, unknown>(false, { transform: booleanAttribute });
   /** Exposes `aria-required` on the trigger. With `formControl`/`ngModel` it also adds Angular's required validator. */
   readonly required = input<boolean, unknown>(false, { transform: booleanAttribute });
-  readonly compareWith = input<(a: unknown, b: unknown) => boolean>(Object.is);
+  readonly compareWith = input<(a: T, b: T) => boolean>(Object.is);
   readonly dropdownPlacement = input<Placement>('bottom-start');
   readonly container = input<string | HTMLElement | null>('body');
   readonly flip = input<NgpFlipInput, NgpFlipInput>(true, {
@@ -139,8 +139,8 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
     },
   });
   readonly scrollToOption = input<((index: number) => void) | undefined>(undefined);
-  readonly allOptions = input<unknown[] | undefined>(undefined);
-  readonly displayWith = input<(value: unknown) => string>(value => String(value));
+  readonly allOptions = input<T[] | undefined>(undefined);
+  readonly displayWith = input<(value: T) => string>(value => String(value));
 
   private readonly virtualSource = signal<VoltVirtualSource | null>(null);
   /** What a `volt-virtual-options` in the popup holds, as ng-primitives has to see it. */
@@ -261,10 +261,10 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
 
   protected displayValue(value: unknown): string {
     if (Array.isArray(value)) {
-      return value.map(item => this.displayWith()(item)).join(', ');
+      return value.map(item => this.displayWith()(item as T)).join(', ');
     }
 
-    return this.displayWith()(value);
+    return this.displayWith()(value as T);
   }
 
   /** @internal Number of options in the virtualized collection. */
@@ -286,8 +286,8 @@ export class VoltSelect implements ControlValueAccessor, VoltVirtualHost {
     const value = this.value();
     const same = this.compareWith();
     if (value === undefined) return false;
-    if (!this.multiple()) return same(item, value);
-    return Array.isArray(value) && value.some(entry => same(item, entry));
+    if (!this.multiple()) return same(item as T, value as T);
+    return Array.isArray(value) && value.some(entry => same(item as T, entry as T));
   }
 
   /** @internal A `volt-virtual-options` inside the popup announces its collection. */

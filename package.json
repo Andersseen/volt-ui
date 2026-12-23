@@ -98,6 +98,7 @@
     "generate:behavior-matrix": "node scripts/generate-behavior-matrix.mjs",
     "build:all": "turbo run build",
     "typecheck:all": "turbo run typecheck",
+    "check:option-types": "node scripts/check-option-types.mjs",
     "check:examples": "node scripts/check-examples.mjs",
     "check:upgrade": "node scripts/check-upgrade.mjs",
     "check:mcp-examples": "node scripts/check-mcp-examples.mjs",

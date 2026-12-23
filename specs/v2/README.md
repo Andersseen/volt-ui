@@ -87,6 +87,16 @@ a terminar toda la hoja de ruta para entregar el arreglo del paso 1.
 la confianza sin ampliar el runtime. Si el mantenimiento disponible es escaso, detenerse
 ahí y evaluar uso real antes de empezar 4–6.
 
+## Cambios incompatibles anotados para la 2.0
+
+La API 1.x solo admite cambios aditivos. Lo que sigue está decidido como dirección, no hecho:
+
+- **Tipar `value` en Select y Combobox.** Las funciones y las colecciones ya usan el tipo del consumidor
+  (`VoltSelect<T>`, `VoltCombobox<T>`); `value` sigue siendo `unknown`. Tiparlo como `T | T[] | null` se probó y deja de
+  compilar código 1.x correcto: un `readonly string[]` en modo `multiple` y las lecturas o subclases que llaman a
+  `displayWith` con otro tipo. Además `(valueChange)` daría la unión, no `T`, porque un mismo componente sirve para
+  selección simple y múltiple. En la 2.0 conviene separar ambos modos antes de tiparlo.
+
 ## Instrucciones para el siguiente modelo
 
 > Lee `AGENTS.md`, `specs/GUARDRAILS.md`, `specs/v2/SDD.md` y el plan que te indique.
