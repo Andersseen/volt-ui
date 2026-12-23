@@ -618,7 +618,7 @@ import {
 export class MyComponent {
   readonly selected = new FormControl('banana', { nonNullable: true });
   private readonly labels: Record<string, string> = { apple: 'Apple', banana: 'Banana', carrot: 'Carrot' };
-  readonly labelOf = (value: string) => this.labels[value] ?? value;
+  readonly labelOf = (value: unknown) => this.labels[String(value)] ?? String(value);
 }`;
 
 export const SEPARATOR_USAGE = `import { Component } from '@angular/core';

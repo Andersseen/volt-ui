@@ -44,7 +44,7 @@ describe('usage examples', () => {
     await render(
       example(SELECT_USAGE, imports, {
         selected: new FormControl('banana', { nonNullable: true }),
-        labelOf: (value: string) => ({ banana: 'Banana' })[value] ?? value,
+        labelOf: (value: unknown) => (value === 'banana' ? 'Banana' : String(value)),
       })
     );
 
