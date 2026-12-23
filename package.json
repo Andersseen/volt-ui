@@ -114,6 +114,7 @@
     "i18n:snapshots": "node scripts/i18n-snapshots.mjs",
     "check:i18n-snapshots": "node scripts/i18n-snapshots.mjs check",
     "check:i18n-origin": "node scripts/check-i18n-origin.mjs",
+    "check:i18n-cache": "node scripts/check-i18n-cache.mjs",
     "check:workflows": "node scripts/check-workflows.mjs"
   },
   "lint-staged": {

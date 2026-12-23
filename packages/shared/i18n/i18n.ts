@@ -1,6 +1,7 @@
-import { createHttpMessageLoader, defineRemoteI18n } from '@etyma/core';
+import { createHttpMessageLoader, defineRemoteI18n, type MessageLoader } from '@etyma/core';
 import { injectI18n } from '@etyma/angular';
 
+import { storedCatalog } from './catalog-cache';
 import contract from './etyma.generated';
 import { catalogUrl, I18N_PROJECT } from './project';
 
@@ -24,7 +25,14 @@ export const LOCALE_SHORT: Readonly<Record<Locale, string>> = {
 
 // Translation content is owned by Glossa, not this repo. See AGENTS.md "Site copy and
 // translations" for the agent workflow (Glossa MCP) and how to refresh `etyma.generated.ts`.
-const remoteLoader = createHttpMessageLoader(catalogUrl);
+const fromGlossa = createHttpMessageLoader(catalogUrl);
+
+// On the server the middleware has already put the catalog in memory (catalog-cache.ts), so a render
+// never waits for Glossa. A browser has no such store: it hydrates from the page and asks Glossa only
+// when the visitor switches language. The dev server has none either, so an edit shows on reload.
+const remoteLoader: MessageLoader = async locale =>
+  (storedCatalog(locale) as Awaited<ReturnType<typeof fromGlossa>> | undefined) ??
+  fromGlossa(locale);
 
 export const appI18n = defineRemoteI18n({
   locales: LOCALES,

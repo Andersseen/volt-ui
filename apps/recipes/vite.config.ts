@@ -7,6 +7,7 @@ import { etymaRemoteContract, etymaRemoteValidation } from '@etyma/tooling/vite'
 import { defineConfig } from 'vite';
 import { doqPaths } from './src/doq.paths.ts';
 import { resolve } from 'path';
+import { catalogSnapshotModule } from '../../packages/shared/i18n/catalog-snapshot.ts';
 import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts';
 import { renamedSectionRouteRules } from '../../packages/shared/legacy-redirects.ts';
 import { RECIPES } from './src/app/lib/recipes-metadata.ts';
@@ -31,7 +32,7 @@ import {
 const APP = fileURLToPath(new URL('.', import.meta.url));
 const REPO = resolve(APP, '../..');
 
-export default defineConfig(() => ({
+export default defineConfig(({ command }) => ({
   root: APP,
   // Expose PUBLIC_* env vars to import.meta.env (not a Vite default prefix).
   envPrefix: ['VITE_', 'PUBLIC_'],
@@ -74,6 +75,8 @@ export default defineConfig(() => ({
       prerender: { routes: async () => doqPrerenderRoutes(doqPaths) },
       nitro: {
         preset: 'cloudflare-pages',
+        // The catalogs this deployment starts with (packages/shared/i18n/catalog-cache.ts).
+        virtual: catalogSnapshotModule(command),
         // The Patterns category was called Recipes: every old /recipes URL redirects, in every locale.
         routeRules: renamedSectionRouteRules({
           locales: I18N_PROJECT.locales,

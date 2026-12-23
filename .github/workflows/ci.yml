@@ -614,6 +614,11 @@ jobs:
           curl -sSf http://127.0.0.1:8790/__stats |
             node -e 'process.exit(JSON.parse(require("fs").readFileSync(0)).served > 0 ? 0 : 1)'
 
+      # A translation server that takes 4 s, then one that is down: every page still answers at once.
+      - name: No visit waits for the translation server
+        if: matrix.shard == 1
+        run: pnpm check:i18n-cache
+
       # The raw HTML a crawler receives: titles, canonical, hreflang, Open Graph, JSON-LD, robots,
       # sitemap and llms.txt, served by the same worker as production. Once is enough.
       - name: Check search metadata in the server-rendered HTML
@@ -677,6 +682,10 @@ jobs:
         run: |
           curl -sSf http://127.0.0.1:8790/__stats |
             node -e 'process.exit(JSON.parse(require("fs").readFileSync(0)).served > 0 ? 0 : 1)'
+
+      - name: No visit waits for the translation server
+        if: matrix.shard == 1
+        run: pnpm check:i18n-cache --app recipes
 
       # Once is enough.
       - name: Check search metadata in the server-rendered HTML
