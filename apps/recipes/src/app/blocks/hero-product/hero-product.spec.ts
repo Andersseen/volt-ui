@@ -25,8 +25,8 @@ describe('HeroProduct', () => {
     const secondary = vi.fn();
     await render(HeroProduct, { on: { primary, secondary } });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Start for free' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Book a demo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Create a project' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Read the docs' }));
 
     expect(primary).toHaveBeenCalledTimes(1);
     expect(secondary).toHaveBeenCalledTimes(1);

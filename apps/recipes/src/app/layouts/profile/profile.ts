@@ -65,12 +65,12 @@ interface ActivityEntry {
       <header class="border-b border-border px-6 py-8">
         <div class="mx-auto flex max-w-4xl flex-col gap-6 sm:flex-row sm:items-start">
           <volt-avatar class="h-20 w-20 shrink-0">
-            <volt-avatar-fallback class="text-xl">AL</volt-avatar-fallback>
+            <volt-avatar-fallback class="text-xl">NH</volt-avatar-fallback>
           </volt-avatar>
 
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-3">
-              <h1 class="text-2xl font-bold tracking-tight">Ada Lovelace</h1>
+              <h1 class="text-2xl font-bold tracking-tight">Noor Haddad</h1>
               <volt-badge variant="secondary">Admin</volt-badge>
             </div>
             <p class="mt-1 text-sm text-muted-foreground">
@@ -188,7 +188,7 @@ export class ProfileLayout {
   ];
 
   protected readonly contact: readonly Fact[] = [
-    { label: 'Email', value: 'ada@example.com' },
+    { label: 'Email', value: 'noor@example.com' },
     { label: 'Local time', value: 'Barcelona, 10:24' },
     { label: 'Reports to', value: 'Grace Hopper' },
   ];

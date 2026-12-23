@@ -96,7 +96,7 @@ export interface InvoicePage {
 export type FetchInvoices = (query: InvoiceQuery) => Promise<InvoicePage>;
 
 const DATA: Invoice[] = [
-  { id: 'INV-001', customer: 'Acme Corp', status: 'paid', amount: 250 },
+  { id: 'INV-001', customer: 'Alder & Sons', status: 'paid', amount: 250 },
   { id: 'INV-002', customer: 'Borealis Ltd', status: 'pending', amount: 150.5 },
   { id: 'INV-003', customer: 'Cinder Studio', status: 'overdue', amount: 350 },
   { id: 'INV-004', customer: 'Delta Works', status: 'paid', amount: 450 },

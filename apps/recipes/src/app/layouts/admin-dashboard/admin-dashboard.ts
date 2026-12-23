@@ -141,7 +141,7 @@ interface Order {
               A
             </span>
             @if (!sidebar.isCollapsed()) {
-              <span class="truncate text-sm font-semibold">Acme Admin</span>
+              <span class="truncate text-sm font-semibold">Your app</span>
             }
           </div>
         </volt-sidebar-header>

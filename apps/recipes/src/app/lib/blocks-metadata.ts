@@ -448,10 +448,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.logoCloud.tagline',
     motionKey: 'blocks.items.logoCloud.motion',
     frame: { fit: 'center', width: 940 },
-    atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
-      { name: 'VoltButton', path: '/docs/components/button' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'stats-band',
@@ -567,7 +564,6 @@ const CATALOG_BLOCKS = [
       { name: 'VoltInput', path: '/docs/components/input' },
       { name: 'VoltEmptyState', path: '/docs/components/empty-state' },
       { name: 'VoltCard', path: '/docs/components/card' },
-      { name: 'VoltBadge', path: '/docs/components/badge' },
       { name: 'VoltButton', path: '/docs/components/button' },
     ],
   },

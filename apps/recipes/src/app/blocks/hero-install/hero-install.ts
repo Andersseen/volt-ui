@@ -24,9 +24,9 @@ export interface HeroFact {
 const MANAGERS: readonly PackageManager[] = ['npm', 'pnpm', 'yarn', 'bun'];
 
 const DEFAULT_FACTS: readonly HeroFact[] = [
-  { value: '0', label: 'runtime deps' },
-  { value: 'SSR', label: 'zoneless ready' },
-  { value: '4 kB', label: 'gzipped' },
+  { value: '0', label: 'config files' },
+  { value: '41 s', label: 'median deploy' },
+  { value: '6 MB', label: 'one binary' },
 ];
 
 /** How long the copy button says "Copied" before it goes back to being a copy button. */
@@ -262,16 +262,16 @@ const COPIED_FOR_MS = 1800;
   `,
 })
 export class HeroInstall {
-  readonly eyebrow = input('v1.4 · Angular 21 and 22');
-  readonly headline = input('Motion for Angular that follows your');
+  readonly eyebrow = input('v1.4 · macOS, Linux and Windows');
+  readonly headline = input('Deploy from the terminal you already have');
   /** The last word of the headline, drawn in the brand gradient. */
-  readonly accent = input('state.');
+  readonly accent = input('open.');
   readonly description = input(
-    'Start with one attribute. Coordinate enter, exit and state changes when your interface needs more — native browser animations, zero runtime dependencies.'
+    'The first command links the folder. The second one ships it and prints the address.'
   );
   readonly primaryLabel = input('Get started');
-  readonly secondaryLabel = input('Explore demos');
-  readonly packageName = input('your-library');
+  readonly secondaryLabel = input('See a deploy log');
+  readonly packageName = input('your-cli');
   readonly facts = input<readonly HeroFact[]>(DEFAULT_FACTS);
 
   readonly primary = output<void>();

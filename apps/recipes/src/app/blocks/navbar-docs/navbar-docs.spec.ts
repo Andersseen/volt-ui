@@ -7,7 +7,7 @@ describe('NavbarDocs', () => {
     await render(NavbarDocs);
 
     const sections = screen.getByRole('navigation', { name: 'Sections' });
-    expect(within(sections).getByRole('link', { name: 'Components' })).toHaveAttribute(
+    expect(within(sections).getByRole('link', { name: 'Deploys' })).toHaveAttribute(
       'aria-current',
       'page'
     );

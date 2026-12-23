@@ -9,7 +9,7 @@ describe('LogoCloud', () => {
     const list = screen.getByRole('list', { name: 'Customers' });
     const logos = within(list).getAllByRole('listitem');
     expect(logos).toHaveLength(8);
-    expect(logos[0]).toHaveTextContent('Northwind');
+    expect(logos[0]).toHaveTextContent('Night Ferry');
     for (const logo of logos) {
       expect(logo.querySelector('[aria-hidden="true"]')).not.toBeNull();
     }

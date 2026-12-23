@@ -25,9 +25,9 @@ export interface AppAccount {
 
 const DEFAULT_DESTINATIONS: readonly AppDestination[] = [
   { id: 'overview', label: 'Overview', href: '#overview' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'reports', label: 'Reports', href: '#reports' },
-  { id: 'team', label: 'Team', href: '#team' },
+  { id: 'orders', label: 'Orders', href: '#orders' },
+  { id: 'roasts', label: 'Roasts', href: '#roasts' },
+  { id: 'subscribers', label: 'Subscribers', href: '#subscribers' },
 ];
 
 /**
@@ -160,11 +160,11 @@ const DEFAULT_DESTINATIONS: readonly AppDestination[] = [
   `,
 })
 export class NavbarApp {
-  readonly workspace = input('Northwind');
+  readonly workspace = input('Harbor Roasters');
   readonly destinations = input<readonly AppDestination[]>(DEFAULT_DESTINATIONS);
   /** The `id` of the current destination. */
   readonly current = input('overview');
-  readonly account = input<AppAccount | null>({ name: 'Ada Lovelace', email: 'ada@example.com' });
+  readonly account = input<AppAccount | null>({ name: 'Ines Ferreira', email: 'ines@example.com' });
 
   readonly destinationSelected = output<AppDestination>();
   /** `'open'` for the account button, `'sign-out'` from the mobile panel. The host decides what they do. */

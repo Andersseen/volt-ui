@@ -230,7 +230,7 @@ export class AdminStarter {
   protected readonly sidebar = inject(VoltSidebarService);
   private readonly apply = injectApplyAdminStarterTheme();
 
-  readonly workspace = input('Northwind');
+  readonly workspace = input('Harbor Roasters');
   readonly navigation = input<readonly AdminNavItem[]>(ADMIN_NAVIGATION);
   readonly account = input({ name: 'Avery Stone', initials: 'AS', role: 'Owner' });
 

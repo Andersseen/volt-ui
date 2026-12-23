@@ -9,7 +9,7 @@ import {
   LmnStarIcon,
   LmnZapIcon,
 } from 'lumen-icons';
-import { VoltBadge, VoltNativeButton } from 'volt';
+import { VoltNativeButton } from 'volt';
 
 // Sample content: the figures, names, quotes and prices in this file are invented.
 // Replace them with your own before you publish.
@@ -38,7 +38,6 @@ interface Customer {
   selector: 'app-logo-cloud',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    VoltBadge,
     VoltNativeButton,
     LmnZapIcon,
     LmnGlobeIcon,
@@ -52,10 +51,7 @@ interface Customer {
   template: `
     <section class="@container bg-background px-4 py-16 @3xl:px-6 @3xl:py-20">
       <div class="mx-auto max-w-5xl text-center">
-        <p class="text-sm font-medium text-muted-foreground">
-          Trusted by product teams at
-          <volt-badge variant="outline" class="ml-1 tabular-nums">2,000+ companies</volt-badge>
-        </p>
+        <p class="text-sm font-medium text-muted-foreground">Our coffee is on the counter at</p>
 
         <ul
           aria-label="Customers"
@@ -101,7 +97,7 @@ interface Customer {
           }
         </ul>
 
-        <a voltButton variant="link" href="#" class="mt-10">Read their stories</a>
+        <a voltButton variant="link" href="#" class="mt-10">Find the one nearest you</a>
       </div>
     </section>
   `,
@@ -127,13 +123,13 @@ interface Customer {
 })
 export class LogoCloud {
   protected readonly customers: readonly Customer[] = [
-    { name: 'Northwind', mark: 'zap', style: 'text-lg font-bold tracking-tight' },
-    { name: 'Globex', mark: 'globe', style: 'text-lg font-semibold uppercase tracking-widest' },
-    { name: 'Umbrella', mark: 'shield', style: 'text-lg font-medium' },
-    { name: 'Initech', mark: 'package', style: 'font-mono text-lg font-semibold' },
-    { name: 'Hooli', mark: 'sparkles', style: 'text-xl font-bold italic tracking-tight' },
-    { name: 'Stark', mark: 'star', style: 'text-lg font-black uppercase' },
-    { name: 'Soylent', mark: 'heart', style: 'font-serif text-xl' },
-    { name: 'Vandelay', mark: 'database', style: 'text-lg font-semibold tracking-tight' },
+    { name: 'Night Ferry', mark: 'zap', style: 'text-lg font-bold tracking-tight' },
+    { name: 'Meridian', mark: 'globe', style: 'text-lg font-semibold uppercase tracking-widest' },
+    { name: 'Keel & Co', mark: 'shield', style: 'text-lg font-medium' },
+    { name: 'Parcel', mark: 'package', style: 'font-mono text-lg font-semibold' },
+    { name: 'Low Tide', mark: 'sparkles', style: 'text-xl font-bold italic tracking-tight' },
+    { name: 'Lantern', mark: 'star', style: 'text-lg font-black uppercase' },
+    { name: 'Good Company', mark: 'heart', style: 'font-serif text-xl' },
+    { name: 'The Stacks', mark: 'database', style: 'text-lg font-semibold tracking-tight' },
   ];
 }

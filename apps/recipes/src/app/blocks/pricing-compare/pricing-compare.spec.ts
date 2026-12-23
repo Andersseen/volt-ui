@@ -31,12 +31,12 @@ describe('PricingCompare', () => {
         node.textContent?.trim()
       );
 
-    expect(highlighted()[0]).toContain('Team');
+    expect(highlighted()[0]).toContain('Studio');
 
-    await user.click(screen.getByRole('radio', { name: 'Scale' }));
+    await user.click(screen.getByRole('radio', { name: 'Company' }));
 
-    expect(highlighted()[0]).toContain('Scale');
+    expect(highlighted()[0]).toContain('Company');
     expect(host.querySelectorAll('volt-table-cell[data-highlight]')).toHaveLength(6);
-    expect(screen.getByRole('link', { name: 'Start with Scale' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Start with Company' })).toBeInTheDocument();
   });
 });

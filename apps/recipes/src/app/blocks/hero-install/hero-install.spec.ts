@@ -76,7 +76,7 @@ describe('HeroInstall', () => {
     await render(HeroInstall, { on: { primary, secondary } });
 
     await userEvent.click(screen.getByRole('button', { name: 'Get started' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Explore demos' }));
+    await userEvent.click(screen.getByRole('button', { name: 'See a deploy log' }));
 
     expect(primary).toHaveBeenCalledTimes(1);
     expect(secondary).toHaveBeenCalledTimes(1);

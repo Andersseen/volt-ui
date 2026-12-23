@@ -103,7 +103,7 @@ export class KanbanLayout {
     {
       title: 'Backlog',
       tasks: [
-        { title: 'Split the deploy pipeline per environment', tag: 'infra', assignee: 'AL' },
+        { title: 'Split the deploy pipeline per environment', tag: 'infra', assignee: 'NH' },
         { title: 'Audit the icon bundle size', tag: 'perf', assignee: 'MK' },
         { title: 'Document the rollback procedure', tag: 'docs', assignee: 'DO' },
       ],
@@ -111,7 +111,7 @@ export class KanbanLayout {
     {
       title: 'In progress',
       tasks: [
-        { title: 'Move the router to standalone APIs', tag: 'refactor', assignee: 'AL' },
+        { title: 'Move the router to standalone APIs', tag: 'refactor', assignee: 'NH' },
         { title: 'Add container queries to the footer', tag: 'ui', assignee: 'PR' },
       ],
     },
@@ -126,7 +126,7 @@ export class KanbanLayout {
       title: 'Done',
       tasks: [
         { title: 'Generate the version from package.json', tag: 'chore', assignee: 'IF' },
-        { title: 'Collapse blocks and layouts into one tab', tag: 'ui', assignee: 'AL' },
+        { title: 'Collapse blocks and layouts into one tab', tag: 'ui', assignee: 'NH' },
       ],
     },
   ];

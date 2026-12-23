@@ -112,7 +112,7 @@ interface Preference {
 
             <volt-form-field>
               <volt-label>Email</volt-label>
-              <volt-input type="email" value="ada@acme.com" />
+              <volt-input type="email" value="noor@example.com" />
               <volt-hint>Changing this sends a confirmation to the new address.</volt-hint>
             </volt-form-field>
 

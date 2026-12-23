@@ -49,10 +49,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         <span class="envelope" aria-hidden="true"><lmn-mail [size]="32" /></span>
 
         <div class="relative">
-          <h2 class="text-balance text-3xl font-bold tracking-tight">The Friday Field Notes</h2>
+          <h2 class="text-balance text-3xl font-bold tracking-tight">The roast list</h2>
           <p class="mt-3 text-muted-foreground">
-            One short email a week: what we shipped, what broke, and what we learned fixing it. Read
-            by 18,000 engineers.
+            One short email on Fridays: what we roasted, how we would brew it, and which bags are
+            nearly gone.
           </p>
         </div>
 

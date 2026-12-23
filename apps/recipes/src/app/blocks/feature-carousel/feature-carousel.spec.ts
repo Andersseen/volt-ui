@@ -30,7 +30,7 @@ const layOut = (track: HTMLElement, visibleCards: number) => {
   track.dispatchEvent(new Event('scroll'));
 };
 
-const track = () => screen.getByRole('region', { name: "Built for state. Here's why." });
+const track = () => screen.getByRole('region', { name: 'Start with the room you came for' });
 const front = () =>
   screen.getAllByRole('listitem').find(card => card.getAttribute('aria-current') === 'true');
 
@@ -51,18 +51,18 @@ describe('FeatureCarousel', () => {
     const previous = screen.getByRole('button', { name: 'Previous' });
 
     expect(previous).toBeDisabled();
-    expect(front()).toHaveTextContent('Signals in, motion out');
+    expect(front()).toHaveTextContent('The boiling house');
 
     await userEvent.click(next);
-    expect(front()).toHaveTextContent('Native browser animation');
+    expect(front()).toHaveTextContent('The store');
     expect(previous).toBeEnabled();
 
     await userEvent.click(next);
-    expect(front()).toHaveTextContent('Presence that owns lifetime');
+    expect(front()).toHaveTextContent('The north studio');
     expect(next).toBeDisabled();
 
     await userEvent.click(previous);
-    expect(front()).toHaveTextContent('Native browser animation');
+    expect(front()).toHaveTextContent('The store');
     expect(next).toBeEnabled();
   });
 
@@ -74,7 +74,7 @@ describe('FeatureCarousel', () => {
     region.scrollBy({ left: CARD_STEP * 3 });
     await fixture.whenStable();
 
-    expect(front()).toHaveTextContent('Safe on the server');
+    expect(front()).toHaveTextContent('The sea wall');
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
   });
 
@@ -91,10 +91,8 @@ describe('FeatureCarousel', () => {
     const learnMore = vi.fn();
     await render(FeatureCarousel, { on: { learnMore } });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Presence guide' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Who is working' }));
 
-    expect(learnMore).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Presence that owns lifetime' })
-    );
+    expect(learnMore).toHaveBeenCalledWith(expect.objectContaining({ title: 'The north studio' }));
   });
 });

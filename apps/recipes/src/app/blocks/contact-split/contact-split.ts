@@ -55,11 +55,11 @@ interface ContactMethod {
       <div class="mx-auto grid max-w-6xl gap-12 @4xl:grid-cols-[0.9fr_1.1fr] @4xl:gap-16">
         <div class="min-w-0">
           <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-            Tell us what you are building.
+            Bring a group, or book a room.
           </h2>
           <p class="mt-4 max-w-md text-balance text-lg text-muted-foreground">
-            A real person reads every message. If it is urgent, the phone number below is faster
-            than this form.
+            The front desk reads every message. If you are coming today, call: it is faster than
+            this form.
           </p>
 
           <dl class="mt-10 space-y-6">
@@ -108,7 +108,7 @@ interface ContactMethod {
               </span>
               <h3 class="mt-5 text-xl font-semibold tracking-tight">Message sent</h3>
               <p class="mt-2 max-w-xs text-sm text-muted-foreground">
-                Thanks — we reply to everything within one business day, usually sooner.
+                Thank you. The front desk will write back within two working days.
               </p>
               <volt-button variant="outline" class="mt-6" (click)="reset()">
                 Send another
@@ -119,11 +119,7 @@ interface ContactMethod {
               <div class="grid gap-5 @2xl:grid-cols-2">
                 <div class="field">
                   <label class="field-label" for="contact-name">Name</label>
-                  <volt-input
-                    [id]="'contact-name'"
-                    autocomplete="name"
-                    placeholder="Ada Lovelace"
-                  />
+                  <volt-input [id]="'contact-name'" autocomplete="name" placeholder="Noor Haddad" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="contact-email">Email</label>
@@ -131,7 +127,7 @@ interface ContactMethod {
                     [id]="'contact-email'"
                     type="email"
                     autocomplete="email"
-                    placeholder="ada@company.com"
+                    placeholder="noor@example.com"
                   />
                 </div>
               </div>
@@ -157,7 +153,7 @@ interface ContactMethod {
                 <volt-textarea
                   [id]="'contact-message'"
                   [rows]="6"
-                  placeholder="What are you working on, and what is in the way?"
+                  placeholder="The date, how many people, and anything we should prepare."
                 />
               </div>
 
@@ -271,9 +267,9 @@ export class ContactSplit {
   }
 
   protected readonly topics = [
-    { value: 'project', label: 'A new project' },
-    { value: 'audit', label: 'An audit or review' },
-    { value: 'support', label: 'Support on something we built' },
+    { value: 'school', label: 'A school visit' },
+    { value: 'room', label: 'Hiring a room' },
+    { value: 'access', label: 'Access and assistance' },
     { value: 'other', label: 'Something else' },
   ];
 
@@ -282,19 +278,19 @@ export class ContactSplit {
       icon: 'mail',
       label: 'Email',
       value: 'hello@example.com',
-      note: 'Answered within one business day.',
+      note: 'Answered within two working days.',
     },
     {
       icon: 'phone',
       label: 'Phone',
       value: '+34 900 000 000',
-      note: 'Weekdays, 9:00 to 18:00 CET.',
+      note: 'Wednesday to Sunday, 10:00 to 18:00.',
     },
     {
       icon: 'pin',
-      label: 'Office',
-      value: 'Carrer de Mallorca 401, Barcelona',
-      note: 'Visits by appointment.',
+      label: 'Address',
+      value: 'Saltworks, East Marsh Road 12',
+      note: 'Step-free entrance on the marsh side.',
     },
   ];
 

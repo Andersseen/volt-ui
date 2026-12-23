@@ -33,7 +33,7 @@ const DEFAULT_TASKS: readonly HeroProductTask[] = [
   { id: 'a', title: 'Review the migration plan', owner: 'Ana', done: true },
   { id: 'b', title: 'Ship the billing webhook', owner: 'Leo', done: false },
   { id: 'c', title: 'Write the rollout note', owner: 'Mira', done: false },
-  { id: 'd', title: 'Archive last sprint', owner: 'Ana', done: false },
+  { id: 'd', title: 'Watch the error rate for an hour', owner: 'Ana', done: false },
 ];
 
 /**
@@ -69,12 +69,12 @@ const DEFAULT_TASKS: readonly HeroProductTask[] = [
 
       <div class="relative mx-auto max-w-6xl">
         <div class="enter mx-auto max-w-2xl text-center">
-          <volt-badge variant="outline" class="border-primary/30 text-primary">
-            {{ eyebrow() }}
-          </volt-badge>
-          <h1
-            class="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight @2xl:text-6xl"
-          >
+          @if (eyebrow()) {
+            <volt-badge variant="outline" class="mb-6 border-primary/30 text-primary">
+              {{ eyebrow() }}
+            </volt-badge>
+          }
+          <h1 class="text-balance text-4xl font-bold leading-[1.05] tracking-tight @2xl:text-6xl">
             {{ headline() }}
           </h1>
           <p class="mx-auto mt-5 max-w-xl text-balance text-lg leading-8 text-muted-foreground">
@@ -106,7 +106,7 @@ const DEFAULT_TASKS: readonly HeroProductTask[] = [
           <div class="flex items-center justify-between gap-4 border-b border-border px-5 py-3">
             <div class="flex items-center gap-2">
               <span class="live h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-              <p class="text-sm font-medium">Sprint board</p>
+              <p class="text-sm font-medium">Release 48</p>
             </div>
             <volt-toggle-group
               type="single"
@@ -199,13 +199,14 @@ const DEFAULT_TASKS: readonly HeroProductTask[] = [
   `,
 })
 export class HeroProduct {
-  readonly eyebrow = input('Now in public beta');
-  readonly headline = input('Plan the sprint where the work already is.');
+  /** A short line above the headline. Empty hides it. */
+  readonly eyebrow = input('');
+  readonly headline = input('What is left before release 48 goes out.');
   readonly description = input(
-    'One board for tasks, owners and progress. Everything below is live — try it.'
+    'Tramo keeps the checks, their owners and the deploy on one list. This one works: tick something off.'
   );
-  readonly primaryLabel = input('Start for free');
-  readonly secondaryLabel = input('Book a demo');
+  readonly primaryLabel = input('Create a project');
+  readonly secondaryLabel = input('Read the docs');
   readonly tasks = model<readonly HeroProductTask[]>(DEFAULT_TASKS);
 
   readonly primary = output<void>();
