@@ -7,6 +7,9 @@ import { signal, type Type } from '@angular/core';
 import { BackendStore } from '@shared/services/backend-choice';
 import { BadgeDemo } from '../../demos/badge.demo';
 import { SwitchDemo } from '../../demos/switch.demo';
+// Loaded with this file, so the lazy `import()` under test resolves from the module cache: what the
+// first test measures is the swap, not how long this machine takes to transform the Quartz entry.
+import '../../demos/quartz/switch.demo';
 import { BackendDemo } from './backend-demo';
 import {
   QUARTZ_DEMO_REGISTRY,
@@ -42,15 +45,10 @@ describe('app-backend-demo', () => {
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
 
     TestBed.inject(BackendStore).set('quartz');
-    // The Quartz host is fetched with `import()` the first time: the wait is a module load, which
-    // takes longer than waitFor's default second on a runner that instruments for coverage.
-    await waitFor(
-      () => {
-        fixture.detectChanges();
-        expect(demo(container)).toHaveAttribute('data-demo-engine', 'quartz');
-      },
-      { timeout: 10_000 }
-    );
+    await waitFor(() => {
+      fixture.detectChanges();
+      expect(demo(container)).toHaveAttribute('data-demo-engine', 'quartz');
+    });
 
     // One host at a time: the previous engine's is gone, with everything it owned.
     expect(container.querySelector('app-switch-live-demo')).toBeNull();

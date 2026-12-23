@@ -68,6 +68,19 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
   return `https://images.unsplash.com/${src}?auto=format&fit=crop&q=75&w=${width ?? 1200}`;
 }
 
+/** Settles when the image can be painted; rejects when it cannot. `decode()` is not everywhere. */
+async function decoded(image: HTMLImageElement, signal: AbortSignal): Promise<void> {
+  if (typeof image.decode === 'function') return image.decode();
+  if (image.complete && image.naturalWidth > 0) return;
+  return new Promise((resolve, reject) => {
+    image.addEventListener('load', () => resolve(), { once: true, signal });
+    image.addEventListener('error', () => reject(new Error('The photo did not load')), {
+      once: true,
+      signal,
+    });
+  });
+}
+
 /** Spring constants for the photo's trip across: firm, barely overshooting. */
 const STIFFNESS = 230;
 const DAMPING = 30;
@@ -339,7 +352,7 @@ export class SwapStory {
     const stage = this.stage().nativeElement;
     const frame = this.frame().nativeElement;
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    let decoded = false;
+    let painted = false;
     let wide = false;
     let pending: number | undefined;
 
@@ -398,7 +411,7 @@ export class SwapStory {
       if (pending === undefined) pending = requestAnimationFrame(measure);
     };
     const update = () => {
-      const ready = decoded && wide && motion.matches;
+      const ready = painted && wide && motion.matches;
       if (ready && !this.ready()) {
         // Start where the reader already is, without a trip across.
         this.ready.set(true);
@@ -416,26 +429,30 @@ export class SwapStory {
       update();
       schedule();
     };
-    fit();
     const resize = new ResizeObserver(fit);
-    resize.observe(section);
-    motion.addEventListener('change', update);
-    window.addEventListener('scroll', schedule, { passive: true });
-
-    void Promise.allSettled(
-      Array.from(stage.querySelectorAll('img'), image => image.decode())
-    ).then(results => {
-      if (this.destroyRef.destroyed) return;
-      decoded = results.every(result => result.status === 'fulfilled');
-      update();
-    });
-
+    const destroyed = new AbortController();
+    // Registered before anything starts, so a step that fails leaves nothing behind.
     this.destroyRef.onDestroy(() => {
+      destroyed.abort();
       if (pending !== undefined) cancelAnimationFrame(pending);
       if (springFrame !== undefined) cancelAnimationFrame(springFrame);
       resize.disconnect();
       motion.removeEventListener('change', update);
       window.removeEventListener('scroll', schedule);
+    });
+
+    fit();
+    resize.observe(section);
+    motion.addEventListener('change', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+
+    const photos = Array.from(stage.querySelectorAll('img'), image =>
+      decoded(image, destroyed.signal)
+    );
+    void Promise.allSettled(photos).then(results => {
+      if (destroyed.signal.aborted) return;
+      painted = results.every(result => result.status === 'fulfilled');
+      update();
     });
   }
 }

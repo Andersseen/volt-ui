@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -80,7 +80,7 @@ import {
             <volt-input
               type="search"
               class="h-11 pl-9"
-              [value]="query().text"
+              [value]="searchText()"
               (valueChange)="update({ text: $event })"
               [placeholder]="t('recipes.browser.searchPlaceholder')"
               [aria-label]="t('recipes.browser.searchLabel')"
@@ -266,6 +266,14 @@ export class CatalogBrowser {
     const params = this.params();
     return params ? readQuery(params, this.groups()) : EMPTY_QUERY;
   });
+  /**
+   * What the visitor typed and the URL does not show yet. Each keystroke navigates, and without
+   * this a navigation that lands late writes its older text back over the newer one.
+   */
+  private readonly typed = signal<string | null>(null);
+  protected readonly searchText = computed(() => this.typed() ?? this.query().text);
+  private navigations = 0;
+
   protected readonly filtered = computed(() => isFiltered(this.query()));
 
   protected readonly results = computed(() =>
@@ -290,29 +298,33 @@ export class CatalogBrowser {
     }));
   });
 
-  protected update(change: Partial<CatalogQuery>): void {
-    void this.router.navigate([], {
+  protected async update(change: Partial<CatalogQuery>): Promise<void> {
+    if (change.text !== undefined) this.typed.set(change.text);
+    const navigation = ++this.navigations;
+    await this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: toParams({ ...this.query(), ...change }),
+      queryParams: toParams({ ...this.query(), text: this.searchText(), ...change }),
       // Typing should not leave one history entry per keystroke.
       replaceUrl: change.text !== undefined,
       // A filter changes the results, not the page: stay where the visitor is.
       scroll: 'manual',
     });
+    // The URL has caught up with the last change: from here it decides again.
+    if (navigation === this.navigations) this.typed.set(null);
   }
 
   protected filterBy(value: readonly string[]): void {
     const group = value[0];
-    if (group) this.update({ group: group === 'all' ? '' : group });
+    if (group) void this.update({ group: group === 'all' ? '' : group });
   }
 
   protected sortBy(value: readonly string[]): void {
     const sort = value[0] as CatalogSort | undefined;
-    if (sort) this.update({ sort });
+    if (sort) void this.update({ sort });
   }
 
   protected clear(): void {
-    this.update({ text: '', group: '' });
+    void this.update({ text: '', group: '' });
   }
 
   private describe(entry: CatalogEntry) {

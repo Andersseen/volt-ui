@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { render, screen, within } from '@testing-library/angular';
+import { render, screen, waitFor, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { entriesOf, groupsOf } from '../../lib/catalog';
@@ -89,6 +89,30 @@ describe('CatalogBrowser', () => {
     );
     expect(router.url).toBe('/?q=switch');
     expect(status()).toHaveTextContent(`Showing ${withSwitch.length} of`);
+  });
+
+  it('keeps what is typed while earlier searches are still navigating', async () => {
+    const { fixture, router } = await listing();
+    const box = screen.getByRole<HTMLInputElement>('searchbox', { name: 'Search the catalog' });
+    // A slow device: every navigation settles well after the next keystroke.
+    const navigate = router.navigate.bind(router);
+    vi.spyOn(router, 'navigate').mockImplementation(async (...args) => {
+      await new Promise(resolve => setTimeout(resolve, 30));
+      return navigate(...args);
+    });
+
+    await userEvent.type(box, 'switch', { delay: 20 });
+    expect(box).toHaveValue('switch');
+    // A category picked before the search has landed keeps the search.
+    await userEvent.click(screen.getByRole('radio', { name: /^Backgrounds/ }));
+    await waitFor(() => expect(router.url).toBe('/?q=switch&category=backgrounds'));
+    await fixture.whenStable();
+    expect(box).toHaveValue('switch');
+
+    // The address still decides: going to another view replaces the text.
+    await router.navigateByUrl('/?q=pricing');
+    await fixture.whenStable();
+    expect(box).toHaveValue('pricing');
   });
 
   it('says so when nothing matches, and clears back to everything', async () => {
