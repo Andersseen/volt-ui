@@ -60,7 +60,8 @@ export class EditorLoaderService {
         reject(new Error(`Failed to load ${SCRIPT_NAME}`));
       };
 
-      document.head.appendChild(script);
+      // Not in the head: the theme studio keeps its stylesheet last there.
+      document.body.appendChild(script);
     });
   }
 }
