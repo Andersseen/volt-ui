@@ -48,7 +48,13 @@ interface Row {
 
       <div class="marquee mt-14 flex flex-col gap-5">
         @for (row of rows; track $index) {
-          <div class="marquee-viewport">
+          <!-- Focusable: tabbing to a row pauses it, and with reduced motion it scrolls with arrows. -->
+          <div
+            class="marquee-viewport focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            tabindex="0"
+            role="region"
+            [attr.aria-label]="'Testimonials, row ' + ($index + 1)"
+          >
             <div
               class="marquee-row"
               [class.is-reverse]="row.reverse"

@@ -45,7 +45,7 @@ export interface HeaderAction {
   ],
   host: { class: 'block' },
   template: `
-    <header class="@container border-b border-border pb-5">
+    <header class="@container border-b border-border px-4 py-5 sm:px-6">
       @if (breadcrumbs().length) {
         <volt-breadcrumbs ariaLabel="Breadcrumb" class="mb-3 block">
           <volt-breadcrumb-list>

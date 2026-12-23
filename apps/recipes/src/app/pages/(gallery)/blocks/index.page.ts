@@ -55,7 +55,7 @@ import { injectAppI18n } from '@shared/i18n/i18n';
             href="https://github.com/andersseen/volt-ui/issues/new"
             target="_blank"
             rel="noreferrer"
-            class="text-primary underline-offset-4 hover:underline"
+            class="text-primary underline underline-offset-4"
           >
             {{ t('gallery.openIssue') }}
           </a>

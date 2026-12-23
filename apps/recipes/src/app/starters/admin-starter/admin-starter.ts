@@ -174,13 +174,13 @@ export const ADMIN_NAVIGATION: readonly AdminNavItem[] = [
             size="sm"
             type="button"
             [voltDropdownMenu]="accountMenu"
-            [attr.aria-label]="'Account: ' + account().name"
           >
-            <volt-avatar class="size-7">
+            <volt-avatar class="size-7" aria-hidden="true">
               <volt-avatar-fallback class="text-[10px]">{{
                 account().initials
               }}</volt-avatar-fallback>
             </volt-avatar>
+            <span class="sr-only">Account: {{ account().name }}</span>
           </button>
         </div>
       </header>

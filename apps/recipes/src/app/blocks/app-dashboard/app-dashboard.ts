@@ -217,7 +217,12 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
             <volt-button variant="outline" size="sm">Export</volt-button>
           </header>
 
-          <main class="min-h-0 flex-1 space-y-4 overflow-auto bg-muted/20 p-4 @2xl:p-6">
+          <!-- Focusable, so the arrow keys scroll it: nothing inside takes the focus. -->
+          <main
+            tabindex="0"
+            aria-label="Overview"
+            class="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring min-h-0 flex-1 space-y-4 overflow-auto bg-muted/20 p-4 @2xl:p-6"
+          >
             <!-- The row the observer watches. -->
             <div #figures class="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4">
               @for (kpi of kpis; track kpi.label) {
@@ -230,7 +235,7 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
                   </p>
                   <div class="mt-2 flex items-end justify-between gap-3">
                     <span
-                      class="inline-flex items-center gap-1 text-xs"
+                      class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs"
                       [class]="kpi.direction === 'up' ? 'text-success' : 'text-destructive'"
                     >
                       @if (kpi.direction === 'up') {
@@ -242,7 +247,7 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
                     </span>
 
                     <svg
-                      class="h-8 w-20 shrink-0 overflow-visible"
+                      class="h-8 w-20 min-w-0 overflow-visible"
                       viewBox="0 0 100 32"
                       preserveAspectRatio="none"
                       aria-hidden="true"

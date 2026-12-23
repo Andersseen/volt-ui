@@ -129,6 +129,9 @@ const DEFAULT_SECTIONS: readonly NavSection[] = [
           class="min-w-0 flex-1 motion-safe:scroll-smooth"
           [class.overflow-y-auto]="contained()"
           [class.pr-2]="contained()"
+          [attr.tabindex]="contained() ? 0 : null"
+          [attr.role]="contained() ? 'region' : null"
+          [attr.aria-label]="contained() ? 'Sections' : null"
         >
           @for (section of sections(); track section.id) {
             <section

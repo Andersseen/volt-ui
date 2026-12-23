@@ -137,7 +137,7 @@ interface Message {
                 <p
                   class="mt-1 text-[10px]"
                   [class]="
-                    message.from === 'me' ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                    message.from === 'me' ? 'text-primary-foreground' : 'text-muted-foreground'
                   "
                 >
                   {{ message.when }}

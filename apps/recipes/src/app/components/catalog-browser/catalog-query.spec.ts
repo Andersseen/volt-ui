@@ -1,6 +1,7 @@
 import { convertToParamMap } from '@angular/router';
 import { describe, expect, it } from 'vitest';
-import type { CatalogEntry } from '../../lib/catalog';
+import en from '@shared/i18n/__fixtures__/en.json';
+import { CATALOG, type CatalogEntry } from '../../lib/catalog';
 import { EMPTY_QUERY, isFiltered, readQuery, selectEntries, toParams } from './catalog-query';
 
 const entry = (slug: string, groupId: string, atoms: string[] = []): CatalogEntry => ({
@@ -92,5 +93,37 @@ describe('catalog query', () => {
     expect(isFiltered({ ...EMPTY_QUERY, sort: 'name' })).toBe(false);
     expect(isFiltered({ ...EMPTY_QUERY, text: 'x' })).toBe(true);
     expect(isFiltered({ ...EMPTY_QUERY, group: 'hero' })).toBe(true);
+  });
+});
+
+/** The real catalog on the English page: a visitor may search in any of the site's languages. */
+describe('catalog synonyms', () => {
+  const text = (key: string | undefined) =>
+    (key ?? '')
+      .split('.')
+      .reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], en) as string;
+  const find = (query: string) =>
+    selectEntries(CATALOG, { ...EMPTY_QUERY, text: query }, item => ({
+      name: text(item.nameKey),
+      summary: text(item.summaryKey),
+      group: item.groupKey ? text(item.groupKey) : '',
+    })).map(item => item.id);
+
+  it.each([
+    [['price', 'precio', 'precios', 'ціна', 'ціни'], 'blocks/pricing'],
+    [['table', 'tabla', 'tablas', 'таблиця'], 'recipes/data-table'],
+    [['menu', 'menú', 'меню'], 'blocks/navbar-marketing'],
+    [['testimonial', 'testimonio', 'testimonios', 'відгук', 'відгуки'], 'blocks/testimonials'],
+  ])('%j finds %s, and is not everything', (words, id) => {
+    for (const word of words) {
+      const found = find(word);
+      expect(found, word).toContain(id);
+      expect(found.length, word).toBeLessThan(CATALOG.length / 3);
+    }
+  });
+
+  it('still narrows with every extra word', () => {
+    expect(find('precio switch')).toContain('blocks/pricing');
+    expect(find('precio kanban')).toEqual([]);
   });
 });

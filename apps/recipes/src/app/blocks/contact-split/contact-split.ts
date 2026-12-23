@@ -167,7 +167,11 @@ interface ContactMethod {
                 <p class="text-xs text-muted-foreground">
                   We never share your details. No newsletter unless you ask.
                 </p>
-                <volt-button type="submit" size="lg" class="group w-full @md:w-auto">
+                <volt-button
+                  type="submit"
+                  size="lg"
+                  class="group w-full shrink-0 whitespace-nowrap @md:w-auto"
+                >
                   Send message
                   <lmn-send
                     slot="trailing"

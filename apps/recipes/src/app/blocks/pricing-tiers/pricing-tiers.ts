@@ -72,7 +72,7 @@ interface Tier {
           </label>
           <volt-badge
             variant="secondary"
-            class="save-badge bg-success/15 text-success"
+            class="save-badge bg-success/10 text-success"
             [class.is-on]="annual()"
           >
             Save 20%

@@ -21,6 +21,8 @@ export const SAMPLE_CONTENT: ReadonlySet<string> = new Set([
   'layouts/admin-dashboard',
   'layouts/analytics',
   'layouts/profile',
+  'layouts/sidebar',
+  'layouts/top-nav',
   'recipes/data-table',
   'starters/admin',
   'starters/website',

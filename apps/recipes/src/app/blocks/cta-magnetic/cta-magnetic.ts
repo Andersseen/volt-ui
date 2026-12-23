@@ -56,16 +56,19 @@ const round = (value: number): number => Math.round(value * 100) / 100;
                  a static attribute is also rendered on the host, and the label's for
                  would then point at a custom element that cannot be labelled. -->
             <label class="sr-only" for="cta-email">Email address</label>
-            <volt-input
-              [id]="'cta-email'"
-              type="email"
-              class="w-full @md:w-72"
-              placeholder="you@company.com"
-            />
+            <!-- The width goes on a wrapper: a class on volt-input styles the native input,
+                 and its full-width host would still push the button away. -->
+            <div class="w-full @md:w-72">
+              <volt-input [id]="'cta-email'" type="email" placeholder="you@company.com" />
+            </div>
 
             <!-- The magnet, not the button, is what actually moves. -->
-            <span #magnet class="magnet inline-flex w-full @md:w-auto">
-              <volt-button type="submit" size="lg" class="group w-full @md:w-auto">
+            <span #magnet class="magnet inline-flex w-full shrink-0 @md:w-auto">
+              <volt-button
+                type="submit"
+                size="lg"
+                class="group w-full whitespace-nowrap @md:w-auto"
+              >
                 Get the blocks
                 <lmn-arrow-right
                   slot="trailing"

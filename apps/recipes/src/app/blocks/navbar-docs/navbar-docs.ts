@@ -56,17 +56,14 @@ interface Section {
   template: `
     <header class="@container relative border-b border-border bg-background/90 backdrop-blur">
       <div class="flex h-14 items-center gap-3 px-4 @3xl:px-6">
-        <a
-          href="#"
-          class="flex shrink-0 items-center gap-2 font-semibold tracking-tight"
-          aria-label="Acme Docs home"
-        >
+        <a href="#" class="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
           <span
             class="grid h-7 w-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
             aria-hidden="true"
             >A</span
           >
-          <span class="hidden @sm:inline">Acme Docs</span>
+          <span class="hidden @sm:inline" aria-hidden="true">Acme Docs</span>
+          <span class="sr-only">Acme Docs home</span>
         </a>
 
         <!-- volt-select's class styles its trigger; the wrapper owns width and visibility. -->
