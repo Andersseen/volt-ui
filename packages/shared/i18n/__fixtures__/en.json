@@ -1577,6 +1577,10 @@
       "statComponents": "Volt components in use",
       "title": "Whole screens, built from Volt UI."
     },
+    "install": {
+      "manual": "Install by hand",
+      "options": "Advanced options"
+    },
     "items": {
       "asyncSearch": "Async search",
       "componentExplorer": "Component explorer",
@@ -1591,34 +1595,30 @@
       "layouts": "Unbranded page structures — app shells, sign-in screens, boards. The skeleton you fill with your own product.",
       "recipes": "Behaviour over time — validation, async search, recovery. A tested workflow rather than a look."
     },
-    "title": "Recipes",
-    "setup": {
-      "title": "First time with Volt?",
-      "intro": "A new Angular project has neither Tailwind CSS v4 nor a Volt theme. Without them this code compiles but shows unstyled. You only do this once.",
-      "tailwind": "Install Tailwind CSS and its PostCSS plugin.",
-      "postcss": "Create `.postcssrc.json` in the project root.",
-      "themeCopy": "Copy a theme into your project.",
-      "styles": "Import Tailwind and the theme in `src/styles.css`.",
-      "guide": "The guide has [the whole path, from an empty project](/docs/copying-a-recipe)."
-    },
-    "install": {
-      "options": "Advanced options",
-      "manual": "Install by hand"
-    },
     "preview": {
-      "phone": "Mobile",
-      "tablet": "Tablet",
       "desktop": "Desktop",
-      "fullScreen": "Open full screen"
+      "fullScreen": "Open full screen",
+      "phone": "Mobile",
+      "tablet": "Tablet"
+    },
+    "setup": {
+      "guide": "The guide has [the whole path, from an empty project](/docs/copying-a-recipe).",
+      "intro": "A new Angular project has neither Tailwind CSS v4 nor a Volt theme. Without them this code compiles but shows unstyled. You only do this once.",
+      "postcss": "Create `.postcssrc.json` in the project root.",
+      "styles": "Import Tailwind and the theme in `src/styles.css`.",
+      "tailwind": "Install Tailwind CSS and its PostCSS plugin.",
+      "themeCopy": "Copy a theme into your project.",
+      "title": "First time with Volt?"
     },
     "summaries": {
-      "settingsForm": "Validates on save, sends one request at a time and keeps what you typed if it fails.",
       "asyncSearch": "A combobox fed by the server: loading, no results, errors with retry, and late responses ignored.",
+      "componentExplorer": "Browse components by variant and state, with the code for each combination.",
       "dataTable": "Sorting, filtering and pagination, with separate states for loading, empty, no matches and errors.",
       "livePlayground": "Controls that change a component live and write the code for the result.",
-      "componentExplorer": "Browse components by variant and state, with the code for each combination.",
-      "sectionNav": "A table of contents for long pages that marks the section you are reading."
-    }
+      "sectionNav": "A table of contents for long pages that marks the section you are reading.",
+      "settingsForm": "Validates on save, sends one request at a time and keeps what you typed if it fails."
+    },
+    "title": "Recipes"
   },
   "seo": {
     "aiMcp": {
