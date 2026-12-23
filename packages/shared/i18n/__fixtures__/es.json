@@ -1577,6 +1577,10 @@
       "statComponents": "Componentes de Volt en uso",
       "title": "Pantallas completas, hechas con Volt UI."
     },
+    "install": {
+      "manual": "Instalar a mano",
+      "options": "Opciones avanzadas"
+    },
     "items": {
       "asyncSearch": "Búsqueda asíncrona",
       "componentExplorer": "Explorador de componentes",
@@ -1590,6 +1594,29 @@
       "heading": "¿Bloques, layouts o patrones?",
       "layouts": "Estructuras de página sin marca — shells de aplicación, pantallas de acceso, tableros. El esqueleto que llenas con tu producto.",
       "recipes": "Comportamiento en el tiempo — validación, búsqueda asíncrona, recuperación. Un flujo probado, no un aspecto."
+    },
+    "preview": {
+      "desktop": "Escritorio",
+      "fullScreen": "Abrir a pantalla completa",
+      "phone": "Móvil",
+      "tablet": "Tableta"
+    },
+    "setup": {
+      "guide": "La guía tiene [el camino completo, desde un proyecto vacío](/docs/copying-a-recipe).",
+      "intro": "Un proyecto Angular nuevo no tiene Tailwind CSS v4 ni un tema de Volt. Sin ellos, este código compila pero se ve sin estilos. Solo hay que hacerlo una vez.",
+      "postcss": "Crea `.postcssrc.json` en la raíz del proyecto.",
+      "styles": "Importa Tailwind y el tema en `src/styles.css`.",
+      "tailwind": "Instala Tailwind CSS y su plugin de PostCSS.",
+      "themeCopy": "Copia un tema en tu proyecto.",
+      "title": "¿Primera vez con Volt?"
+    },
+    "summaries": {
+      "asyncSearch": "Un combobox que consulta al servidor: carga, sin resultados, errores con reintento y respuestas tardías ignoradas.",
+      "componentExplorer": "Recorre componentes por variante y estado, con el código de cada combinación.",
+      "dataTable": "Orden, filtro y paginación, con estados distintos para carga, tabla vacía, sin coincidencias y errores.",
+      "livePlayground": "Controles que cambian un componente en vivo y escriben el código del resultado.",
+      "sectionNav": "Un índice para páginas largas que marca la sección que estás leyendo.",
+      "settingsForm": "Valida al guardar, envía una sola petición a la vez y conserva lo escrito si falla."
     },
     "title": "Recetas"
   },
