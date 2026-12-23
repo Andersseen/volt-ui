@@ -14,6 +14,73 @@ order: 2
 
 Вибір зберігається, коли ви переходите між сторінками. Обидві версії кожного запису компілюються в CI, у чистому проєкті, з пакетами, які встановлює споживач.
 
+## Уперше з Volt UI?
+
+Новий застосунок Angular не має ні Tailwind CSS v4, ні теми Volt. Без них блок компілюється, але показується без стилів. Ось увесь шлях для одного блоку, від порожнього проєкту; решта посібника пояснює кожну частину.
+
+Налаштуйте Tailwind CSS один раз, з кореня проєкту:
+
+```bash
+npm install -D tailwindcss @tailwindcss/postcss
+```
+
+:::code .postcssrc.json
+
+```json
+{ "plugins": { "@tailwindcss/postcss": {} } }
+```
+
+Додайте блок і підключіть тему після Tailwind:
+
+:::tabs Режим розповсюдження
+
+:::tab npm-пакет
+
+```bash
+npx @voltui/cli composition add blocks/hero --mode=package --install
+```
+
+:::code src/styles.css
+
+```css
+@import 'tailwindcss';
+@import '@voltui/components/themes.css';
+```
+
+:::tab Копія (CLI)
+
+```bash
+npx @voltui/cli composition add blocks/hero --mode=copy --install
+npx @voltui/cli theme add volt-sharp
+```
+
+:::code src/styles.css
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+:::
+
+Покажіть його. У кожному доданому файлі є назва його класу та селектор:
+
+:::code src/app/app.ts
+
+```ts
+import { Component } from '@angular/core';
+import { HeroSpotlight } from './hero-spotlight/hero-spotlight';
+
+@Component({
+  selector: 'app-root',
+  imports: [HeroSpotlight],
+  template: `<app-hero-spotlight />`,
+})
+export class App {}
+```
+
+Запустіть `ng serve`: hero виглядає так само, як у попередньому перегляді. Рядок `@source` не потрібен: тема пакета реєструє власні класи, а файли в `src/` Tailwind читає сам.
+
 ## 1. Встановіть потрібне
 
 Виконайте команди під кодом. Вони зчитуються з самого коду, тож не можуть застаріти:

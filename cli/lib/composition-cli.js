@@ -7,6 +7,7 @@
 // Exit codes: 0 success; 1 failure (add, list, info) or differences found (diff); 2 invalid input
 // or operational error for diff, as for `volt diff`. With --json, stdout carries only JSON.
 
+const fs = require('fs');
 const path = require('path');
 const core = require('./core');
 const { PlanError } = require('./add-plan');
@@ -14,6 +15,7 @@ const { applyPlan } = require('./apply-plan');
 const { resolveProject, ProjectError } = require('./project');
 const { installBlockers, describeEntry, runInstall, displayInvocation } = require('./dependencies');
 const { DiffError } = require('./diff');
+const { themeNotice } = require('./theme-setup');
 const registry = require('./composition-registry');
 const records = require('./composition-provenance');
 const { planComposition } = require('./composition-plan');
@@ -162,7 +164,6 @@ function resolveMode(flags, proj, root, ui, ids) {
     return { mode: flags.mode, source: '--mode' };
   }
   if (recorded) return { mode: recorded, source: records.COMPOSITION_RECORD_FILE };
-  const fs = require('fs');
   const pkg = proj.packageJson || {};
   const declared = ['dependencies', 'devDependencies'].some(
     f => pkg[f] && pkg[f]['@voltui/components']
@@ -459,6 +460,53 @@ function stopReasons(plan, { dryRun }) {
   return lines;
 }
 
+/** What the project still lacks to show a composition with its styles. Reads only; never fails. */
+function setupNotices(proj, mode, cwd) {
+  const root = proj.packageDir || cwd;
+  const tailwind = core.detectTailwindSetup(root);
+  return [
+    ...(tailwind.configured ? [] : [core.formatTailwindGuidance(tailwind, proj.manager.name)]),
+    themeNotice(root, cwd, mode),
+  ].filter(Boolean);
+}
+
+const COMPONENT = /@Component\(\{[\s\S]*?\bselector:\s*'([\w-]+)'[\s\S]*?\nexport class (\w+)/;
+
+/**
+ * How to show each requested composition: its import, as written from `src/app`, and its tag. Starters
+ * are left out: they are mounted with their routes, which `applicationOwned.connect` explains.
+ */
+function usageOf(plan, cwd) {
+  const app = path.join(plan.project.packageDir || cwd, 'src', 'app');
+  return plan.entries
+    .filter(entry => plan.requested.includes(entry.id) && entry.kind !== 'starters')
+    .flatMap(entry => {
+      const main = path.join(plan.root, entry.folder, entry.files[0].path);
+      const [, selector, className] = COMPONENT.exec(fs.readFileSync(main, 'utf-8')) || [];
+      if (!selector) return [];
+      const from = path.relative(app, main).split(path.sep).join('/').replace(/\.ts$/, '');
+      const specifier = from.startsWith('.') ? from : `./${from}`;
+      return [
+        {
+          id: entry.id,
+          className,
+          selector,
+          import: `import { ${className} } from '${specifier}';`,
+        },
+      ];
+    });
+}
+
+function printUsage(usage, out) {
+  if (usage.length === 0) return;
+  out('\n👉 Show it, for example in src/app/app.ts:');
+  usage.forEach(use => out(`     ${use.import}`));
+  out(
+    `   Add ${usage.map(use => `\`${use.className}\``).join(', ')} to the component's \`imports\` and this to its template:`
+  );
+  usage.forEach(use => out(`     <${use.selector} />`));
+}
+
 async function runAdd(group, ids, flags, ctx) {
   const { cwd, out, err, manifest } = ctx;
   const proj = project(cwd, flags);
@@ -518,6 +566,7 @@ async function runAdd(group, ids, flags, ctx) {
       out(`\n🔎 Dry run: nothing was written.\n`);
       printPlan(plan, out, cwd);
       if (plan.installInvocation) out(`Install: ${plan.installCommand}`);
+      setupNotices(proj, plan.mode, cwd).forEach(notice => out(`\n${notice}`));
     }
     if (stops.length) {
       err(`\n❌ ${stops.join('\n')}`);
@@ -571,6 +620,7 @@ async function runAdd(group, ids, flags, ctx) {
         {
           ...planSummary(plan, cwd),
           written: true,
+          usage: usageOf(plan, cwd),
           install: flags.install
             ? installError
               ? { ok: false, error: installError.message }
@@ -601,6 +651,8 @@ async function runAdd(group, ids, flags, ctx) {
     if (!flags.install && plan.installInvocation) {
       out(`\n⚠️  Install the missing dependencies: ${plan.installCommand}`);
     }
+    setupNotices(proj, plan.mode, cwd).forEach(notice => out(`\n${notice}`));
+    printUsage(usageOf(plan, cwd), out);
   }
   if (installError) {
     const manual = installError.invocation

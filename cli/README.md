@@ -69,6 +69,7 @@ npx @voltui/cli composition info recipes/settings-form
 `volt composition add <id>` installs a Recipes block, layout or recipe; `volt starter add admin` an
 application starter. `--mode=package` writes files that import `@voltui/components`, `--mode=copy`
 files that import your copied components (`--ui=<dir>`). Customised components are never replaced.
+`add` ends with the `import` and the tag to put on your page, and says if Tailwind CSS or a theme is missing.
 
 ## Theme files you own
 

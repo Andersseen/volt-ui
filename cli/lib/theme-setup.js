@@ -1,4 +1,5 @@
-// Does any stylesheet of the consumer load Volt's tokens? Guidance for `volt init` and `volt add`:
+// Does any stylesheet of the consumer load Volt's tokens? Guidance for `volt init`, `volt add` and
+// `volt composition|starter add`:
 // it reads, never writes, and never changes an exit code.
 //
 // Copied components use utilities such as `bg-primary`. Tailwind generates one only when the
@@ -132,34 +133,39 @@ function defaultThemeDir(cwd) {
   }
 }
 
-function formatThemeGuidance(setup, { root, cwd = process.cwd() }) {
+function formatThemeGuidance(setup, { root, cwd = process.cwd(), mode = 'copy' }) {
+  const intro = [
+    '⚠️  No stylesheet in this project loads a Volt UI theme.',
+    '   Without one, utilities such as `bg-primary` do not exist and components render without colours.',
+  ];
+  const addLine = `   - Add this line to ${posix(path.relative(cwd, setup.stylesheet))}, after \`@import 'tailwindcss';\`:`;
+  // The package brings its theme, and the import also registers the package's classes with Tailwind.
+  if (mode === 'package')
+    return [...intro, addLine, "       @import '@voltui/components/themes.css';"].join('\n');
   const themeDir = path.join(root, DEFAULT_THEME_DIR);
   const relativeDir = posix(path.relative(cwd, themeDir));
   const destination = defaultThemeDir(cwd) === themeDir ? '' : ` --path=${relativeDir}`;
   const entry = path.join(themeDir, 'presets', `${DEFAULT_THEME}.css`);
   const fromSheet = posix(path.relative(path.dirname(setup.stylesheet), entry));
   const specifier = fromSheet.startsWith('.') ? fromSheet : `./${fromSheet}`;
-  const lines = [
-    '⚠️  No stylesheet in this project loads a Volt UI theme.',
-    '   Without one, utilities such as `bg-primary` do not exist and components render without colours.',
-  ];
+  const lines = [...intro];
   if (!fs.existsSync(entry)) {
     lines.push(
       '   - Copy the default theme:',
       `       npx @voltui/cli theme add ${DEFAULT_THEME}${destination}`
     );
   }
-  lines.push(
-    `   - Add this line to ${posix(path.relative(cwd, setup.stylesheet))}, after \`@import 'tailwindcss';\`:`,
-    `       @import '${specifier}';`
-  );
+  lines.push(addLine, `       @import '${specifier}';`);
   return lines.join('\n');
 }
 
-/** The notice to print for a package, or null when its theme is loaded. */
-function themeNotice(root, cwd = process.cwd()) {
+/**
+ * The notice to print for a package, or null when its theme is loaded. `mode` is how the project uses
+ * Volt: `copy` points at a copied theme, `package` at the one inside `@voltui/components`.
+ */
+function themeNotice(root, cwd = process.cwd(), mode = 'copy') {
   const setup = detectThemeSetup(root);
-  return setup.configured ? null : formatThemeGuidance(setup, { root, cwd });
+  return setup.configured ? null : formatThemeGuidance(setup, { root, cwd, mode });
 }
 
 module.exports = { detectThemeSetup, formatThemeGuidance, themeNotice };

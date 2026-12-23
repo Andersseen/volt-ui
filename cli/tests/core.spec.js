@@ -234,8 +234,19 @@ describe('CLI Core', () => {
       expect(tailwind.configured).toBe(false);
 
       const guidance = core.formatTailwindGuidance(tailwind);
-      expect(guidance).not.toContain('pnpm add -D tailwindcss');
+      // Tailwind is there, but `ng build` still needs the PostCSS plugin and its configuration file.
+      expect(guidance).toContain('pnpm add -D @tailwindcss/postcss');
+      expect(guidance).toContain('Create .postcssrc.json');
       expect(guidance).toContain("@import 'tailwindcss';");
+    });
+
+    it('should recommend the Vite plugin, without a PostCSS file, to a project with its own Vite config', () => {
+      mkdirSync(testDir, { recursive: true });
+      writeFileSync(join(testDir, 'vite.config.ts'), '');
+
+      const guidance = core.formatTailwindGuidance(core.detectTailwindSetup(testDir), 'npm');
+      expect(guidance).toContain('npm install -D tailwindcss @tailwindcss/vite');
+      expect(guidance).not.toContain('postcss');
     });
 
     it('should create an index.ts with the expected content', () => {
@@ -510,7 +521,7 @@ describe('CLI Core', () => {
       });
 
       expect(output).toContain('Tailwind CSS v4 does not look configured');
-      expect(output).toContain('pnpm add -D tailwindcss');
+      expect(output).toContain('npm install -D tailwindcss @tailwindcss/postcss');
       expect(existsSync(join(testDir, 'ui', 'index.ts'))).toBe(true);
     });
 
