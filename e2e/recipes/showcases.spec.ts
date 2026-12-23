@@ -49,7 +49,9 @@ test.describe('Scroll story', () => {
   test('keeps story order for assistive technology and the keyboard', async ({ page }) => {
     await page.goto('/blocks/scroll-story');
     await expect(page.locator('app-scroll-story ol > li')).toHaveCount(4);
-    await expect(page.locator('app-scroll-story h3').first()).toContainText('Describe the outcome');
+    await expect(page.locator('app-scroll-story h3').first()).toContainText(
+      'Sea water comes in at spring tide'
+    );
   });
 });
 
