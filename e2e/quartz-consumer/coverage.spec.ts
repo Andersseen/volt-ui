@@ -150,16 +150,15 @@ for (const [name, url] of BACKENDS) {
       const options = page
         .locator(`[id="${await input.getAttribute('aria-controls')}"]`)
         .getByRole('option');
-      // The third: the second is the current value, which Enter would deselect.
+      // The list opens at the second option, the current value. One arrow reaches the third; an arrow
+      // undone by the deferred highlight would leave the first.
       await expect(options.nth(2)).toBeVisible();
       const third = (await options.nth(2).innerText()).trim();
       // One task: the keystroke and the arrow happen before any animation frame can run.
       await input.evaluate((element: HTMLInputElement) => {
         element.value = '';
         element.dispatchEvent(new Event('input', { bubbles: true }));
-        for (const key of ['ArrowDown', 'ArrowDown']) {
-          element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-        }
+        element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
       });
       await page.evaluate(
         () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))

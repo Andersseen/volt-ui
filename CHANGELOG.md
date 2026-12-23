@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fix (both entries): a form control that is replaced takes over its field.** Binding another `FormControl` to a mounted
   component now updates the value, disabled state, validation and descriptions.
 - **Fix (both entries): a virtualized Select or Combobox stays bounded whatever rows are disabled.** A long run of disabled
-  rows no longer mounts the whole list, and Home, End and arrows reach enabled rows that are not mounted.
+  rows no longer mounts the whole list, and Home, End and arrows reach enabled rows that are not mounted. The Quartz Combobox
+  opens at the selected option, as the default entry does.
 - **Fix (both entries): Pagination works with a page outside the collection.** It shows the nearest page and never rewrites
   your model. Keyboard focus moves to the current page when Next or Previous disables itself; `pageCount` takes an attribute.
 - **Fix (default entry):** `showDelay`, `hideDelay` and `cooldown` accept numeric attributes on every trigger.
