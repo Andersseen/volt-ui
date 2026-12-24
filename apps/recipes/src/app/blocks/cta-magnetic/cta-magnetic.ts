@@ -3,7 +3,7 @@ import { VoltButton } from 'volt';
 
 /** How far from the button the pull starts, in pixels. */
 const FIELD_RADIUS = 140;
-/** Fraction of the pointer's offset the button travels. Above ~0.4 it feels unhinged. */
+/** Fraction of the pointer's offset the button travels. Above 0.4 it moves too much. */
 const PULL = 0.28;
 
 /**

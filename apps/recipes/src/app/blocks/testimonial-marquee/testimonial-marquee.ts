@@ -22,15 +22,11 @@ interface Row {
 }
 
 /**
- * Two rows of testimonials sliding past each other, pausing under the pointer.
+ * Two rows of testimonials sliding in opposite directions. They pause under the pointer and while
+ * something inside has the focus.
  *
- * The seam is the whole trick: each row holds the same list twice and translates by
- * exactly -50%, which lands the second copy precisely where the first started. Any other
- * distance shows a jump on every loop.
- *
- * The duplicate copy is `aria-hidden`, so a screen reader hears each quote once rather
- * than twice, and the rows pause on `:focus-within` as well as `:hover`, so a card that
- * grows a link later does not become a moving target for the keyboard.
+ * Each row holds the same list twice and moves by exactly -50%, so the second copy lands where the
+ * first began. The copy is `aria-hidden`: a screen reader hears each quote once.
  */
 @Component({
   selector: 'app-testimonial-marquee',

@@ -34,19 +34,11 @@ interface Figure {
 }
 
 /**
- * Top navigation shell: a full-width header over a centred content column.
+ * Top navigation shell: a full-width header over a centred content column. It fits applications whose
+ * sections fit on one line; with more than that, use a sidebar layout.
  *
- * The shape to reach for when the sections fit on one line. A sidebar buys room for
- * twenty destinations at the cost of a permanent column; a top bar gives the content the
- * whole width, and stops working the moment you have more sections than fit.
- *
- * `volt-navigation-menu` rather than a row of anchors: sections with children need a
- * trigger that opens on hover and on keyboard, closes on Escape, and tells assistive
- * technology what it expanded. That is a lot of behaviour to reimplement per app, and
- * getting it half right is worse than a plain link.
- *
- * The content column is capped and centred while the header is not. A header that stops
- * at the same width as the text looks like the page is floating.
+ * `volt-navigation-menu` handles the sections that have children: they open with the pointer and with
+ * the keyboard, and close with Escape.
  */
 @Component({
   selector: 'app-top-nav-layout',

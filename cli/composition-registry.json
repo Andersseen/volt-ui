@@ -917,7 +917,7 @@
       "files": [
         {
           "path": "testimonial-marquee.ts",
-          "sha256": "3e175d75a14d1258f29df4f5495cdc1e91a79e1c883c7b5570f4d3db6bf80d5a"
+          "sha256": "b8e0e1286bf8dc704389387144a6609af4d92920b511f4483c07334d24ab0fee"
         }
       ],
       "compositions": [],
@@ -1028,7 +1028,7 @@
       "files": [
         {
           "path": "pricing-tiers.ts",
-          "sha256": "abeec79221098f84b5b02730b75c6c34f9855767b6b48d04a84f865d086db741"
+          "sha256": "e727ed91c90cabb1bcf60b2e503e8228bd2692ccfceec88a640ce53cadca6ccc"
         }
       ],
       "compositions": [],
@@ -1102,7 +1102,7 @@
       "files": [
         {
           "path": "cta-magnetic.ts",
-          "sha256": "6a7e2d2b43a6a3e28f295fd5dd325a9ffc7cb67f252faebb6be8453c42e80dee"
+          "sha256": "7bc05b8c313d62499537127712dccad0a80cd52d5c7caa6457f072a963c4114c"
         }
       ],
       "compositions": [],
@@ -1297,7 +1297,7 @@
       "files": [
         {
           "path": "app-dashboard.ts",
-          "sha256": "3ee2f3726caf7404c05766f03799ded236fee275b26e1d367ba7e6af665b7aa1"
+          "sha256": "9b729544e969cedd44155faf58ff0b1ecb07d03ae4fa092eacc8f4617d061539"
         }
       ],
       "compositions": [],
@@ -1379,11 +1379,11 @@
       "files": [
         {
           "path": "auth-login.ts",
-          "sha256": "94a03d74dde253aacafe8b2e772f288f78af361bbcaaafaf911f367e8ad3fa8c"
+          "sha256": "6abadeb1a733aac1ae0f8a282649c2316c08c54b2a0a88c8faffa07942790b91"
         }
       ],
       "compositions": [],
-      "components": ["avatar", "button", "checkbox", "form-field", "input", "separator"],
+      "components": ["button", "card", "checkbox", "form-field", "input"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1401,7 +1401,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["avatar", "button", "checkbox", "form-field", "input", "separator"]
+      "componentClosure": ["button", "card", "checkbox", "form-field", "input"]
     },
     {
       "id": "blocks/signup",
@@ -1720,11 +1720,11 @@
       "files": [
         {
           "path": "footer-sitemap.ts",
-          "sha256": "378583d12265f69a381d54f83ca56283b2506dca3c2b2a5d0ffc241a65bdd4e1"
+          "sha256": "4a7daa5ba31edb23c667c8e7c8760b4663400edd963fe016760609d960e095d2"
         }
       ],
       "compositions": [],
-      "components": ["button", "input", "separator"],
+      "components": ["badge", "separator"],
       "packages": ["lumen-icons"],
       "requires": {
         "@voltui/components": {
@@ -1742,7 +1742,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "input", "separator"]
+      "componentClosure": ["badge", "separator"]
     },
     {
       "id": "blocks/footer-columns",
@@ -1757,12 +1757,12 @@
       "files": [
         {
           "path": "footer-columns.ts",
-          "sha256": "d08e1e5df8cea710f7550f9bb63faf59e1d9a26d35a3934a4d8866b63cc88e1a"
+          "sha256": "d7cba663554868b77eac37a575a642f8032a1068389faab3cd76ec6c616e3ab8"
         }
       ],
       "compositions": [],
-      "components": ["accordion", "badge", "button", "separator"],
-      "packages": ["lumen-icons"],
+      "components": ["accordion", "button", "input", "separator"],
+      "packages": [],
       "requires": {
         "@voltui/components": {
           "version": "1.0.0",
@@ -1779,7 +1779,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["accordion", "badge", "button", "separator"]
+      "componentClosure": ["accordion", "button", "input", "separator"]
     },
     {
       "id": "layouts/admin-dashboard",
@@ -1794,7 +1794,7 @@
       "files": [
         {
           "path": "admin-dashboard.ts",
-          "sha256": "54cfd610584bb945e280c8eee88eea3f374372ab436cc39ced16a476cc1f256a"
+          "sha256": "bb0549b1fa85bf51a014fcb5f2df48e398a267adeba1370e09e9bf23ef8cf940"
         }
       ],
       "compositions": [],
@@ -1807,7 +1807,8 @@
         "input",
         "separator",
         "sidebar",
-        "table"
+        "table",
+        "toggle-group"
       ],
       "packages": ["lumen-icons"],
       "requires": {
@@ -1835,7 +1836,8 @@
         "input",
         "separator",
         "sidebar",
-        "table"
+        "table",
+        "toggle-group"
       ]
     },
     {
@@ -1851,7 +1853,7 @@
       "files": [
         {
           "path": "top-nav.ts",
-          "sha256": "d5b6948498a5767196b6509e2e1bd973a12bef9d346a6626f0776b7062e189a5"
+          "sha256": "f362cc0c52eead7881ea6b640b8154ea0a6beaa8c886f170f47cb583febbebb9"
         }
       ],
       "compositions": [],
@@ -1891,7 +1893,7 @@
       "files": [
         {
           "path": "analytics.ts",
-          "sha256": "541aacf7c895c85a207ce433268d5028b5b6f1864577c4578b172480123b6bca"
+          "sha256": "2908890964bed2e50e77e4d16b9d6f7304fe35136fcc3ca6855e70d697458416"
         }
       ],
       "compositions": [],
@@ -1968,7 +1970,7 @@
       "files": [
         {
           "path": "settings.ts",
-          "sha256": "ec208f2568980be5654f1affcbe34ea0e9392a78cb0dce206afd408345ada2cd"
+          "sha256": "9d8a90b8028e811695f297ee69974274ad3d1a263645a833eb1093b2282777ad"
         }
       ],
       "compositions": [],
@@ -2005,7 +2007,7 @@
       "files": [
         {
           "path": "profile.ts",
-          "sha256": "9ad220c3377b0380233efebdd90f3a6f366ebfecc147c7164d4c0365c072c8bc"
+          "sha256": "819dd23d4bee63d97320bd63b0a33cba7f25cb041eae9f3566267c4d8a5c3810"
         }
       ],
       "compositions": [],
@@ -2042,7 +2044,7 @@
       "files": [
         {
           "path": "kanban.ts",
-          "sha256": "6ce205714de1795649870f93b32615de82a43560b1e14045f2c16ced740fcc48"
+          "sha256": "7d0af27720cb8e6710bb56dba26fe5431db57139b5520707efd5e90104fc449a"
         }
       ],
       "compositions": [],
@@ -2079,7 +2081,7 @@
       "files": [
         {
           "path": "chat.ts",
-          "sha256": "e771bd11360cf7e0af41313b2a3dd8bd51227c1c2dddad54fcb51332c29b61a1"
+          "sha256": "3fd321c17375396112c84157d121c27ca0175b59d223bb783310de3043c5a3ab"
         }
       ],
       "compositions": [],
@@ -2116,11 +2118,11 @@
       "files": [
         {
           "path": "login.ts",
-          "sha256": "bf05e5f71bcbf29e68a9d4ab87a7d134acb4a6b7620d776b9b1bb29e03e640f6"
+          "sha256": "b583e9a23d9b1cdb501aa469928d9b8c1f3a2530bb51d3ddf887170b2b5cd2bd"
         }
       ],
       "compositions": [],
-      "components": ["button", "card", "checkbox", "form-field", "input", "separator"],
+      "components": ["button", "checkbox", "form-field", "input", "separator"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -2138,7 +2140,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "card", "checkbox", "form-field", "input", "separator"]
+      "componentClosure": ["button", "checkbox", "form-field", "input", "separator"]
     },
     {
       "id": "layouts/sign-up",
@@ -2153,11 +2155,11 @@
       "files": [
         {
           "path": "sign-up.ts",
-          "sha256": "86b535642d7a11c3e807cef127b933d1951fafad5ccf26479aa727888a88dce0"
+          "sha256": "ea371a55e3b2fc3dfe2c415fa34dc4e2331777bc3f47691bf7ec7971fa12e018"
         }
       ],
       "compositions": [],
-      "components": ["button", "card", "checkbox", "form-field", "input"],
+      "components": ["button", "checkbox", "form-field", "input"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -2175,7 +2177,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["button", "card", "checkbox", "form-field", "input"]
+      "componentClosure": ["button", "checkbox", "form-field", "input"]
     },
     {
       "id": "recipes/settings-form",
@@ -2236,7 +2238,7 @@
       "files": [
         {
           "path": "async-search.ts",
-          "sha256": "b9644595b22446d8354392fa57325a1995e702b385688b4724d169b35fe00b21"
+          "sha256": "1cb0a92fe50e371f2464157909a35e7b71e0531e92a056d282c2bfc50dca93fb"
         }
       ],
       "compositions": [],
@@ -2285,7 +2287,7 @@
       "files": [
         {
           "path": "data-table.ts",
-          "sha256": "8e8eae56f0d9098f3b31534923daac9f2e3c7bee8323bfc6da961393c731a75a"
+          "sha256": "e3db1091a0ef00dc46f8aac3685a912036027c386513cca086c7423241e39d2e"
         }
       ],
       "compositions": [],
@@ -2393,7 +2395,7 @@
       "files": [
         {
           "path": "component-explorer.ts",
-          "sha256": "bff85d10c7e5cb77ed3f539910cf9effd66d29f59a66c5126b70cedf66b65f32"
+          "sha256": "5a4c50090395d28cff5ca186f4be744fe9850a4d5b212b7ddfa0af26c919a806"
         }
       ],
       "compositions": [],

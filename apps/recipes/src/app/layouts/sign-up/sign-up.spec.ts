@@ -56,4 +56,27 @@ describe('SignUpLayout', () => {
     expect(describedBy).toBeTruthy();
     expect(document.getElementById(describedBy!)).toHaveTextContent(/at least 8 characters/i);
   });
+
+  it('moves to the team step, takes focus there and keeps the account on the way back', async () => {
+    const user = userEvent.setup();
+    const { fixture } = await render(SignUpLayout);
+
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Create account' }));
+    // Empty fields count as wrong once somebody has tried to continue.
+    expect(screen.getAllByRole('alert')).toHaveLength(2);
+
+    await user.type(screen.getByLabelText('Work email'), 'ada@example.com');
+    await user.type(screen.getByLabelText('Password'), 'long enough');
+    await user.click(screen.getByRole('button', { name: 'Create account' }));
+    await fixture.whenStable();
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Set up your team' })).toHaveFocus();
+    expect(screen.getByText('2. Your team')).toHaveAttribute('aria-current', 'step');
+    expect(screen.getByRole('button', { name: 'Create team' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await fixture.whenStable();
+    expect(screen.getByLabelText('Work email')).toHaveValue('ada@example.com');
+  });
 });

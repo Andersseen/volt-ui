@@ -72,22 +72,12 @@ const COUNT_MS = 1100;
 const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 104];
 
 /**
- * The dashboard as a finished product, not as an arrangement.
+ * The sales panel of one shop: figures that count up once, a chart drawn as SVG from `SERIES` and the
+ * latest activity. For the empty structure of an admin application, with filters and a table, use the
+ * admin dashboard layout.
  *
- * The layouts tab has this same shell reduced to its structure: a neutral sidebar, stat
- * cards that are a label and a number, and a panel with the plot area left empty because
- * choosing a charting library for you would be choosing a dependency for you. That one is
- * the thing you fill in. This is the thing you would demo.
- *
- * The difference is doing work, not adding gloss. The figures count up the first time the
- * row is scrolled into view — once, then never again, because a number that re-animates
- * every time it scrolls past is a number nobody can read. The chart is a real SVG drawn
- * from the series below and stroked on as it arrives, so a dashboard block does not need
- * a charting library to stop looking like a placeholder.
- *
- * Both the counters and the draw are skipped entirely under `prefers-reduced-motion`: the
- * figures start at their value and the chart starts drawn. Neither is decoration you can
- * pause, so neither should start without being asked for.
+ * With reduced motion the figures and the chart start finished. To adapt it, replace `kpis`, `SERIES`
+ * and `events`; the date range only changes its label until you load data for it in `pickRange`.
  */
 @Component({
   selector: 'app-app-dashboard',
@@ -118,8 +108,6 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
   template: `
     <section class="@container bg-background">
       <div class="flex h-[720px] overflow-hidden">
-        <!-- The library's sidebar, wearing a brand. The layout version shows the same
-             component with nothing on it. -->
         <div class="brand-rail hidden shrink-0 @3xl:block">
           <volt-sidebar>
             <volt-sidebar-header>
@@ -278,8 +266,6 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
                   </volt-badge>
                 </div>
 
-                <!-- A real chart, drawn from the series. No charting library, because at
-                     this shape one is not worth a dependency. -->
                 <svg
                   class="chart mt-5 h-56 w-full"
                   [class.is-drawn]="drawn()"
@@ -474,7 +460,7 @@ export class AppDashboard {
       spark: [30, 28, 31, 26, 24, 25, 21, 18],
     },
     {
-      label: 'Paused plans',
+      label: 'Gift orders',
       target: 3.24,
       prefix: '',
       suffix: '%',

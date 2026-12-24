@@ -64,14 +64,11 @@ const DEFAULT_TIERS: readonly Tier[] = [
 /**
  * Three-tier pricing with an annual/monthly switch.
  *
- * The two price branches are not redundant markup. Interpolating one number would swap
- * the text in place, silently, and flipping the switch would feel like it did nothing.
- * A control-flow branch destroys the old node and creates a new one, and a new node
- * replays its CSS entrance — which is the animation, for free and without a keyframe
- * that has to know what the previous price was.
+ * Each price has its own `@if` branch rather than one interpolated number: a new branch creates a new
+ * element, and that replays its entrance, so the change is visible.
  *
- * The featured tier is scaled up in the layout rather than merely tinted, so which plan
- * the page is selling still reads in greyscale.
+ * Pass `heading`, `description` and `tiers` to use your own plans. The featured tier is larger as well
+ * as tinted, so it stands out without colour too.
  */
 @Component({
   selector: 'app-pricing-tiers',

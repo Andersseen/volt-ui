@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { AuthLogin } from './auth-login';
 
 describe('AuthLogin', () => {
-  it('binds every field through volt-form-field, same as the layout it is the shipped version of', async () => {
+  it('binds every field through volt-form-field', async () => {
     await render(AuthLogin);
 
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
@@ -32,7 +32,7 @@ describe('AuthLogin', () => {
     const { fixture } = await render(AuthLogin);
     const host = fixture.nativeElement as HTMLElement;
 
-    // One mark lives in the brand panel and one in the form column; the container query
+    // One mark lives in the brand panel and one above the form; the container query
     // shows exactly one of them, so they must not both be unconditional.
     const marks = host.querySelectorAll('lmn-zap');
     expect(marks).toHaveLength(2);

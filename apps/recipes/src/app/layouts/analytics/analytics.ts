@@ -34,17 +34,10 @@ interface Source {
 }
 
 /**
- * Analytics: a filter bar over a KPI row over deliberately unequal panels.
+ * Analytics: a filter bar, a row of figures, and panels of unequal width.
  *
- * The arrangement is the argument. Filters go at the top because they apply to everything
- * beneath them, and a filter that sits beside one panel looks like it only changes that
- * panel. KPIs come next, as one scannable row. Then the grid, where the chart is given
- * twice the width of the list beside it — equal panels would say the two matter equally,
- * and on a metrics page they never do.
- *
- * There is no charting library here. Which one you use is your decision and a real
- * dependency; the panel is sized and labelled, and the plot area is a slot you fill.
- * A layout that picked a chart library for you would be a layout you had to gut.
+ * The filters sit above everything they affect. The plot area is an empty, labelled slot: put the
+ * charting library you already use inside it.
  */
 @Component({
   selector: 'app-analytics-layout',

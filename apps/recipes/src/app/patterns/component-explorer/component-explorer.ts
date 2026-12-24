@@ -44,13 +44,11 @@ const SPECS: readonly ExplorerSpec[] = [
 ];
 
 /**
- * Pick a component, pick a variant, pick a state: see it, poke it, copy the code.
+ * Pick a component, a variant and a state: see it, use it and copy the code.
  *
- * `variant` and `stateId` are the only things the user changes; the preview and `usage` are
- * both read from them (and from the active `spec`), so they cannot disagree. The preview is the
- * real Volt component, including its behaviour — the button counts presses, the switch toggles —
- * which is what separates this from a screenshot gallery. It is deliberately not Storybook: no
- * docs, no args table, three components.
+ * `variant` and `stateId` are the only things that change; the preview and `usage` are both read from
+ * them and from the active `spec`, so they cannot disagree. The preview is the real component with its
+ * behaviour. To add one, add its spec.
  */
 @Component({
   selector: 'app-component-explorer',

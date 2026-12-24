@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   LmnGridIcon,
   LmnHomeIcon,
@@ -34,6 +34,8 @@ import {
   VoltTableHead,
   VoltTableHeader,
   VoltTableRow,
+  VoltToggleGroup,
+  VoltToggleGroupItem,
 } from 'volt';
 
 // Sample content: the figures, names, quotes and prices in this file are invented.
@@ -46,13 +48,6 @@ interface NavItem {
   readonly badge?: string;
 }
 
-interface Stat {
-  readonly label: string;
-  readonly value: string;
-  readonly delta: string;
-  readonly direction: 'up' | 'down';
-}
-
 interface Order {
   readonly id: string;
   readonly customer: string;
@@ -62,22 +57,13 @@ interface Order {
 }
 
 /**
- * Admin shell: collapsible sidebar, top bar, and a content area with a stat row and a
- * table.
+ * The structure of an admin application, without a brand: a sidebar that collapses, a top bar with the
+ * trail, and a content area with filters over a table. For a finished dashboard with figures and a
+ * chart, use the dashboard block.
  *
- * This is a layout, not a finished product. It is the arrangement — where navigation
- * lives, what the content area is responsible for, which Volt components fit each slot —
- * with the styling kept to the theme's own tokens so that dropping your screens into it
- * does not mean unpicking someone else's decoration first.
- *
- * Everything variable is a plain array at the bottom. Replace those with your data and
- * the template stops being an example and starts being your dashboard; the alternative,
- * four hand-written stat cards, means editing the same markup four times to change it
- * once.
- *
- * Avatars use initials rather than photographs on purpose. A layout that reaches out to
- * an avatar service the moment it renders is a network dependency and a privacy leak
- * that you inherit by copying it, for placeholder faces nobody keeps.
+ * To adapt it, replace `navigation` and `orders` with your data and point the routes at your own
+ * pages. `rows` filters in the browser; with more than a few hundred rows, send `query` and `status`
+ * to your server instead.
  */
 @Component({
   selector: 'app-admin-dashboard-layout',
@@ -108,6 +94,8 @@ interface Order {
     VoltTableRow,
     VoltTableHead,
     VoltTableCell,
+    VoltToggleGroup,
+    VoltToggleGroupItem,
     LmnHomeIcon,
     LmnGridIcon,
     LmnUserIcon,
@@ -116,8 +104,7 @@ interface Order {
     LmnMenuIcon,
   ],
   template: `
-    <!-- A fixed height and a border because this renders inside a documentation page. In
-         your app the shell is the page: use h-screen and drop the border. -->
+    <!-- The height is fixed for the preview. In your app use h-screen and drop the border. -->
     <div class="relative flex h-[640px] overflow-hidden border border-border bg-background">
       <div class="absolute left-4 top-3 z-10 md:hidden">
         <button
@@ -196,7 +183,7 @@ interface Order {
             @if (!sidebar.isCollapsed()) {
               <div class="flex flex-col truncate">
                 <span class="truncate text-sm font-medium">Admin User</span>
-                <span class="truncate text-xs text-muted-foreground">admin&#64;acme.com</span>
+                <span class="truncate text-xs text-muted-foreground">admin&#64;example.com</span>
               </div>
             }
           </div>
@@ -230,7 +217,11 @@ interface Order {
           </volt-breadcrumbs>
 
           <div class="ml-auto flex items-center gap-2">
-            <volt-input class="hidden w-56 sm:block" placeholder="Search…" ariaLabel="Search" />
+            <volt-input
+              class="hidden w-56 sm:block"
+              placeholder="Search everything"
+              ariaLabel="Search"
+            />
             <volt-avatar class="md:hidden">
               <volt-avatar-fallback class="text-xs">AD</volt-avatar-fallback>
             </volt-avatar>
@@ -249,25 +240,34 @@ interface Order {
             </div>
           </div>
 
-          <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            @for (stat of stats; track stat.label) {
-              <volt-card class="p-4">
-                <p class="text-sm text-muted-foreground">{{ stat.label }}</p>
-                <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums">{{ stat.value }}</p>
-                <p
-                  class="mt-1 text-xs"
-                  [class]="stat.direction === 'up' ? 'text-success' : 'text-destructive'"
-                >
-                  {{ stat.delta }}
-                </p>
-              </volt-card>
-            }
-          </section>
-
           <section class="space-y-4">
-            <div class="flex items-center justify-between gap-4">
-              <h2 id="recent-orders" class="text-lg font-semibold tracking-tight">Recent orders</h2>
-              <button voltButton variant="outline" size="sm" type="button">View all</button>
+            <h2 id="recent-orders" class="text-lg font-semibold tracking-tight">Recent orders</h2>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="w-full sm:w-64">
+                <volt-input
+                  placeholder="Order or customer"
+                  ariaLabel="Filter orders"
+                  [(value)]="query"
+                />
+              </div>
+              <volt-toggle-group
+                type="single"
+                class="flex-wrap"
+                [allowDeselection]="false"
+                [value]="[status()]"
+                (valueChange)="pick($event)"
+                aria-label="Status"
+              >
+                @for (option of statuses; track option) {
+                  <volt-toggle-group-item [value]="option" size="sm">{{
+                    option
+                  }}</volt-toggle-group-item>
+                }
+              </volt-toggle-group>
+              <p class="ml-auto text-sm text-muted-foreground" role="status">
+                {{ rows().length }} of {{ orders.length }}
+              </p>
             </div>
 
             <volt-card class="overflow-hidden">
@@ -289,7 +289,7 @@ interface Order {
                     </volt-table-row>
                   </volt-table-header>
                   <volt-table-body>
-                    @for (order of orders; track order.id) {
+                    @for (order of rows(); track order.id) {
                       <volt-table-row>
                         <volt-table-cell class="font-medium">{{ order.id }}</volt-table-cell>
                         <volt-table-cell>
@@ -309,6 +309,12 @@ interface Order {
                         </volt-table-cell>
                         <volt-table-cell class="text-right tabular-nums">
                           {{ order.amount }}
+                        </volt-table-cell>
+                      </volt-table-row>
+                    } @empty {
+                      <volt-table-row>
+                        <volt-table-cell [attr.colspan]="4" class="text-muted-foreground">
+                          No order matches these filters.
                         </volt-table-cell>
                       </volt-table-row>
                     }
@@ -343,13 +349,6 @@ export class AdminDashboardLayout {
     },
   ];
 
-  protected readonly stats: readonly Stat[] = [
-    { label: 'Total revenue', value: '$45,231', delta: '+20.1% from last month', direction: 'up' },
-    { label: 'Active users', value: '2,350', delta: '+180 this week', direction: 'up' },
-    { label: 'Orders', value: '1,247', delta: '-5.2% from last month', direction: 'down' },
-    { label: 'Conversion', value: '3.24%', delta: '+0.8% improvement', direction: 'up' },
-  ];
-
   protected readonly orders: readonly Order[] = [
     {
       id: '#ORD-7352',
@@ -380,6 +379,23 @@ export class AdminDashboardLayout {
       amount: '$890.00',
     },
   ];
+
+  protected readonly statuses = ['All', 'Completed', 'Processing', 'Cancelled'];
+  protected readonly status = signal('All');
+  protected readonly query = signal('');
+
+  protected readonly rows = computed(() => {
+    const query = this.query().trim().toLowerCase();
+    return this.orders.filter(
+      order =>
+        (this.status() === 'All' || order.status === this.status()) &&
+        `${order.id} ${order.customer}`.toLowerCase().includes(query)
+    );
+  });
+
+  protected pick(value: readonly string[]): void {
+    if (value[0]) this.status.set(value[0]);
+  }
 
   protected badgeVariant(status: Order['status']): 'solid' | 'secondary' | 'destructive' {
     switch (status) {

@@ -26,22 +26,12 @@ interface Preference {
 }
 
 /**
- * Settings: a list of sections beside one column of form.
+ * Settings: a list of sections beside one column of form. The list takes a tenth section without a
+ * redesign and stacks on a narrow screen.
  *
- * Tabs are the other way to build this, and the profile layout uses them — which is
- * exactly why this one does not. Tabs stop working somewhere around the seventh label,
- * and settings pages only ever grow; a vertical list absorbs a tenth section without
- * anyone redesigning anything, and it survives a narrow screen by stacking.
- *
- * Groups are separated by rules rather than boxed in cards. Cards imply the groups are
- * independent things you could reorder, and settings groups are usually a sequence.
- *
- * The section list is navigation, so it is a `nav` of links in real use. Here they are
- * buttons driving local state, because a documentation page has nowhere to route to.
- *
- * This is structure only. It deliberately holds no save state: validation, a pending request,
- * failure and retry are behaviour, and live in the "Settings form" recipe
- * (/patterns/settings-form), which you can drop into the form column of this layout.
+ * In your app, make the section list a `nav` of links to real routes; here it is a set of buttons over
+ * local state. This is structure only: for validation, a pending request, failure and retry, put the
+ * settings form recipe (/patterns/settings-form) in the form column.
  */
 @Component({
   selector: 'app-settings-layout',
