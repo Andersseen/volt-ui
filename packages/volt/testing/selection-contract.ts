@@ -2,7 +2,7 @@ import { Component, signal, Type } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /*
  * The observable Volt contract of Listbox and Select, written once and run against every headless
@@ -441,6 +441,65 @@ export function describeSelectContract(label: string, spec: SelectSpec): void {
         componentProperties: { upper: (v: unknown) => String(v).toUpperCase() },
       });
       expect(trigger()).toHaveTextContent('VUE');
+    });
+
+    describe('development warning for a value shown instead of its label', () => {
+      const labelled = (attributes: string) => `
+        <volt-select aria-label="Country" ${attributes}>
+          <volt-select-content>
+            <volt-select-item value="es">España</volt-select-item>
+            <volt-select-item value="fr">Francia</volt-select-item>
+            <volt-select-item value="PT">PT</volt-select-item>
+          </volt-select-content>
+        </volt-select>`;
+      const open = async () => {
+        await userEvent.setup().click(trigger());
+        await screen.findAllByRole('option');
+      };
+      let warn: ReturnType<typeof vi.spyOn>;
+      beforeEach(() => {
+        warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      });
+      afterEach(() => warn.mockRestore());
+      const messages = () =>
+        warn.mock.calls.map(call => String(call[0])).filter(text => text.includes('[volt-select]'));
+
+      it('names the value, the label and displayWith, once per select', async () => {
+        await render(labelled('value="es"'), { imports });
+        await open();
+        expect(messages()).toHaveLength(1);
+        expect(messages()[0]).toContain('"es"');
+        expect(messages()[0]).toContain('"España"');
+        expect(messages()[0]).toContain('displayWith');
+        await userEvent.setup().click(screen.getByRole('option', { name: 'Francia' }));
+        expect(messages()).toHaveLength(1);
+      });
+
+      it('covers a value chosen by the reader and a multiple select', async () => {
+        await render(labelled('multiple [value]="chosen"'), {
+          imports,
+          componentProperties: { chosen: ['PT'] },
+        });
+        await open();
+        expect(messages()).toEqual([]);
+        await userEvent.setup().click(screen.getByRole('option', { name: 'Francia' }));
+        await waitFor(() => expect(messages()).toHaveLength(1));
+        expect(messages()[0]).toContain('"fr"');
+      });
+
+      it('stays silent with displayWith, with a matching text and with nothing selected', async () => {
+        await render(
+          `${labelled('value="es" [displayWith]="name"')}${labelled('value="PT"')}${labelled('')}`,
+          { imports, componentProperties: { name: (value: unknown) => String(value) } }
+        );
+        for (const select of screen.getAllByRole('combobox')) {
+          await userEvent.setup().click(select);
+          await screen.findAllByRole('option');
+          await userEvent.setup().keyboard('{Escape}');
+          await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+        }
+        expect(messages()).toEqual([]);
+      });
     });
 
     // Was a documented backend difference; it is a Volt template defect in the default entry

@@ -8,6 +8,7 @@ const SHARED_LIB_FILES = [
   'form-control-state.ts',
   'host-forwarding.ts',
   'focusable-host-warning.ts',
+  'select-label-warning.ts',
   'aria-invalid.ts',
   'volt-ids.ts',
   'mirror-value.ts',

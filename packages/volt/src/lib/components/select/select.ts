@@ -141,6 +141,8 @@ export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtua
   readonly scrollToOption = input<((index: number) => void) | undefined>(undefined);
   readonly allOptions = input<T[] | undefined>(undefined);
   readonly displayWith = input<(value: T) => string>(value => String(value));
+  /** The default above: inputs are not set yet when the fields are. */
+  private readonly defaultDisplayWith = this.displayWith();
 
   private readonly virtualSource = signal<VoltVirtualSource | null>(null);
   /** What a `volt-virtual-options` in the popup holds, as ng-primitives has to see it. */
@@ -257,6 +259,11 @@ export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtua
       },
       { injector: this.injector }
     );
+  }
+
+  /** @internal Without a `displayWith`, the trigger shows the value itself. */
+  showsValueAsText(): boolean {
+    return this.displayWith() === this.defaultDisplayWith;
   }
 
   protected displayValue(value: unknown): string {

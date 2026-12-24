@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Select (both entries): a development warning when the trigger shows a value instead of its label.** `value="es"` with an
+  option that reads "España" leaves "es" in the trigger; the console now names both and points to `displayWith`. One message
+  per select, none in production, and nothing it renders changes.
+- **Upgrade note (copied source):** Select imports a new shared file, `select-label-warning.ts`; `volt add select` copies it.
+- **Recipes: the contact block shows its placeholder and the label of the chosen topic** instead of a blank and the value.
+
 ## [1.11.0] - 2026-12-24
 
 ### First hour, typed callbacks and Quartz 0.21 (`@voltui/components`, minor; `@voltui/cli`, minor)
