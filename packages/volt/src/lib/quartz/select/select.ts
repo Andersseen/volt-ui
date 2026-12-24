@@ -167,6 +167,8 @@ export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtua
   /** The whole collection, when only part of it is rendered. */
   readonly allOptions = input<T[] | undefined>(undefined);
   readonly displayWith = input<(value: T) => string>(value => String(value));
+  /** The default above: inputs are not set yet when the fields are. */
+  private readonly defaultDisplayWith = this.displayWith();
 
   private readonly virtualSource = signal<VoltVirtualSource | null>(null);
   private readonly logicalOptions = computed(
@@ -264,6 +266,11 @@ export class VoltSelect<T = unknown> implements ControlValueAccessor, VoltVirtua
     this.select.valueChangeCommitted.subscribe(value => this.commit(value));
     this.select.valuesChangeCommitted.subscribe(values => this.commit([...values]));
     this.select.touched.subscribe(() => this.onTouched());
+  }
+
+  /** @internal Without a `displayWith`, the trigger shows the value itself. */
+  showsValueAsText(): boolean {
+    return this.displayWith() === this.defaultDisplayWith;
   }
 
   protected displayValue(value: unknown): string {

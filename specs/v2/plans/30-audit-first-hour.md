@@ -87,6 +87,9 @@ lista.
 - **C: `options` con valor y etiqueta.** Lo resuelve del todo, pero es una segunda forma de escribir las opciones. Mejor
   valorarla para la 2.0.
 
+**Hecho (A, aprobado el 2026-12-24).** El límite de arriba no existe: las opciones proyectadas se crean con la página, así que
+el aviso sale al cargar, con la lista cerrada, en los dos motores.
+
 ## 4. Documentos y carpetas que se pueden retirar
 
 Nada se ha movido.

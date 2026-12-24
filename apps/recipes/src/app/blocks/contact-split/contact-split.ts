@@ -137,6 +137,7 @@ interface ContactMethod {
                 <volt-select
                   [value]="topic()"
                   (valueChange)="onTopicChange($event)"
+                  [displayWith]="topicLabel"
                   ariaLabel="Topic"
                   placeholder="Choose a topic"
                 >
@@ -256,7 +257,7 @@ interface ContactMethod {
 export class ContactSplit {
   private readonly confirmation = viewChild<ElementRef<HTMLElement>>('confirmation');
 
-  protected readonly topic = signal<string>('');
+  protected readonly topic = signal<string | undefined>(undefined);
   protected readonly sent = signal(false);
 
   constructor() {
@@ -272,6 +273,10 @@ export class ContactSplit {
     { value: 'access', label: 'Access and assistance' },
     { value: 'other', label: 'Something else' },
   ];
+
+  /** The trigger shows the value unless it is told the label. */
+  protected readonly topicLabel = (value: unknown) =>
+    this.topics.find(topic => topic.value === value)?.label ?? '';
 
   protected readonly methods: readonly ContactMethod[] = [
     {
@@ -295,7 +300,7 @@ export class ContactSplit {
   ];
 
   protected onTopicChange(value: unknown): void {
-    this.topic.set(typeof value === 'string' ? value : '');
+    this.topic.set(typeof value === 'string' ? value : undefined);
   }
 
   /** Wire this to your own endpoint; the block only owns what the visitor sees. */
@@ -306,6 +311,6 @@ export class ContactSplit {
 
   protected reset(): void {
     this.sent.set(false);
-    this.topic.set('');
+    this.topic.set(undefined);
   }
 }

@@ -13,6 +13,18 @@ describe('ContactSplit', () => {
     expect(screen.getByRole('combobox', { name: 'Topic' })).toBeInTheDocument();
   });
 
+  it('invites a topic and then shows its label, not its value', async () => {
+    const user = userEvent.setup();
+    await render(ContactSplit);
+    const topic = screen.getByRole('combobox', { name: 'Topic' });
+    expect(topic).toHaveTextContent('Choose a topic');
+
+    await user.click(topic);
+    await user.click(await screen.findByRole('option', { name: 'Hiring a room' }));
+
+    expect(topic).toHaveTextContent('Hiring a room');
+  });
+
   it('offers the ways of reaching you that are not the form', async () => {
     await render(ContactSplit);
 
