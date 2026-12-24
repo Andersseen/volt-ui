@@ -812,7 +812,7 @@ the shared API.
 | Themes                | Parity compares computed styles per family; the admin flow runs in dark mode with a second palette                                      | `pnpm test:e2e:parity`, `admin.spec.ts`                              |
 | Performance           | Ten families: 24 kB (gzip) smaller than with ng-primitives; split between both engines, 10 kB larger; no retained listeners or elements | `pnpm check:bundles`; `scripts/measure-lifecycle.mjs`, Chromium only |
 | Manual assistive tech | **Not performed**                                                                                                                       | `docs/quality/manual-a11y-checklist.md`                              |
-| Dependency stability  | 0.x (0.20.0), no upstream statement of API stability                                                                                    | npm                                                                  |
+| Dependency stability  | 0.x (0.21.0), no upstream statement of API stability                                                                                    | npm                                                                  |
 | Workarounds           | Eight upstream findings still need Volt code or are recorded                                                                            | "Upstream limitations found by the parity harness"                   |
 
 ### Promotion stages

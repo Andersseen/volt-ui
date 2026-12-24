@@ -13,7 +13,7 @@ order: 1
 
 <!-- backend-coverage:start -->
 
-The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 44 of the 44 components: 34 with their own implementation and 10 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless 0.20.0 installs on Angular 21.2+ and 22 with npm's normal peer resolution.
+The components are built on [ng-primitives](https://ng-primitives.dev). A second, **experimental** entry point, `@voltui/components/quartz`, has a Quartz Headless version of 44 of the 44 components: 34 with their own implementation and 10 that need no headless engine and share one source. Coverage is not identical behaviour: [the recorded differences](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) list the inputs and names Quartz lacks. Quartz Headless 0.21.0 installs on Angular 21.2+ and 22 with npm's normal peer resolution.
 
 <!-- backend-coverage:end -->
 
