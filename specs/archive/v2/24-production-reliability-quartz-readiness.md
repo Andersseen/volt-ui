@@ -29,7 +29,7 @@ optional and experimental. No upstream package modified.
 - [x] **H. Test audit.** Expected failures reported apart; one remains (`e2e/consumer.spec.ts`, WebKit on macOS, the
       upstream focus trap); WebKit parity differences traced to the harness.
 
-Evidence for every item: [`evidence/plan-24/README.md`](../evidence/plan-24/README.md).
+Evidence for every item: [`evidence/plan-24/README.md`](../../v2/evidence/plan-24/README.md).
 
 ## Decisions
 

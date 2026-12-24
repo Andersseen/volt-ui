@@ -36,7 +36,7 @@
  *   --theme=local     every app imports a theme copied by the installed `volt theme add all`
  *                     instead of `@voltui/components/themes.css` (default: --theme=package); the
  *                     copy apps then use no package CSS at all. Run once per mode for the matrix
- *                     (mode × theme × engine; see specs/v2/plans/20-…, workstream F).
+ *                     (mode × theme × engine; see specs/archive/v2/20-…, workstream F).
  *
  * Every install is a strict one: an Angular version the peer ranges do not admit fails the check.
  */

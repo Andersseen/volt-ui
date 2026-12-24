@@ -12,16 +12,16 @@ The following documents describe the historical v1 release ladder:
 
 - **Quality contract:** [`TESTING.md`](TESTING.md) (what "verified" means, the layers),
   [`state-ownership.md`](state-ownership.md) (who owns each value) and the generated
-  [`behavioral-contracts.md`](behavioral-contracts.md); the active plan is
-  [`plans/reliability-dogfood-agent-dx.md`](plans/reliability-dogfood-agent-dx.md).
+  [`behavioral-contracts.md`](behavioral-contracts.md); the plan behind them is
+  [`archive/reliability-dogfood-agent-dx.md`](archive/reliability-dogfood-agent-dx.md).
 - [`dogfood-inventory.md`](dogfood-inventory.md) — where voltui.dev itself uses each atom (generated).
 
 - [`SPEC.md`](SPEC.md) — the vision, the v1.0 definition of done, the release ladder,
   and the execution protocol. **Read this first.**
 - [`GUARDRAILS.md`](GUARDRAILS.md) — hard rules, required ripple effects when touching
   component files, and a troubleshooting table. **Mandatory before writing code.**
-- [`plans/v0.5.md`](plans/v0.5.md) → [`plans/v1.0.md`](plans/v1.0.md) — one executable
-  plan per minor version, in strict order.
+- [`archive/`](archive/) — finished plans, kept as a record: v0.7 to v1.8 here, and plans 01 to 28 of
+  the v2 horizon in [`archive/v2/`](archive/v2/). A new plan for `/run-plan` goes in `specs/plans/`.
 - [`patterns/`](patterns/) — canonical code shapes extracted from real source. Copy
   these instead of inventing:
   - [`component.md`](patterns/component.md) — CVA component + CVA form control anatomy

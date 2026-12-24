@@ -5,7 +5,7 @@
 pending (see "Not done").
 
 **Upstream:** `@quartz-headless/core` and `primitives` 0.17.0 from npm (provenance attested); integrity recorded in
-[`evidence/plan-23/README.md`](../evidence/plan-23/README.md). Not modified, not vendored.
+[`evidence/plan-23/README.md`](../../v2/evidence/plan-23/README.md). Not modified, not vendored.
 
 No new dependency. No component family, selector or public export removed. ng-primitives stays the default backend and
 Quartz stays optional and experimental.

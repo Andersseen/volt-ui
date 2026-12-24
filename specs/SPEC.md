@@ -1,6 +1,6 @@
 # Volt UI — Product Spec (Spec-Driven Development)
 
-**Current version:** the one in `projects/volt/package.json` (kept out of this file on purpose; see the latest [`plans/`](plans/) file for what it shipped)
+**Current version:** the one in `projects/volt/package.json` (kept out of this file on purpose; see `CHANGELOG.md` for what it shipped)
 **Status:** Release ladder complete — Volt UI is stable.
 **Last updated:** 2026-10-16
 
@@ -11,7 +11,7 @@
 
 This is the master spec. It defines _what_ v1.0 was (§2) and records _how_ the work was
 divided into minor-version plans (§4, now complete) and the policy that replaces the
-ladder post-1.0 (§7). Each plan in [`specs/plans/`](plans/) is self-contained and was
+ladder post-1.0 (§7). Each plan in [`specs/archive/`](archive/) is self-contained and was
 designed to be executed in a fresh session (potentially by a smaller/cheaper model)
 **without re-analyzing the repository from scratch** — the same pattern applies to any
 future major-version plan.
@@ -63,14 +63,14 @@ runtime utilities; the CLI copies component source into the consumer's project.
 
 ## 4. Release ladder (one plan per minor) — complete
 
-| Version | Theme                               | Plan file                      | Status |
-| ------- | ----------------------------------- | ------------------------------ | ------ |
-| 0.5.0   | Form controls hardening             | [plans/v0.5.md](plans/v0.5.md) | done   |
-| 0.6.0   | Overlay hardening                   | [plans/v0.6.md](plans/v0.6.md) | done   |
-| 0.7.0   | Composite components                | [plans/v0.7.md](plans/v0.7.md) | done   |
-| 0.8.0   | Theme system & docs completeness    | [plans/v0.8.md](plans/v0.8.md) | done   |
-| 0.9.0   | CLI, distribution & API freeze (RC) | [plans/v0.9.md](plans/v0.9.md) | done   |
-| 1.0.0   | Stable release                      | [plans/v1.0.md](plans/v1.0.md) | done   |
+| Version | Theme                               | Plan file                          | Status |
+| ------- | ----------------------------------- | ---------------------------------- | ------ |
+| 0.5.0   | Form controls hardening             | not kept                           | done   |
+| 0.6.0   | Overlay hardening                   | not kept                           | done   |
+| 0.7.0   | Composite components                | [archive/v0.7.md](archive/v0.7.md) | done   |
+| 0.8.0   | Theme system & docs completeness    | [archive/v0.8.md](archive/v0.8.md) | done   |
+| 0.9.0   | CLI, distribution & API freeze (RC) | [archive/v0.9.md](archive/v0.9.md) | done   |
+| 1.0.0   | Stable release                      | [archive/v1.0.md](archive/v1.0.md) | done   |
 
 The ladder from 0.5.0 to 1.0.0 is complete — see [`CHANGELOG.md`](../CHANGELOG.md) for
 release-by-release detail. Post-1.0 work follows the stability policy in §7 below, not
@@ -113,7 +113,7 @@ Rules (still apply to any post-1.0 minor/patch plan):
 | `COMPONENT_STATUS.md` | Per-component stability labels — keep in sync                 |
 | `CHANGELOG.md`        | Keep a Changelog format, semver                               |
 | `specs/SPEC.md`       | This file — vision + release ladder                           |
-| `specs/plans/*.md`    | Executable per-minor plans                                    |
+| `specs/plans/*.md`    | Executable per-minor plans (finished ones: `specs/archive/`)  |
 | `specs/GUARDRAILS.md` | Hard rules, ripple effects, troubleshooting                   |
 | `specs/patterns/*.md` | Canonical code shapes to copy (components, tests, docs pages) |
 

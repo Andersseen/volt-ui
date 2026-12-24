@@ -831,11 +831,11 @@ Quartz moves up only when every criterion of the next stage has evidence; nothin
 **Plan 25 (merged, PR #330): keep stage 1.** Four workarounds are gone against published Quartz 0.19.0 (Combobox anchor
 and query, submenu closing, Select listbox), but the missing criteria are the same: the manual assistive-technology pass
 is not performed, the 0.x API has no stability statement, and there is no record yet of consecutive green `main` runs on
-0.19.0. See `specs/v2/plans/25-quartz-native-adoption-backend-stabilization.md`.
+0.19.0. See `specs/archive/v2/25-quartz-native-adoption-backend-stabilization.md`.
 
 **Plan 26 (1.7.0): keep stage 1.** Adds a two-engine tooltip accessibility contract. It found one Volt-side defect on the
 default entry (tooltip content was not hoverable, WCAG 1.4.13), now fixed; the manual and native screen-reader passes are
-still **not performed**. See `specs/v2/plans/26-accessibility-consumer-reliability-release-readiness.md`.
+still **not performed**. See `specs/archive/v2/26-accessibility-consumer-reliability-release-readiness.md`.
 
 **Recommendation for 1.7: keep stage 1.** The automated evidence is broad, but the manual pass is missing and Plan 24
 still found two Quartz-only focus and keyboard defects that the existing suites had not reached.

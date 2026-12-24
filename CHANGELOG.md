@@ -207,7 +207,7 @@ Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps
 
 ### Release trust and production assurance (`@voltui/components`, patch; `@voltui/cli`, patch; `@voltui/agent`, patch)
 
-`specs/v2/plans/20-release-trust-production-assurance.md`. No component family, engine or public export is added.
+`specs/archive/v2/20-release-trust-production-assurance.md`. No component family, engine or public export is added.
 
 - Fixed: on Quartz, a notification past `maxToasts` is kept and hidden, as on the default backend, instead of evicted;
   it is promoted when a visible one leaves and its timer keeps running. Hovering a placement pauses every notification
@@ -230,7 +230,7 @@ Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps
 
 ### Final backend and consumer reliability (`@voltui/components`, minor; `@voltui/cli`, minor: copied source)
 
-`specs/v2/plans/19-final-backend-consumer-reliability.md`.
+`specs/archive/v2/19-final-backend-consumer-reliability.md`.
 
 - Added: `VoltTooltipArrow` on the Quartz entry, placed from Quartz's arrow geometry and following the tooltip's
   placement, flip and shift. Its `padding` input is not carried over (recorded in `contract-exceptions.json`).
@@ -255,7 +255,7 @@ Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps
 
 ### Backend parity (`@voltui/components`, patch; `@voltui/cli`, patch: copied source)
 
-`specs/v2/plans/18-dual-backend-production-parity.md`.
+`specs/archive/v2/18-dual-backend-production-parity.md`.
 
 - Fixed, found by comparing the two backends in one browser: a Quartz tooltip no longer wraps a short label; the
   popover's declared offset is 4 in both backends (the default one always rendered 4; **Quartz rendered 8**); the Quartz
@@ -282,7 +282,7 @@ Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps
 
 ### Local themes: copy-and-own without the components package (`@voltui/cli`, minor; `@voltui/agent`, minor: skills)
 
-`specs/v2/plans/17-first-class-dual-backend.md`.
+`specs/archive/v2/17-first-class-dual-backend.md`.
 
 - `volt theme list|info|add|diff`: the theme CSS as consumer-owned files, derived from the package's theme sources,
   with the same conflict, rollback and provenance rules as `volt add`. `init` and `add` are unchanged.
@@ -305,7 +305,7 @@ Angular `^21.2.0 || ^22.0.0`, so Angular 22 installs without `--legacy-peer-deps
 
 ### Product quality and adoption (`@voltui/agent`, minor)
 
-`specs/v2/plans/16-product-quality-intelligent-adoption.md`.
+`specs/archive/v2/16-product-quality-intelligent-adoption.md`.
 
 Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/agent` 0.7.0. No manifest bumped.
 
@@ -338,7 +338,7 @@ Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/ag
 
 ### Production readiness (repository and sites only, no package)
 
-`specs/v2/plans/15-production-readiness-supply-chain.md`.
+`specs/archive/v2/15-production-readiness-supply-chain.md`.
 
 - CI builds and tests both apps from committed catalog snapshots; deployments must read live Glossa.
 - Every external GitHub Action is pinned to a commit SHA, and `pnpm check:workflows` enforces the pipeline's trust
@@ -346,7 +346,7 @@ Release candidates: `@voltui/components` 1.5.0, `@voltui/cli` 1.5.0, `@voltui/ag
 - voltui.dev: the bare `/docs` no longer renders an empty page in Firefox.
 - Compatible transitive updates of development tooling (`ws`, `terser`, `node-forge`, `cross-spawn`, `tar`).
 
-`specs/v2/plans/14-consumer-integrity-release-fidelity.md`. Not published; no manifest bumped.
+`specs/archive/v2/14-consumer-integrity-release-fidelity.md`. Not published; no manifest bumped.
 
 ### Package and CLI copy no longer share ids (`@voltui/cli`, minor)
 
@@ -391,7 +391,7 @@ content first prepared as 1.4.0 and 1.4.1 on 2026-11-02 and 2026-11-16, which ha
 
 ### Quartz Checkbox, Switch and Select join the Form Field (`@voltui/components` minor)
 
-`specs/v2/plans/13-quartz-form-field-integration.md`. Released in `@voltui/components` 1.4.1; `@voltui/cli` 1.4.0 carries
+`specs/archive/v2/13-quartz-form-field-integration.md`. Released in `@voltui/components` 1.4.1; `@voltui/cli` 1.4.0 carries
 the same sources (no CLI source change); `@voltui/agent` was unchanged.
 
 - Quartz `volt-checkbox`, `volt-switch` and `volt-select` register with `volt-form-field`: label `for` /
@@ -405,7 +405,7 @@ the same sources (no CLI source change); `@voltui/agent` was unchanged.
 
 ### Quartz covers every component family (`@voltui/components` minor, `@voltui/cli` minor)
 
-`specs/v2/plans/12-complete-headless-backend-coverage.md`. Released in `@voltui/components` 1.4.1 and
+`specs/archive/v2/12-complete-headless-backend-coverage.md`. Released in `@voltui/components` 1.4.1 and
 `@voltui/cli` 1.4.0; `@voltui/agent` source was unchanged.
 
 - `@voltui/components/quartz` adds Quartz implementations of **Toolbar, Autofill, Range Slider, Input OTP, File Upload /
@@ -422,7 +422,7 @@ the same sources (no CLI source change); `@voltui/agent` was unchanged.
 
 ### Quartz covers every Recipes composition (`@voltui/components` minor, `@voltui/cli` minor)
 
-`specs/v2/plans/11-quartz-composition-coverage.md`. Released in `@voltui/components` 1.4.1 and
+`specs/archive/v2/11-quartz-composition-coverage.md`. Released in `@voltui/components` 1.4.1 and
 `@voltui/cli` 1.4.0; `@voltui/agent` source was unchanged by this work.
 
 - `@voltui/components/quartz` adds Quartz implementations of **Progress, Slider, Textarea, Navigation Menu and
@@ -444,7 +444,7 @@ the same sources (no CLI source change); `@voltui/agent` was unchanged.
   generated compatibility, with the capabilities that ship it.
 - The default ng-primitives entry point is unchanged.
 
-Quartz backend for whole applications (`specs/v2/plans/10-quartz-composition-parity.md`). Released as
+Quartz backend for whole applications (`specs/archive/v2/10-quartz-composition-parity.md`). Released as
 `@voltui/components` **minor** content in 1.4.1 (additive Quartz exports; the default entry's public API is
 unchanged), `@voltui/cli` **minor** content in 1.4.0 (additive `--base` for compositions and starters) and
 `@voltui/agent` **patch** content in 0.6.1 (the distribution skill). Recipes, the docs and the MCP server are
@@ -506,7 +506,7 @@ deployed, not versioned.
 
 ### Earlier in this release: composition CLI and application starters (`@voltui/cli`, minor; `@voltui/agent`, patch)
 
-Composition CLI and application starters (`specs/v2/plans/09-composition-scaffolding.md`): `@voltui/cli`
+Composition CLI and application starters (`specs/archive/v2/09-composition-scaffolding.md`): `@voltui/cli`
 **minor** content in 1.4.0 (new commands, additive); `@voltui/components` no source change; `@voltui/agent`
 **patch** content in 0.6.1 (skills). Recipes, the docs roadmap and the MCP server are deployed, not versioned.
 
@@ -557,7 +557,7 @@ Composition CLI and application starters (`specs/v2/plans/09-composition-scaffol
 
 ---
 
-Theme authoring and accessible design systems (`specs/v2/plans/08-theme-authoring.md`). Per package, all
+Theme authoring and accessible design systems (`specs/archive/v2/08-theme-authoring.md`). Per package, all
 released as: `@voltui/components` **minor** content in 1.4.1 (additive theme API, two additive inputs,
 two accessibility fixes); `@voltui/cli` no CLI source change — its packed registry carries the component
 changes, 1.4.0; `@voltui/agent` **patch** content in 0.6.1 (styling skill). Theme Studio,
@@ -627,7 +627,7 @@ the guides and the MCP server are deployed, not versioned.
   `e2e/contracts/adaptive.spec.ts` covers reflow, emulated zoom, visible focus, forced colours and reduced
   motion.
 
-Consumer adoption and release fidelity (`specs/v2/plans/07-consumer-adoption.md`). Per package:
+Consumer adoption and release fidelity (`specs/archive/v2/07-consumer-adoption.md`). Per package:
 `@voltui/components` and `@voltui/cli` have **no source change** in this initiative (their 1.4.1 and
 1.4.0 are unchanged); `@voltui/agent` **patch** (0.6.0 → 0.6.1: skill content and installer text). Everything
 else is the websites, the MCP server (deployed, not versioned) or repository tooling.

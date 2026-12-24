@@ -191,7 +191,7 @@ support: `packages/volt/testing/form-field-composite-contract.ts` and `e2e/quart
 
 ### Automated evidence for these rows (not a substitute)
 
-Recorded in `specs/v2/plans/08-theme-authoring.md`: the keyboard paths of 14–17 were driven with real
+Recorded in `specs/archive/v2/08-theme-authoring.md`: the keyboard paths of 14–17 were driven with real
 keyboard events in Chromium, Firefox and WebKit (Playwright: `e2e/theme-studio.spec.ts`,
 `e2e/contracts/theme-custom.spec.ts`, `e2e/contracts/adaptive.spec.ts`, plus a scripted pass over the
 studio). That proves focus order, Escape layering, focus return and live-region text in the DOM, not what

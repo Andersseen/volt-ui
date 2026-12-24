@@ -208,7 +208,7 @@ Release requirement: none of these is on npm. If 1.4.0 is still unpublished at m
 
 **Plan 15 (2026-12-04).** Quartz Combobox: an arrow pressed before Quartz's deferred highlight frame was undone
 (also the red `main` run 47292583936). Input OTP: `aria-label` stayed on the host. Both fixed with a failing test
-first; results in `specs/v2/plans/15-production-readiness-supply-chain.md`.
+first; results in `specs/archive/v2/15-production-readiness-supply-chain.md`.
 
 ## 6. Accessibility evidence categories
 
