@@ -8,9 +8,7 @@ Glossa.
 
 ## 1. Textos para Glossa
 
-El servidor MCP de Glossa rechazó la sesión (401, sin `GLOSSA_TOKEN`), así que nada de esto está escrito allí. Lee cada
-clave antes de cambiarla. Los marcados como **nueva** necesitan después `pnpm dev` para refrescar el contrato y un cambio
-de código que los use.
+**Hecho (aprobado el 2026-12-24):** escritos en Glossa en los tres idiomas y en uso.
 
 ### Hoja de ruta
 
@@ -68,7 +66,7 @@ Mide 10 667 px a 1280 de ancho y 15 227 px a 390. Dos secciones ocupan el 44 % e
 | Ready for your AI agent                          | Automate                                  |
 | Behavior built in                                | ninguno                                   |
 
-- **A (recomendada):** quitar la sección de tarjetas y convertir «Behavior built in» en un paso del recorrido. No se
+- **A (recomendada, hecha el 2026-12-24):** quitar la sección de tarjetas y convertir «Behavior built in» en un paso del recorrido. No se
   pierde ningún argumento. Ahorro estimado: unos 1550 px en escritorio.
 - **B:** A, y además llevar «Dual backend» a la página Quickstart, dejando en la portada una línea con enlace. Unos 1100 px
   más.

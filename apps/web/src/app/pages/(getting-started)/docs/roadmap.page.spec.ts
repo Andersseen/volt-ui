@@ -13,12 +13,15 @@ describe('roadmap page', () => {
       'Whole screens you install with one command',
     ]) {
       expect(delivered.getByRole('heading', { name: title }).closest('li')).toHaveTextContent(
-        /@voltui\/cli \d+\.\d+\.\d+/
+        /Shipped in @voltui\/cli \d+\.\d+\.\d+/
       );
     }
     expect(
       delivered.queryByRole('heading', { name: 'Components that compose cleanly' })
     ).not.toBeInTheDocument();
+    // Still to be done by a person, and said so.
+    expect(screen.getByRole('heading', { name: 'Screen-reader sessions' })).toBeInTheDocument();
+    expect(delivered.queryByRole('heading', { name: 'Screen-reader sessions' })).toBeNull();
   });
 
   it('renders the links of its notes instead of their Markdown', async () => {

@@ -11,6 +11,7 @@ describe('landing workflow steps', () => {
 
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(STEPS.length);
     expect(screen.getByText(/npx @voltui\/agent claude/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Behavior built in' })).toBeInTheDocument();
   });
 
   it('marks the first step current and jumps to a step from the index', async () => {

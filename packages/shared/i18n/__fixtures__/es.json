@@ -475,6 +475,7 @@
       "title": "Breadcrumbs"
     },
     "button": {
+      "classNote": "Usa mejor `<button voltButton>`. En `<volt-button>`, un `class` estático se queda en el host y además se aplica al botón interior: los márgenes y los anchos cuentan dos veces.",
       "description": "Muestra un botón o un componente con aspecto de botón.",
       "statesSlots": "Estados e iconos (slots)",
       "title": "Button"
@@ -542,7 +543,7 @@
     },
     "index": {
       "clear": "Borrar la búsqueda",
-      "description": "Una colección de componentes reutilizables y accesibles construidos con Angular y Tailwind CSS. Cada componente incluye el código fuente para que lo copies y lo adaptes.",
+      "description": "Componentes reutilizables construidos con Angular y Tailwind CSS. Cada uno incluye el código fuente para que lo copies y lo adaptes.",
       "emptyBody": "Prueba con otra palabra, como el nombre que usa otra librería, o borra la búsqueda para ver todos los componentes.",
       "emptyTitle": "Ningún componente coincide con «{$query}»",
       "maturity": "Cada tarjeta indica lo asentado que está su componente: **stable**, **beta** o **experimental**. [Versionado y estabilidad]({$versioning}) explica qué promete cada estado.",
@@ -969,7 +970,7 @@
       "importPath": "Ruta de importación",
       "installLede": "Hay dos formas de usar los componentes de Volt UI en tu proyecto:",
       "installTitle": "Opciones de instalación",
-      "lede": "Volt UI es una colección de componentes de Angular reutilizables y accesibles, construidos sobre ng-primitives. Inspirado en shadcn/ui: puedes copiar y personalizar los componentes según lo que necesites.",
+      "lede": "Volt UI es una colección de componentes de Angular reutilizables. El teclado, el foco y ARIA vienen de ng-primitives y se prueban en tres navegadores; faltan las sesiones con lector de pantalla. Inspirado en shadcn/ui: puedes copiar y personalizar los componentes según lo que necesites.",
       "librarySource": "Código de la librería",
       "mcpBody": "Herramientas MCP alojadas para listar componentes, obtener ejemplos y generar comandos de la CLI.",
       "mcpLink": "Servidor MCP →",
@@ -1070,7 +1071,7 @@
       "copyInBody": "Los componentes siguen siendo copiables a tu proyecto con la CLI. El código que copias es tuyo; nada de esta página cambia eso.",
       "copyInTitle": "El modelo de copiar el código",
       "feedback": "¿Tienes una opinión sobre el orden o necesitas algo que no está aquí? Abre una issue o una discusión en [GitHub](https://github.com/Andersseen/volt-ui). El trabajo publicado queda registrado en [CHANGELOG.md](https://github.com/Andersseen/volt-ui/blob/main/CHANGELOG.md), y el encuadre técnico a más largo plazo vive en [specs/SPEC.md](https://github.com/Andersseen/volt-ui/blob/main/specs/SPEC.md).",
-      "howToBody": "Aquí no hay fechas a propósito: una hoja de ruta con fechas que no puede cumplir es peor que no tener ninguna. Lo que sí está comprometido es el **orden**: cada punto depende del anterior, y publicarlos fuera de secuencia significaría rehacer trabajo. Lo que de aquí resulte estar equivocado se elimina de esta página en vez de abandonarse en silencio.",
+      "howToBody": "Aquí no hay fechas a propósito. Primero va el trabajo pendiente; debajo, lo entregado, con la versión que lo trajo.",
       "howToTitle": "Cómo leer esta página",
       "items": {
         "distributions": {
@@ -1111,7 +1112,7 @@
           "title": "Más layouts construidos con componentes de Volt UI"
         }
       },
-      "lede": "Volt UI llegó a `1.0.0`, y 1.0 es una línea de salida, no de meta. Esta es la dirección que sigue el proyecto y el orden en que llegará.",
+      "lede": "Lo que viene en Volt UI y lo que ya está publicado.",
       "notChangingTitle": "Lo que no va a cambiar",
       "scopeLabel": "Se aplica a:",
       "scopes": {
@@ -1121,6 +1122,7 @@
       "semverNote": "Nada de esto rompe tu código actual. La API pública de 1.0 está congelada y todo lo de abajo sigue el versionado semántico de siempre; mira [Versionado y estabilidad](/docs/versioning).",
       "statusLabel": "Estado:",
       "statuses": {
+        "delivered": "Publicado en {$release}",
         "exploring": "En exploración",
         "next": "Siguiente",
         "planned": "Planificado"
@@ -1131,7 +1133,12 @@
       "v2": {
         "deferredBody": "Una capa headless propia y una distribución sin Tailwind CSS eran puntos anteriores de esta hoja de ruta. Ambos se aplazan: ng-primitives sigue siendo el motor por defecto (hay un backend experimental con Quartz Headless) y Tailwind CSS v4 sigue siendo el único destino de estilos hasta que una demanda concreta justifique otro.",
         "deferredTitle": "Aplazado, no planificado",
+        "deliveredTitle": "Ya publicado",
         "items": {
+          "assistive": {
+            "summary": "El teclado, el foco y ARIA se prueban en tres navegadores. Falta que una persona pruebe con VoiceOver, NVDA y TalkBack.",
+            "title": "Sesiones con lector de pantalla"
+          },
           "composition": {
             "details": {
               "d1": "Cada familia indica dónde viven su clase, id, nombre accesible, estado y foco, y las pruebas observan el elemento interactivo real.",
@@ -1272,17 +1279,17 @@
       "eyebrow": "Doble backend",
       "lead": "El backend cambia lo que se ejecuta por debajo, no el aspecto de Volt ni lo que promete. Elígelo con independencia de cómo llega el código a tu proyecto.",
       "liveDemos": "Las páginas de componentes ejecutan sus demos en vivo con el backend que elijas aquí.",
-      "ngpBody": "Las {$total} familias de componentes, en Angular {$angular}.",
+      "ngpBody": "Los {$total} componentes, en Angular {$angular}.",
       "packageBody": "Instala `@voltui/components` e importa lo que uses. Las actualizaciones llegan con el paquete.",
       "packageLabel": "Paquete",
       "quartzAngular": "Se instala sin avisos en Angular {$strict}.",
       "quartzAngularGap": "Se instala sin avisos en Angular {$strict}. Angular {$legacy} necesita `--legacy-peer-deps` hasta que Quartz amplíe su rango de peers.",
-      "quartzCoverage": "{$covered} de {$total} familias: {$own} con implementación Quartz y {$shared} que no usan ningún motor.",
+      "quartzCoverage": "{$covered} de {$total} componentes: {$own} con implementación Quartz y {$shared} que no usan ningún motor.",
       "sameTokens": "Ambos backends llevan las mismas clases y leen los mismos tokens de diseño, así que un tema se ve igual en los dos.",
       "title": "Un sistema de diseño. Dos backends headless. Tú eliges."
     },
     "cta": {
-      "body": "Explora {$components} componentes, layouts accesibles, {$themes} combinaciones de tema y un flujo listo para IA.",
+      "body": "Explora {$components} componentes, {$themes} combinaciones de tema y un flujo listo para IA.",
       "browse": "Ver componentes",
       "source": "Ver el código en GitHub",
       "star": "Dar una estrella en GitHub",
@@ -1308,7 +1315,7 @@
       "copied": "Copiado",
       "copyCommand": "Copiar el comando de instalación",
       "headline": "Componentes de UI para Angular que puedes instalar o hacer tuyos.",
-      "lede": "Instala el paquete e importa componentes accesibles y personalizables, o copia su código con la CLI y haz tuya cada línea. Los mismos componentes y los mismos temas, elijas lo que elijas.",
+      "lede": "Instala el paquete e importa componentes personalizables que se manejan con el teclado, o copia su código con la CLI y haz tuya cada línea. Los mismos componentes y los mismos temas, elijas lo que elijas.",
       "live": "en vivo",
       "migration": "Progreso de la migración",
       "panelSubtitle": "Hecho con componentes de Volt UI",
@@ -1372,6 +1379,9 @@
         "body": "`npx @voltui/agent` instala el servidor MCP, una skill y reglas para el editor, para que Claude Code, Cursor o Copilot usen el selector correcto a la primera.",
         "label": "Automatiza",
         "title": "Deja que tu agente lo escriba al estilo Volt."
+      },
+      "behavior": {
+        "label": "Interactúa"
       },
       "compose": {
         "body": "Componentes standalone, inputs con signals y OnPush en todas partes. Impórtalos desde `./ui` y se comportan como el resto de tu app.",
@@ -1642,7 +1652,7 @@
       "title": "Bloques de página para Angular — Volt UI"
     },
     "component": {
-      "description": "El componente {$name} de Volt UI para Angular: ejemplos en vivo, código de uso y referencia de la API. Accesible, basado en ng-primitives y con estilos de Tailwind CSS v4.",
+      "description": "El componente {$name} de Volt UI para Angular: ejemplos en vivo, código de uso y referencia de la API. Basado en ng-primitives y con estilos de Tailwind CSS v4.",
       "title": "Componente {$name} para Angular — Volt UI"
     },
     "components": {
@@ -1658,12 +1668,12 @@
       "title": "Personalizar componentes Angular — Volt UI"
     },
     "home": {
-      "description": "Componentes Angular accesibles basados en ng-primitives, con signals, detección de cambios sin zone.js y Tailwind CSS v4. Instala el paquete o copia el código fuente con la CLI.",
+      "description": "Componentes Angular basados en ng-primitives, con signals, detección de cambios sin zone.js y Tailwind CSS v4. Instala el paquete o copia el código fuente con la CLI.",
       "title": "Volt UI — Componentes de interfaz modernos para Angular"
     },
     "imageAlt": "Volt UI — componentes Angular accesibles",
     "introduction": {
-      "description": "Empieza con Volt UI: componentes Angular accesibles inspirados en shadcn/ui y construidos sobre ng-primitives. Instala el paquete o copia los componentes en tu proyecto.",
+      "description": "Empieza con Volt UI: componentes Angular inspirados en shadcn/ui y construidos sobre ng-primitives. Instala el paquete o copia los componentes en tu proyecto.",
       "title": "Documentación de Volt UI — Biblioteca de componentes Angular"
     },
     "layout": {
@@ -1687,7 +1697,7 @@
       "title": "Patrón {$name} para Angular — Volt UI"
     },
     "roadmap": {
-      "description": "Qué está previsto para Volt UI después de la 1.0, por orden de dependencia: una capa headless propia, una distribución sin Tailwind y más layouts.",
+      "description": "Lo que viene en Volt UI y lo que ya está publicado, con la versión que lo trajo.",
       "title": "Hoja de ruta — Volt UI"
     },
     "starter": {
