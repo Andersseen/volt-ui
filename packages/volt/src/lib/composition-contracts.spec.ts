@@ -1,4 +1,4 @@
-// Plan 04 (specs/v2/plans/04-component-contracts.md), phase A: the composition matrix, observed on
+// Plan 04 (specs/archive/v2/04-component-contracts.md), phase A: the composition matrix, observed on
 // the element a user actually focuses — not on the custom element around it. Each case states the
 // expected behaviour; the plan's execution record says which ones already held and which failed
 // first and were fixed.

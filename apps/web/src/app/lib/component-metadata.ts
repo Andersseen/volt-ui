@@ -15,7 +15,7 @@ export interface ComponentMetadata {
   /** The component's own name, identical in every locale (e.g. `Alert`). */
   label?: string;
   path: string;
-  /** Absent only while the Glossa key is pending (see specs/plans/v1.2.md). */
+  /** Absent only while the Glossa key is pending (see specs/archive/v1.2.md). */
   descriptionKey?: PlainTranslationKey;
   /** Set only where the full name does not fit a sidebar row. */
   shortLabelKey?: PlainTranslationKey;
@@ -326,7 +326,7 @@ export const COMPONENT_GROUPS: ComponentMetadataGroup[] = [
         stability: 'stable',
       },
       // Added after 1.0. Component names read the same in every locale; the descriptions need
-      // Glossa keys (specs/plans/v1.2.md "Glossa keys pending"), so the cards omit them for now.
+      // Glossa keys (specs/archive/v1.2.md "Glossa keys pending"), so the cards omit them for now.
       { name: 'alert', label: 'Alert', path: '/docs/components/alert', stability: 'stable' },
       { name: 'spinner', label: 'Spinner', path: '/docs/components/spinner', stability: 'stable' },
       {

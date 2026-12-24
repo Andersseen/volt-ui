@@ -60,7 +60,7 @@ const VALUE = A(
   'aria state'
 );
 // `model()` outputs report a value change from any source (user, parent or forms); only components
-// with a dedicated user-driven output are held to 'no echo' (see specs/plans/reliability-dogfood-agent-dx.md).
+// with a dedicated user-driven output are held to 'no echo' (see specs/archive/reliability-dogfood-agent-dx.md).
 const USER_OUTPUT = A('no echo');
 const CVA = A('reactive forms', 'template forms', 'disabled', 'touched', 'invalid');
 const APPLICABLE = {

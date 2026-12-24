@@ -89,7 +89,8 @@ lista.
 
 ## 4. Documentos y carpetas que se pueden retirar
 
-Nada se ha movido.
+Aprobado por el mantenedor el 2026-12-24 y hecho: los planes están en `specs/archive/` y `specs/archive/v2/`, y se han
+borrado las dos guías, `.kimi/` y `.gemini/`. Lo que sigue es la propuesta original.
 
 **Archivables en `specs/archive/`** (terminados, sin uso en código ni CI):
 

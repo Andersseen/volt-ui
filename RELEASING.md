@@ -98,7 +98,7 @@ successful OIDC release.
 - Versions are **independent** per package and strictly increasing; only a package whose version is not on npm is published.
 - The version in a `package.json` is a statement of intent, **not** a statement that it is released. Only npm says
   what is released, and only what npm says is advertised as stable.
-- Internal plan/milestone numbers (`specs/plans/v1.5.md` ...) are **not** npm versions. Do not bump the version
+- Internal plan/milestone numbers (`specs/archive/v1.5.md` ...) are **not** npm versions. Do not bump the version
   per milestone; bump it once, in the PR that is meant to be released, and do not skip or invent numbers.
 - Never rewrite or re-tag a published version. A bad release is fixed forward with a new patch.
 - Keep `CHANGELOG.md` current in the PR that bumps the version.

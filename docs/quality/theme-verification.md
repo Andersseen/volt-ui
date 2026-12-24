@@ -1,7 +1,7 @@
 # Theme system verification
 
 What was verified for the theme consolidation, where, and what was not. Scope and acceptance cases:
-[`specs/plans/theme-consolidation.md`](../../specs/plans/theme-consolidation.md). Exact commit, GitHub Actions
+[`specs/archive/theme-consolidation.md`](../../specs/archive/theme-consolidation.md). Exact commit, GitHub Actions
 runs and WebKit results are on the pull request.
 
 ## Reproduced before the fix

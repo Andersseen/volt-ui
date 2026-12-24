@@ -7,7 +7,7 @@
 
 Leer `package.json`, `projects/volt/package.json`, `cli/package.json`,
 `cli/prepare-package.js`, `e2e/consumer*/`, `playwright*.config.ts`,
-`.github/workflows/{ci,release}.yml` y `specs/plans/v0.9.md` (auditoría de bundle previa).
+`.github/workflows/{ci,release}.yml` y `specs/archive/v0.9.md` (auditoría de bundle previa).
 
 Las fixtures existentes heredan dependencias y config del workspace; el paquete se
 resuelve por alias a su bundle y el CLI añade todo con force. Conservar estos smokes,
