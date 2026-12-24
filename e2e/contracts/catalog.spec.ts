@@ -277,6 +277,38 @@ test.describe('catalog', () => {
     );
   });
 
+  test('sidebar: the content fills the column, so the footer sits at the bottom', async ({
+    page,
+  }) => {
+    for (const [name, footer] of [
+      ['Sidebar family', 'Signed in'],
+      ['Long sidebar', 'Reader'],
+    ] as const) {
+      const s = section(page, name);
+      const aside = await s.locator('aside').boundingBox();
+      const foot = await s.getByText(footer).boundingBox();
+      if (!aside || !foot) throw new Error(`${name}: no box`);
+      expect(Math.abs(aside.y + aside.height - (foot.y + foot.height)), name).toBeLessThan(2);
+    }
+  });
+
+  test('sidebar: a list longer than the column scrolls between header and footer', async ({
+    page,
+  }) => {
+    const s = section(page, 'Long sidebar');
+    const last = s.getByRole('link', { name: 'Book 12' });
+    await last.focus();
+    const [aside, link, foot] = await Promise.all([
+      s.locator('aside').boundingBox(),
+      last.boundingBox(),
+      s.getByText('Reader').boundingBox(),
+    ]);
+    if (!aside || !link || !foot) throw new Error('no box');
+    expect(link.y).toBeGreaterThanOrEqual(aside.y);
+    expect(link.y + link.height).toBeLessThanOrEqual(foot.y + 1);
+    expect(foot.y + foot.height).toBeLessThanOrEqual(aside.y + aside.height + 1);
+  });
+
   test('theme: applyVoltTheme writes the colour and style hooks on <html>', async ({ page }) => {
     await section(page, 'Theme family').getByRole('button', { name: 'Apply ember brutal' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-color', 'ember');

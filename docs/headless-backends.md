@@ -16,7 +16,7 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 | Components      | every family                                                      | every family (see the table below), both application starters and all 63 compositions            |
 | Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.20.0` or `^0.21.0` (optional peers)   |
 | Angular         | 22 verified on this candidate; 21.2 is run by the pull request CI | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)                                       |
-| Quartz version  | n/a                                                               | `0.20.0`                                                                                         |
+| Quartz version  | n/a                                                               | `0.21.0`                                                                                         |
 
 Colour presets (Volt, Ember, Sage, Dusk, Glacier, custom) and style presets (Sharp, Soft, Brutal, Ghost, Retro),
 density, dark mode, scoped `[voltTheme]` and Theme Studio exports are independent of the backend: the Quartz
@@ -812,7 +812,7 @@ the shared API.
 | Themes                | Parity compares computed styles per family; the admin flow runs in dark mode with a second palette                                      | `pnpm test:e2e:parity`, `admin.spec.ts`                              |
 | Performance           | Ten families: 24 kB (gzip) smaller than with ng-primitives; split between both engines, 10 kB larger; no retained listeners or elements | `pnpm check:bundles`; `scripts/measure-lifecycle.mjs`, Chromium only |
 | Manual assistive tech | **Not performed**                                                                                                                       | `docs/quality/manual-a11y-checklist.md`                              |
-| Dependency stability  | 0.x (0.20.0), no upstream statement of API stability                                                                                    | npm                                                                  |
+| Dependency stability  | 0.x (0.21.0), no upstream statement of API stability                                                                                    | npm                                                                  |
 | Workarounds           | Eight upstream findings still need Volt code or are recorded                                                                            | "Upstream limitations found by the parity harness"                   |
 
 ### Promotion stages

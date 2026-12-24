@@ -614,7 +614,7 @@ export const BACKEND_COVERAGE = {
  */
 export const BACKEND_ANGULAR = {
   'ng-primitives': { peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
-  quartz: { version: '0.20.0', peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
+  quartz: { version: '0.21.0', peerRange: '^21.2.0 || ^22.0.0', strict: ['21.2+', '22'] },
 } as const;
 
 /**

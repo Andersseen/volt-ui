@@ -54,6 +54,7 @@ import {
   VoltSeparator,
   VoltSidebar,
   VoltSidebarContent,
+  VoltSidebarFooter,
   VoltSidebarGroup,
   VoltSidebarHeader,
   VoltSidebarItem,
@@ -134,6 +135,7 @@ import {
     VoltSeparator,
     VoltSidebar,
     VoltSidebarContent,
+    VoltSidebarFooter,
     VoltSidebarGroup,
     VoltSidebarHeader,
     VoltSidebarItem,
@@ -355,10 +357,25 @@ import {
               <volt-sidebar-item routerLink="/projects" label="Projects" />
             </volt-sidebar-group>
           </volt-sidebar-content>
+          <volt-sidebar-footer>Signed in</volt-sidebar-footer>
         </volt-sidebar>
         <button voltButton variant="outline" (click)="sidebar.toggleCollapse()">
           Collapse sidebar
         </button>
+      </section>
+
+      <section aria-label="Long sidebar" class="h-64">
+        <volt-sidebar>
+          <volt-sidebar-header>Library</volt-sidebar-header>
+          <volt-sidebar-content>
+            <volt-sidebar-group label="Books">
+              @for (book of books; track book) {
+                <volt-sidebar-item [routerLink]="'/books/' + book" [label]="'Book ' + book" />
+              }
+            </volt-sidebar-group>
+          </volt-sidebar-content>
+          <volt-sidebar-footer>Reader</volt-sidebar-footer>
+        </volt-sidebar>
       </section>
 
       <section aria-label="Theme family">
@@ -369,6 +386,7 @@ import {
 })
 export class CatalogFixture {
   protected readonly sidebar = inject(VoltSidebarService);
+  protected readonly books = Array.from({ length: 12 }, (_, i) => i + 1);
   protected readonly clicks = signal(0);
   protected readonly progress = signal(40);
   protected readonly page = signal(1);
