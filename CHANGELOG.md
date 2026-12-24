@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-24
+
+### First hour, typed callbacks and Quartz 0.21 (`@voltui/components`, minor; `@voltui/cli`, minor)
+
 - **CLI: `volt init` and `volt add` say when no stylesheet loads a Volt theme,** with the command and the exact `@import` line.
   Your files are not edited and the exit status does not change.
 - **CLI: `volt composition add` and `volt starter add` do the same,** also for a missing Tailwind CSS v4, and finish with the
