@@ -649,7 +649,10 @@ export const BACKEND_STATUS = {
     families: 44,
     familiesTotal: 45,
     angular: ['21.2+', '22'],
-    packageRanges: { '@quartz-headless/core': '^0.20.0', '@quartz-headless/primitives': '^0.20.0' },
+    packageRanges: {
+      '@quartz-headless/core': '^0.20.0 || ^0.21.0',
+      '@quartz-headless/primitives': '^0.20.0 || ^0.21.0',
+    },
     recordedDifferences: 41,
   },
 } as const;

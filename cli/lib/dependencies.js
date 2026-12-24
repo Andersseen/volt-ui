@@ -63,7 +63,11 @@ function requiredDependencies({ sources, manifest, base, defaultBase = 'ng-primi
   return { packages: packageList, angular: angularList };
 }
 
-const specOf = dep => (dep.range ? `${dep.name}@${dep.range}` : dep.name);
+/**
+ * What to install. A range with alternatives (`^0.20.0 || ^0.21.0`) becomes its last one: the newest
+ * the library supports, and the only form that is safe in a shell command.
+ */
+const specOf = dep => (dep.range ? `${dep.name}@${dep.range.split('||').pop().trim()}` : dep.name);
 
 /** Version of `pkg` as Node would resolve it from `dir` (walking up node_modules), or null. */
 function installedVersion(dir, pkg) {
