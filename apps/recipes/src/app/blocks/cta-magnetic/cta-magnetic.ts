@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
-import { LmnArrowRightIcon, LmnCheckIcon } from 'lumen-icons';
-import { VoltButton, VoltInput } from 'volt';
+import { VoltButton } from 'volt';
 
 /** How far from the button the pull starts, in pixels. */
 const FIELD_RADIUS = 140;
@@ -15,87 +14,42 @@ const PULL = 0.28;
 const round = (value: number): number => Math.round(value * 100) / 100;
 
 /**
- * Closing call to action with a button that leans toward the pointer.
+ * Closing call to action: one line and one button, which leans toward the pointer.
  *
- * The pull is applied to a wrapper, not to `volt-button` itself: Volt's custom elements
- * declare no `display`, and `translate` has no effect on an inline box, so the button
- * would simply refuse to move. The wrapper is `inline-flex`, which gives the transform
- * something to act on.
- *
- * The panel's border is a conic gradient on a rotating pseudo-element rather than an
- * animated `@property` angle — a registered custom property is global, and a copied block
- * should not quietly install one in the host application.
+ * The pull moves a wrapper around `volt-button`, because the button's host is an inline element and
+ * `translate` has no effect on those. `FIELD_RADIUS` and `PULL` set how far it reaches and how much it
+ * moves. With reduced motion the button stays still and the border stops turning.
  */
 @Component({
   selector: 'app-cta-magnetic',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltButton, VoltInput, LmnArrowRightIcon, LmnCheckIcon],
+  imports: [VoltButton],
   template: `
     <section class="@container bg-background px-4 py-20 @2xl:px-6 @2xl:py-24">
       <div
-        class="cta-panel relative mx-auto max-w-4xl overflow-hidden rounded-2xl px-6 py-16 text-center @2xl:px-12"
+        class="cta-panel relative mx-auto max-w-5xl overflow-hidden rounded-2xl px-6 py-12 @2xl:px-12 @2xl:py-16"
         (pointermove)="pull($event)"
         (pointerleave)="release()"
       >
         <span class="cta-border" aria-hidden="true"></span>
-        <span class="cta-glow" aria-hidden="true"></span>
 
-        <div class="relative mx-auto max-w-2xl">
-          <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-            Start from a block. Ship the page today.
+        <div
+          class="relative flex flex-col gap-8 @2xl:flex-row @2xl:items-center @2xl:justify-between"
+        >
+          <h2 class="max-w-xl text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
+            Try one bag. Cancel from the same email.
           </h2>
-          <p class="mt-4 text-balance text-lg text-muted-foreground">
-            Get one new section every week, plus the source for everything already here.
-          </p>
-
-          <form
-            class="mt-8 flex flex-col items-center justify-center gap-3 @md:flex-row"
-            (submit)="submit($event)"
-          >
-            <!-- Bound rather than static, so the id lands on the inner <input> only;
-                 a static attribute is also rendered on the host, and the label's for
-                 would then point at a custom element that cannot be labelled. -->
-            <label class="sr-only" for="cta-email">Email address</label>
-            <!-- The width goes on a wrapper: a class on volt-input styles the native input,
-                 and its full-width host would still push the button away. -->
-            <div class="w-full @md:w-72">
-              <volt-input [id]="'cta-email'" type="email" placeholder="you@company.com" />
-            </div>
-
-            <!-- The magnet, not the button, is what actually moves. -->
-            <span #magnet class="magnet inline-flex w-full shrink-0 @md:w-auto">
-              <volt-button
-                type="submit"
-                size="lg"
-                class="group w-full whitespace-nowrap @md:w-auto"
-              >
-                Get the blocks
-                <lmn-arrow-right
-                  slot="trailing"
-                  [size]="16"
-                  class="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-                />
-              </volt-button>
-            </span>
-          </form>
-
-          <ul
-            class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
-          >
-            @for (point of points; track point) {
-              <li class="flex items-center gap-1.5">
-                <lmn-check [size]="14" class="text-success" />
-                {{ point }}
-              </li>
-            }
-          </ul>
+          <!-- The magnet, not the button, is what moves. -->
+          <span #magnet class="magnet inline-flex shrink-0 self-start @2xl:self-center">
+            <volt-button size="lg" class="whitespace-nowrap">Send me one bag</volt-button>
+          </span>
         </div>
       </div>
     </section>
   `,
   styles: `
     .cta-panel {
-      background: color-mix(in oklch, var(--primary) 6%, var(--surface));
+      background: color-mix(in oklab, var(--primary) 6%, var(--surface));
     }
 
     /* A conic gradient twice the panel's diagonal, spun slowly and clipped to a 1px band.
@@ -139,18 +93,6 @@ const round = (value: number): number => Math.round(value * 100) / 100;
       animation: spin 9s linear infinite;
     }
 
-    .cta-glow {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        60% 60% at 50% 0%,
-        color-mix(in oklch, var(--primary) 14%, transparent),
-        transparent 70%
-      );
-    }
-
     .magnet {
       transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -183,8 +125,6 @@ const round = (value: number): number => Math.round(value * 100) / 100;
 export class CtaMagnetic {
   private readonly magnet = viewChild.required<ElementRef<HTMLElement>>('magnet');
 
-  protected readonly points = ['No credit card', 'MIT licensed', 'Unsubscribe anytime'];
-
   /** Leans the button toward the pointer while it is inside the field, then lets go. */
   protected pull(event: PointerEvent): void {
     const element = this.magnet().nativeElement;
@@ -213,10 +153,5 @@ export class CtaMagnetic {
 
     element.classList.remove('is-pulled');
     element.style.translate = '';
-  }
-
-  protected submit(event: Event): void {
-    // The block is a layout, not a signup flow — wire this to your own handler.
-    event.preventDefault();
   }
 }

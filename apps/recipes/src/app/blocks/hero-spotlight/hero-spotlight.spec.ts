@@ -29,7 +29,7 @@ describe('HeroSpotlight', () => {
     expect(host.style.getPropertyValue('--spot-y')).toBe('37.5%');
   });
 
-  it('parks the spotlight back at the top centre when the pointer leaves', async () => {
+  it('sends the light back to the product when the pointer leaves', async () => {
     stubHostBox();
     const { fixture } = await render(HeroSpotlight);
     const host = fixture.nativeElement as HTMLElement;
@@ -37,26 +37,26 @@ describe('HeroSpotlight', () => {
     host.dispatchEvent(pointer('pointermove', 900, 450));
     host.dispatchEvent(new MouseEvent('pointerleave', { bubbles: true }));
 
-    expect(host.style.getPropertyValue('--spot-x')).toBe('50%');
-    expect(host.style.getPropertyValue('--spot-y')).toBe('0%');
+    expect(host.style.getPropertyValue('--spot-x')).toBe('');
+    expect(host.style.getPropertyValue('--spot-y')).toBe('');
   });
 
-  it('offers both calls to action as buttons', async () => {
-    const { getByRole } = await render(HeroSpotlight);
+  it('sells one thing: a single call to action, with its origin and price', async () => {
+    const { getAllByRole, getByRole, getByText } = await render(HeroSpotlight);
 
-    expect(getByRole('button', { name: /start building/i })).toBeInTheDocument();
-    expect(getByRole('button', { name: /browse blocks/i })).toBeInTheDocument();
+    expect(getAllByRole('button')).toHaveLength(1);
+    expect(getByRole('button', { name: 'Get this bag' })).toBeInTheDocument();
+    expect(getByRole('figure')).toHaveTextContent('Ethiopia');
+    expect(getByText('$15')).toBeInTheDocument();
   });
 
   it('hides the decorative layers from assistive technology', async () => {
     const { fixture } = await render(HeroSpotlight);
-    const host = fixture.nativeElement as HTMLElement;
+    const layers = (fixture.nativeElement as HTMLElement).querySelectorAll(
+      '.hero-spotlight, .bag-fold'
+    );
 
-    const decorations = host.querySelectorAll('.hero-grid, .hero-aurora, .hero-spotlight');
-
-    expect(decorations.length).toBe(4);
-    for (const layer of decorations) {
-      expect(layer.getAttribute('aria-hidden')).toBe('true');
-    }
+    expect(layers).toHaveLength(2);
+    for (const layer of layers) expect(layer).toHaveAttribute('aria-hidden', 'true');
   });
 });

@@ -70,15 +70,11 @@ describe('CtaMagnetic', () => {
     expect(host.querySelector<HTMLElement>('.magnet')!.style.translate).toBe('');
   });
 
-  it('labels the email field and keeps the form from navigating away', async () => {
-    const { fixture } = await render(CtaMagnetic);
-    const host = fixture.nativeElement as HTMLElement;
+  it('asks for one thing only', async () => {
+    await render(CtaMagnetic);
 
-    expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
-
-    const submitted = new Event('submit', { bubbles: true, cancelable: true });
-    host.querySelector('form')!.dispatchEvent(submitted);
-
-    expect(submitted.defaultPrevented).toBe(true);
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Send me one bag' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).toBeNull();
   });
 });

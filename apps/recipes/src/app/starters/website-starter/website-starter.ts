@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ContactFaq, type Question } from '../../blocks/contact-faq/contact-faq';
 import { CtaNewsletter } from '../../blocks/cta-newsletter/cta-newsletter';
-import { FeatureShowcase } from '../../blocks/feature-showcase/feature-showcase';
+import { FeatureBento } from '../../blocks/feature-bento/feature-bento';
 import { FooterColumns } from '../../blocks/footer-columns/footer-columns';
 import { HeroSpotlight } from '../../blocks/hero-spotlight/hero-spotlight';
 import { LogoCloud } from '../../blocks/logo-cloud/logo-cloud';
@@ -22,7 +22,7 @@ const WEBSITE_PLANS: readonly Tier[] = [
     name: 'One bag',
     blurb: 'For a cup or two a day.',
     monthly: 15,
-    annual: 13,
+    annual: 12,
     cta: 'Choose one bag',
     featured: false,
     features: ['250 g every month', 'Whole bean or ground', 'Free postage'],
@@ -30,7 +30,7 @@ const WEBSITE_PLANS: readonly Tier[] = [
   {
     name: 'Two bags',
     blurb: 'For a household that takes turns making it.',
-    monthly: 28,
+    monthly: 30,
     annual: 24,
     cta: 'Choose two bags',
     featured: true,
@@ -39,8 +39,8 @@ const WEBSITE_PLANS: readonly Tier[] = [
   {
     name: 'Office',
     blurb: 'For up to thirty people.',
-    monthly: 96,
-    annual: 84,
+    monthly: 95,
+    annual: 76,
     cta: 'Plan it with us',
     featured: false,
     features: ['Three kilos a month', 'One invoice', 'A grinder on loan'],
@@ -88,7 +88,7 @@ const WEBSITE_QUESTIONS: readonly Question[] = [
     NavbarMarketing,
     HeroSpotlight,
     LogoCloud,
-    FeatureShowcase,
+    FeatureBento,
     PricingTiers,
     ContactFaq,
     CtaNewsletter,
@@ -107,7 +107,7 @@ const WEBSITE_QUESTIONS: readonly Question[] = [
       <app-hero-spotlight />
       <app-logo-cloud />
       <div id="product" class="scroll-mt-16">
-        <app-feature-showcase />
+        <app-feature-bento />
       </div>
       <div id="pricing" class="scroll-mt-16">
         <app-pricing-tiers

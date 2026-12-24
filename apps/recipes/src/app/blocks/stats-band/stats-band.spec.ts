@@ -3,23 +3,32 @@ import { describe, expect, it } from 'vitest';
 import { StatsBand } from './stats-band';
 
 describe('StatsBand', () => {
-  it('pairs each figure with its label in a description list', async () => {
+  it('puts each figure next to the period it covers', async () => {
     const { fixture } = await render(StatsBand);
     const host = fixture.nativeElement as HTMLElement;
 
-    expect(host.querySelectorAll('dt')).toHaveLength(4);
-    expect(host.querySelectorAll('dd')).toHaveLength(4);
-    expect(screen.getByText('Uptime')).toBeInTheDocument();
+    // What a screen reader gets: the sentence without the animated copies.
+    const sentence = host.querySelector('p')!.cloneNode(true) as HTMLElement;
+    for (const copy of sentence.querySelectorAll('[aria-hidden="true"]')) copy.remove();
+
+    expect(sentence.textContent!.replace(/\s+/g, ' ').trim()).toBe(
+      'Last year 48,200 people came through the gate. Since January, 126 of them have made ' +
+        'something in a workshop, and this week 9 have a key to the building.'
+    );
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 
   it('renders the final values, and gives screen readers only those', async () => {
     const { fixture } = await render(StatsBand);
     const host = fixture.nativeElement as HTMLElement;
-    const values = Array.from(host.querySelectorAll('dd .sr-only')).map(node => node.textContent);
+    const text = (selector: string) =>
+      Array.from(host.querySelectorAll(selector), node => node.textContent?.trim());
 
-    expect(values).toEqual(['12.4M', '99.99%', '38 ms', '4.9/5']);
-    for (const dd of host.querySelectorAll('dd')) {
-      expect(dd.querySelector('[aria-hidden="true"]')).not.toBeNull();
+    expect(text('.figure .sr-only')).toEqual(['48,200', '126', '9']);
+    // The copy that holds the width, so the sentence does not reflow while it counts.
+    expect(text('.figure .invisible')).toEqual(['48,200', '126', '9']);
+    for (const node of host.querySelectorAll('.figure > :not(.sr-only)')) {
+      expect(node).toHaveAttribute('aria-hidden', 'true');
     }
   });
 });
