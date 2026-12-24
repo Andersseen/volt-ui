@@ -177,20 +177,14 @@ for (const [name, url] of APPS) {
     // 150 ms after the keystroke and meanwhile shows the previous (longer) list. A press that
     // starts on an option of that list and ends after the answer lands on whatever is now under
     // the pointer: the browser dispatches `click` only when press and release hit the same
-    // element, so nothing is chosen. Both engines, Chromium and Firefox alike (it is DOM
-    // behaviour, not a defect of either headless engine). The answer is held until the button is
-    // down, and the button until the answer is in the DOM. With the fixture's timer alone, a slow
-    // machine got the answer before the press: the pointer was then outside the shorter list, and
-    // pressing there closes it (Actions run 51593566460).
-    //
-    // WebKit is the exception (Actions run 50350782138, all four apps alike): when press and
-    // release land on different elements it still delivers the click, so the interrupted press
-    // does choose. That is the engine's own click retargeting, identical on both headless
-    // engines, so WebKit asserts that the press chose, and Chromium and Firefox assert that it
-    // chose nothing and that the settled list then chooses.
+    // element, so nothing is chosen. Both headless engines, in Chromium, Firefox and WebKit alike
+    // (it is DOM behaviour, not a defect of either headless engine). The answer is held until the
+    // button is down, and the button until the answer is in the DOM. With the fixture's timer
+    // alone, a slow browser got the answer before the press: Firefox then had the pointer outside
+    // the shorter list, where pressing closes it (Actions run 51593566460), and WebKit pressed the
+    // settled list, which looked like an interrupted press that chose (Actions run 50350782138).
     test('a press interrupted by search results chooses nothing; the settled list chooses', async ({
       page,
-      browserName,
     }) => {
       const problems = await open(page, url!);
       await page.getByRole('button', { name: 'Edit Cobalt Studio' }).click();
@@ -209,13 +203,6 @@ for (const [name, url] of APPS) {
       // The answer arrives while the button is down: the list shrinks and the option moves.
       await expect(page.getByRole('option')).toHaveCount(1);
       await page.mouse.up();
-      if (browserName === 'webkit') {
-        // WebKit retargets the click, so the interrupted press chose the option.
-        await expect(city).toHaveValue('Vienna');
-        await expect(city).toHaveAttribute('aria-expanded', 'false');
-        expect(problems).toEqual([]);
-        return;
-      }
       // Nothing was chosen, nothing was lost: the typed text stays and the list stays open.
       await expect(city).toHaveValue('vie');
       await expect(city).toHaveAttribute('aria-expanded', 'true');
