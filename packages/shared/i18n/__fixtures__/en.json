@@ -53,8 +53,8 @@
     "items": {
       "bento": {
         "label": "Feature Bento",
-        "motion": "Each card carries a radial fill and a one-pixel gradient ring that follow the pointer inside that card, plus a lift on hover.",
-        "tagline": "Asymmetric grid where each card lights its own border under the cursor."
+        "motion": "Each card lights up around the pointer, and the drawn coffee grounds change size with the chosen grind.",
+        "tagline": "Asymmetric grid of real product pieces: a calendar, a data sheet, a selector and a route."
       },
       "contact": {
         "label": "Contact Split",
@@ -73,7 +73,7 @@
       },
       "cta": {
         "label": "Magnetic CTA",
-        "motion": "A conic gradient spins around the panel edge, and the submit button is pulled toward the pointer while it is within 140px.",
+        "motion": "A conic gradient spins around the panel edge, and the button is pulled toward the pointer while it is within 140px.",
         "tagline": "Closing panel with a rotating gradient border and a button that leans toward you."
       },
       "ctaNewsletter": {
@@ -109,12 +109,12 @@
       "footer": {
         "label": "Footer Sitemap",
         "motion": "Column links slide their underline out from the left on hover, and the status dot pulses on a slow loop.",
-        "tagline": "Four link columns, a newsletter field, and a status line that is actually live."
+        "tagline": "Documentation footer: the version being read, five link columns and a status line."
       },
       "footerColumns": {
         "label": "Column Footer",
-        "motion": "Below a container breakpoint the columns become an accordion, chosen by a container query so the server render matches every width. The status dot pulses, and holds still with reduced motion.",
-        "tagline": "Brand, four columns of links and the legal row — an accordion on phones, columns on desktop."
+        "motion": "Below a container breakpoint the columns become an accordion, chosen by a container query so the server render matches every width.",
+        "tagline": "Shop footer: a newsletter, delivery prices and four link columns that become an accordion on phones."
       },
       "footerCompact": {
         "label": "Compact Footer",
@@ -134,7 +134,7 @@
       "glowGrid": {
         "label": "Glow Grid",
         "motion": "Each card's border glows around the pointer, and its neighbours catch the edge of the same light. Updates are batched into one frame and fade on leave; it never moves on its own.",
-        "tagline": "Six feature cards whose borders catch one light that follows the pointer across all of them."
+        "tagline": "Five cards about one deploy, whose borders catch one light that follows the pointer."
       },
       "glyphField": {
         "label": "Glyph Field",
@@ -148,8 +148,8 @@
       },
       "hero": {
         "label": "Hero Spotlight",
-        "motion": "A radial spotlight tracks the pointer, two auroras drift behind the grid, the headline word shimmers, and the content rises in five steps at first paint.",
-        "tagline": "Centred opening with a spotlight that follows the pointer."
+        "motion": "A radial spotlight tracks the pointer and returns to the product when it leaves. The text and the product rise in two steps at first paint.",
+        "tagline": "One product lit by a spotlight that follows the pointer."
       },
       "heroGlyphs": {
         "label": "Hero Glyphs",
@@ -178,7 +178,7 @@
       },
       "heroWaitlist": {
         "label": "Waitlist Hero",
-        "motion": "The avatar stack fans out on hover and the confirmation rises into place, taking focus and announced through a status region. Both stay still with reduced motion.",
+        "motion": "The confirmation rises into place, takes focus and is announced through a status region. It stays still with reduced motion.",
         "tagline": "An opening whose one job is an email address: validated on submit, confirmed out loud."
       },
       "lightThreads": {
@@ -188,8 +188,8 @@
       },
       "login": {
         "label": "Login Split",
-        "motion": "Two auroras drift behind the brand panel, and the copy and form rise in three steps at first paint. The panel itself is dropped, not stacked, once the section is too narrow for it.",
-        "tagline": "A marketing panel beside the form — the shipped version of the login layout."
+        "motion": "No animation. The brand panel is dropped, not stacked, once the card is too narrow for it.",
+        "tagline": "A branded sign-in card, ready to put on a page you already have."
       },
       "logoCloud": {
         "label": "Logo Cloud",
@@ -258,8 +258,8 @@
       },
       "services": {
         "label": "Service List",
-        "motion": "The row under the pointer expands to reveal its detail and deliverables while the others recede, so the section reads as one thing at a time.",
-        "tagline": "Numbered rows that open as you point at them, instead of four equal cards."
+        "motion": "The row under the pointer expands to show its detail and what to bring, while the others dim. On touch screens every row is open.",
+        "tagline": "A programme with dates, rooms and free places, whose rows open as you point at them."
       },
       "signup": {
         "label": "Sign-up Card",
@@ -1436,8 +1436,8 @@
     "items": {
       "adminDashboard": {
         "label": "Admin Dashboard",
-        "structure": "A sidebar that collapses to icons, a top bar carrying the collapse control and a breadcrumb, and a scrolling content area. The stat row and table are there to show what the content area is for — they are the part you replace.",
-        "tagline": "Collapsible sidebar, top bar, and a content area with stats and a table."
+        "structure": "A sidebar that collapses to icons, a top bar carrying the collapse control and a breadcrumb, and a scrolling content area. The filters and the table are the part you replace.",
+        "tagline": "Collapsible sidebar, top bar, and a content area with filters and a table."
       },
       "analytics": {
         "label": "Analytics",
@@ -1456,8 +1456,8 @@
       },
       "login": {
         "label": "Login",
-        "structure": "One card, centred on both axes, with labels bound to their inputs and hints in the slot that announces them. Deliberately unbranded — the blocks gallery is where a login gets a face.",
-        "tagline": "A centred credential form with the fields wired to form-field."
+        "structure": "A header, single sign-on first, then email and password, and a footer with help. Unbranded: for a branded card, use the login block.",
+        "tagline": "A whole sign-in page without a brand, with single sign-on."
       },
       "profile": {
         "label": "Profile",
@@ -1476,8 +1476,8 @@
       },
       "signUp": {
         "label": "Sign Up",
-        "structure": "The login shape plus what registration adds: more fields, a place for per-field errors, and a submit that stays disabled until the terms are accepted.",
-        "tagline": "Registration with validation slots and the terms checkbox that gates submit."
+        "structure": "A step list, errors beside each field and a submit that stays disabled until the terms are accepted. Changing step moves focus to the new heading and keeps what was typed.",
+        "tagline": "A registration page in two steps: your account and your team."
       },
       "topNav": {
         "label": "Top Navigation",

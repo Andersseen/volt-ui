@@ -53,8 +53,8 @@
     "items": {
       "bento": {
         "label": "Feature Bento",
-        "motion": "Cada tarjeta lleva un relleno radial y un anillo degradado de un píxel que siguen al puntero dentro de esa tarjeta, más una elevación al pasar por encima.",
-        "tagline": "Cuadrícula asimétrica donde cada tarjeta ilumina su propio borde bajo el cursor."
+        "motion": "Cada tarjeta se ilumina alrededor del puntero, y el dibujo del café cambia de tamaño con el molido elegido.",
+        "tagline": "Cuadrícula asimétrica con piezas reales de un producto: un calendario, una ficha, un selector y una ruta."
       },
       "contact": {
         "label": "Contact Split",
@@ -73,7 +73,7 @@
       },
       "cta": {
         "label": "Magnetic CTA",
-        "motion": "Un degradado cónico gira por el borde del panel, y el botón de envío es atraído hacia el puntero mientras está a menos de 140px.",
+        "motion": "Un degradado cónico gira por el borde del panel, y el botón es atraído hacia el puntero mientras está a menos de 140px.",
         "tagline": "Panel de cierre con un borde degradado giratorio y un botón que se inclina hacia ti."
       },
       "ctaNewsletter": {
@@ -109,12 +109,12 @@
       "footer": {
         "label": "Footer Sitemap",
         "motion": "Los enlaces de columna despliegan su subrayado desde la izquierda al pasar el cursor, y el punto de estado late en un bucle lento.",
-        "tagline": "Cuatro columnas de enlaces, un campo de newsletter y una línea de estado que está viva de verdad."
+        "tagline": "Pie de documentación: la versión que se lee, cinco columnas de enlaces y una línea de estado."
       },
       "footerColumns": {
         "label": "Pie de columnas",
-        "motion": "Por debajo de un punto de corte del contenedor las columnas pasan a acordeón, elegido con una consulta de contenedor para que el render del servidor valga en cualquier ancho. El punto de estado late y se queda quieto con movimiento reducido.",
-        "tagline": "Marca, cuatro columnas de enlaces y la fila legal: acordeón en móvil, columnas en escritorio."
+        "motion": "Por debajo de un punto de corte del contenedor las columnas pasan a acordeón, elegido con una consulta de contenedor para que el render del servidor valga en cualquier ancho.",
+        "tagline": "Pie de tienda: newsletter, precios de envío y cuatro columnas de enlaces, que en móvil son un acordeón."
       },
       "footerCompact": {
         "label": "Pie de página compacto",
@@ -134,7 +134,7 @@
       "glowGrid": {
         "label": "Rejilla luminosa",
         "motion": "El borde de cada tarjeta brilla alrededor del puntero y sus vecinas recogen el borde de la misma luz. Los cambios se agrupan en un fotograma y se desvanecen al salir; nunca se mueve sola.",
-        "tagline": "Seis tarjetas de funciones cuyos bordes recogen una sola luz que sigue al puntero por todas ellas."
+        "tagline": "Cinco tarjetas sobre un mismo despliegue, cuyos bordes recogen una sola luz que sigue al puntero."
       },
       "glyphField": {
         "label": "Campo de glifos",
@@ -148,8 +148,8 @@
       },
       "hero": {
         "label": "Hero Spotlight",
-        "motion": "Un foco radial sigue al puntero, dos auroras se desplazan tras la cuadrícula, la palabra del titular reluce y el contenido asciende en cinco pasos en el primer pintado.",
-        "tagline": "Apertura centrada con un foco que sigue al puntero."
+        "motion": "Un foco radial sigue al puntero y vuelve al producto cuando este se va. El texto y el producto ascienden en dos pasos en el primer pintado.",
+        "tagline": "Un producto iluminado por un foco que sigue al puntero."
       },
       "heroGlyphs": {
         "label": "Hero de glifos",
@@ -178,7 +178,7 @@
       },
       "heroWaitlist": {
         "label": "Hero con lista de espera",
-        "motion": "La pila de avatares se abre en abanico al pasar el puntero y la confirmación sube a su sitio, recibe el foco y se anuncia en una región de estado. Ambos se quedan quietos con movimiento reducido.",
+        "motion": "La confirmación sube a su sitio, recibe el foco y se anuncia en una región de estado. Se queda quieta con movimiento reducido.",
         "tagline": "Una apertura con un solo objetivo, un email: se valida al enviar y se confirma en voz alta."
       },
       "lightThreads": {
@@ -188,8 +188,8 @@
       },
       "login": {
         "label": "Login Split",
-        "motion": "Dos auroras se desplazan tras el panel de marca, y el texto y el formulario ascienden en tres pasos en el primer pintado. El propio panel se descarta, no se apila, cuando la sección se queda demasiado estrecha para él.",
-        "tagline": "Un panel de marketing junto al formulario: la versión acabada del layout de login."
+        "motion": "Sin animación. El panel de marca desaparece, en vez de apilarse, cuando la tarjeta se queda estrecha.",
+        "tagline": "Una tarjeta de acceso con marca, lista para ponerla en una página que ya tienes."
       },
       "logoCloud": {
         "label": "Nube de logos",
@@ -258,8 +258,8 @@
       },
       "services": {
         "label": "Service List",
-        "motion": "La fila bajo el puntero se expande para revelar su detalle y sus entregables mientras las demás retroceden, así la sección se lee de una cosa cada vez.",
-        "tagline": "Filas numeradas que se abren al apuntarlas, en vez de cuatro tarjetas iguales."
+        "motion": "La fila bajo el puntero se expande para mostrar el detalle y qué hay que llevar, mientras las demás se atenúan. En pantallas táctiles todas están abiertas.",
+        "tagline": "Un programa con fecha, sala y plazas libres, cuyas filas se abren al apuntarlas."
       },
       "signup": {
         "label": "Tarjeta de registro",
@@ -1436,8 +1436,8 @@
     "items": {
       "adminDashboard": {
         "label": "Admin Dashboard",
-        "structure": "Una barra lateral que se pliega a iconos, una barra superior con el control de plegado y una miga de pan, y un área de contenido con desplazamiento. La fila de métricas y la tabla están ahí para enseñar para qué sirve el área de contenido: son la parte que sustituyes.",
-        "tagline": "Barra lateral plegable, barra superior y un área de contenido con métricas y una tabla."
+        "structure": "Una barra lateral que se pliega a iconos, una barra superior con el control de plegado y una miga de pan, y un área de contenido con desplazamiento. Los filtros y la tabla son la parte que sustituyes.",
+        "tagline": "Barra lateral plegable, barra superior y un área de contenido con filtros y una tabla."
       },
       "analytics": {
         "label": "Analytics",
@@ -1456,8 +1456,8 @@
       },
       "login": {
         "label": "Login",
-        "structure": "Una tarjeta, centrada en ambos ejes, con las etiquetas ligadas a sus campos y las pistas en el slot que las anuncia. Deliberadamente sin marca: la galería de bloques es donde un login recibe una cara.",
-        "tagline": "Un formulario de credenciales centrado con los campos conectados a form-field."
+        "structure": "Una cabecera, el acceso único primero, después email y contraseña, y un pie con ayuda. Sin marca: para una tarjeta con marca, usa el bloque de login.",
+        "tagline": "Una página de acceso completa y sin marca, con inicio de sesión único."
       },
       "profile": {
         "label": "Profile",
@@ -1476,8 +1476,8 @@
       },
       "signUp": {
         "label": "Sign Up",
-        "structure": "La forma del login más lo que añade el registro: más campos, un sitio para los errores de cada campo y un envío que sigue deshabilitado hasta que se aceptan los términos.",
-        "tagline": "Registro con espacio para validación y la casilla de términos que condiciona el envío."
+        "structure": "Una lista de pasos, los errores junto a cada campo y un envío deshabilitado hasta aceptar los términos. Al cambiar de paso, el foco va al nuevo título y lo escrito se conserva.",
+        "tagline": "Una página de registro en dos pasos: tu cuenta y tu equipo."
       },
       "topNav": {
         "label": "Top Navigation",
