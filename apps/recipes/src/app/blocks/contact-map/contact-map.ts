@@ -118,7 +118,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                   name="name"
                   autocomplete="name"
                   required
-                  placeholder="Ada Lovelace"
+                  placeholder="Noor Haddad"
                   [state]="showErrors() && !nameValid() ? 'error' : 'default'"
                   [(value)]="name"
                 />

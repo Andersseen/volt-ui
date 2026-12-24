@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { LmnEyeIcon, LmnGithubIcon, LmnLockIcon } from 'lumen-icons';
+import { LmnEyeIcon, LmnLockIcon } from 'lumen-icons';
 import {
   VoltButton,
   VoltCard,
@@ -72,7 +72,6 @@ export function passwordScore(password: string): number {
     VoltNativeButton,
     VoltSeparator,
     LmnEyeIcon,
-    LmnGithubIcon,
     LmnLockIcon,
   ],
   template: `
@@ -82,14 +81,13 @@ export function passwordScore(password: string): number {
       <volt-card class="w-full max-w-md">
         <volt-card-header class="text-center">
           <volt-card-title><h2 class="text-2xl">Create your account</h2></volt-card-title>
-          <volt-card-description>Free for 14 days. No card needed.</volt-card-description>
+          <volt-card-description
+            >To choose your coffee and tell us where to send it.</volt-card-description
+          >
         </volt-card-header>
 
         <volt-card-content>
-          <volt-button variant="outline" class="w-full">
-            <lmn-github slot="leading" [size]="16" />
-            Continue with GitHub
-          </volt-button>
+          <volt-button variant="outline" class="w-full"> Continue with Google </volt-button>
 
           <div class="my-6 flex items-center gap-3 text-xs uppercase text-muted-foreground">
             <volt-separator class="flex-1" />
@@ -112,7 +110,7 @@ export function passwordScore(password: string): number {
             </volt-form-field>
 
             <volt-form-field>
-              <volt-label>Work email</volt-label>
+              <volt-label>Email</volt-label>
               <volt-input
                 type="email"
                 autocomplete="email"
@@ -121,7 +119,7 @@ export function passwordScore(password: string): number {
                 (valueChange)="email.set($event)"
               />
               @if (show('email')) {
-                <volt-error>Enter an address like name&#64;company.com.</volt-error>
+                <volt-error>Enter an address like name&#64;example.com.</volt-error>
               }
             </volt-form-field>
 

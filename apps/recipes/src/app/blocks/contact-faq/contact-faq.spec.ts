@@ -7,7 +7,7 @@ describe('ContactFaq', () => {
   it('opens an answer from its question button', async () => {
     const user = userEvent.setup();
     await render(ContactFaq);
-    const trigger = screen.getByRole('button', { name: 'Can I cancel at any time?' });
+    const trigger = screen.getByRole('button', { name: 'Can I change the day?' });
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await user.click(trigger);
@@ -18,10 +18,10 @@ describe('ContactFaq', () => {
     const user = userEvent.setup();
     await render(ContactFaq);
 
-    await user.type(screen.getByRole('searchbox', { name: 'Search questions' }), 'csv');
+    await user.type(screen.getByRole('searchbox', { name: 'Search questions' }), 'wheelchair');
 
     expect(screen.getAllByRole('button', { name: /\?$/ })).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'How do I export my data?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Is the building step-free?' })).toBeInTheDocument();
     expect(screen.getByText('1 question')).toHaveAttribute('aria-live', 'polite');
   });
 

@@ -7,14 +7,14 @@ export interface FooterLink {
 }
 
 const DEFAULT_LINKS: readonly FooterLink[] = [
-  { label: 'Docs', href: '#docs' },
-  { label: 'Changelog', href: '#changelog' },
+  { label: 'Opening hours', href: '#hours' },
+  { label: 'Getting here', href: '#visit' },
   { label: 'Privacy', href: '#privacy' },
   { label: 'Terms', href: '#terms' },
 ];
 
 const DEFAULT_SOCIAL: readonly FooterLink[] = [
-  { label: 'GitHub', href: 'https://github.com/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/' },
   { label: 'Mastodon', href: 'https://mastodon.social/' },
 ];
 
@@ -83,8 +83,8 @@ const DEFAULT_SOCIAL: readonly FooterLink[] = [
   `,
 })
 export class FooterCompact {
-  readonly brand = input('Acme');
-  readonly owner = input('Acme, Inc.');
+  readonly brand = input('Saltworks');
+  readonly owner = input('Saltworks Trust');
   readonly links = input<readonly FooterLink[]>(DEFAULT_LINKS);
   readonly social = input<readonly FooterLink[]>(DEFAULT_SOCIAL);
 

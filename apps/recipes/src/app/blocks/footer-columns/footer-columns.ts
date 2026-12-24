@@ -53,19 +53,19 @@ interface Column {
               <span
                 class="grid h-7 w-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
                 aria-hidden="true"
-                >N</span
+                >H</span
               >
-              Northwind
+              Harbor Roasters
             </a>
             <p class="mt-3 text-sm leading-6 text-muted-foreground">
-              Infrastructure for teams who would rather ship than babysit servers.
+              Coffee roasted on Mondays and posted on Tuesdays, from a shed on the east quay.
             </p>
             <a
               href="#"
               class="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
             >
               <span class="status h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-              All systems normal
+              Next roast: Monday
             </a>
           </div>
 
@@ -114,8 +114,8 @@ interface Column {
           class="flex flex-col gap-4 text-sm text-muted-foreground @2xl:flex-row @2xl:items-center @2xl:justify-between"
         >
           <p class="flex flex-wrap items-center gap-2">
-            © {{ year }} Northwind Labs, Inc.
-            <volt-badge variant="outline">SOC 2 Type II</volt-badge>
+            © {{ year }} Harbor Roasters
+            <volt-badge variant="outline">Open Saturdays</volt-badge>
           </p>
           <div class="flex items-center gap-1">
             <a href="#" voltButton variant="ghost" size="sm" class="font-normal">Privacy</a>
@@ -155,9 +155,12 @@ export class FooterColumns {
   protected readonly year = new Date().getFullYear();
 
   protected readonly columns: readonly Column[] = [
-    { title: 'Product', links: ['Overview', 'Pricing', 'Changelog', 'Roadmap', 'Status'] },
-    { title: 'Developers', links: ['Docs', 'API reference', 'CLI', 'SDKs', 'Examples'] },
-    { title: 'Company', links: ['About', 'Customers', 'Careers', 'Press', 'Contact'] },
-    { title: 'Resources', links: ['Blog', 'Guides', 'Community', 'Security', 'Brand'] },
+    { title: 'Shop', links: ['This month', 'Single origin', 'Blends', 'Decaf', 'Equipment'] },
+    {
+      title: 'Subscriptions',
+      links: ['How it works', 'Skip or pause', 'Gift a bag', 'Offices', 'Prices'],
+    },
+    { title: 'Help', links: ['Delivery', 'Returns', 'Grind guide', 'Your account', 'Contact'] },
+    { title: 'Roastery', links: ['Visit us', 'Our growers', 'Cafés', 'Jobs', 'Journal'] },
   ];
 }

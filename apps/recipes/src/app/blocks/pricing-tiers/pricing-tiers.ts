@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { LmnCheckIcon } from 'lumen-icons';
 import { VoltBadge, VoltButton, VoltCard, VoltSwitch } from 'volt';
 
 // Sample content: the figures, names, quotes and prices in this file are invented.
 // Replace them with your own before you publish.
 
-interface Tier {
+export interface Tier {
   readonly name: string;
   readonly blurb: string;
   readonly monthly: number;
@@ -14,6 +14,52 @@ interface Tier {
   readonly featured: boolean;
   readonly features: readonly string[];
 }
+
+const DEFAULT_TIERS: readonly Tier[] = [
+  {
+    name: 'Solo',
+    blurb: 'One project and the domain it lives on.',
+    monthly: 0,
+    annual: 0,
+    cta: 'Start with one project',
+    featured: false,
+    features: [
+      'One project',
+      'A preview address for every branch',
+      'Logs kept for 3 days',
+      'Community support',
+    ],
+  },
+  {
+    name: 'Studio',
+    blurb: 'A handful of client sites, or one product in several parts.',
+    monthly: 24,
+    annual: 19,
+    cta: 'Try Studio for 14 days',
+    featured: true,
+    features: [
+      'Ten projects',
+      'Roll back to any deploy',
+      'Logs kept for 30 days',
+      'Build cache shared between projects',
+      'Email support',
+    ],
+  },
+  {
+    name: 'Company',
+    blurb: 'Many projects, and someone who has to sign off on them.',
+    monthly: 79,
+    annual: 63,
+    cta: 'Talk to us',
+    featured: false,
+    features: [
+      'Unlimited projects',
+      'Single sign-on and audit log',
+      'Logs kept for a year',
+      'An engineer you know by name',
+    ],
+  },
+];
 
 /**
  * Three-tier pricing with an annual/monthly switch.
@@ -36,11 +82,10 @@ interface Tier {
       <div class="mx-auto max-w-5xl">
         <div class="text-center">
           <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-            Pricing that stops being interesting once you ship.
+            {{ heading() }}
           </h2>
           <p class="mx-auto mt-4 max-w-xl text-balance text-lg text-muted-foreground">
-            Every tier includes the full component source. The paid ones only add people and
-            support.
+            {{ description() }}
           </p>
         </div>
 
@@ -80,7 +125,7 @@ interface Tier {
         </div>
 
         <div class="mt-12 grid items-start gap-6 @4xl:grid-cols-3">
-          @for (tier of tiers; track tier.name) {
+          @for (tier of tiers(); track tier.name) {
             <volt-card
               class="tier relative p-8 transition-all duration-300 motion-safe:hover:-translate-y-1.5 hover:shadow-lg"
               [class]="tier.featured ? 'tier-featured' : ''"
@@ -227,51 +272,11 @@ interface Tier {
   `,
 })
 export class PricingTiers {
-  protected readonly annual = signal(true);
+  readonly heading = input('Pay per project, not per seat.');
+  readonly description = input(
+    'Everyone on the team can deploy, roll back and read the logs, on every plan.'
+  );
+  readonly tiers = input<readonly Tier[]>(DEFAULT_TIERS);
 
-  protected readonly tiers: readonly Tier[] = [
-    {
-      name: 'Starter',
-      blurb: 'For the side project that might become something.',
-      monthly: 0,
-      annual: 0,
-      cta: 'Get started',
-      featured: false,
-      features: [
-        'Every component and block',
-        'MIT licensed source',
-        'Community support',
-        'One seat',
-      ],
-    },
-    {
-      name: 'Pro',
-      blurb: 'For the product a small team ships every week.',
-      monthly: 24,
-      annual: 19,
-      cta: 'Start free trial',
-      featured: true,
-      features: [
-        'Everything in Starter',
-        'Figma design kit',
-        'Private theme presets',
-        'Five seats',
-        'Priority issues',
-      ],
-    },
-    {
-      name: 'Team',
-      blurb: 'For the design system several teams depend on.',
-      monthly: 79,
-      annual: 63,
-      cta: 'Talk to us',
-      featured: false,
-      features: [
-        'Everything in Pro',
-        'Unlimited seats',
-        'SSO and audit log',
-        'Shared Slack channel',
-      ],
-    },
-  ];
+  protected readonly annual = signal(true);
 }

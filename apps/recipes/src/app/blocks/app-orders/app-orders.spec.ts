@@ -12,7 +12,7 @@ describe('AppOrders', () => {
     expect(bodyRows()).toHaveLength(8);
     const summary = screen.getByText(/8 of 8 orders/);
     expect(summary).toHaveAttribute('aria-live', 'polite');
-    expect(summary).toHaveTextContent('$3,721.00');
+    expect(summary).toHaveTextContent('$791.00');
   });
 
   it('combines the status filter and the search', async () => {

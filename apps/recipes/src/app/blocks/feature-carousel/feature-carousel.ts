@@ -32,28 +32,28 @@ export interface Reason {
 
 const DEFAULT_REASONS: readonly Reason[] = [
   {
-    title: 'Signals in, motion out',
-    body: 'Bind a value and the element animates to its new state, without a change-detection detour.',
+    title: 'The boiling house',
+    body: 'The tallest room, with the brick flue still standing in the middle. Large paintings hang here because nothing else fits them.',
     icon: 'zap',
-    linkLabel: 'Reactive animation',
+    linkLabel: 'On show now',
   },
   {
-    title: 'Native browser animation',
-    body: 'Playback runs on the platform, so transforms and opacity stay on the compositor. Nothing extra to ship.',
+    title: 'The store',
+    body: 'Low, dry and quiet. Printmaking and bookbinding on weekdays, and the tables are yours on Sunday mornings.',
     icon: 'package',
-    linkLabel: 'How it works',
+    linkLabel: 'Workshops',
   },
   {
-    title: 'Presence that owns lifetime',
-    body: 'An element stays mounted until its exit has finished — including rows that are reordered mid-exit.',
+    title: 'The north studio',
+    body: 'Four artists work behind a glass wall for a season each. They answer questions on Thursday afternoons.',
     icon: 'sparkles',
-    linkLabel: 'Presence guide',
+    linkLabel: 'Who is working',
   },
   {
-    title: 'Safe on the server',
-    body: 'Every browser API waits for the browser. Server rendering, hydration and zoneless apps work out of the box.',
+    title: 'The sea wall',
+    body: 'Twelve benches, one long view, and the café hatch. Open even when the rooms are closed.',
     icon: 'shield',
-    linkLabel: 'Get started',
+    linkLabel: 'Getting here',
   },
 ];
 
@@ -223,9 +223,9 @@ const DEFAULT_REASONS: readonly Reason[] = [
   `,
 })
 export class FeatureCarousel {
-  readonly heading = input("Built for state. Here's why.");
+  readonly heading = input('Start with the room you came for');
   readonly description = input(
-    'The framework already animates simple enter and leave. This exists for the part that is hard to coordinate by hand.'
+    'The whole building takes about two hours. Each of these is worth one on its own.'
   );
   readonly reasons = input<readonly Reason[]>(DEFAULT_REASONS);
   readonly footnote = input('');

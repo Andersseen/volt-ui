@@ -68,7 +68,7 @@ interface Event {
 /** How long the figures take to arrive at their value. */
 const COUNT_MS = 1100;
 
-/** Twelve months of visitors, in thousands. Real numbers make a real curve. */
+/** Kilos roasted a day, averaged over each of twelve months. Real numbers make a real curve. */
 const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 104];
 
 /**
@@ -130,7 +130,7 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
                   <lmn-zap [size]="14" />
                 </span>
                 @if (!sidebar.isCollapsed()) {
-                  <span class="truncate text-sm font-semibold tracking-tight">Northwind</span>
+                  <span class="truncate text-sm font-semibold tracking-tight">Harbor Roasters</span>
                 }
               </div>
             </volt-sidebar-header>
@@ -174,11 +174,11 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
             <volt-sidebar-footer>
               <div class="flex items-center gap-3">
                 <volt-avatar>
-                  <volt-avatar-fallback class="text-xs">AL</volt-avatar-fallback>
+                  <volt-avatar-fallback class="text-xs">IF</volt-avatar-fallback>
                 </volt-avatar>
                 @if (!sidebar.isCollapsed()) {
                   <div class="flex flex-col truncate">
-                    <span class="truncate text-sm font-medium">Ada Lovelace</span>
+                    <span class="truncate text-sm font-medium">Ines Ferreira</span>
                     <span class="truncate text-xs text-muted-foreground">Owner</span>
                   </div>
                 }
@@ -270,8 +270,8 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
               <volt-card class="p-5 @4xl:col-span-2">
                 <div class="flex flex-wrap items-baseline justify-between gap-3">
                   <div>
-                    <h2 class="font-medium tracking-tight">Visitors</h2>
-                    <p class="text-xs text-muted-foreground">Thousands per month</p>
+                    <h2 class="font-medium tracking-tight">Coffee roasted</h2>
+                    <p class="text-xs text-muted-foreground">Kilos a day, average for each month</p>
                   </div>
                   <volt-badge variant="secondary" class="tabular-nums">
                     {{ activeRange() }}
@@ -286,7 +286,7 @@ const SERIES: readonly number[] = [42, 48, 44, 57, 63, 59, 71, 78, 74, 86, 92, 1
                   viewBox="0 0 100 40"
                   preserveAspectRatio="none"
                   role="img"
-                  aria-label="Monthly visitors, rising from 42 to 104 thousand"
+                  aria-label="Coffee roasted, rising from 42 to 104 kilos a day over twelve months"
                 >
                   <defs>
                     <linearGradient id="dashboard-fill" x1="0" y1="0" x2="0" y2="1">
@@ -454,7 +454,7 @@ export class AppDashboard {
       spark: [12, 18, 15, 22, 26, 24, 31, 35],
     },
     {
-      label: 'Active users',
+      label: 'Subscribers',
       target: 2350,
       prefix: '',
       suffix: '',
@@ -464,7 +464,7 @@ export class AppDashboard {
       spark: [8, 11, 10, 14, 13, 17, 19, 24],
     },
     {
-      label: 'Orders',
+      label: 'Bags sent',
       target: 1247,
       prefix: '',
       suffix: '',
@@ -474,7 +474,7 @@ export class AppDashboard {
       spark: [30, 28, 31, 26, 24, 25, 21, 18],
     },
     {
-      label: 'Conversion',
+      label: 'Paused plans',
       target: 3.24,
       prefix: '',
       suffix: '%',
@@ -486,10 +486,25 @@ export class AppDashboard {
   ];
 
   protected readonly events: readonly Event[] = [
-    { who: 'Marta Ibáñez', initials: 'MI', what: 'deployed storefront', when: '2 minutes ago' },
-    { who: 'Dan Okoro', initials: 'DO', what: 'approved invoice #4821', when: '18 minutes ago' },
-    { who: 'Priya Raman', initials: 'PR', what: 'added 3 team members', when: '1 hour ago' },
-    { who: 'Tomás Vidal', initials: 'TV', what: 'closed incident INC-233', when: '3 hours ago' },
+    {
+      who: 'Marta Ibáñez',
+      initials: 'MI',
+      what: 'finished roast 212, Sidama',
+      when: '2 minutes ago',
+    },
+    { who: 'Dan Okoro', initials: 'DO', what: 'packed 64 orders', when: '18 minutes ago' },
+    {
+      who: 'Priya Raman',
+      initials: 'PR',
+      what: 'moved 3 plans to fortnightly',
+      when: '1 hour ago',
+    },
+    {
+      who: 'Tomás Vidal',
+      initials: 'TV',
+      what: 'received 12 sacks from Huila',
+      when: '3 hours ago',
+    },
   ];
 
   protected readonly line = computed(() => this.plot(SERIES, false));

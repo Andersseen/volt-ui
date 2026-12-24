@@ -133,7 +133,7 @@ for (const { name, url } of APPS) {
       for (const id of ['product', 'pricing', 'faq', 'start']) {
         await expect(page.locator(`#${id}`)).toBeAttached();
       }
-      await page.getByRole('link', { name: 'Pricing' }).first().click();
+      await page.getByRole('link', { name: 'Plans' }).first().click();
       await expect(page).toHaveURL(/#pricing$/);
       await expect(page.locator('#pricing')).toBeInViewport();
     });

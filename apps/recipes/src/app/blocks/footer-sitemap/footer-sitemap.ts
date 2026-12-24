@@ -42,10 +42,10 @@ interface LinkColumn {
               >
                 <lmn-mail [size]="16" />
               </span>
-              <p class="text-lg font-semibold tracking-tight">Northwind</p>
+              <p class="text-lg font-semibold tracking-tight">Tramo</p>
             </div>
             <p class="mt-4 text-sm leading-6 text-muted-foreground">
-              Infrastructure for teams that would rather ship than operate. Built in the open.
+              Deploys for small teams. Push a branch, get an address, roll back in one click.
             </p>
 
             <form class="mt-6" (submit)="subscribe($event)">
@@ -111,7 +111,7 @@ interface LinkColumn {
         <div
           class="flex flex-col items-center justify-between gap-4 pt-6 text-sm text-muted-foreground @md:flex-row"
         >
-          <p>&copy; {{ year }} Northwind Systems. All rights reserved.</p>
+          <p>&copy; {{ year }} Tramo. All rights reserved.</p>
 
           <div class="flex items-center gap-5">
             <!-- Point this at your real status feed; the markup is already the right shape. -->

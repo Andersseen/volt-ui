@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LmnStarIcon } from 'lumen-icons';
 import { VoltAvatar, VoltAvatarFallback, VoltCard } from 'volt';
 
 // Sample content: the figures, names, quotes and prices in this file are invented.
@@ -10,6 +9,8 @@ interface Testimonial {
   readonly quote: string;
   readonly name: string;
   readonly role: string;
+  /** The bag and how they make it. */
+  readonly brew: string;
   readonly initials: string;
 }
 
@@ -34,15 +35,15 @@ interface Row {
 @Component({
   selector: 'app-testimonial-marquee',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, VoltCard, VoltAvatar, VoltAvatarFallback, LmnStarIcon],
+  imports: [NgTemplateOutlet, VoltCard, VoltAvatar, VoltAvatarFallback],
   template: `
     <section class="@container overflow-hidden bg-background py-20 @2xl:py-24">
       <div class="mx-auto max-w-3xl px-4 text-center @2xl:px-6">
         <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-          Shipped by people who do not enjoy writing components.
+          What our subscribers brew
         </h2>
         <p class="mt-4 text-lg text-muted-foreground">
-          Hover any row to stop it and read at your own pace.
+          The bag, the method, and what they wrote back. Hover a row to stop it.
         </p>
       </div>
 
@@ -91,11 +92,7 @@ interface Row {
       <volt-card
         class="w-[19rem] p-6 transition-colors duration-300 hover:border-primary/40 @2xl:w-[22rem]"
       >
-        <div class="flex items-center gap-0.5 text-warning" aria-hidden="true">
-          @for (star of stars; track $index) {
-            <lmn-star [size]="12" variant="filled" />
-          }
-        </div>
+        <p class="font-mono text-xs text-primary">{{ item.brew }}</p>
         <blockquote class="mt-3 text-sm leading-6 text-foreground">
           {{ item.quote }}
         </blockquote>
@@ -186,50 +183,52 @@ interface Row {
   `,
 })
 export class TestimonialMarquee {
-  protected readonly stars = [1, 2, 3, 4, 5];
-
   private readonly testimonials: readonly Testimonial[] = [
     {
       quote:
-        'We replaced three half-finished internal components in an afternoon. The part I did not expect: the diff was readable.',
+        'It tastes of peach until the cup is half cold, and then of black tea. I now drink it slowly.',
       name: 'Marta Ibáñez',
-      role: 'Staff Engineer, Northwind',
+      role: 'Subscriber, one bag a fortnight',
+      brew: 'Sidama · V60',
       initials: 'MI',
     },
     {
       quote:
-        'It is the first Angular kit where the accessibility was not something we had to add back in afterwards.',
+        'I asked for something my father would not call sour. He finished the bag before I did.',
       name: 'Dan Okoro',
-      role: 'Frontend Lead, Kestrel',
+      role: 'Subscriber, two bags a month',
+      brew: 'Huila · moka pot',
       initials: 'DO',
     },
     {
-      quote:
-        'Our designers picked a preset, we changed one variable, and the whole app followed. That never happens.',
+      quote: 'The card says 94 degrees. I ignored it for a year. The card was right.',
       name: 'Priya Raman',
-      role: 'Design Systems, Bloom',
+      role: 'Subscriber, one bag a month',
+      brew: 'Nyeri · AeroPress',
       initials: 'PR',
     },
     {
       quote:
-        'No runtime dependency means no upgrade meeting. The code is ours now, and that is the entire pitch.',
+        'We go through three kilos a week and nobody in the office asks for the machine downstairs any more.',
       name: 'Tomás Vidal',
-      role: 'CTO, Fathom',
+      role: 'Office plan, 22 people',
+      brew: 'House blend · batch brew',
       initials: 'TV',
     },
     {
       quote:
-        'Zoneless and signal-first out of the box, so it fit the app we already had instead of the one we wish we had.',
+        'I paused it for the summer from the link in the email. It took less time than making a coffee.',
       name: 'Sasha Lund',
-      role: 'Principal Engineer, Verge',
+      role: 'Subscriber, one bag a fortnight',
+      brew: 'Cerrado · espresso',
       initials: 'SL',
     },
     {
-      quote:
-        'I copied a block, deleted half of it, and it still worked. That is the compliment I mean most.',
-      name: 'Ines Ferreira',
-      role: 'Product Engineer, Tilt',
-      initials: 'IF',
+      quote: 'Ground for a French press, as I asked, and not the fine dust I usually get.',
+      name: 'Aiko Mori',
+      role: 'Subscriber, two bags a month',
+      brew: 'Antigua · French press',
+      initials: 'AM',
     },
   ];
 

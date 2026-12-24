@@ -9,5 +9,5 @@ import { WebsiteStarter } from './website-starter';
  *   export const routes: Routes = [...WEBSITE_STARTER_ROUTES];
  */
 export const WEBSITE_STARTER_ROUTES: Routes = [
-  { path: '', component: WebsiteStarter, title: 'Northwind — product website' },
+  { path: '', component: WebsiteStarter, title: 'Harbor Roasters — coffee by subscription' },
 ];

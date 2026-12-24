@@ -139,7 +139,7 @@ const DEFAULT_LINKS: readonly NavbarLink[] = [
   `,
 })
 export class NavbarMarketing {
-  readonly brand = input('Acme');
+  readonly brand = input('Tramo');
   readonly brandHref = input('/');
   readonly links = input<readonly NavbarLink[]>(DEFAULT_LINKS);
   readonly cta = input<NavbarLink | null>({ label: 'Get started', href: '#start' });

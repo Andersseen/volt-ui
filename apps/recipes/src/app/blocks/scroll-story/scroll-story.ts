@@ -10,20 +10,24 @@ export interface StoryStep {
 
 const DEFAULT_STEPS: readonly StoryStep[] = [
   {
-    title: 'Describe the outcome',
-    body: 'Start from what the visitor should be able to do, not from the screens. One sentence is enough.',
+    marker: '1841',
+    title: 'Sea water comes in at spring tide',
+    body: 'Forty shallow pans are cut into the marsh. The sun does most of the work, and the boiling house does the rest.',
   },
   {
-    title: 'Compose from real parts',
-    body: 'Assemble the section from components that already handle focus, state and theming.',
+    marker: '1968',
+    title: 'The last fire goes out',
+    body: 'Mined salt is cheaper. The pans flood, the roof stays, and a family of herons moves into the store.',
   },
   {
-    title: 'Check it in every theme',
-    body: 'Semantic tokens mean the same markup holds up across presets, dark mode and your own palette.',
+    marker: '2009',
+    title: 'Two painters ask for the key',
+    body: 'They want the north light for one summer. By September there are eleven people working inside, and a stove.',
   },
   {
-    title: 'Ship the source',
-    body: 'Copy the file, change the words, keep the behaviour. Nothing to install but what you already use.',
+    marker: 'Now',
+    title: 'Six rooms, open five days a week',
+    body: 'Exhibitions in the boiling house, workshops in the store, and one pan still making salt you can take home.',
   },
 ];
 
@@ -99,8 +103,8 @@ const DEFAULT_STEPS: readonly StoryStep[] = [
   `,
 })
 export class ScrollStory {
-  readonly eyebrow = input('How it works');
-  readonly heading = input('From idea to shipped section in four moves.');
+  readonly eyebrow = input('The building');
+  readonly heading = input('How a salt works became a place to show paintings');
   readonly steps = input<readonly StoryStep[]>(DEFAULT_STEPS);
 
   protected pad(n: number): string {

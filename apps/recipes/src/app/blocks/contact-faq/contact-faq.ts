@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { LmnMailIcon, LmnMessageCircleIcon, LmnSearchIcon } from 'lumen-icons';
 import {
   VoltAccordion,
   VoltAccordionContent,
   VoltAccordionItem,
   VoltAccordionTrigger,
-  VoltBadge,
   VoltButton,
   VoltCard,
   VoltEmptyState,
@@ -16,11 +15,41 @@ import {
   VoltSearch,
 } from 'volt';
 
-interface Question {
+export interface Question {
   readonly id: string;
   readonly question: string;
   readonly answer: string;
 }
+
+const DEFAULT_QUESTIONS: readonly Question[] = [
+  {
+    id: 'tickets',
+    question: 'Do I need to book a ticket?',
+    answer:
+      'Not on weekdays. At weekends we let sixty people in every half hour, so booking saves you the queue.',
+  },
+  {
+    id: 'change',
+    question: 'Can I change the day?',
+    answer: 'Yes, until the evening before, from the link in your ticket email. It costs nothing.',
+  },
+  {
+    id: 'access',
+    question: 'Is the building step-free?',
+    answer:
+      'All six rooms are. Come in from the marsh side; there are two wheelchairs to borrow at the desk.',
+  },
+  {
+    id: 'photos',
+    question: 'May I take photographs?',
+    answer: 'Yes, without flash or a tripod. A red dot beside a work means its lender said no.',
+  },
+  {
+    id: 'dogs',
+    question: 'Are dogs allowed?',
+    answer: 'On the sea wall and in the café, on a lead. Assistance dogs go everywhere.',
+  },
+];
 
 /**
  * Frequently asked questions with a search over them, and a way to reach a person when the answer
@@ -40,7 +69,6 @@ interface Question {
     VoltAccordionContent,
     VoltAccordionItem,
     VoltAccordionTrigger,
-    VoltBadge,
     VoltButton,
     VoltCard,
     VoltEmptyState,
@@ -57,9 +85,9 @@ interface Question {
     <section class="@container bg-background px-4 py-20 @3xl:px-6">
       <div class="mx-auto grid max-w-5xl gap-10 @4xl:grid-cols-[1fr_18rem]">
         <div>
-          <h2 class="text-3xl font-bold tracking-tight">Questions, answered</h2>
+          <h2 class="text-3xl font-bold tracking-tight">{{ heading() }}</h2>
           <p class="mt-2 text-muted-foreground">
-            The ones we hear every week. Search them before you write.
+            {{ description() }}
           </p>
 
           <volt-search class="relative mt-6 block">
@@ -117,7 +145,6 @@ interface Question {
           <p class="mt-1 text-sm leading-6 text-muted-foreground">
             A person reads every message. We reply within a working day.
           </p>
-          <volt-badge variant="secondary" class="mt-3">Median reply: 3 h</volt-badge>
           <div class="mt-5 grid gap-2">
             <volt-button class="w-full">Start a chat</volt-button>
             <a voltButton variant="outline" class="w-full" href="mailto:help@example.com">
@@ -131,41 +158,16 @@ interface Question {
   `,
 })
 export class ContactFaq {
-  protected readonly questions: readonly Question[] = [
-    {
-      id: 'trial',
-      question: 'Is there a free trial?',
-      answer:
-        'Every plan starts with fourteen days free, no card needed. You keep your data after.',
-    },
-    {
-      id: 'cancel',
-      question: 'Can I cancel at any time?',
-      answer: 'Yes. Cancelling stops the next charge; you keep access until the period ends.',
-    },
-    {
-      id: 'export',
-      question: 'How do I export my data?',
-      answer: 'Settings → Data → Export gives you every record as CSV or JSON, whenever you want.',
-    },
-    {
-      id: 'seats',
-      question: 'Do guests count as seats?',
-      answer: 'No. Guests can view and comment for free; only people who edit use a seat.',
-    },
-    {
-      id: 'security',
-      question: 'Where is my data stored?',
-      answer: 'In the EU or US region you pick at sign-up, encrypted at rest and in transit.',
-    },
-  ];
+  readonly heading = input('Before you visit');
+  readonly description = input('What people ask at the front desk. Search it before you write.');
+  readonly questions = input<readonly Question[]>(DEFAULT_QUESTIONS);
 
   protected readonly query = signal('');
 
   protected readonly matches = computed(() => {
     const words = this.query().trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (words.length === 0) return this.questions;
-    return this.questions.filter(item => {
+    if (words.length === 0) return this.questions();
+    return this.questions().filter(item => {
       const text = `${item.question} ${item.answer}`.toLowerCase();
       return words.every(word => text.includes(word));
     });

@@ -60,13 +60,13 @@ import {
             >
               <lmn-zap [size]="16" />
             </span>
-            <span class="text-lg font-semibold tracking-tight">Northwind</span>
+            <span class="text-lg font-semibold tracking-tight">Harbor Roasters</span>
           </div>
 
           <div class="relative mt-auto">
             <blockquote class="rise text-balance text-2xl font-medium leading-snug">
-              “We moved the whole platform over in an afternoon. The part I did not expect was that
-              the diff was readable.”
+              “The bag arrived on a Thursday and the whole hallway smelled of it. I have not bought
+              coffee in a supermarket since.”
             </blockquote>
 
             <div class="rise rise-2 mt-6 flex items-center gap-3">
@@ -75,7 +75,7 @@ import {
               </volt-avatar>
               <div>
                 <p class="text-sm font-medium">Marta Ibáñez</p>
-                <p class="text-xs text-muted-foreground">Staff Engineer, Acme</p>
+                <p class="text-xs text-muted-foreground">Subscriber, one bag a fortnight</p>
               </div>
             </div>
 
@@ -102,18 +102,18 @@ import {
               >
                 <lmn-zap [size]="16" />
               </span>
-              <span class="text-lg font-semibold tracking-tight">Northwind</span>
+              <span class="text-lg font-semibold tracking-tight">Harbor Roasters</span>
             </div>
 
             <h1 class="rise text-2xl font-bold tracking-tight @2xl:text-3xl">Welcome back</h1>
             <p class="rise rise-2 mt-1.5 text-sm text-muted-foreground">
-              Sign in to pick up where you left off.
+              Sign in to change, skip or pause your next bag.
             </p>
 
             <form class="rise rise-3 mt-8 space-y-5" (submit)="$event.preventDefault()">
               <volt-form-field>
                 <volt-label>Email</volt-label>
-                <volt-input type="email" autocomplete="email" placeholder="you@company.com" />
+                <volt-input type="email" autocomplete="email" placeholder="you@example.com" />
               </volt-form-field>
 
               <volt-form-field>
@@ -164,7 +164,7 @@ import {
             <p class="mt-8 text-center text-sm text-muted-foreground">
               No account yet?
               <a href="#" class="font-medium text-primary underline-offset-4 hover:underline">
-                Start a trial
+                Start a subscription
               </a>
             </p>
           </div>
@@ -249,6 +249,6 @@ import {
   `,
 })
 export class AuthLogin {
-  protected readonly providers = ['Google', 'GitHub'];
-  protected readonly points = ['SOC 2 Type II', 'SSO included', 'No card to start'];
+  protected readonly providers = ['Google', 'Apple'];
+  protected readonly points = ['Skip any delivery', 'Posted on Tuesdays', 'No minimum term'];
 }

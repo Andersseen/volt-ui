@@ -21,7 +21,7 @@ export interface EditorialAction {
  * It is not a hero — no background, no centred block, no call to action — so the first paragraph of
  * the article is still visible beneath it on a laptop.
  *
- * Metadata is a `<dl>` so assistive technology reads "Author, Ada Lovelace" as a pair; dates use
+ * Metadata is a `<dl>` so assistive technology reads "Curated by, Noor Haddad" as a pair; dates use
  * `<time>`. Actions are data and emit `(action)` with their `id`.
  */
 @Component({
@@ -81,15 +81,15 @@ export interface EditorialAction {
   `,
 })
 export class HeaderEditorial {
-  readonly category = input<string | null>('Guide');
-  readonly title = input('Designing a navigation that survives a redesign');
+  readonly category = input<string | null>('Exhibition');
+  readonly title = input('What the tide left on the paper');
   readonly standfirst = input<string | null>(
-    'Navigation outlives pages. Here is how to structure it so that adding a section is a one-line change.'
+    'Ninety photographs printed with salt from these pans, made between 1849 and last winter, in the room where the water was boiled away.'
   );
   readonly meta = input<readonly EditorialMeta[]>([
-    { label: 'By', value: 'Ada Lovelace' },
-    { label: 'Published', value: 'March 4, 2026', datetime: '2026-03-04' },
-    { label: 'Reading time', value: '8 min' },
+    { label: 'Curated by', value: 'Noor Haddad' },
+    { label: 'Opens', value: 'March 4, 2026', datetime: '2026-03-04' },
+    { label: 'Room', value: 'Boiling house' },
   ]);
   readonly actions = input<readonly EditorialAction[]>([
     { id: 'copy-link', label: 'Copy link' },

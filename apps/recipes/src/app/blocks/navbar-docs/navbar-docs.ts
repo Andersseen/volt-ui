@@ -60,10 +60,10 @@ interface Section {
           <span
             class="grid h-7 w-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
             aria-hidden="true"
-            >A</span
+            >T</span
           >
-          <span class="hidden @sm:inline" aria-hidden="true">Acme Docs</span>
-          <span class="sr-only">Acme Docs home</span>
+          <span class="hidden @sm:inline" aria-hidden="true">Tramo Docs</span>
+          <span class="sr-only">Tramo Docs home</span>
         </a>
 
         <!-- volt-select's class styles its trigger; the wrapper owns width and visibility. -->
@@ -134,11 +134,11 @@ interface Section {
             </volt-breadcrumb-item>
             <volt-breadcrumb-separator class="hidden @5xl:inline-flex" />
             <volt-breadcrumb-item>
-              <volt-breadcrumb-link href="#">Components</volt-breadcrumb-link>
+              <volt-breadcrumb-link href="#">Deploys</volt-breadcrumb-link>
             </volt-breadcrumb-item>
             <volt-breadcrumb-separator />
             <volt-breadcrumb-item class="min-w-0">
-              <volt-breadcrumb-page class="truncate">Date picker</volt-breadcrumb-page>
+              <volt-breadcrumb-page class="truncate">Rolling back</volt-breadcrumb-page>
             </volt-breadcrumb-item>
           </volt-breadcrumb-list>
         </volt-breadcrumbs>
@@ -192,12 +192,12 @@ export class NavbarDocs {
     if (typeof value === 'string') this.version.set(value);
   }
 
-  protected readonly current = '#components';
+  protected readonly current = '#deploys';
   protected readonly sections: readonly Section[] = [
     { label: 'Guides', href: '#guides' },
-    { label: 'Components', href: '#components' },
+    { label: 'Deploys', href: '#deploys' },
+    { label: 'CLI', href: '#cli' },
     { label: 'API', href: '#api' },
-    { label: 'Examples', href: '#examples' },
     { label: 'Changelog', href: '#changelog' },
   ];
 }

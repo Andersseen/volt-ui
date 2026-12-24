@@ -80,7 +80,7 @@ interface Figure {
             >
               A
             </span>
-            <span class="text-sm font-semibold">Acme</span>
+            <span class="text-sm font-semibold">Your app</span>
           </div>
 
           <volt-navigation-menu class="hidden md:block">
@@ -120,7 +120,7 @@ interface Figure {
               class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <volt-avatar class="h-8 w-8" aria-hidden="true">
-                <volt-avatar-fallback class="text-xs">AL</volt-avatar-fallback>
+                <volt-avatar-fallback class="text-xs">NH</volt-avatar-fallback>
               </volt-avatar>
               <span class="sr-only">Account menu</span>
             </button>
@@ -192,7 +192,7 @@ interface Figure {
 
     <ng-template #accountMenu>
       <volt-dropdown-menu>
-        <volt-dropdown-menu-label>Ada Lovelace</volt-dropdown-menu-label>
+        <volt-dropdown-menu-label>Noor Haddad</volt-dropdown-menu-label>
         <volt-dropdown-menu-separator />
         @for (item of accountItems; track item) {
           <volt-dropdown-menu-item>{{ item }}</volt-dropdown-menu-item>

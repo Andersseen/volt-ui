@@ -25,25 +25,24 @@ export interface Feature {
 
 const DEFAULT_FEATURES: readonly Feature[] = [
   {
-    title: 'Insights that explain themselves',
+    title: 'Build time, commit by commit',
     description:
-      'Every metric ships with its trend, its baseline and the change that moved it — no second tab needed.',
+      'The tall bar is the commit that added two minutes. Open it to see which step grew.',
     visual: 'chart',
-    badge: 'Core',
   },
   {
-    title: 'Usage that never surprises',
-    description: 'Limits are visible before they are reached.',
+    title: 'You see the limit coming',
+    description: 'We write at 80 %, and running builds are never cut off.',
     visual: 'meter',
   },
   {
-    title: 'An API you can read',
-    description: 'Typed end to end, with examples that run.',
+    title: 'Ask from your own scripts',
+    description: 'The same numbers the dashboard draws, typed.',
     visual: 'code',
   },
   {
-    title: 'Built for teams',
-    description: 'Roles, reviews and shared views from day one.',
+    title: 'Anyone can roll back',
+    description: 'No need to wake up the person who set it up.',
     visual: 'people',
   },
 ];
@@ -82,8 +81,12 @@ const PEOPLE = ['AN', 'LE', 'MI', 'JO'];
     <section class="@container bg-background px-4 py-16 @2xl:px-6 @2xl:py-24">
       <div class="mx-auto max-w-6xl">
         <div class="max-w-2xl">
-          <p class="text-sm font-medium uppercase tracking-wider text-primary">{{ eyebrow() }}</p>
-          <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
+          @if (eyebrow()) {
+            <p class="mb-3 text-sm font-medium uppercase tracking-wider text-primary">
+              {{ eyebrow() }}
+            </p>
+          }
+          <h2 class="text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
             {{ heading() }}
           </h2>
           <p class="mt-4 text-lg text-muted-foreground">{{ description() }}</p>
@@ -154,7 +157,7 @@ const PEOPLE = ['AN', 'LE', 'MI', 'JO'];
                     @case ('meter') {
                       <volt-meter [value]="72" class="space-y-2">
                         <div class="flex justify-between text-xs text-muted-foreground">
-                          <volt-meter-label>Seats used</volt-meter-label>
+                          <volt-meter-label>Build minutes used</volt-meter-label>
                           <volt-meter-value>72%</volt-meter-value>
                         </div>
                         <volt-meter-track>
@@ -165,8 +168,8 @@ const PEOPLE = ['AN', 'LE', 'MI', 'JO'];
                     @case ('code') {
                       <pre
                         class="overflow-x-auto rounded-md bg-muted/50 p-3 font-mono text-xs leading-5"
-                      ><code>client.report.get('q3')
-  .then(r => r.total)</code></pre>
+                      ><code>tramo.deploys.latest('web')
+  .then(d => d.seconds)</code></pre>
                     }
                     @case ('people') {
                       <div class="flex -space-x-2">
@@ -204,9 +207,12 @@ const PEOPLE = ['AN', 'LE', 'MI', 'JO'];
   `,
 })
 export class FeatureShowcase {
-  readonly eyebrow = input('Capabilities');
-  readonly heading = input('One platform, four things done properly.');
-  readonly description = input('Start with the one you need. The others are already there.');
+  /** A short line above the heading. Empty hides it. */
+  readonly eyebrow = input('');
+  readonly heading = input('Find the commit that made the build slow.');
+  readonly description = input(
+    'Tramo times every step of every deploy and keeps the history next to the code.'
+  );
   readonly features = input<readonly Feature[]>(DEFAULT_FEATURES);
 
   protected readonly bars = BARS;

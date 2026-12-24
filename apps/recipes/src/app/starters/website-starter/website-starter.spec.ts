@@ -5,7 +5,7 @@ import { WebsiteStarter, WEBSITE_LINKS } from './website-starter';
 describe('website starter', () => {
   it('is one page under one brand, with every section its navigation points at', async () => {
     const { container } = await render(WebsiteStarter);
-    expect(screen.getAllByText('Northwind').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Harbor Roasters').length).toBeGreaterThan(0);
     for (const link of WEBSITE_LINKS) {
       expect(container.querySelector(link.href)).not.toBeNull();
     }

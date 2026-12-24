@@ -17,7 +17,7 @@ import {
 // Sample content: the figures, names, quotes and prices in this file are invented.
 // Replace them with your own before you publish.
 
-type PlanId = 'starter' | 'team' | 'scale';
+type PlanId = 'solo' | 'studio' | 'company';
 
 interface Plan {
   readonly id: PlanId;
@@ -71,8 +71,8 @@ interface Row {
       <div class="mx-auto max-w-5xl">
         <div class="flex flex-col gap-5 @3xl:flex-row @3xl:items-end @3xl:justify-between">
           <div>
-            <h2 class="text-3xl font-bold tracking-tight">Compare plans</h2>
-            <p class="mt-2 text-muted-foreground">Every limit, side by side. Prices per month.</p>
+            <h2 class="text-3xl font-bold tracking-tight">What each plan includes</h2>
+            <p class="mt-2 text-muted-foreground">People are never counted. Prices per month.</p>
           </div>
           <div class="flex items-center gap-3">
             <span id="compare-for" class="text-sm text-muted-foreground">Compare for</span>
@@ -152,7 +152,7 @@ interface Row {
 
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p class="text-sm text-muted-foreground">
-            Need more than Scale? <volt-badge variant="outline">Enterprise</volt-badge>
+            Your own servers? <volt-badge variant="outline">Self-hosted</volt-badge>
           </p>
           <a voltButton href="#">Start with {{ nameOf(highlight()) }}</a>
         </div>
@@ -178,21 +178,24 @@ interface Row {
 })
 export class PricingCompare {
   protected readonly plans: readonly Plan[] = [
-    { id: 'starter', name: 'Starter', price: '$0' },
-    { id: 'team', name: 'Team', price: '$24 / seat' },
-    { id: 'scale', name: 'Scale', price: '$49 / seat' },
+    { id: 'solo', name: 'Solo', price: '$0' },
+    { id: 'studio', name: 'Studio', price: '$24' },
+    { id: 'company', name: 'Company', price: '$79' },
   ];
 
   protected readonly rows: readonly Row[] = [
-    { feature: 'Projects', cells: { starter: '3', team: 'Unlimited', scale: 'Unlimited' } },
-    { feature: 'History', cells: { starter: '7 days', team: '1 year', scale: 'Forever' } },
-    { feature: 'Custom domains', cells: { starter: false, team: true, scale: true } },
-    { feature: 'Single sign-on', cells: { starter: false, team: false, scale: true } },
-    { feature: 'Audit log', cells: { starter: false, team: true, scale: true } },
-    { feature: 'Support', cells: { starter: 'Community', team: 'Email', scale: '1-hour SLA' } },
+    { feature: 'Projects', cells: { solo: '1', studio: '10', company: 'Unlimited' } },
+    { feature: 'People', cells: { solo: 'Unlimited', studio: 'Unlimited', company: 'Unlimited' } },
+    { feature: 'Logs kept for', cells: { solo: '3 days', studio: '30 days', company: '1 year' } },
+    { feature: 'Roll back to any deploy', cells: { solo: false, studio: true, company: true } },
+    { feature: 'Single sign-on', cells: { solo: false, studio: false, company: true } },
+    {
+      feature: 'Support',
+      cells: { solo: 'Community', studio: 'Email', company: 'Named engineer' },
+    },
   ];
 
-  protected readonly highlight = signal<PlanId>('team');
+  protected readonly highlight = signal<PlanId>('studio');
 
   protected pick(value: readonly string[]): void {
     const plan = this.plans.find(entry => entry.id === value[0]);
