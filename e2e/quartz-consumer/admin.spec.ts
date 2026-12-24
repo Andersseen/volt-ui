@@ -178,8 +178,10 @@ for (const [name, url] of APPS) {
     // starts on an option of that list and ends after the answer lands on whatever is now under
     // the pointer: the browser dispatches `click` only when press and release hit the same
     // element, so nothing is chosen. Both engines, Chromium and Firefox alike (it is DOM
-    // behaviour, not a defect of either headless engine). The press is held until the answer is
-    // in the DOM instead of racing a timer, so this test is deterministic.
+    // behaviour, not a defect of either headless engine). The answer is held until the button is
+    // down, and the button until the answer is in the DOM. With the fixture's timer alone, a slow
+    // machine got the answer before the press: the pointer was then outside the shorter list, and
+    // pressing there closes it (Actions run 51593566460).
     //
     // WebKit is the exception (Actions run 50350782138, all four apps alike): when press and
     // release land on different elements it still delivers the click, so the interrupted press
@@ -193,10 +195,17 @@ for (const [name, url] of APPS) {
       const problems = await open(page, url!);
       await page.getByRole('button', { name: 'Edit Cobalt Studio' }).click();
       const city = drawer(page).getByRole('combobox', { name: 'City' });
+      await page.evaluate(() => {
+        const page = window as Window & { heldSearch?: Promise<void>; answerSearch?: () => void };
+        page.heldSearch = new Promise(answer => (page.answerSearch = answer));
+      });
       await city.fill('vie');
       const vienna = page.getByRole('option', { name: 'Vienna' });
       await vienna.hover();
       await page.mouse.down();
+      await page.evaluate(() =>
+        (window as Window & { answerSearch?: () => void }).answerSearch?.()
+      );
       // The answer arrives while the button is down: the list shrinks and the option moves.
       await expect(page.getByRole('option')).toHaveCount(1);
       await page.mouse.up();

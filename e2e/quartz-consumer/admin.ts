@@ -472,7 +472,9 @@ export class Demo {
   protected searchCities(query: string): void {
     clearTimeout(this.searchTimer);
     this.searching.set(true);
-    this.searchTimer = setTimeout(() => {
+    this.searchTimer = setTimeout(async () => {
+      // A test can hold the answer until it has the pointer where it needs it.
+      await (globalThis as { heldSearch?: Promise<void> }).heldSearch;
       const needle = query.trim().toLowerCase();
       // The field also reports the selected label it writes back: that shows the whole list.
       this.cities.set(
