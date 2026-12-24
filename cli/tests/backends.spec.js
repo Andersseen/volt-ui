@@ -273,6 +273,7 @@ describe('headless bases', () => {
           'listbox/listbox.ts',
           'listbox/variants.ts',
           'quartz-ids.ts',
+          'select-label-warning.ts',
           'select/index.ts',
           'select/native-select.ts',
           'select/select-content.ts',

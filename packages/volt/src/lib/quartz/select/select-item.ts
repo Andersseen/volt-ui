@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { SelectDirective, SelectOptionDirective } from '@quartz-headless/primitives';
 import { forwardClassFromHost } from '../../host-forwarding';
+import { warnOnValueShownForLabel } from '../../select-label-warning';
 import { cn } from '../../utils';
 import { VOLT_VIRTUAL_HOST } from '../../virtual-options';
 import type { VoltSelect } from './select';
@@ -81,6 +82,7 @@ export class VoltSelectItem {
 
   constructor() {
     forwardClassFromHost();
+    warnOnValueShownForLabel(this.select, this.value);
   }
 
   protected focusOnHover(element: HTMLElement, disabled: boolean): void {
