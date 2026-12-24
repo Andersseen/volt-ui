@@ -124,6 +124,8 @@ export class VoltSidebarHeader {
   selector: 'volt-sidebar-content',
   imports: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // No box of its own: the scrolling element is then the flex child of the column, so it fills it.
+  host: { class: 'contents' },
   template: `
     <div [class]="classes()">
       <ng-content />
@@ -154,7 +156,7 @@ export class VoltSidebarContent {
   );
 
   constructor() {
-    forwardClassFromHost();
+    forwardClassFromHost('contents');
   }
 }
 
