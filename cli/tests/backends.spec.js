@@ -352,8 +352,10 @@ describe('headless bases', () => {
           )
         );
       const deps = [...new Set(dependencies(QUARTZ))];
-      expect(deps).toContain('@quartz-headless/primitives@^0.20.0');
-      expect(deps).toContain('@quartz-headless/core@^0.20.0');
+      expect(deps).toContain('@quartz-headless/primitives@^0.21.0');
+      expect(deps).toContain('@quartz-headless/core@^0.21.0');
+      // They end up in a shell command, where a range with alternatives would be cut at its `||`.
+      expect(deps.filter(d => /[\s|<>]/.test(d))).toEqual([]);
       expect(deps.some(d => d.startsWith('ng-primitives'))).toBe(false);
       // Checkbox alone needs neither the variants library nor the class-merging helpers' CVA.
       const checkboxOnly = core.runtimeDependenciesFor('quartz', manifest, [

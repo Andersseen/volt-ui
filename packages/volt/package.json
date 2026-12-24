@@ -40,8 +40,8 @@
     "@angular/core": "^21.2.0 || ^22.0.0",
     "@angular/forms": "^21.2.0 || ^22.0.0",
     "@angular/router": "^21.2.0 || ^22.0.0",
-    "@quartz-headless/core": "^0.20.0",
-    "@quartz-headless/primitives": "^0.20.0"
+    "@quartz-headless/core": "^0.20.0 || ^0.21.0",
+    "@quartz-headless/primitives": "^0.20.0 || ^0.21.0"
   },
   "peerDependenciesMeta": {
     "@quartz-headless/core": {

@@ -14,7 +14,7 @@ accessibility contract belongs to Volt; the engine is an implementation detail o
 | Package import  | `@voltui/components`                                              | `@voltui/components/quartz` — every Volt symbol a Quartz app uses, engine-free families included |
 | CLI             | `volt add checkbox`                                               | `volt add checkbox --base=quartz`, `volt starter add admin --base=quartz`                        |
 | Components      | every family                                                      | every family (see the table below), both application starters and all 63 compositions            |
-| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.20.0` (optional peers)                |
+| Engine packages | `ng-primitives` (a dependency)                                    | `@quartz-headless/core`, `@quartz-headless/primitives` `^0.20.0` or `^0.21.0` (optional peers)   |
 | Angular         | 22 verified on this candidate; 21.2 is run by the pull request CI | `node scripts/check-quartz-consumer.mjs 22` (CI: `21.2.0`)                                       |
 | Quartz version  | n/a                                                               | `0.20.0`                                                                                         |
 
