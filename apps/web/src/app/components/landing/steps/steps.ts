@@ -52,6 +52,21 @@ export const STEPS: readonly Step[] = [
     ].join('\n'),
   },
   {
+    id: 'behavior',
+    labelKey: 'landing.steps.behavior.label',
+    titleKey: 'landing.features.behaviorTitle',
+    bodyKey: 'landing.features.behaviorBody',
+    file: 'accessibility tree',
+    code: [
+      '# ui-select. Keys: ↑ ↓ Enter Esc',
+      '- combobox "City" [expanded]',
+      '- listbox:',
+      '  - option "Kyiv"',
+      '  - option "Madrid" [selected]',
+      '  - option "Valencia" [disabled]',
+    ].join('\n'),
+  },
+  {
     id: 'theme',
     labelKey: 'landing.steps.theme.label',
     titleKey: 'landing.steps.theme.title',

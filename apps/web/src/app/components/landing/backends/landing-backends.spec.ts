@@ -16,12 +16,10 @@ describe('landing backends', () => {
         name: 'One design system. Two headless backends. Your choice.',
       })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(new RegExp(`All ${components} component families`))
-    ).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`All ${components} components`))).toBeInTheDocument();
     const quartz = screen.getByText(
       new RegExp(
-        `${quartzImplementations + shared} of ${components} families: ${quartzImplementations} with`
+        `${quartzImplementations + shared} of ${components} components: ${quartzImplementations} with`
       )
     );
     expect(quartz).toHaveTextContent(`${shared} that use no engine at all`);

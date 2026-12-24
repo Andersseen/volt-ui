@@ -16,7 +16,7 @@ test.describe('Official landing page', () => {
     );
     await expect(page.getByRole('link', { name: 'Browse components' }).first()).toBeVisible();
     await expect(page.getByRole('list', { name: 'Project facts' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Own the source' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Behavior built in' })).toBeVisible();
   });
 
   test('shows the source next to the real component it renders', async ({ page }) => {

@@ -79,25 +79,30 @@ function releaseOf(capabilityId: string): string {
 
             <p class="text-muted-foreground">{{ t(item.summaryKey) }}</p>
 
-            <ul class="space-y-1.5 border-l border-border/50 ml-1 pl-4">
-              @for (detailKey of item.detailKeys; track detailKey) {
-                <li class="text-sm text-muted-foreground"><app-prose [key]="detailKey" /></li>
-              }
-            </ul>
+            @if (item.detailKeys.length) {
+              <ul class="space-y-1.5 border-l border-border/50 ml-1 pl-4">
+                @for (detailKey of item.detailKeys; track detailKey) {
+                  <li class="text-sm text-muted-foreground"><app-prose [key]="detailKey" /></li>
+                }
+              </ul>
+            }
           </li>
         }
       </ol>
 
       <!-- Delivered: no details and no position, only what it was and the release that has it. -->
+      <h2 class="text-xl font-semibold tracking-tight">
+        {{ t('guide.roadmapPage.v2.deliveredTitle') }}
+      </h2>
       <ul class="grid gap-4 md:grid-cols-3" data-testid="roadmap-delivered">
         @for (item of delivered; track item.titleKey) {
           <li>
             <volt-card class="flex h-full flex-col gap-2 p-4">
               <volt-badge variant="success" class="self-start">
                 <span class="sr-only">{{ t('guide.roadmapPage.statusLabel') }}</span>
-                {{ item.release }}
+                {{ t('guide.roadmapPage.statuses.delivered', { release: item.release }) }}
               </volt-badge>
-              <h2 class="font-medium">{{ t(item.titleKey) }}</h2>
+              <h3 class="font-medium">{{ t(item.titleKey) }}</h3>
               <p class="text-sm text-muted-foreground">{{ t(item.summaryKey) }}</p>
             </volt-card>
           </li>
@@ -171,6 +176,14 @@ export default class RoadmapPage {
         'guide.roadmapPage.v2.items.composition.details.d2',
         'guide.roadmapPage.v2.items.composition.details.d3',
       ],
+    },
+    {
+      order: 2,
+      titleKey: 'guide.roadmapPage.v2.items.assistive.title',
+      scope: 'Library',
+      status: 'Planned',
+      summaryKey: 'guide.roadmapPage.v2.items.assistive.summary',
+      detailKeys: [],
     },
   ];
 

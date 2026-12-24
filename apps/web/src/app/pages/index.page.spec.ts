@@ -9,7 +9,7 @@ import Home from './index.page';
 describe('official landing page', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('runs the five sections in order and presents the primary journeys', async () => {
+  it('runs the sections in order and presents the primary journeys', async () => {
     // Reduced motion: every section renders its final state at once.
     vi.spyOn(window, 'matchMedia').mockImplementation(
       query =>
@@ -23,7 +23,7 @@ describe('official landing page', () => {
     await render(Home, { providers: [provideRouter([])] });
 
     // The page itself only composes sections, so this asserts the running order holds:
-    // one landmark from each of the five, top to bottom.
+    // one landmark from each, top to bottom.
     expect(
       screen.getByRole('heading', {
         name: 'Angular UI components you can install or own.',
@@ -37,7 +37,7 @@ describe('official landing page', () => {
     expect(proof('themes')).toHaveTextContent(`${SITE_STATS.themeCombos}`);
     expect(proof('license')).toHaveTextContent('MIT');
     expect(document.querySelector('app-count-up')).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Own the source' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Behavior built in' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         name: 'A workflow that ends in editable Angular, not vendor lock-in.',

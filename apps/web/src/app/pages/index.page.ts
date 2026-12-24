@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LandingBackends } from '../components/landing/backends/landing-backends';
 import { LandingCta } from '../components/landing/landing-cta';
 import { LandingHero } from '../components/landing/hero/landing-hero';
-import { LandingPillars } from '../components/landing/pillars/landing-pillars';
 import { LandingPlayground } from '../components/landing/playground/landing-playground';
 import { LandingProofPoints } from '../components/landing/landing-proof-points';
 import { LandingRecipes } from '../components/landing/recipes/landing-recipes';
@@ -24,7 +23,6 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
     LandingHero,
     LandingShowcase,
     LandingProofPoints,
-    LandingPillars,
     LandingPlayground,
     LandingSteps,
     LandingRecipes,
@@ -45,7 +43,6 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
       <app-landing-hero />
       <app-landing-showcase />
       <app-landing-proof-points />
-      <app-landing-pillars />
       <app-landing-playground />
       <app-landing-steps />
       <app-landing-recipes />

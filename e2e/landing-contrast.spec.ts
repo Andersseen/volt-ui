@@ -120,9 +120,9 @@ test.describe('landing page rendered contrast', () => {
         };
 
         const samples = [
-          { selector: 'app-source-visual p:nth-of-type(2)', minimum: 4.5 },
-          { selector: 'app-source-visual p:nth-of-type(2) span.text-success', minimum: 3 },
-          { selector: 'app-agent-visual div.mt-4 p span', minimum: 4.5 },
+          { selector: '#step-behavior h3', minimum: 3 },
+          { selector: '#step-behavior app-prose', minimum: 4.5 },
+          { selector: '#step-behavior app-code-window pre', minimum: 4.5 },
           { selector: '#step-install p.flex', minimum: 4.5 },
           { selector: '#step-install h3', minimum: 3 },
           { selector: '#step-install app-prose', minimum: 4.5 },

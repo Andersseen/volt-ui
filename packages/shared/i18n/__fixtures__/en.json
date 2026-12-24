@@ -475,6 +475,7 @@
       "title": "Breadcrumbs"
     },
     "button": {
+      "classNote": "Prefer `<button voltButton>`. On `<volt-button>`, a static `class` stays on the host and is also applied to the button inside, so margins and widths count twice.",
       "description": "Displays a button or a component that looks like a button.",
       "statesSlots": "States & Icons (Slots)",
       "title": "Button"
@@ -542,7 +543,7 @@
     },
     "index": {
       "clear": "Clear search",
-      "description": "A collection of reusable, accessible components built with Angular and Tailwind CSS. Each component includes source code that you can copy and customize.",
+      "description": "Reusable components built with Angular and Tailwind CSS. Each one includes source code that you can copy and customize.",
       "emptyBody": "Try another word, such as the name another library uses, or clear the search to see every component.",
       "emptyTitle": "No component matches “{$query}”",
       "maturity": "Each card says how settled its component is: **stable**, **beta** or **experimental**. [Versioning & stability]({$versioning}) explains what each status promises.",
@@ -969,7 +970,7 @@
       "importPath": "Import path",
       "installLede": "There are two ways to use Volt UI components in your project:",
       "installTitle": "Installation Options",
-      "lede": "Volt UI is a collection of reusable, accessible Angular components built on top of ng-primitives. Inspired by shadcn/ui, you can copy and customize components to match your needs.",
+      "lede": "Volt UI is a collection of reusable Angular components. Keyboard, focus and ARIA behaviour comes from ng-primitives and is tested in three browsers; screen-reader sessions are still pending. Inspired by shadcn/ui, you can copy and customize components to match your needs.",
       "librarySource": "Library source",
       "mcpBody": "Hosted MCP tools for listing components, getting examples, and generating CLI commands.",
       "mcpLink": "MCP Server →",
@@ -1070,7 +1071,7 @@
       "copyInBody": "Components stay copyable into your project via the CLI. You own the code you copy; nothing on this page changes that.",
       "copyInTitle": "The copy-in model",
       "feedback": "Have an opinion on the order, or need something that isn't here? Open an issue or a discussion on [GitHub](https://github.com/Andersseen/volt-ui). Shipped work is recorded in [CHANGELOG.md](https://github.com/Andersseen/volt-ui/blob/main/CHANGELOG.md), and the longer-term technical framing lives in [specs/SPEC.md](https://github.com/Andersseen/volt-ui/blob/main/specs/SPEC.md).",
-      "howToBody": "There are no dates here on purpose — a roadmap with dates it can't keep is worse than no roadmap. What is committed is the **order**: each item below depends on the one above it, and shipping them out of sequence would mean redoing work. Anything here that turns out to be wrong gets removed from this page rather than quietly dropped.",
+      "howToBody": "There are no dates here on purpose. Open work comes first; below it, what has shipped, with the release that brought it.",
       "howToTitle": "How to read this page",
       "items": {
         "distributions": {
@@ -1111,7 +1112,7 @@
           "title": "More layouts built from Volt UI components"
         }
       },
-      "lede": "Volt UI reached `1.0.0`, and 1.0 is a starting line rather than a finish. This is the direction the project is heading and the order it will get there in.",
+      "lede": "What comes next for Volt UI, and what has already shipped.",
       "notChangingTitle": "What is not changing",
       "scopeLabel": "Applies to:",
       "scopes": {
@@ -1121,6 +1122,7 @@
       "semverNote": "None of this breaks your existing code. The 1.0 public API is frozen and everything below follows ordinary semantic versioning — see [Versioning & Stability](/docs/versioning).",
       "statusLabel": "Status:",
       "statuses": {
+        "delivered": "Shipped in {$release}",
         "exploring": "Exploring",
         "next": "Next",
         "planned": "Planned"
@@ -1131,7 +1133,12 @@
       "v2": {
         "deferredBody": "A first-party headless layer and a distribution without Tailwind CSS were earlier roadmap items. Both are deferred: ng-primitives stays the default engine (an experimental Quartz Headless backend is available), and Tailwind CSS v4 stays the only styling target until concrete demand justifies a second one.",
         "deferredTitle": "Deferred, not planned",
+        "deliveredTitle": "Already shipped",
         "items": {
+          "assistive": {
+            "summary": "Keyboard, focus and ARIA are tested in three browsers. VoiceOver, NVDA and TalkBack are still to be run by a person.",
+            "title": "Screen-reader sessions"
+          },
           "composition": {
             "details": {
               "d1": "Each family states where its class, id, accessible name, state and focus live, and tests observe the real interactive element.",
@@ -1272,17 +1279,17 @@
       "eyebrow": "Dual backend",
       "lead": "The backend changes what runs underneath, not how Volt looks or what it promises. Pick it independently of how the code reaches your project.",
       "liveDemos": "Component pages run their live demos on the backend you pick here.",
-      "ngpBody": "All {$total} component families, on Angular {$angular}.",
+      "ngpBody": "All {$total} components, on Angular {$angular}.",
       "packageBody": "Install `@voltui/components` and import what you use. Updates arrive with the package.",
       "packageLabel": "Package",
       "quartzAngular": "Installs cleanly on Angular {$strict}.",
       "quartzAngularGap": "Installs cleanly on Angular {$strict}. Angular {$legacy} needs `--legacy-peer-deps` until Quartz widens its peer range.",
-      "quartzCoverage": "{$covered} of {$total} families: {$own} with a Quartz implementation and {$shared} that use no engine at all.",
+      "quartzCoverage": "{$covered} of {$total} components: {$own} with a Quartz implementation and {$shared} that use no engine at all.",
       "sameTokens": "Both backends carry the same classes and read the same design tokens, so a theme looks the same on either.",
       "title": "One design system. Two headless backends. Your choice."
     },
     "cta": {
-      "body": "Explore {$components} components, accessible layouts, {$themes} theme combinations, and an AI-ready workflow.",
+      "body": "Explore {$components} components, {$themes} theme combinations, and an AI-ready workflow.",
       "browse": "Browse components",
       "source": "View source on GitHub",
       "star": "Star on GitHub",
@@ -1308,7 +1315,7 @@
       "copied": "Copied",
       "copyCommand": "Copy the install command",
       "headline": "Angular UI components you can install or own.",
-      "lede": "Install the package and import accessible, themeable components, or copy their source with the CLI and own every line. Same components and same themes, either way.",
+      "lede": "Install the package and import themeable components with keyboard support built in, or copy their source with the CLI and own every line. Same components and same themes, either way.",
       "live": "live",
       "migration": "Migration progress",
       "panelSubtitle": "Built with Volt UI components",
@@ -1372,6 +1379,9 @@
         "body": "`npx @voltui/agent` installs the MCP server, a skill and editor rules, so Claude Code, Cursor or Copilot reach for the right selector the first time.",
         "label": "Automate",
         "title": "Let your agent write it the Volt way."
+      },
+      "behavior": {
+        "label": "Interact"
       },
       "compose": {
         "body": "Standalone components, signal inputs and OnPush everywhere. Import them from `./ui` and they behave like the rest of your app.",
@@ -1642,7 +1652,7 @@
       "title": "Angular Page Blocks — Volt UI"
     },
     "component": {
-      "description": "The Volt UI {$name} component for Angular: live examples, usage code and API reference. Accessible, built on ng-primitives and styled with Tailwind CSS v4.",
+      "description": "The Volt UI {$name} component for Angular: live examples, usage code and API reference. Built on ng-primitives and styled with Tailwind CSS v4.",
       "title": "Angular {$name} Component — Volt UI"
     },
     "components": {
@@ -1658,12 +1668,12 @@
       "title": "Customizing Angular Components — Volt UI"
     },
     "home": {
-      "description": "Accessible Angular components built on ng-primitives with signals, zoneless change detection and Tailwind CSS v4. Install the package or copy the source with the CLI.",
+      "description": "Angular components built on ng-primitives with signals, zoneless change detection and Tailwind CSS v4. Install the package or copy the source with the CLI.",
       "title": "Volt UI — Modern Angular UI Components"
     },
     "imageAlt": "Volt UI — accessible Angular components",
     "introduction": {
-      "description": "Get started with Volt UI: accessible Angular components inspired by shadcn/ui and built on ng-primitives. Install the package or copy components into your project.",
+      "description": "Get started with Volt UI: Angular components inspired by shadcn/ui and built on ng-primitives. Install the package or copy components into your project.",
       "title": "Volt UI Documentation — Angular Component Library"
     },
     "layout": {
@@ -1687,7 +1697,7 @@
       "title": "Angular {$name} Pattern — Volt UI"
     },
     "roadmap": {
-      "description": "What is planned for Volt UI after 1.0, in order of dependence: a first-party headless layer, a Tailwind-free distribution and more layouts.",
+      "description": "What comes next for Volt UI and what has already shipped, with the release that brought it.",
       "title": "Roadmap — Volt UI"
     },
     "starter": {
