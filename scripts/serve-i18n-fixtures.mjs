@@ -38,15 +38,18 @@ const catalogs = new Map(
 );
 
 // `/__stats` says how many catalogs were served, so a job can prove the app under test asked here.
-// `/__control?delay=4000&status=503` makes it slow or broken, for `pnpm check:i18n-cache`.
+// `/__control?delay=4000&status=503` makes it slow or broken, and `edit=…` replaces the text of
+// `nav.docs` as an edit in Glossa would, for `pnpm check:i18n-cache`.
 let served = 0;
 let delay = 0;
 let status = 200;
+let edit = null;
 const server = createServer(async (request, response) => {
   if (request.url?.startsWith('/__control')) {
     const params = new URL(request.url, 'http://localhost').searchParams;
     delay = Number(params.get('delay') ?? 0);
     status = Number(params.get('status') ?? 200);
+    edit = params.get('edit');
     return void response.writeHead(204).end();
   }
   if (request.url === '/__stats') {
@@ -62,7 +65,10 @@ const server = createServer(async (request, response) => {
     'content-type': 'application/json; charset=utf-8',
     'access-control-allow-origin': '*',
   });
-  response.end(catalogs.get(locale));
+  if (edit === null) return void response.end(catalogs.get(locale));
+  const catalog = JSON.parse(catalogs.get(locale));
+  catalog.nav.docs = edit;
+  response.end(JSON.stringify(catalog));
 });
 
 server.on('error', error =>

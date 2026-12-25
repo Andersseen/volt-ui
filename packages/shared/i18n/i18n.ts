@@ -1,7 +1,7 @@
-import { createHttpMessageLoader, defineRemoteI18n, type MessageLoader } from '@etyma/core';
+import { cloudflareCatalogStore, createHttpMessageLoader, defineRemoteI18n } from '@etyma/core';
 import { injectI18n } from '@etyma/angular';
+import builtCatalogs from '@etyma/tooling/catalogs';
 
-import { storedCatalog } from './catalog-cache';
 import contract from './etyma.generated';
 import { catalogUrl, I18N_PROJECT } from './project';
 
@@ -25,14 +25,24 @@ export const LOCALE_SHORT: Readonly<Record<Locale, string>> = {
 
 // Translation content is owned by Glossa, not this repo. See AGENTS.md "Site copy and
 // translations" for the agent workflow (Glossa MCP) and how to refresh `etyma.generated.ts`.
-const fromGlossa = createHttpMessageLoader(catalogUrl);
-
-// On the server the middleware has already put the catalog in memory (catalog-cache.ts), so a render
-// never waits for Glossa. A browser has no such store: it hydrates from the page and asks Glossa only
-// when the visitor switches language. The dev server has none either, so an edit shows on reload.
-const remoteLoader: MessageLoader = async locale =>
-  (storedCatalog(locale) as Awaited<ReturnType<typeof fromGlossa>> | undefined) ??
-  fromGlossa(locale);
+//
+// A deployed server never makes a visit wait for Glossa: Etyma renders with the catalog in memory, else
+// the one its data center shares, else the one this deployment was built with, and renews a copy older
+// than five minutes behind the response. The browser asks Glossa directly, and only when the visitor
+// switches language, with no time limit of ours on a slow connection. The dev server always asks, so an
+// edit shows on reload.
+const env = (import.meta as { env?: { SSR?: boolean; PROD?: boolean } }).env;
+const remoteLoader = createHttpMessageLoader(
+  catalogUrl,
+  undefined,
+  env?.SSR && env.PROD
+    ? {
+        timeoutMs: 3_000,
+        cache: { maxAgeMs: 5 * 60_000, store: cloudflareCatalogStore() },
+        fallback: builtCatalogs,
+      }
+    : {}
+);
 
 export const appI18n = defineRemoteI18n({
   locales: LOCALES,

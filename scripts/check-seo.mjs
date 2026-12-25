@@ -248,6 +248,16 @@ for (const page of PAGES.filter(page => !skipped.includes(page.path))) {
 const missing = await get('/this-page-does-not-exist');
 if (!missing || !/name="robots" content="noindex/.test(missing.text))
   fail('/this-page-does-not-exist', 'no noindex robots meta');
+if (missing?.status !== 404)
+  fail('/this-page-does-not-exist', `status ${missing?.status}, not 404`);
+if (/rel="(?:canonical|alternate)"/.test(missing?.text ?? ''))
+  fail('/this-page-does-not-exist', 'names a canonical or hreflang URL');
+
+// The source language has one URL per page: its prefixed form redirects.
+const prefixed = RECIPES ? '/blocks' : '/docs/themes';
+const redirect = await get(`/en${prefixed}`);
+if (redirect?.status !== 301 || redirect.headers.get('location') !== prefixed)
+  fail(`/en${prefixed}`, `status ${redirect?.status} to ${redirect?.headers.get('location')}`);
 
 // On Recipes also a guide, which Cloudflare serves as a file: its headers come from `_headers`.
 for (const path of RECIPES ? ['/', '/docs/introduction', '/es/docs/introduction'] : ['/']) {
@@ -262,8 +272,6 @@ for (const path of RECIPES ? ['/', '/docs/introduction', '/es/docs/introduction'
       fail(path, `${header} is missing or incorrect`);
   }
 }
-// The worker answers 200 for the empty shell whatever status the render sets, so `noindex` above is what
-// keeps it out of the index; the status is not asserted.
 
 const robots = await get('/robots.txt');
 if (robots?.status !== 200 || !robots.type.startsWith('text/plain'))
