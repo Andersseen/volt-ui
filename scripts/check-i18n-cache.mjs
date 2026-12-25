@@ -2,7 +2,9 @@
 /**
  * No visit waits for Glossa: serves a built application in the real Cloudflare worker
  * (`wrangler pages dev`) with a translation server that takes 4 s to answer, then with one that is
- * down, and fails if a page is slow, broken or shows message keys instead of text.
+ * down, and fails if a page is slow, broken or shows message keys instead of text. Then it edits a text
+ * and starts the worker again: the first visit must get the build's text at once, and a later one the
+ * edit, which proves the renewal behind the response is not cut off when the response ends.
  *
  *   VITE_I18N_REMOTE='http://127.0.0.1:8790/i18n/volt-ui/{locale}.json' pnpm build
  *   VITE_I18N_REMOTE=… node scripts/check-i18n-cache.mjs [--app recipes] [--port 8796]
@@ -35,6 +37,8 @@ const GLOSSA_DELAY_MS = 4_000;
 const LIMIT_MS = 300;
 /** The first one also starts the worker's code, so it only has to prove it did not wait for Glossa. */
 const FIRST_LIMIT_MS = GLOSSA_DELAY_MS / 2;
+const RENEWAL_DELAY_MS = 1_500;
+const EDITED = 'Edited-in-Glossa';
 const PAGES =
   app === 'recipes'
     ? ['/', '/es', '/blocks', '/blocks/hero']
@@ -43,8 +47,7 @@ const PAGES =
 const glossa = new URL(remote.replace('{locale}', 'en'));
 const control = query => fetch(new URL(`/__control?${query}`, glossa));
 const served = async () => (await (await fetch(new URL('/__stats', glossa))).json()).served;
-// Its own Cloudflare cache: a copy left by an earlier run would be fresh, and never refreshed.
-const state = mkdtempSync(join(tmpdir(), 'volt-i18n-cache-'));
+const states = [];
 const children = [];
 const start = (command, args, options) => {
   const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'], ...options });
@@ -71,7 +74,31 @@ const catalog = Object.fromEntries(
   ])
 );
 
-async function visit(path, limit, label) {
+/** A new worker with an empty Cloudflare cache: a copy left by another one would be fresh, and never renewed. */
+async function startWorker() {
+  const state = mkdtempSync(join(tmpdir(), 'volt-i18n-cache-'));
+  states.push(state);
+  const wrangler = start(
+    join(ROOT, 'node_modules/.bin/wrangler'),
+    ['pages', 'dev', '--ip', '127.0.0.1', '--port', String(port), '--persist-to', state],
+    { cwd: join(ROOT, 'apps', app), env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } }
+  );
+  await until('wrangler', async () => wrangler.log.includes('Ready on'));
+  return wrangler;
+}
+const stop = child => {
+  if (child.exitCode !== null || child.signalCode !== null) return undefined;
+  const closed = new Promise(done => child.once('close', done));
+  child.kill('SIGTERM');
+  return Promise.race([closed, sleep(5_000)]);
+};
+
+async function visit(
+  path,
+  limit,
+  label,
+  text = catalog[path.startsWith('/es') ? 'es' : 'en'].nav.docs
+) {
   const begun = performance.now();
   const response = await fetch(`http://127.0.0.1:${port}${path}`);
   const html = await response.text();
@@ -79,7 +106,6 @@ async function visit(path, limit, label) {
   console.log(`  ${label.padEnd(12)} ${path.padEnd(30)} ${response.status} ${ms} ms`);
   if (response.status !== 200) problems.push(`${label} ${path}: HTTP ${response.status}`);
   if (ms > limit) problems.push(`${label} ${path}: ${ms} ms (limit ${limit} ms)`);
-  const text = catalog[path.startsWith('/es') ? 'es' : 'en'].nav.docs;
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, '');
   if (!visible.includes(text)) problems.push(`${label} ${path}: does not show "${text}"`);
   if (visible.includes('>nav.docs<')) problems.push(`${label} ${path}: shows message keys`);
@@ -92,12 +118,7 @@ try {
   }
   await control(`delay=${GLOSSA_DELAY_MS}`);
   const before = await served();
-  const wrangler = start(
-    join(ROOT, 'node_modules/.bin/wrangler'),
-    ['pages', 'dev', '--ip', '127.0.0.1', '--port', String(port), '--persist-to', state],
-    { cwd: join(ROOT, 'apps', app), env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } }
-  );
-  await until('wrangler', async () => wrangler.log.includes('Ready on'));
+  const worker = await startWorker();
 
   console.log(`${app}: translation server answering in ${GLOSSA_DELAY_MS} ms`);
   for (const path of PAGES) await visit(path, FIRST_LIMIT_MS, 'first visit');
@@ -107,16 +128,19 @@ try {
   await control('status=503');
   console.log(`${app}: translation server down`);
   for (const path of PAGES) await visit(path, LIMIT_MS, 'outage');
+
+  await stop(worker);
+  // Slow enough that the renewal is still running when the first response has ended.
+  await control(`delay=${RENEWAL_DELAY_MS}&edit=${EDITED}`);
+  await startWorker();
+  console.log(`${app}: a text edited since the build`);
+  await visit(PAGES.at(-1), FIRST_LIMIT_MS, 'first visit');
+  await sleep(RENEWAL_DELAY_MS + 1_000);
+  await visit(PAGES.at(-1), LIMIT_MS, 'after it', EDITED);
 } finally {
   await control('delay=0').catch(() => undefined);
-  await Promise.all(
-    children.map(child => {
-      const closed = new Promise(done => child.once('close', done));
-      child.kill('SIGTERM');
-      return Promise.race([closed, sleep(5_000)]);
-    })
-  );
-  rmSync(state, { recursive: true, force: true });
+  await Promise.all(children.map(stop));
+  for (const state of states) rmSync(state, { recursive: true, force: true });
 }
 
 if (problems.length) {

@@ -45,8 +45,7 @@ export function provideSeo(): EnvironmentProviders {
       };
 
       // A path no route claims: the router raises NG04002 and the shell renders with nothing in it.
-      // Tell crawlers with a noindex. (The Cloudflare worker answers 200 whatever status the render
-      // sets, so the meta tag is the signal that holds.)
+      // Etyma answers 404 and drops canonical and hreflang; the noindex says the same in the page.
       router.events
         .pipe(filter((event): event is NavigationError => event instanceof NavigationError))
         .subscribe(event => {

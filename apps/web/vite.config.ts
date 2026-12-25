@@ -4,13 +4,13 @@ import { doqPrerenderRoutes } from '@doqs/analog/config';
 import { doqContent } from '@doqs/analog/content';
 import { doqDeterministicMarkdown } from '@doqs/analog/vite';
 import tailwindcss from '@tailwindcss/vite';
-import { etymaRemoteContract, etymaRemoteValidation } from '@etyma/tooling/vite';
+import {
+  etymaCatalogSnapshot,
+  etymaRemoteContract,
+  etymaRemoteValidation,
+} from '@etyma/tooling/vite';
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
-import {
-  catalogSnapshotDevPlugin,
-  catalogSnapshotModule,
-} from '../../packages/shared/i18n/catalog-snapshot.ts';
 import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts';
 import { CATALOG } from '../recipes/src/app/lib/catalog.ts';
 import { legacyRouteRules } from '../../packages/shared/legacy-redirects.ts';
@@ -31,7 +31,7 @@ import {
 const APP = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(APP, '../..');
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(() => ({
   root: APP,
   envDir: ROOT,
   // Expose PUBLIC_* env vars to import.meta.env (not a Vite default prefix).
@@ -46,7 +46,6 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     componentSourcePlugin(),
-    catalogSnapshotDevPlugin(),
     freshRouteTablePlugin(),
     noMarkdownDepsPlugin(),
     serverModeChunksPlugin(),
@@ -64,6 +63,8 @@ export default defineConfig(({ command }) => ({
       locales: I18N_PROJECT.locales,
       sourceLocale: I18N_PROJECT.sourceLocale,
     }),
+    // The catalogs this deployment starts with, in the server bundle only (packages/shared/i18n/i18n.ts).
+    etymaCatalogSnapshot({ remote: I18N_PROJECT.remote, locales: I18N_PROJECT.locales }),
     tailwindcss(),
     // The Markdown pages are written in src/authoring/docs* and resolved (::source, ::include) into
     // src/content/docs* before Analog reads them; `pnpm docs:content:check` keeps the committed
@@ -88,8 +89,6 @@ export default defineConfig(({ command }) => ({
       },
       nitro: {
         preset: 'cloudflare-pages',
-        // The catalogs this deployment starts with (packages/shared/i18n/catalog-cache.ts).
-        virtual: catalogSnapshotModule(command),
         // Blocks, layouts and recipes live at https://recipes.voltui.dev now; every old URL
         // redirects there permanently. See packages/shared/legacy-redirects.ts and docs/recipes-app.md.
         routeRules: legacyRouteRules({
