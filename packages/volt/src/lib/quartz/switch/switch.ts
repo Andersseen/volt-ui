@@ -16,6 +16,7 @@ import { injectFormControlState } from '../../form-control-state';
 import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
 import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
 import { injectVoltId } from '../../volt-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /* Quartz Headless backend for `volt-switch`; same public contract as the ng-primitives one. */
@@ -68,7 +69,7 @@ import { cn } from '../../utils';
 export class VoltSwitch implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   protected readonly formControlState = injectFormControlState();
 

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpDatePickerGrid } from 'ng-primitives/date-picker';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -14,5 +15,5 @@ import { cn } from '../../utils';
 export class VoltDatePickerGrid {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('grid select-none gap-1', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('grid select-none gap-1', this.class()));
 }

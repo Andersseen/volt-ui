@@ -1,13 +1,7 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  type OnInit,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, type OnInit } from '@angular/core';
 import { AccordionItemDirective } from '@quartz-headless/primitives';
 import { replaceQuartzIds } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltAccordion } from './accordion';
 import { injectVoltId } from '../../volt-ids';
@@ -33,7 +27,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltAccordionItem implements OnInit {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('border-b-(length:--volt-divider-width) border-border/50', this.class())
   );
 

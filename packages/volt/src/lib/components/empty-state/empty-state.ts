@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /**
@@ -35,7 +36,7 @@ import { cn } from '../../utils';
 export class VoltEmptyState {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex w-full min-w-0 flex-col items-center justify-center gap-inset-md rounded-lg border-(length:--border-width) border-dashed border-border px-inset-lg py-inset-lg text-center text-foreground wrap-anywhere [&>[slot=icon]]:size-10 [&>[slot=icon]]:shrink-0 [&>[slot=icon]]:text-muted-foreground [&>[slot=actions]]:flex [&>[slot=actions]]:flex-wrap [&>[slot=actions]]:justify-center [&>[slot=actions]]:gap-2',
       this.class()

@@ -1,5 +1,6 @@
-import { Directive, computed, input } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { NgpDialogDescription } from 'ng-primitives/dialog';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Directive({
@@ -12,5 +13,7 @@ import { cn } from '../../utils';
 export class VoltDrawerDescription {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('text-sm text-muted-foreground', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('text-sm text-muted-foreground', this.class())
+  );
 }

@@ -14,6 +14,7 @@ import { injectListboxState, NgpListbox, provideListboxState } from 'ng-primitiv
 import type { NgpSelectionMode } from 'ng-primitives/common';
 import { injectFormControlState } from '../../form-control-state';
 import { mirrorValue } from '../../mirror-value';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -50,7 +51,7 @@ import { cn } from '../../utils';
 export class VoltListbox<T = unknown> implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid min-w-[12rem] gap-1 rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-sm outline-hidden',
       this.class()

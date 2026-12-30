@@ -15,6 +15,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { RadioGroupDirective } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { forwardDescribedBy } from '../../host-forwarding';
 import { focusRadioFromGroup } from '../../radio-group-focus';
@@ -70,7 +71,7 @@ export class VoltRadioGroup implements ControlValueAccessor {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex gap-stack', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('flex gap-stack', this.class()));
 
   private readonly group = inject(RadioGroupDirective, { self: true });
   /** ng-primitives gives every group an id; this one is counted per application, so SSR and the browser agree. */

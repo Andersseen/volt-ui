@@ -18,6 +18,7 @@ import { DatePickerDirective } from '@quartz-headless/primitives';
 import type { VoltDatePickerFirstDayOfWeek } from '../../components/date-picker/first-day-of-week';
 import { sameDay } from '../../components/date-picker/same-day';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_CALENDAR, type VoltCalendar } from './calendar-context';
 
@@ -56,7 +57,7 @@ export class VoltDatePicker implements ControlValueAccessor, VoltCalendar {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid w-fit gap-inset-sm rounded-md border-(length:--border-width) border-border bg-popover p-inset-sm text-popover-foreground shadow-sm',
       this.class()

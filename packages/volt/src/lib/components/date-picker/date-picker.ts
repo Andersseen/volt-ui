@@ -19,6 +19,7 @@ import {
   provideDatePickerConfig,
 } from 'ng-primitives/date-picker';
 import { NgpNativeDateAdapter, provideDateAdapter } from 'ng-primitives/date-time';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { sameDay } from './same-day';
 
@@ -60,7 +61,7 @@ export type VoltDatePickerFirstDayOfWeek = FirstDayOfWeek;
 export class VoltDatePicker implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid w-fit gap-inset-sm rounded-md border-(length:--border-width) border-border bg-popover p-inset-sm text-popover-foreground shadow-sm',
       this.class()

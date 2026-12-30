@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { toastVariants, type ToastVariants } from '../../components/toast/variants';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -21,7 +22,7 @@ export class VoltToast {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(toastVariants({ variant: this.variant() }), this.class())
   );
 }

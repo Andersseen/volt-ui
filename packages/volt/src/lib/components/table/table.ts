@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltTableCaption } from './table-caption';
 
@@ -27,7 +28,7 @@ export class VoltTable {
     () => this.ariaLabelledby() || (this.ariaLabel() ? null : (this.caption()?.id() ?? null))
   );
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('table w-full caption-bottom text-sm border-collapse', this.class())
   );
 }

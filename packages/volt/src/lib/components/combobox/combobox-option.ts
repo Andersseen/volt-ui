@@ -9,6 +9,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NgpComboboxOption } from 'ng-primitives/combobox';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_VIRTUAL_COLLECTION } from '../../virtual-options';
 
@@ -37,7 +38,7 @@ import { VOLT_VIRTUAL_COLLECTION } from '../../virtual-options';
 export class VoltComboboxOption {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('contents', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('contents', this.class()));
 
   readonly value = input.required<unknown>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });

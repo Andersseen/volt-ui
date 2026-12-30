@@ -15,6 +15,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ToggleGroupDirective } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -54,7 +55,7 @@ export class VoltToggleGroup implements ControlValueAccessor {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'inline-flex items-center rounded-md border-(length:--volt-control-border-width) border-input bg-background p-1 shadow-sm',
       this.class()

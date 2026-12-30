@@ -14,6 +14,7 @@ import {
 } from 'ng-primitives/pagination';
 import { mirrorValue } from '../../mirror-value';
 import { currentPage, keepPaginationFocus } from '../../pagination-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -34,7 +35,7 @@ import { cn } from '../../utils';
 export class VoltPagination {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('flex w-full items-center justify-center gap-1', this.class())
   );
 

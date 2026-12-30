@@ -2,7 +2,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   effect,
   input,
   output,
@@ -11,6 +10,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { ComboboxOptionDirective } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -45,7 +45,7 @@ import { cn } from '../../utils';
 export class VoltComboboxOption {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('contents', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('contents', this.class()));
 
   readonly value = input.required<unknown>();
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });

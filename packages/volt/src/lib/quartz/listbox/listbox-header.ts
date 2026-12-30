@@ -7,6 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltListboxSection } from './listbox-section';
 import { injectVoltId } from '../../volt-ids';
@@ -24,7 +25,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltListboxHeader {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('px-inset-xs py-item-y text-xs font-medium text-muted-foreground', this.class())
   );
 

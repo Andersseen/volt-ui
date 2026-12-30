@@ -2,7 +2,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   effect,
   inject,
   input,
@@ -10,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { TabsDirective } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -45,7 +45,7 @@ import { cn } from '../../utils';
 export class VoltTabs {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('w-full block', this.class()));
 
   private readonly tabs = inject(TabsDirective, { self: true });
 

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { injectVoltId } from '../../volt-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -17,7 +18,7 @@ export class VoltTableCaption {
   /** The caption's id; the parent `volt-table` points `aria-labelledby` at it. */
   readonly id = input<string>(injectVoltId('volt-table-caption'));
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('table-caption mt-4 text-sm text-muted-foreground', this.class())
   );
 }

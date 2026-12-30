@@ -1,5 +1,6 @@
-import { afterNextRender, computed, Directive, ElementRef, inject, input } from '@angular/core';
+import { afterNextRender, Directive, ElementRef, inject, input } from '@angular/core';
 import { VoltThemeInherit } from '../../components/theme/theme-scope';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_DIALOG_INSTANCE } from '../dialog/dialog-service';
 
@@ -32,7 +33,7 @@ export class VoltDrawerContent {
 
   protected readonly dialog = inject(VOLT_DIALOG_INSTANCE, { optional: true });
 
-  protected computedClass = computed(() => {
+  protected computedClass = injectHostClasses(() => {
     const baseStyles =
       'fixed z-50 overflow-y-auto overscroll-contain scroll-py-4 bg-popover text-popover-foreground shadow-xl animate-in data-[exit]:animate-out duration-300 ease-out';
 

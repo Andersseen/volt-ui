@@ -2,7 +2,6 @@ import {
   type AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
-  computed,
   type ElementRef,
   inject,
   input,
@@ -10,6 +9,7 @@ import {
 } from '@angular/core';
 import { AccordionItemDirective, AccordionTriggerDirective } from '@quartz-headless/primitives';
 import { injectAttributeWriter } from '../../quartz-attributes';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltAccordion } from './accordion';
 
@@ -57,7 +57,7 @@ import { VoltAccordion } from './accordion';
 export class VoltAccordionTrigger implements AfterViewChecked {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block w-full', this.class()));
 
   protected readonly item = inject(AccordionItemDirective);
   protected readonly accordion = inject(VoltAccordion);

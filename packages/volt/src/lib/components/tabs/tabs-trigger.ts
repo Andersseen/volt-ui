@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   DOCUMENT,
   ElementRef,
@@ -14,6 +13,7 @@ import {
   injectTabsetState,
   provideTabButtonState,
 } from 'ng-primitives/tabs';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -44,7 +44,7 @@ import { cn } from '../../utils';
 export class VoltTabsTrigger {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'inline-flex items-center justify-center whitespace-nowrap rounded-sm px-inset-sm py-item-y text-sm font-medium ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring focus-visible:ring-offset-(length:--ring-offset-width) disabled:pointer-events-none disabled:opacity-50 cursor-pointer data-[state=active]:border data-[state=active]:border-input data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm',
       this.class()

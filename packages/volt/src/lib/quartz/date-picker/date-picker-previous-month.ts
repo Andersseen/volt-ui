@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { CalendarPreviousMonthDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_CALENDAR } from './calendar-context';
 
@@ -54,7 +55,7 @@ export class VoltDatePickerPreviousMonth {
     if (!this.disabled()) this.element.nativeElement.click();
   }
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'inline-flex size-control-sm cursor-pointer select-none items-center justify-center rounded-sm border-(length:--volt-control-border-width) border-input bg-background text-sm transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring data-[disabled]:pointer-events-none data-[disabled]:cursor-default data-[disabled]:opacity-50',
       this.class()

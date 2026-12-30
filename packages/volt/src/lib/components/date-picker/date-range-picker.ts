@@ -6,7 +6,6 @@ import {
   Component,
   input,
   model,
-  computed,
 } from '@angular/core';
 import {
   injectDateRangePickerState,
@@ -16,6 +15,7 @@ import {
 import { NgpNativeDateAdapter, provideDateAdapter } from 'ng-primitives/date-time';
 import type { VoltDatePickerFirstDayOfWeek } from './date-picker';
 import { sameDay } from './same-day';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -42,7 +42,7 @@ import { cn } from '../../utils';
 export class VoltDateRangePicker {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid w-fit gap-inset-sm rounded-md border-(length:--border-width) border-border bg-popover p-inset-sm text-popover-foreground shadow-sm',
       this.class()

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { axeViolations } from '../utils/a11y';
+import { lostClasses, watchClasses } from '../utils/hydration-classes';
 
 /**
  * The integrated application (`admin.ts`), built from the packed artifacts four ways by
@@ -38,6 +39,23 @@ const drawer = (page: Page) => page.getByRole('dialog', { name: 'Edit customer' 
 for (const [name, url] of APPS) {
   test.describe(`${name} admin application`, () => {
     test.skip(!url, `the URL for ${name} is not set`);
+
+    test('a Button and a Card with a static class keep their styles while hydrating', async ({
+      page,
+      request,
+    }) => {
+      const server = await (await request.get(url!)).text();
+      expect(server).toMatch(/class="[^"]*\bbg-card\b/);
+      await watchClasses(page);
+      const problems = await open(page, url!);
+      await expect(page.getByRole('button', { name: 'Dark mode' })).toHaveClass(
+        /\binline-flex\b.*\bshrink-0\b|\bshrink-0\b.*\binline-flex\b/
+      );
+      expect(await lostClasses(page)).toEqual([]);
+      // The attribute that carried them is gone once the page has hydrated.
+      await expect(page.locator('[data-volt-class], [data-ui-class]')).toHaveCount(0);
+      expect(problems).toEqual([]);
+    });
 
     test('search, edit, validate, fail, retry, persist, cancel and delete', async ({
       page,

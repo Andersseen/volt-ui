@@ -30,6 +30,7 @@ import {
   ComboboxListboxDirective,
   ComboboxTriggerDirective,
 } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../../components/theme/theme-scope';
 import { injectVoltId } from '../../volt-ids';
@@ -286,7 +287,7 @@ type VoltComboboxPlacement =
 export class VoltCombobox<T = unknown> implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block w-full', this.class()));
 
   readonly id = input(injectVoltId('volt-combobox'));
   readonly label = input<string>();

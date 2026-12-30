@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -35,5 +36,7 @@ import { cn } from '../../utils';
 export class VoltBreadcrumbEllipsis {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('inline-flex items-center', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('inline-flex items-center', this.class())
+  );
 }

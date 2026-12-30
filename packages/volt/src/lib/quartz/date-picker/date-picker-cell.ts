@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_CALENDAR, VOLT_CALENDAR_DAY } from './calendar-context';
 
@@ -33,7 +34,7 @@ export class VoltDatePickerCell {
     () => !!(this.day()?.disabled || this.calendar?.isDisabled())
   );
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('relative size-control-dense p-0 text-center text-sm', this.class())
   );
 }

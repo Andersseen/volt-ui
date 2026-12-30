@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -12,7 +13,7 @@ import { cn } from '../../utils';
 export class VoltDropdownMenuLabel {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('px-inset-xs py-item-y text-xs font-semibold text-muted-foreground', this.class())
   );
 }

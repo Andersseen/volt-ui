@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpAvatar } from 'ng-primitives/avatar';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -14,7 +15,7 @@ import { cn } from '../../utils';
 export class VoltAvatar {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted', this.class())
   );
 }

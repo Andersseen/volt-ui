@@ -13,6 +13,7 @@ import {
   ProgressTrackDirective,
 } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 
@@ -61,7 +62,7 @@ export class VoltProgress {
   readonly class = input<string>('');
 
   // The label and value share a row above the track, whichever of them is projected.
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-inset-sm', this.class())
   );
 

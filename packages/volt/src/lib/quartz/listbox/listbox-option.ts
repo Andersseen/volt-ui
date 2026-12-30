@@ -2,7 +2,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   inject,
   input,
   OnInit,
@@ -13,6 +12,7 @@ import {
   type ListboxOptionVariants,
 } from '../../components/listbox/variants';
 import { replaceQuartzIds } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltListbox } from './listbox';
 import { injectVoltId } from '../../volt-ids';
@@ -56,7 +56,7 @@ export class VoltListboxOption<T = unknown> implements OnInit {
   readonly inset = input<ListboxOptionVariants['inset']>(false);
 
   readonly class = input<string>('');
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(listboxOptionVariants({ inset: this.inset() }), this.class())
   );
 

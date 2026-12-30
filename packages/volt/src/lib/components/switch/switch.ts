@@ -16,6 +16,7 @@ import { injectFormControlState } from '../../form-control-state';
 import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { injectVoltId } from '../../volt-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltControlStatus } from '../../ngp-control-status';
 
@@ -57,7 +58,7 @@ import { VoltControlStatus } from '../../ngp-control-status';
 export class VoltSwitch implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   protected readonly formControlState = injectFormControlState();
 

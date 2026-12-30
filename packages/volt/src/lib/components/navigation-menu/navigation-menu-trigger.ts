@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { NgpNavigationMenuItem, NgpNavigationMenuTrigger } from 'ng-primitives/navigation-menu';
 import type { NgpOverlayContent } from 'ng-primitives/portal';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltNavigationMenu } from './navigation-menu';
 import { navigationMenuItemVariants } from './variants';
@@ -70,7 +71,7 @@ export type NavigationMenuPlacement =
 export class VoltNavigationMenuTrigger {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   private readonly menu = inject(VoltNavigationMenu, { optional: true });
 

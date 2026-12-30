@@ -15,6 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ListboxDirective, ListboxService } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 export type VoltListboxMode = 'single' | 'multiple';
@@ -59,7 +60,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltListbox<T = unknown> implements ControlValueAccessor {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid min-w-[12rem] gap-1 rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-sm outline-hidden',
       this.class()

@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { MeterDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 const DEFAULT_LABEL = (value: number, max: number, min = 0) =>
@@ -33,7 +34,7 @@ const DEFAULT_LABEL = (value: number, max: number, min = 0) =>
 export class VoltMeter {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block w-full', this.class()));
 
   readonly value = input<number, unknown>(0, { transform: numberAttribute });
   readonly min = input<number, unknown>(0, { transform: numberAttribute });

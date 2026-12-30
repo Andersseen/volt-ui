@@ -6,6 +6,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltPagination } from './pagination';
 
@@ -51,7 +52,7 @@ export class VoltPaginationNext {
   /** The button's accessible name; it shows only an icon. Set it in your app's language. */
   readonly label = input('Next page');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 

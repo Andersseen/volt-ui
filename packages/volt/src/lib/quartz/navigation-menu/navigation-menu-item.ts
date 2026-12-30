@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { NavigationMenuItemDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 import { VoltNavigationMenu } from './navigation-menu';
@@ -58,7 +59,7 @@ export class VoltNavigationMenuItem {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('relative', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('relative', this.class()));
 
   readonly value = input<string>();
 

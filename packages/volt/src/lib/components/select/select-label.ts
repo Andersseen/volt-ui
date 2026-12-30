@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -12,7 +13,7 @@ import { cn } from '../../utils';
 export class VoltSelectLabel {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('py-item-y pl-8 pr-2 text-sm font-semibold text-muted-foreground', this.class())
   );
 }

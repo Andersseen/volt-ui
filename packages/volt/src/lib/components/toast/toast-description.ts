@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -12,5 +13,7 @@ import { cn } from '../../utils';
 export class VoltToastDescription {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('text-sm text-muted-foreground', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('text-sm text-muted-foreground', this.class())
+  );
 }

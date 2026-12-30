@@ -1,4 +1,5 @@
-import { booleanAttribute, computed, Directive, inject, input } from '@angular/core';
+import { booleanAttribute, Directive, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_DIALOG_INSTANCE } from './dialog-service';
 
@@ -18,7 +19,7 @@ export class VoltDialogOverlay {
 
   protected readonly dialog = inject(VOLT_DIALOG_INSTANCE, { optional: true });
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'fixed inset-0 bg-foreground/50 animate-in fade-in-0 data-[exit]:animate-out data-[exit]:fade-out-0 duration-200',
       this.class()

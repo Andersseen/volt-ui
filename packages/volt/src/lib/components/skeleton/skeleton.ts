@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { skeletonVariants, type SkeletonVariants } from './variants';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -18,7 +19,7 @@ export class VoltSkeleton {
   readonly width = input<string>('100%');
   readonly height = input<string>('1rem');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(skeletonVariants({ variant: this.variant() }), this.class())
   );
 }

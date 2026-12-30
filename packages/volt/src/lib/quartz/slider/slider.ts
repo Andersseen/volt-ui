@@ -26,6 +26,7 @@ import {
 import { injectFormControlState } from '../../form-control-state';
 import { injectAttributeWriter } from '../../quartz-attributes';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 import { forwardDescribedBy } from '../../host-forwarding';
@@ -108,7 +109,7 @@ export class VoltSlider implements ControlValueAccessor, AfterViewChecked {
 
   // On the host, not as `data-[orientation=…]:` variants: a consumer's `h-72` has to replace the
   // default through `cn()`, and a variant would outrank it.
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'relative flex touch-none select-none items-center',
       this.orientation() === 'vertical' ? 'h-48 min-w-thumb flex-col' : 'min-h-thumb w-full',

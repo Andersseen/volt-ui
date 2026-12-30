@@ -1,4 +1,5 @@
 import { computed, Directive, ElementRef, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltAvatar } from './avatar';
 
@@ -32,7 +33,7 @@ export class VoltAvatarImage {
 
   protected readonly loaded = computed(() => this.avatar.status() === 'loaded');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('aspect-square h-full w-full object-cover', this.class())
   );
 

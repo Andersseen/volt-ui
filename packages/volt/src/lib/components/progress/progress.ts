@@ -1,16 +1,11 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  numberAttribute,
-  computed,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
 import {
   NgpProgress,
   NgpProgressIndicator,
   NgpProgressTrack,
   provideProgressState,
 } from 'ng-primitives/progress';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -50,7 +45,7 @@ export class VoltProgress {
   readonly class = input<string>('');
 
   // The label and value share a row above the track, whichever of them is projected.
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-inset-sm', this.class())
   );
 

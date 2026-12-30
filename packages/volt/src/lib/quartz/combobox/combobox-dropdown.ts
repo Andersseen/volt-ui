@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ComboboxListboxDirective } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../../components/theme/theme-scope';
 import { injectVoltId } from '../../volt-ids';
@@ -29,7 +30,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltComboboxDropdown {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('contents', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('contents', this.class()));
 
   readonly id = input(injectVoltId('volt-combobox-dropdown'));
 }

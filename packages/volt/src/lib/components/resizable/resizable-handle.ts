@@ -15,6 +15,7 @@ import {
   signal,
 } from '@angular/core';
 import { VoltResizable } from './resizable';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -50,7 +51,7 @@ export class VoltResizableHandle implements AfterViewInit {
   /** A focusable separator is a control, so it has a name. Say what it resizes when that is not obvious. */
   readonly ariaLabel = input<string>('Resize', { alias: 'aria-label' });
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'relative flex shrink-0 items-center justify-center bg-border transition-colors hover:bg-primary/50 focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring focus-visible:ring-offset-(length:--ring-offset-width)',
       this.class()

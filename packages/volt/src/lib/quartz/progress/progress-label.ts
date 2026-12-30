@@ -1,12 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   effect,
   inject,
   input,
 } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 import { VoltProgress } from './progress';
@@ -30,7 +30,7 @@ export class VoltProgressLabel {
   readonly id = input<string>(injectVoltId('volt-progress-label'));
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'col-start-1 row-start-1 mb-1.5 block min-w-0 text-sm font-medium text-foreground',
       this.class()

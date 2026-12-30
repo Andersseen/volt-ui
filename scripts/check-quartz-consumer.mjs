@@ -304,6 +304,7 @@ for (const [name, backend] of Object.entries(BACKENDS)) {
         // admin.ts
         'alert',
         'badge',
+        'card',
         'button',
         'dialog',
         'dropdown-menu',
@@ -425,9 +426,11 @@ for (const name of ADMIN) {
   const copy = variant.endsWith('-copy');
   const src = join(app, `src-${name}`);
   mkdirSync(src, { recursive: true });
-  for (const file of ['main.ts', 'main.server.ts', 'index.html', 'styles.css']) {
+  for (const file of ['index.html', 'styles.css', 'admin-app.ts']) {
     cpSync(join(template, file), join(src, file));
   }
+  cpSync(join(template, 'admin-main.ts'), join(src, 'main.ts'));
+  cpSync(join(template, 'admin-main.server.ts'), join(src, 'main.server.ts'));
   writeFileSync(join(src, 'demo.ts'), copy ? transformContent(adminSource) : adminSource);
   const names = adminImports.join(', ');
   writeFileSync(

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpProgressLabel } from 'ng-primitives/progress';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -19,7 +20,7 @@ import { cn } from '../../utils';
 export class VoltProgressLabel {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'col-start-1 row-start-1 mb-1.5 block min-w-0 text-sm font-medium text-foreground',
       this.class()

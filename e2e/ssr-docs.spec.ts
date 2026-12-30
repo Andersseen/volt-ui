@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { lostClasses, watchClasses } from './utils/hydration-classes';
 import { COMPONENTS } from '../apps/web/src/app/lib/component-metadata';
 
 /**
@@ -41,11 +42,15 @@ for (const route of ROUTES) {
       }
     });
 
+    await watchClasses(page);
     await page.goto(route);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     await page.waitForLoadState('networkidle');
 
     expect(problems).toEqual([]);
+    expect(await lostClasses(page), 'components that lose their styles while hydrating').toEqual(
+      []
+    );
   });
 }
 

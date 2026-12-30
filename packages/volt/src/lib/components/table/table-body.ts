@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -13,7 +14,7 @@ import { cn } from '../../utils';
 export class VoltTableBody {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('table-row-group [&_tr:last-child]:border-0', this.class())
   );
 }

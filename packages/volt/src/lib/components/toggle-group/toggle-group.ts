@@ -20,6 +20,7 @@ import {
 import { injectFormControlState } from '../../form-control-state';
 import { mirrorValue } from '../../mirror-value';
 import { ownRovingFocusGroup, provideOwnRovingFocusGroup } from '../../roving-focus';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -61,7 +62,7 @@ export class VoltToggleGroup implements ControlValueAccessor {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'inline-flex items-center rounded-md border-(length:--volt-control-border-width) border-input bg-background p-1 shadow-sm',
       this.class()

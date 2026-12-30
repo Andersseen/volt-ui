@@ -24,6 +24,7 @@ import {
 
 import type { NgpOrientation } from 'ng-primitives/common';
 import { injectFormControlState } from '../../form-control-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectNgpThumbField } from '../../ngp-thumb-field';
 import { injectVoltId } from '../../volt-ids';
@@ -92,7 +93,7 @@ export class VoltRangeSlider implements ControlValueAccessor {
 
   // On the host, not as `data-[orientation=…]:` variants: a consumer's `h-72` has to replace the
   // default through `cn()`, and a variant would outrank it.
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'relative flex touch-none select-none items-center',
       this.orientation() === 'vertical' ? 'h-48 min-w-thumb flex-col' : 'min-h-thumb w-full',

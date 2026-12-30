@@ -1,5 +1,6 @@
-import { computed, Directive, input } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { injectVoltInteractions } from '../../interactions';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { BREADCRUMB_LINK_CLASSES } from './breadcrumbs-link-variants';
 
@@ -26,7 +27,7 @@ import { BREADCRUMB_LINK_CLASSES } from './breadcrumbs-link-variants';
 export class VoltNativeBreadcrumbLink {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn(BREADCRUMB_LINK_CLASSES, this.class()));
+  protected readonly classes = injectHostClasses(() => cn(BREADCRUMB_LINK_CLASSES, this.class()));
 
   constructor() {
     injectVoltInteractions({ hover: true, press: true, focusVisible: true });

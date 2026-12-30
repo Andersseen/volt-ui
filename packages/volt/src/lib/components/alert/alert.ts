@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { alertVariants, type AlertVariants } from './variants';
 
@@ -40,7 +41,7 @@ export class VoltAlert {
   readonly role = input<AlertRole>(null);
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(alertVariants({ variant: this.variant() }), this.class())
   );
 }

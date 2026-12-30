@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy, inject, computed, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { NgpDialogRef } from 'ng-primitives/dialog';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -24,7 +25,7 @@ export class VoltDrawerClose {
   /** Accessible name for the icon-only button. Pass a translated string on a localized site. */
   readonly label = input('Close');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'inline-flex h-control-sm w-control-sm items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring cursor-pointer',
       this.class()

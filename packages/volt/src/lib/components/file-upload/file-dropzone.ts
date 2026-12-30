@@ -1,12 +1,6 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-  computed,
-} from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { NgpFileDropzone } from 'ng-primitives/file-upload';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -36,7 +30,7 @@ import { cn } from '../../utils';
 export class VoltFileDropzone {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-input bg-background p-card text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-accent-foreground data-[dragover]:border-primary data-[dragover]:bg-primary/5 cursor-pointer',
       this.class()

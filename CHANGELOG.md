@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Fixed (both entries, every component that styles its own element): styles lost while a server-rendered page hydrates.**
+  `<a voltButton class="w-full">` or `<volt-card class="p-2">` lost its background, padding and height until Angular's next
+  change detection, up to a second on a slow phone. The server now repeats the component's classes in a `data-volt-class`
+  attribute and hydration puts them back at once and removes it. Only elements with a static `class` carry it (about 1 to 3%
+  more compressed HTML on voltui.dev). Nothing changes without server rendering, and no public API changes.
+- **Upgrade note (copied source):** components import a new shared file, `host-classes.ts`; `volt add` copies it.
 - **Select (both entries): a development warning when the trigger shows a value instead of its label.** `value="es"` with an
   option that reads "España" leaves "es" in the trigger; the console now names both and points to `displayWith`. One message
   per select, none in production, and nothing it renders changes.
