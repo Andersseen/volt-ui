@@ -135,19 +135,19 @@ const MCP_URL = 'https://voltui.dev/api/mcp';
             <tbody>
               <tr class="border-b border-border/50">
                 <td class="py-2">{{ t('guide.mcpPage.row1') }}</td>
-                <td class="py-2">{{ t('guide.mcpPage.row1Tool') }}</td>
+                <td class="py-2"><app-prose key="guide.mcpPage.row1Tool" /></td>
               </tr>
               <tr class="border-b border-border/50">
                 <td class="py-2">{{ t('guide.mcpPage.row2') }}</td>
-                <td class="py-2">{{ t('guide.mcpPage.row2Tool') }}</td>
+                <td class="py-2"><app-prose key="guide.mcpPage.row2Tool" /></td>
               </tr>
               <tr class="border-b border-border/50">
                 <td class="py-2">{{ t('guide.mcpPage.row3') }}</td>
-                <td class="py-2">{{ t('guide.mcpPage.row3Tool') }}</td>
+                <td class="py-2"><app-prose key="guide.mcpPage.row3Tool" /></td>
               </tr>
               <tr>
                 <td class="py-2">{{ t('guide.mcpPage.row4') }}</td>
-                <td class="py-2">{{ t('guide.mcpPage.row4Tool') }}</td>
+                <td class="py-2"><app-prose key="guide.mcpPage.row4Tool" /></td>
               </tr>
             </tbody>
           </table>

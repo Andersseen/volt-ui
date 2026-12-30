@@ -1,6 +1,6 @@
 ---
 title: 'Personalización'
-description: 'Cada componente que añades con `npx @voltui/cli add` se copia en tu proyecto como código fuente normal. No hay paquete del que hacer eject ni API de sobrescritura que aprender: editas el archivo igual que editarías cualquier otro componente que hubieras escrito tú.'
+description: 'Cada componente que añades con npx @voltui/cli add se copia en tu proyecto como código fuente normal. No hay paquete del que hacer eject ni API de sobrescritura que aprender: editas el archivo igual que editarías cualquier otro componente que hubieras escrito tú.'
 group: 'Primeros pasos'
 order: 3
 ---
