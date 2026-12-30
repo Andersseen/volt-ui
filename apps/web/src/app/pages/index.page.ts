@@ -15,6 +15,9 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
  *
  * The order answers a visitor's questions: what is it, what does it look like (real components), why
  * trust it, how it works. The choice of headless backend has a good default, so it comes last.
+ *
+ * Everything under the hero is in the server's HTML and wired up only when it is about to be seen, so a
+ * phone does not hydrate 17 screens before it answers the first tap.
  */
 @Component({
   selector: 'app-home',
@@ -41,13 +44,27 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
     </div>
     <div class="relative z-10 overflow-x-clip">
       <app-landing-hero />
-      <app-landing-showcase />
-      <app-landing-proof-points />
-      <app-landing-playground />
-      <app-landing-steps />
-      <app-landing-recipes />
-      <app-landing-backends />
-      <app-landing-cta />
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-showcase />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-proof-points />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-playground />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-steps />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-recipes />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-backends />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-landing-cta />
+      }
     </div>
   `,
 })

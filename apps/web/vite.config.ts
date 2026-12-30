@@ -13,7 +13,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { catalogUrl, I18N_PROJECT } from '../../packages/shared/i18n/project.ts';
 import { CATALOG } from '../recipes/src/app/lib/catalog.ts';
-import { legacyRouteRules } from '../../packages/shared/legacy-redirects.ts';
+import { docsIndexRouteRules, legacyRouteRules } from '../../packages/shared/legacy-redirects.ts';
 import { doqPaths } from './src/doq.paths.ts';
 import { componentSourcePlugin } from './vite-component-source.ts';
 import {
@@ -91,11 +91,14 @@ export default defineConfig(() => ({
         preset: 'cloudflare-pages',
         // Blocks, layouts and recipes live at https://recipes.voltui.dev now; every old URL
         // redirects there permanently. See packages/shared/legacy-redirects.ts and docs/recipes-app.md.
-        routeRules: legacyRouteRules({
-          locales: I18N_PROJECT.locales,
-          sourceLocale: I18N_PROJECT.sourceLocale,
-          entries: CATALOG,
-        }),
+        routeRules: {
+          ...legacyRouteRules({
+            locales: I18N_PROJECT.locales,
+            sourceLocale: I18N_PROJECT.sourceLocale,
+            entries: CATALOG,
+          }),
+          ...docsIndexRouteRules(I18N_PROJECT),
+        },
         externals: {
           inline: ['@analogjs/router'],
         },
