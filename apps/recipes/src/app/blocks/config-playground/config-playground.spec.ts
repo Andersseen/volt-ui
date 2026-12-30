@@ -14,7 +14,7 @@ describe('ConfigPlayground', () => {
   it('generates CSS for the starting settings', async () => {
     await render(ConfigPlayground);
 
-    expect(snippet()).toContain('.card {\n  animation: fade-up 500ms ease-out both;\n}');
+    expect(snippet()).toContain('.deploy-notice {\n  animation: fade-up 500ms ease-out both;\n}');
     expect(snippet()).toContain('opacity: 0;');
     expect(snippet()).toContain('transform: translateY(16px);');
   });

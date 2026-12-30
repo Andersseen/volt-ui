@@ -133,7 +133,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                   name="email"
                   autocomplete="email"
                   required
-                  placeholder="ada@company.com"
+                  placeholder="noor@example.com"
                   [state]="showErrors() && !emailValid() ? 'error' : 'default'"
                   [(value)]="email"
                 />

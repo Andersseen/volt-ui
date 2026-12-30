@@ -5,7 +5,7 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { VoltBadge, VoltButton } from 'volt';
+import { VoltButton } from 'volt';
 
 /** The drawing is authored on this box and stretched to the section, so a focus given in
  * fractions lands on the same spot as the glow positioned in percentages. */
@@ -65,7 +65,7 @@ export function buildThreads(count: number, focusX: number, focusY: number): Thr
 @Component({
   selector: 'app-bg-light-threads',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltBadge, VoltButton],
+  imports: [VoltButton],
   host: { class: 'block' },
   template: `
     <section
@@ -99,20 +99,18 @@ export function buildThreads(count: number, focusX: number, focusY: number): Thr
 
       <div class="relative w-full max-w-xl">
         <ng-content>
-          <volt-badge variant="outline" class="bg-background/80 font-mono backdrop-blur"
-            >Background · light threads</volt-badge
-          >
+          <p class="text-sm font-medium text-muted-foreground">Fieldline for project teams</p>
           <h2
             class="mt-4 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-foreground @3xl:text-6xl"
           >
-            Ship interfaces you can own.
+            Every loose thread ends in one plan
           </h2>
           <p class="mt-5 max-w-md text-lg text-muted-foreground">
-            Every thread meets at one point. Move it with an input to sit behind your preview.
+            Emails, site notes and drawings land on the task they belong to, so nobody asks twice.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <volt-button size="lg">Get started</volt-button>
-            <volt-button size="lg" variant="outline">See the source</volt-button>
+            <volt-button size="lg">Start a project</volt-button>
+            <volt-button size="lg" variant="outline">Watch a two-minute tour</volt-button>
           </div>
         </ng-content>
       </div>

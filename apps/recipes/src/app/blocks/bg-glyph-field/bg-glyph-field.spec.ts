@@ -36,7 +36,9 @@ describe('BgGlyphField', () => {
     await render(WithContent);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Our own headline' })).toBeVisible();
-    expect(screen.queryByText('Your content. Your code.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Punctuation, an exhibition written in code')
+    ).not.toBeInTheDocument();
   });
 
   it('hides the field from assistive technology', async () => {

@@ -1,4 +1,3 @@
-import { IMAGE_LOADER, type ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -27,10 +26,12 @@ import {
   VoltTooltip,
   VoltTooltipContent,
 } from 'volt';
+import { GALLERY_TABS_SCENES } from './gallery-tabs.data';
 
 interface Photo {
-  /** Unsplash photo id; replace with your own. */
   readonly id: string;
+  /** Any image URL: a file of yours such as '/photos/lake.jpg'. */
+  readonly src: string;
   readonly title: string;
   /** CSS object-position that keeps the subject in frame when the photo is cropped. */
   readonly focus: string;
@@ -48,22 +49,26 @@ const CATEGORIES: readonly Category[] = [
     label: 'Landscapes',
     photos: [
       {
-        id: 'photo-1426604966848-d7adac402bff',
+        id: 'granite-wall',
+        src: GALLERY_TABS_SCENES.graniteWall,
         title: 'A granite wall above a pine meadow',
         focus: '60% 50%',
       },
       {
-        id: 'photo-1500530855697-b586d89ba3ee',
+        id: 'desert-road',
+        src: GALLERY_TABS_SCENES.desertRoad,
         title: 'A desert road running toward red mountains',
         focus: '50% 60%',
       },
       {
-        id: 'photo-1472214103451-9374bd1c798e',
+        id: 'stone-circle',
+        src: GALLERY_TABS_SCENES.stoneCircle,
         title: 'A stone circle in a green valley at sunset',
         focus: '50% 65%',
       },
       {
-        id: 'photo-1434725039720-aaad6dd32dfe',
+        id: 'grassland',
+        src: GALLERY_TABS_SCENES.grassland,
         title: 'Grassland in the last of the evening light',
         focus: '40% 60%',
       },
@@ -74,22 +79,26 @@ const CATEGORIES: readonly Category[] = [
     label: 'Water',
     photos: [
       {
-        id: 'photo-1433086966358-54859d0ed716',
+        id: 'waterfall',
+        src: GALLERY_TABS_SCENES.waterfall,
         title: 'A waterfall dropping through a mossy gorge',
         focus: '50% 40%',
       },
       {
-        id: 'photo-1518837695005-2083093ee35b',
+        id: 'open-water',
+        src: GALLERY_TABS_SCENES.openWater,
         title: 'Open water at first light',
         focus: '50% 50%',
       },
       {
-        id: 'photo-1475924156734-496f6cac6ec1',
+        id: 'rocky-shore',
+        src: GALLERY_TABS_SCENES.rockyShore,
         title: 'A pink sunset over a rocky shore',
         focus: '50% 55%',
       },
       {
-        id: 'photo-1504893524553-b855bce32c67',
+        id: 'canyon-river',
+        src: GALLERY_TABS_SCENES.canyonRiver,
         title: 'A river cutting through a canyon under grey sky',
         focus: '55% 60%',
       },
@@ -100,28 +109,26 @@ const CATEGORIES: readonly Category[] = [
     label: 'Forests',
     photos: [
       {
-        id: 'photo-1441974231531-c6227db76b6e',
+        id: 'forest-path',
+        src: GALLERY_TABS_SCENES.forestPath,
         title: 'A sunlit path through a tall forest',
         focus: '50% 70%',
       },
       {
-        id: 'photo-1418065460487-3e41a6c84dc5',
+        id: 'fog-pines',
+        src: GALLERY_TABS_SCENES.fogPines,
         title: 'Fog settling over a pine forest',
         focus: '50% 45%',
       },
       {
-        id: 'photo-1511497584788-876760111969',
+        id: 'dusk-peaks',
+        src: GALLERY_TABS_SCENES.duskPeaks,
         title: 'Peaks and pines at dusk',
         focus: '50% 55%',
       },
     ],
   },
 ];
-
-/** Unsplash resizes on the fly, so NgOptimizedImage can build a real srcset from one id. */
-function unsplashLoader({ src, width }: ImageLoaderConfig): string {
-  return `https://images.unsplash.com/${src}?auto=format&fit=crop&q=75&w=${width ?? 1600}`;
-}
 
 /**
  * A gallery with a tab per category: a featured photo that opens full size, a caption, and
@@ -133,12 +140,15 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
  * apart. It waits while the pointer or keyboard focus is in the gallery, while it is off
  * screen, or while a photo is open, can be paused for good, and never starts under
  * `prefers-reduced-motion`.
+ *
+ * The pictures are drawings that ship in `gallery-tabs.data.ts`, so the block works as copied. Point each
+ * `src` at your own photo and delete that file; for large photos, swap the `<img>` for
+ * `NgOptimizedImage` and an image CDN loader to serve each screen its own width.
  */
 @Component({
   selector: 'app-gallery-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgOptimizedImage,
     VoltButton,
     VoltDialogContent,
     VoltDialogOverlay,
@@ -158,7 +168,6 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
     LmnPlayIcon,
     LmnXIcon,
   ],
-  providers: [{ provide: IMAGE_LOADER, useValue: unsplashLoader }],
   host: { class: 'block' },
   template: `
     <section
@@ -215,11 +224,9 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
                           (animationend)="settle($event, layer)"
                         >
                           <img
-                            [ngSrc]="layer.id"
-                            fill
-                            sizes="(min-width: 64rem) 60vw, 100vw"
+                            [src]="layer.src"
                             alt=""
-                            class="object-cover"
+                            class="absolute inset-0 size-full object-cover"
                             [style.object-position]="layer.focus"
                           />
                         </div>
@@ -306,11 +313,9 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
                           class="option aspect-[4/3] w-full rounded-xl @4xl:rounded-2xl [&>button]:relative [&>button]:size-full [&>button]:overflow-hidden [&>button]:rounded-[inherit] [&>button]:p-0 [&>button]:ring-offset-2 [&>button]:ring-offset-background [&>button]:data-[selected]:ring-2 [&>button]:data-[selected]:ring-foreground"
                         >
                           <img
-                            [ngSrc]="thumb.id"
-                            fill
-                            sizes="(min-width: 64rem) 20vw, 25vw"
+                            [src]="thumb.src"
                             alt=""
-                            class="thumb object-cover"
+                            class="thumb absolute inset-0 size-full object-cover"
                             [style.object-position]="thumb.focus"
                           />
                         </volt-toggle-group-item>
@@ -339,9 +344,7 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
         @if (open(); as photo) {
           <!-- The dialog title already describes the photo; an alt would say it twice. -->
           <img
-            [src]="url(photo.id, 1600)"
-            [srcset]="srcset(photo.id)"
-            sizes="min(64rem, 100vw)"
+            [src]="photo.src"
             alt=""
             class="absolute inset-0 -z-10 size-full object-cover"
             [style.object-position]="photo.focus"
@@ -502,10 +505,6 @@ export class GalleryTabs {
   );
 
   private reducedMotion = true;
-
-  protected readonly url = (id: string, width: number) => unsplashLoader({ src: id, width });
-  protected readonly srcset = (id: string) =>
-    [960, 1600, 2400].map(width => `${this.url(id, width)} ${width}w`).join(', ');
 
   constructor() {
     // Browser only: afterNextRender never runs on the server.

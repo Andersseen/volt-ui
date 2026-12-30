@@ -1,4 +1,3 @@
-import { IMAGE_LOADER, type ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -19,50 +18,52 @@ import {
   VoltTooltip,
   VoltTooltipContent,
 } from 'volt';
+import { HERO_RAIL_SCENES } from './hero-rail.data';
 
 interface Photo {
-  /** Unsplash photo id; the loader below turns it into a sized URL. */
   readonly id: string;
+  /** Any image URL: a file of yours such as '/photos/lake.jpg'. */
+  readonly src: string;
   readonly alt: string;
   /** CSS object-position that keeps the subject in frame when the photo is cropped. */
   readonly focus: string;
 }
 
-/** Replace with your own photos. Any image CDN works: swap the loader below. */
+/** Replace with your own photos. */
 const PHOTOS: readonly Photo[] = [
   {
-    id: 'photo-1506905925346-21bda4d32df4',
+    id: 'cloud-sea',
+    src: HERO_RAIL_SCENES.cloudSea,
     alt: 'A sea of clouds below snow peaks at dawn',
     focus: '50% 60%',
   },
   {
-    id: 'photo-1501785888041-af3ef285b470',
+    id: 'boat-lake',
+    src: HERO_RAIL_SCENES.boatLake,
     alt: 'A boat crossing a turquoise alpine lake',
     focus: '45% 75%',
   },
   {
-    id: 'photo-1470071459604-3b5ec3a7fe05',
+    id: 'sea-cliffs',
+    src: HERO_RAIL_SCENES.seaCliffs,
     alt: 'Mist rolling over green sea cliffs',
     focus: '35% 50%',
   },
   {
-    id: 'photo-1464822759023-fed622ff2c3b',
+    id: 'valley-lake',
+    src: HERO_RAIL_SCENES.valleyLake,
     alt: 'A valley lake beneath pine-covered slopes',
     focus: '50% 55%',
   },
   {
-    id: 'photo-1469474968028-56623f02e42e',
+    id: 'ridge-hiker',
+    src: HERO_RAIL_SCENES.ridgeHiker,
     alt: 'A hiker on a ridge above a green valley',
     focus: '68% 50%',
   },
 ];
 
 const TAGS = ['Site surveys', 'Aerial mapping', 'Field photography'];
-
-/** Unsplash resizes on the fly, so NgOptimizedImage can build a real srcset from one id. */
-function unsplashLoader({ src, width }: ImageLoaderConfig): string {
-  return `https://images.unsplash.com/${src}?auto=format&fit=crop&q=75&w=${width ?? 1600}`;
-}
 
 /**
  * Split hero: the message on one side, a tall photo on the other with a strip of thumbnails
@@ -79,12 +80,15 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
  * `animation-play-state: paused` while the pointer is on the carousel or keyboard focus is
  * inside it, and the pause button stops it for good (WCAG 2.2.2). Autoplay never starts under
  * `prefers-reduced-motion`; the strip and the button still work.
+ *
+ * The pictures are drawings that ship in `hero-rail.data.ts`, so the block works as copied. Point each
+ * `src` at your own photo and delete that file; for large photos, swap the `<img>` for
+ * `NgOptimizedImage` and an image CDN loader to serve each screen its own width.
  */
 @Component({
   selector: 'app-hero-rail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    NgOptimizedImage,
     VoltBadge,
     VoltNativeButton,
     VoltToggleGroup,
@@ -95,7 +99,6 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
     LmnPauseIcon,
     LmnPlayIcon,
   ],
-  providers: [{ provide: IMAGE_LOADER, useValue: unsplashLoader }],
   host: { class: 'block' },
   template: `
     <section
@@ -167,14 +170,10 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
                 [class.enter-photo]="layer === index() && changed()"
                 (animationend)="settle($event, layer)"
               >
-                <!-- The first photo is the LCP element: priority preloads it from the server. -->
                 <img
-                  [ngSrc]="photos[layer].id"
-                  fill
-                  [priority]="layer === 0"
-                  sizes="(min-width: 64rem) 55vw, 100vw"
+                  [src]="photos[layer].src"
                   [alt]="layer === index() ? photos[layer].alt : ''"
-                  class="object-cover"
+                  class="absolute inset-0 size-full object-cover"
                   [style.object-position]="photos[layer].focus"
                 />
               </div>
@@ -198,12 +197,9 @@ function unsplashLoader({ src, width }: ImageLoaderConfig): string {
                   class="size-12 shrink-0 rounded-xl @2xl:size-14 @4xl:size-16 [&>button]:relative [&>button]:size-full [&>button]:overflow-hidden [&>button]:rounded-[inherit] [&>button]:p-0 [&>button]:opacity-60 [&>button]:transition-opacity [&>button]:hover:opacity-90 [&>button]:data-[selected]:opacity-100"
                 >
                   <img
-                    [ngSrc]="photo.id"
-                    fill
-                    ngSrcset="96w, 160w"
-                    sizes="64px"
+                    [src]="photo.src"
                     alt=""
-                    class="thumb object-cover"
+                    class="thumb absolute inset-0 size-full object-cover"
                     [style.object-position]="photo.focus"
                   />
                   @if (i === index() && playing()) {

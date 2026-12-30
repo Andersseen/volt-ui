@@ -87,6 +87,7 @@
     "typecheck:storybook": "tsc --noEmit --project tsconfig.storybook.json",
     "generate:entry-images": "node scripts/generate-entry-images.mjs",
     "generate:seo-files": "node scripts/generate-seo-files.mjs",
+    "generate:scenes": "node scripts/generate-scenes.mjs",
     "generate:dot-map": "node scripts/generate-dot-map.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:dogfood": "node scripts/check-dogfood.mjs",

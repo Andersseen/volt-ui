@@ -74,6 +74,9 @@ gallery stay out of the source and are kept here:
   (sitemap).
 - **The sample brands** are Fieldline (project work), Tramo (deploys), Harbor Roasters (coffee by post) and Saltworks
   (an art centre). A new block takes one of them and says something concrete about it.
+- **No headline and no pair of buttons appears in two blocks**, and no composition loads a picture from another
+  server: `blocks/gallery-copy.spec.ts` checks both. The photo blocks show drawings from `<block>.data.ts`, written
+  by `pnpm generate:scenes`, which the page, the CLI and the docs deliver like any other sibling file.
 - Drag and drop is left out of the kanban layout, and state handling out of the settings layout, because both are
   behaviour: they belong in patterns.
 

@@ -30,24 +30,24 @@ import { VoltBadge, VoltButton } from 'volt';
       </div>
 
       <div class="relative mx-auto max-w-xl text-center">
-        <volt-badge variant="secondary">Realtime sync</volt-badge>
+        <volt-badge variant="secondary">Tramo regions</volt-badge>
         <h2 class="mt-5 text-balance text-4xl font-bold tracking-tight @2xl:text-5xl">
-          One change, everywhere at once
+          Deploy once, live in fourteen regions
         </h2>
         <p class="mt-4 text-balance text-lg text-muted-foreground">
-          Edits travel to every open tab and device in under fifty milliseconds — and settle the
-          same way on all of them.
+          A release leaves from the region nearest your team and reaches the furthest one in under
+          nine seconds.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <volt-button size="lg" class="group">
-            See it live
+            See the region map
             <lmn-arrow-right
               slot="trailing"
               [size]="16"
               class="transition-transform motion-safe:group-hover:translate-x-0.5"
             />
           </volt-button>
-          <volt-button size="lg" variant="outline">Read the protocol</volt-button>
+          <volt-button size="lg" variant="outline">Read how a rollout works</volt-button>
         </div>
       </div>
     </section>

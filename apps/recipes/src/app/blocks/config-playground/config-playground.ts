@@ -139,7 +139,7 @@ const COPIED_FOR_MS = 1800;
                 #preview
                 class="rounded-xl border border-primary/40 bg-card px-8 py-5 text-center shadow-[0_0_40px_-12px_var(--primary)]"
               >
-                <p class="font-semibold">{{ preset() }}</p>
+                <p class="font-semibold">storefront is live</p>
                 <p class="mt-1 text-sm tabular-nums text-muted-foreground">played {{ plays() }}×</p>
               </div>
               <volt-button variant="outline" size="sm" (click)="play()">
@@ -185,13 +185,13 @@ const COPIED_FOR_MS = 1800;
   `,
 })
 export class ConfigPlayground {
-  readonly heading = input('Change a setting, see the motion, copy the code');
+  readonly heading = input('Decide how a deploy notice arrives');
   readonly description = input(
-    'This is the real animation, not a recording. The CSS is generated from the same values you are editing.'
+    'Tramo shows this notice in your team’s dashboard. Pick how it moves, play it, and copy the CSS it uses.'
   );
   /** The class the generated CSS targets. */
-  readonly selector = input('.card');
-  readonly fileName = input('card.css');
+  readonly selector = input('.deploy-notice');
+  readonly fileName = input('deploy-notice.css');
 
   /** The exact CSS that reached the clipboard. */
   readonly copiedCss = output<string>();

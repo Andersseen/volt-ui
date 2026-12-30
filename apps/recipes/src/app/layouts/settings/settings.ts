@@ -92,11 +92,11 @@ interface Preference {
             <div class="grid gap-5 sm:grid-cols-2">
               <volt-form-field>
                 <volt-label>First name</volt-label>
-                <volt-input value="Ada" />
+                <volt-input value="Noor" />
               </volt-form-field>
               <volt-form-field>
                 <volt-label>Last name</volt-label>
-                <volt-input value="Lovelace" />
+                <volt-input value="Haddad" />
               </volt-form-field>
             </div>
 

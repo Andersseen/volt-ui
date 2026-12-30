@@ -32,42 +32,50 @@ export interface TourStep {
   readonly code: string;
 }
 
+interface Bag {
+  readonly id: number;
+  readonly name: string;
+}
+
+/** The bags the basket demo adds, in turn. */
+const BAGS = ['Kochere', 'Huila', 'Antigua', 'Sidamo', 'Tarrazú'];
+
 const DEFAULT_STEPS: readonly TourStep[] = [
   {
     id: 'press',
-    label: 'Hover & press',
-    title: 'Feel it under the pointer',
-    body: 'Feedback while something is true: the pointer is over it, it is pressed. Touch gets press feedback, not a sticky hover.',
+    label: 'Add to basket',
+    title: 'The button answers the finger',
+    body: 'It lifts under the pointer and gives when pressed, so nobody taps twice to be sure. A touch screen gets the press alone, never a hover that sticks.',
     demo: 'press',
-    file: 'save-button.html',
-    code: '<button class="lift press">Save</button>',
+    file: 'add-button.html',
+    code: '<button class="lift press">Add to basket</button>',
   },
   {
     id: 'state',
-    label: 'State',
-    title: 'Follow the value, not the event',
-    body: 'Bind the element to a piece of state and let it move whenever that state changes — from a click, a socket or a timer.',
+    label: 'Subscription',
+    title: 'A pause you can see',
+    body: 'The label moves with the subscription itself, whether it was changed here, on another device or by the roastery.',
     demo: 'state',
-    file: 'status.html',
-    code: '<span [class.active]="enabled()">{{ enabled() ? "active" : "idle" }}</span>',
+    file: 'subscription.html',
+    code: '<span [class.on]="weekly()">{{ weekly() ? "every Friday" : "paused" }}</span>',
   },
   {
     id: 'presence',
-    label: 'Presence',
-    title: 'Arrive without a jump',
-    body: 'New rows animate in where they land, so the eye follows them instead of hunting for what changed.',
+    label: 'Basket',
+    title: 'Each bag lands where it belongs',
+    body: 'A new bag rises into its own row, so the eye follows it instead of hunting for what changed.',
     demo: 'presence',
-    file: 'list.html',
-    code: '@for (row of rows(); track row.id) {\n  <li class="enter">{{ row.name }}</li>\n}',
+    file: 'basket.html',
+    code: '@for (bag of basket(); track bag.id) {\n  <li class="enter">{{ bag.name }}</li>\n}',
   },
   {
     id: 'stagger',
-    label: 'Stagger',
-    title: 'Let a group read in order',
-    body: 'A small delay per item turns a block of content into a sequence, without a timeline to maintain.',
+    label: 'Shelf',
+    title: 'The shelf fills from left to right',
+    body: 'Sixty milliseconds between bags is enough to read them in order, without a timeline to maintain.',
     demo: 'stagger',
-    file: 'grid.css',
-    code: '.tile {\n  animation: rise 400ms both;\n  animation-delay: calc(var(--i) * 60ms);\n}',
+    file: 'shelf.css',
+    code: '.bag {\n  animation: rise 400ms both;\n  animation-delay: calc(var(--i) * 60ms);\n}',
   },
 ];
 
@@ -150,10 +158,10 @@ const DEFAULT_STEPS: readonly TourStep[] = [
                     @switch (item.demo) {
                       @case ('press') {
                         <volt-button size="lg" class="lift" (click)="presses.set(presses() + 1)">
-                          Hover or press me
+                          Add to basket
                         </volt-button>
                         <p class="text-sm tabular-nums text-muted-foreground">
-                          Pressed {{ presses() }}×
+                          {{ presses() }} in the basket
                         </p>
                       }
                       @case ('state') {
@@ -161,28 +169,28 @@ const DEFAULT_STEPS: readonly TourStep[] = [
                           <volt-switch
                             [checked]="enabled()"
                             (checkedChange)="enabled.set($event)"
-                            ariaLabel="Enable sync"
+                            ariaLabel="Weekly delivery"
                           />
                           <span
                             class="state rounded-md border px-4 py-2 font-mono text-sm"
                             [class.on]="enabled()"
                           >
-                            {{ enabled() ? 'active' : 'idle' }}
+                            {{ enabled() ? 'every Friday' : 'paused' }}
                           </span>
                         </div>
                       }
                       @case ('presence') {
-                        <ul class="w-full max-w-xs space-y-2" aria-label="Rows">
-                          @for (row of rows(); track row) {
+                        <ul class="w-full max-w-xs space-y-2" aria-label="Basket">
+                          @for (row of rows(); track row.id) {
                             <li
                               class="enter rounded-md border border-border bg-card px-3 py-2 text-sm"
                             >
-                              Row {{ row }}
+                              {{ row.name }}
                             </li>
                           }
                         </ul>
                         <div class="flex gap-2">
-                          <volt-button size="sm" (click)="addRow()">Add row</volt-button>
+                          <volt-button size="sm" (click)="addRow()">Add a bag</volt-button>
                           <volt-button
                             size="sm"
                             variant="outline"
@@ -206,7 +214,7 @@ const DEFAULT_STEPS: readonly TourStep[] = [
                           </div>
                         }
                         <volt-button size="sm" variant="outline" (click)="round.set(round() + 1)">
-                          Replay
+                          Fill it again
                         </volt-button>
                       }
                     }
@@ -293,11 +301,13 @@ const DEFAULT_STEPS: readonly TourStep[] = [
   `,
 })
 export class FeatureTour {
-  readonly heading = input('Four things that are awkward to build by hand.');
-  readonly description = input('Each one is running live. Pick a tab, then try it.');
+  readonly heading = input('The Harbor Roasters shop, one small moment at a time');
+  readonly description = input(
+    'Every panel is the real thing. Pick a tab, then buy an imaginary coffee.'
+  );
   readonly steps = input<readonly TourStep[]>(DEFAULT_STEPS);
-  readonly guideLabel = input('Read the guide');
-  readonly playgroundLabel = input('Open playground');
+  readonly guideLabel = input('How this one is made');
+  readonly playgroundLabel = input('Try it in the shop');
 
   readonly guide = output<TourStep>();
   readonly playground = output<TourStep>();
@@ -321,13 +331,17 @@ export class FeatureTour {
   // Demo state, kept here so switching tabs does not reset what the visitor just did.
   protected readonly presses = signal(0);
   protected readonly enabled = signal(false);
-  protected readonly rows = signal<readonly number[]>([1, 2]);
+  protected readonly rows = signal<readonly Bag[]>([
+    { id: 0, name: BAGS[0] },
+    { id: 1, name: BAGS[1] },
+  ]);
   protected readonly round = signal(0);
   protected readonly tiles = [0, 1, 2, 3, 4, 5];
-  private nextRow = 3;
+  private nextRow = 2;
 
   protected addRow(): void {
-    this.rows.update(rows => [...rows, this.nextRow++].slice(-4));
+    const id = this.nextRow++;
+    this.rows.update(rows => [...rows, { id, name: BAGS[id % BAGS.length] }].slice(-4));
   }
 
   protected removeRow(): void {

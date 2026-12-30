@@ -9,9 +9,9 @@ describe('ServiceSteps', () => {
     const list = (fixture.nativeElement as HTMLElement).querySelector('ol')!;
     const steps = within(list).getAllByRole('listitem');
     expect(steps).toHaveLength(4);
-    expect(within(steps[0]).getByRole('heading', { name: 'Discover' })).toBeInTheDocument();
+    expect(within(steps[0]).getByRole('heading', { name: 'Visit' })).toBeInTheDocument();
     expect(steps[0]).toHaveTextContent('Week 1');
-    expect(steps[3]).toHaveTextContent('You get: a shipped feature your team owns.');
+    expect(steps[3]).toHaveTextContent('You get: an opening night and eight weeks on show.');
   });
 
   it('keeps the decorative line and numbers out of what is read', async () => {
@@ -22,6 +22,6 @@ describe('ServiceSteps', () => {
     for (const marker of host.querySelectorAll('.marker')) {
       expect(marker).toHaveAttribute('aria-hidden', 'true');
     }
-    expect(screen.getByRole('button', { name: 'Book a discovery call' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Propose an exhibition' })).toBeInTheDocument();
   });
 });

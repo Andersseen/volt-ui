@@ -1,4 +1,3 @@
-import { IMAGE_LOADER, type ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -11,12 +10,13 @@ import {
   viewChildren,
 } from '@angular/core';
 import { VoltBadge } from 'volt';
+import { SWAP_STORY_SCENES } from './swap-story.data';
 
 interface Chapter {
   readonly id: string;
   readonly title: string;
   readonly paragraphs: readonly string[];
-  /** Unsplash photo id; replace with your own. */
+  /** URL of the picture: replace it with your own file, such as '/photos/lake.jpg'. */
   readonly photo: string;
   readonly alt: string;
 }
@@ -29,7 +29,7 @@ const CHAPTERS: readonly Chapter[] = [
       'Every project starts on foot. We trace the boundaries, the paths people already use and the places water collects after rain, because none of that shows up on a plan.',
       'The walk sets the questions the rest of the survey has to answer.',
     ],
-    photo: 'photo-1447752875215-b2761acb3c5d',
+    photo: SWAP_STORY_SCENES.footbridge,
     alt: 'A wooden footbridge leading into a rainforest',
   },
   {
@@ -39,7 +39,7 @@ const CHAPTERS: readonly Chapter[] = [
       'A morning of drone flights turns into a measured orthophoto and an elevation model, accurate to a few centimetres and shared as a link rather than a hard drive.',
       'Flown again after each phase, it becomes a record of what changed.',
     ],
-    photo: 'photo-1473773508845-188df298d2d1',
+    photo: SWAP_STORY_SCENES.canopy,
     alt: 'An aerial view straight down onto a pine canopy',
   },
   {
@@ -48,7 +48,7 @@ const CHAPTERS: readonly Chapter[] = [
     paragraphs: [
       'A site in January is not the site in July. We photograph the same views through the seasons, so snow loads, shade and flooding are on file before anyone has to guess.',
     ],
-    photo: 'photo-1505765050516-f72dcac9c60e',
+    photo: SWAP_STORY_SCENES.snowRidge,
     alt: 'A snowy ridge rising above a layer of cloud',
   },
   {
@@ -58,15 +58,10 @@ const CHAPTERS: readonly Chapter[] = [
       'Surveys, maps and photographs arrive as one document, written so the planner, the engineer and the neighbour across the lake can all read it.',
       'Nothing to install, nothing to learn, and every figure traceable to where it was measured.',
     ],
-    photo: 'photo-1439066615861-d1af74d74000',
+    photo: SWAP_STORY_SCENES.jetty,
     alt: 'A wooden jetty reaching into a calm forest lake',
   },
 ];
-
-/** Unsplash resizes on the fly, so one id serves every width. */
-function unsplashLoader({ src, width }: ImageLoaderConfig): string {
-  return `https://images.unsplash.com/${src}?auto=format&fit=crop&q=75&w=${width ?? 1200}`;
-}
 
 /** Settles when the image can be painted; rejects when it cannot. `decode()` is not everywhere. */
 async function decoded(image: HTMLImageElement, signal: AbortSignal): Promise<void> {
@@ -98,12 +93,15 @@ const DAMPING = 30;
  * The sticky copy is decorative. Every chapter keeps its own inline photo, hidden only once
  * the sticky one has decoded its images, on a wide section, with motion allowed. Otherwise
  * (phones, reduced motion, a failed image) the chapters simply alternate.
+ *
+ * The pictures are drawings that ship in `swap-story.data.ts`, so the block works as copied. Point each
+ * `photo` at your own photo and delete that file; for large photos, swap the `<img>` for
+ * `NgOptimizedImage` and an image CDN loader to serve each screen its own width.
  */
 @Component({
   selector: 'app-swap-story',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgOptimizedImage, VoltBadge],
-  providers: [{ provide: IMAGE_LOADER, useValue: unsplashLoader }],
+  imports: [VoltBadge],
   host: { class: 'block' },
   template: `
     <section
@@ -129,9 +127,7 @@ const DAMPING = 30;
             @for (chapter of chapters; track chapter.id; let i = $index) {
               <!-- Plain images: decoded before the effect starts, and never the LCP. -->
               <img
-                [src]="url(chapter.photo, 960)"
-                [srcset]="srcset(chapter.photo)"
-                sizes="(min-width: 64rem) 36rem, 50vw"
+                [src]="chapter.photo"
                 alt=""
                 decoding="async"
                 width="1200"
@@ -157,11 +153,10 @@ const DAMPING = 30;
               <div class="photo">
                 <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
                   <img
-                    [ngSrc]="chapter.photo"
-                    fill
-                    sizes="(min-width: 64rem) 45vw, 100vw"
+                    [src]="chapter.photo"
                     [alt]="chapter.alt"
-                    class="object-cover"
+                    loading="lazy"
+                    class="absolute inset-0 size-full object-cover"
                   />
                 </div>
               </div>
@@ -333,10 +328,6 @@ export class SwapStory {
   protected readonly active = signal(0);
   /** The sticky photo replaces the inline ones only when this is true. */
   protected readonly ready = signal(false);
-
-  protected readonly url = (photo: string, width: number) => unsplashLoader({ src: photo, width });
-  protected readonly srcset = (photo: string) =>
-    [640, 960, 1200, 1600].map(width => `${this.url(photo, width)} ${width}w`).join(', ');
 
   constructor() {
     // Browser only: afterNextRender never runs on the server.

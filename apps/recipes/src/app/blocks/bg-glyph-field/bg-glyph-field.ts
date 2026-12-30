@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { VoltBadge, VoltButton } from 'volt';
+import { VoltButton } from 'volt';
 
 const GLYPHS = '{}[]()<>/;:=+*.01';
 const CELL = 20;
@@ -37,12 +37,12 @@ const LAMP = 150;
 @Component({
   selector: 'app-bg-glyph-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltBadge, VoltButton],
+  imports: [VoltButton],
   host: { class: 'block' },
   template: `
     <section
       #section
-      class="@container relative isolate flex min-h-[28rem] items-center overflow-hidden bg-background px-4 py-20 @2xl:px-6"
+      class="@container relative isolate flex min-h-[32rem] items-end overflow-hidden bg-background px-4 py-12 @2xl:px-10"
     >
       <canvas
         #field
@@ -50,22 +50,21 @@ const LAMP = 150;
         aria-hidden="true"
       ></canvas>
 
-      <div class="relative mx-auto w-full max-w-3xl text-center">
+      <div class="relative w-full max-w-lg">
         <ng-content>
-          <volt-badge variant="outline" class="bg-background/80 font-mono backdrop-blur"
-            >Background · glyph field</volt-badge
-          >
+          <p class="text-sm font-medium text-muted-foreground">Saltworks · until 28 March</p>
           <h2
-            class="mt-6 text-balance text-4xl font-bold leading-[0.95] tracking-[-0.05em] text-foreground @3xl:text-6xl"
+            class="mt-3 text-balance text-4xl font-bold leading-none tracking-[-0.04em] text-foreground @3xl:text-5xl"
           >
-            Your content. Your code.
+            Punctuation, an exhibition written in code
           </h2>
-          <p class="mx-auto mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-            Move the pointer across the section — the code underneath answers.
+          <p class="mt-4 text-lg text-muted-foreground">
+            Nine rooms of drawings made from brackets and semicolons. Move the pointer and this one
+            answers.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3 justify-center">
-            <volt-button size="lg">Get started</volt-button>
-            <volt-button size="lg" variant="outline">See the source</volt-button>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <volt-button size="lg">Book a visit</volt-button>
+            <volt-button size="lg" variant="outline">See the nine rooms</volt-button>
           </div>
         </ng-content>
       </div>

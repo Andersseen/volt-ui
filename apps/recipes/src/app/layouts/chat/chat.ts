@@ -168,45 +168,53 @@ export class ChatLayout {
     {
       name: 'Dan Okoro',
       initials: 'DO',
-      preview: 'That fixes it — merging now.',
+      preview: 'Saturday works. Thank you!',
       when: '09:41',
       active: true,
     },
     {
-      name: 'Platform team',
-      initials: 'PT',
-      preview: 'Marta: rollback finished, we are green.',
+      name: 'Marta Ferrer',
+      initials: 'MF',
+      preview: 'One of the two mugs arrived chipped.',
       when: '09:12',
       unread: 3,
     },
     {
       name: 'Priya Raman',
       initials: 'PR',
-      preview: 'Can you look at the token drift?',
+      preview: 'Can I move my subscription to every two weeks?',
       when: 'Yesterday',
     },
     {
       name: 'Tomás Vidal',
       initials: 'TV',
-      preview: 'Sent the audit over.',
+      preview: 'The invoice has the right address now.',
       when: 'Yesterday',
     },
     { name: 'Sasha Lund', initials: 'SL', preview: 'Thanks!', when: 'Monday' },
   ];
 
   protected readonly messages: readonly Message[] = [
-    { from: 'them', body: 'The gallery is duplicating a section after hydration.', when: '09:31' },
-    { from: 'me', body: 'Only in dev, or in the build too?', when: '09:33' },
     {
       from: 'them',
-      body: 'Dev. The build is clean, which is why nobody caught it.',
+      body: 'Hi, my order 4182 says delivered, but nothing is at the door.',
+      when: '09:31',
+    },
+    {
+      from: 'me',
+      body: 'Sorry about that. The courier left it at the kiosk on Elm Street at 18:20.',
+      when: '09:33',
+    },
+    {
+      from: 'them',
+      body: 'That closes before I finish work. Can it come to me instead?',
       when: '09:34',
     },
     {
       from: 'me',
-      body: 'Then it is a mismatch the production recovery hides. Nested anchors, probably — the cards wrap whole blocks.',
+      body: 'Yes. I can book it again for Saturday, between nine and eleven, at no charge. Shall I?',
       when: '09:38',
     },
-    { from: 'them', body: 'That fixes it — merging now.', when: '09:41' },
+    { from: 'them', body: 'Saturday works. Thank you!', when: '09:41' },
   ];
 }
