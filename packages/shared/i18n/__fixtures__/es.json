@@ -1579,6 +1579,10 @@
     "home": {
       "badge": "Copia el código, no una dependencia",
       "blocksTitle": "Secciones que ya se mueven.",
+      "catalogCounts": "{$blocks} bloques, {$layouts} layouts y {$patterns} patrones, hechos con {$components} componentes de Volt.",
+      "commandBody": "El código llega a tu proyecto, listo para editar. La vista previa es el bloque real, con el tema que tengas puesto.",
+      "commandTitle": "Una orden y la sección es tuya",
+      "commandWrites": "Se escribe en tu proyecto",
       "ctaBody": "Cada entrada importa desde `@voltui/components`, así que sigue tu tema y conserva la accesibilidad de los componentes que lleva dentro.",
       "ctaComponents": "Ver los componentes",
       "ctaTitle": "Cópialo y hazlo tuyo.",

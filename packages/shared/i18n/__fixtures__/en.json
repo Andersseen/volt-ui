@@ -1579,6 +1579,10 @@
     "home": {
       "badge": "Copy the source, not a dependency",
       "blocksTitle": "Sections that already move.",
+      "catalogCounts": "{$blocks} blocks, {$layouts} layouts and {$patterns} patterns, built with {$components} Volt components.",
+      "commandBody": "The source lands in your project, ready to edit. The preview is the real block, in the theme you have on.",
+      "commandTitle": "One command, and the section is yours",
+      "commandWrites": "Written to your project",
       "ctaBody": "Every entry imports from `@voltui/components`, so it follows your theme and keeps the accessibility of the components underneath.",
       "ctaComponents": "Browse the components",
       "ctaTitle": "Copy it, then make it yours.",

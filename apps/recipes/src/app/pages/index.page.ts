@@ -3,7 +3,7 @@ import { HomeBlocks } from '../components/home/home-blocks';
 import { HomeCta } from '../components/home/home-cta';
 import { HomeHero } from '../components/home/home-hero';
 import { HomeShells } from '../components/home/home-shells';
-import { HomeStats } from '../components/home/home-stats';
+import { HomeCommand } from '../components/home/home-command';
 
 /**
  * Where a visitor lands, as a running order. Each section owns its copy and data in
@@ -13,12 +13,12 @@ import { HomeStats } from '../components/home/home-stats';
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HomeHero, HomeStats, HomeBlocks, HomeShells, HomeCta],
+  imports: [HomeHero, HomeCommand, HomeBlocks, HomeShells, HomeCta],
   template: `
     <div class="overflow-x-clip">
       <app-home-hero />
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-home-stats />
+        <app-home-command />
       }
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
         <app-home-blocks />

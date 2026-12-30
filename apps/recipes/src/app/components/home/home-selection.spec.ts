@@ -1,6 +1,7 @@
 import { blockBySlug } from '../../lib/blocks-metadata';
 import { SHELF } from './hero-shelf';
 import { FEATURED_BLOCKS } from './home-blocks';
+import { BLOCK, WRITTEN } from './home-command';
 
 /** A thin bar in a 16:9 frame is an empty box: these never open the landing. */
 const BARS = ['navigation', 'footer'];
@@ -22,5 +23,11 @@ describe('what a visitor sees first', () => {
     const large = FEATURED_BLOCKS.filter(block => block.large).length;
     expect(large).toBeGreaterThan(0);
     expect(large).toBeLessThan(FEATURED_BLOCKS.length / 2);
+  });
+
+  it('installs a block nothing else on the landing shows, and names the file it writes', () => {
+    const shown: readonly string[] = [...SHELF, ...FEATURED_BLOCKS].map(block => block.slug);
+    expect(shown).not.toContain(BLOCK.id.replace('blocks/', ''));
+    expect(WRITTEN.length).toBeGreaterThan(0);
   });
 });
