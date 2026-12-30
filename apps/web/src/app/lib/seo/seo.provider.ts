@@ -89,9 +89,10 @@ export function provideSeo(): EnvironmentProviders {
 
 /** Whether the page on screen is `[...not-found].page.ts`, the one for URLs no page claims. */
 function isMissing(root: ActivatedRouteSnapshot): boolean {
-  let route = root;
-  while (route.firstChild) route = route.firstChild;
-  return route.routeConfig?.path === '**';
+  // The page component sits in a child of the `**` route, so the whole chain is read.
+  let route: ActivatedRouteSnapshot | null = root;
+  while (route && route.routeConfig?.path !== '**') route = route.firstChild;
+  return route !== null;
 }
 
 type T = ReturnType<typeof injectAppI18n>['t'];
