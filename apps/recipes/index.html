@@ -8,7 +8,7 @@
       // Applies the visitor's theme before first paint so there is no flash of the default theme.
       // Mirrors packages/shared/lib/theme-preferences.ts (a parity test runs this exact script):
       // the shared cookie wins, then the legacy per-origin localStorage keys. Official presets only;
-      // anything unrecognised is ignored. Runs in the browser only (a raw <script> is serialized by
+      // anything unrecognised is ignored. With no saved mode, the operating system's wins. Runs in the browser only (a raw <script> is serialized by
       // the server renderer, never evaluated).
       (function () {
         var C = ['volt', 'ember', 'sage', 'dusk', 'glacier'];
@@ -40,10 +40,16 @@
             if (C.indexOf(c) > -1) color = c;
             if (S.indexOf(s) > -1) style = s;
             if (D.indexOf(d) > -1) density = d;
-            dark = localStorage.getItem('volt-dark') === 'true';
+            var k = localStorage.getItem('volt-dark');
+            if (k === 'true' || k === 'false') dark = k === 'true';
           } catch (e) {
             // Storage denied: the default theme, no worse than before.
           }
+        }
+        if (dark === undefined) {
+          try {
+            dark = matchMedia('(prefers-color-scheme: dark)').matches;
+          } catch (e) {}
         }
         var root = document.documentElement;
         if (color) root.setAttribute('data-color', color);

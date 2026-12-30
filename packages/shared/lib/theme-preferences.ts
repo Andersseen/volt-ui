@@ -16,7 +16,8 @@ import { COLOR_PRESETS, STYLE_PRESETS } from './theme-presets';
  * early bootstrap script's parity test and the unit tests all use the same code.
  *
  * Resolution order (see `resolveThemePrefs`): a valid shared cookie, then the legacy per-origin
- * `localStorage` keys (migration), then the defaults.
+ * `localStorage` keys (migration), then the defaults. Until a mode is saved, the operating system's
+ * (`prefers-color-scheme`) decides between light and dark; it is never written down as a choice.
  */
 export interface ThemePrefs {
   readonly color: VoltThemeColor;
@@ -129,6 +130,7 @@ export function readCookieValue(cookieHeader: string, name: string): string | nu
 
 type CookieDocument = Pick<Document, 'cookie'> & {
   readonly location?: Pick<Location, 'hostname' | 'protocol'>;
+  readonly defaultView?: Pick<Window, 'matchMedia'> | null;
 };
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -152,11 +154,23 @@ export function writeSharedThemePrefs(doc: CookieDocument, prefs: ThemePrefs): v
   }
 }
 
+/** Whether the operating system asks for dark. */
+export function systemPrefersDark(doc: CookieDocument): boolean {
+  try {
+    return doc.defaultView?.matchMedia('(prefers-color-scheme: dark)').matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * The legacy per-origin values. A field that is missing or invalid falls back to its default;
  * `null` means nothing valid was stored at all, so defaults must not be treated as a choice.
  */
-export function readLocalThemePrefs(storage: KeyValueStorage | null): ThemePrefs | null {
+export function readLocalThemePrefs(
+  storage: KeyValueStorage | null,
+  systemDark = false
+): ThemePrefs | null {
   if (!storage) return null;
   try {
     const color = storage.getItem(LOCAL_KEYS.color);
@@ -169,7 +183,7 @@ export function readLocalThemePrefs(storage: KeyValueStorage | null): ThemePrefs
     return {
       color: isColor(color) ? color : DEFAULT_THEME_PREFS.color,
       style: isStyle(style) ? style : DEFAULT_THEME_PREFS.style,
-      dark: dark === 'true',
+      dark: dark === 'true' || (dark !== 'false' && systemDark),
       density: isDensity(density) ? density : DEFAULT_THEME_PREFS.density,
     };
   } catch {
@@ -194,11 +208,12 @@ export type ThemePrefsSource = 'shared' | 'local' | 'default';
 /** The one precedence rule: shared cookie, then migrated local values, then defaults. */
 export function resolveThemePrefs(
   shared: ThemePrefs | null,
-  local: ThemePrefs | null
+  local: ThemePrefs | null,
+  systemDark = false
 ): { prefs: ThemePrefs; source: ThemePrefsSource } {
   if (shared) return { prefs: shared, source: 'shared' };
   if (local) return { prefs: local, source: 'local' };
-  return { prefs: DEFAULT_THEME_PREFS, source: 'default' };
+  return { prefs: { ...DEFAULT_THEME_PREFS, dark: systemDark }, source: 'default' };
 }
 
 export function safeLocalStorage(): Storage | null {
@@ -217,7 +232,12 @@ export function loadThemePrefs(
   doc: CookieDocument,
   storage: KeyValueStorage | null
 ): { prefs: ThemePrefs; source: ThemePrefsSource } {
-  const resolved = resolveThemePrefs(readSharedThemePrefs(doc), readLocalThemePrefs(storage));
+  const systemDark = systemPrefersDark(doc);
+  const resolved = resolveThemePrefs(
+    readSharedThemePrefs(doc),
+    readLocalThemePrefs(storage, systemDark),
+    systemDark
+  );
   if (resolved.source === 'local') writeSharedThemePrefs(doc, resolved.prefs);
   return resolved;
 }

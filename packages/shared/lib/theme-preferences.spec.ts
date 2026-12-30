@@ -126,6 +126,21 @@ describe('preference precedence', () => {
     expect(readLocalThemePrefs(null)).toBeNull();
   });
 
+  it('follows the system until a mode is saved, and never saves what the system said', () => {
+    const matchMedia = () => ({ matches: true }) as MediaQueryList;
+    const doc = Object.assign(fakeDoc('voltui.dev', 'https:'), { defaultView: { matchMedia } });
+    expect(loadThemePrefs(doc, memory()).prefs).toEqual({ ...DEFAULT_THEME_PREFS, dark: true });
+    expect(doc.written).toEqual([]);
+
+    // A saved choice wins, in either store.
+    expect(loadThemePrefs(doc, memory({ 'volt-dark': 'false' })).prefs.dark).toBe(false);
+    const saved = Object.assign(
+      fakeDoc('voltui.dev', 'https:', '__Secure-volt-theme=1.ember.soft.light.compact'),
+      { defaultView: { matchMedia } }
+    );
+    expect(loadThemePrefs(saved, memory()).prefs.dark).toBe(false);
+  });
+
   it('promotes legacy local values to the cookie, but never writes defaults', () => {
     const doc = fakeDoc('recipes.voltui.dev', 'https:');
     loadThemePrefs(doc, memory());
@@ -237,5 +252,20 @@ describe('index.html early bootstrap parity', () => {
 
   it.each(['web', 'recipes'] as const)('%s: applies nothing without any preference', app => {
     expect(run(scriptOf(app))).toEqual({ color: null, style: null, density: null, dark: false });
+  });
+
+  it.each(['web', 'recipes'] as const)('%s: a dark system is dark until a mode is saved', app => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    try {
+      expect(run(scriptOf(app)).dark).toBe(true);
+      document.documentElement.className = '';
+      localStorage.setItem('volt-dark', 'false');
+      expect(run(scriptOf(app)).dark).toBe(false);
+      localStorage.clear();
+      document.cookie = 'volt-theme=1.ember.soft.light.compact; Path=/';
+      expect(run(scriptOf(app)).dark).toBe(false);
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });
