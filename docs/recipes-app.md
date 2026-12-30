@@ -42,7 +42,9 @@ Findings for Doqs (to take to the voltui.dev adoption):
 `/blocks`, `/layouts` and `/patterns` share one `CatalogBrowser` (`components/catalog-browser/`): a
 three-catalog explainer, search (name, summary, category and the Volt atoms an entry uses), category
 chips and an A–Z sort. The query lives in the URL (`?q=`, `?category=`, `?sort=name`), so filtered
-views can be linked and are server-rendered as-is; `catalog-query.ts` holds the pure filtering. The
+views can be linked and are server-rendered as-is; `catalog-query.ts` holds the pure filtering, which reads a
+word that matches nothing as a typo of one that does, and `catalog-synonyms.ts` what people call things in the
+three languages. `catalog-rows.ts` widens the last cards so that no row ends with one alone. The
 gallery layout adds `CatalogSidebar` from `lg` up, built on `volt-sidebar-item`. Categories come from
 `groupsOf(kind)` in `lib/catalog.ts`; a new block category only needs its entry in
 `BLOCK_CATEGORIES` and its Glossa keys.

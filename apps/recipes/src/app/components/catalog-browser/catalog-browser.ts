@@ -18,6 +18,7 @@ import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
 import { entriesOf, groupsOf, type CatalogEntry, type CatalogKind } from '../../lib/catalog';
 import { CatalogCard } from '../catalog-card';
 import { CatalogKinds } from './catalog-kinds';
+import { CATALOG_GRID, cardWidth, type CardWidth } from './catalog-rows';
 import {
   EMPTY_QUERY,
   isFiltered,
@@ -200,23 +201,30 @@ import {
                 {{ section.entries.length }}
               </span>
             </div>
-            <div
-              class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
-              [class]="kind() === 'layouts' ? 'sm:auto-rows-fr' : ''"
-            >
+            <div [class]="grid + (kind() === 'layouts' ? ' sm:auto-rows-fr' : '')">
               @for (entry of section.entries; track entry.id; let i = $index) {
-                <app-catalog-card [entry]="entry" [eager]="firstSection && i < firstRow" />
+                @let width = widthOf(i, section.entries.length);
+                <app-catalog-card
+                  [entry]="entry"
+                  [eager]="firstSection && i < firstRow"
+                  [class]="width.column"
+                  [frameClass]="frameClass(width)"
+                />
               }
             </div>
           </section>
         }
       } @else {
-        <div
-          class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
-          [class]="kind() === 'blocks' ? '' : 'sm:auto-rows-fr'"
-        >
+        <div [class]="grid + (kind() === 'blocks' ? '' : ' sm:auto-rows-fr')">
           @for (entry of results(); track entry.id; let i = $index) {
-            <app-catalog-card [entry]="entry" [showGroup]="true" [eager]="i < firstRow" />
+            @let width = widthOf(i, results().length);
+            <app-catalog-card
+              [entry]="entry"
+              [showGroup]="true"
+              [eager]="i < firstRow"
+              [class]="width.column"
+              [frameClass]="frameClass(width)"
+            />
           }
         </div>
       }
@@ -249,6 +257,9 @@ export class CatalogBrowser {
 
   /** The cards of the widest row: the server renders their previews, the rest wait to be near. */
   protected readonly firstRow = 3;
+
+  protected readonly grid = CATALOG_GRID;
+  protected readonly widthOf = cardWidth;
 
   readonly kind = input.required<CatalogKind>();
   readonly titleKey = input.required<PlainTranslationKey>();
@@ -322,6 +333,17 @@ export class CatalogBrowser {
 
   protected clear(): void {
     void this.update({ text: '', group: '' });
+  }
+
+  /**
+   * The shape of a wider card's preview. Blocks grow with it; layouts and patterns keep the height of
+   * their neighbours, because their rows are all the same height.
+   */
+  protected frameClass({ half, full }: CardWidth): string {
+    return [
+      full ? 'sm:max-xl:aspect-[16/7]' : '',
+      half && this.kind() !== 'blocks' ? 'xl:aspect-[8/3]' : '',
+    ].join(' ');
   }
 
   private describe(entry: CatalogEntry) {

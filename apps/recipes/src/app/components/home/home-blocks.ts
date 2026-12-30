@@ -29,10 +29,12 @@ const PROMISES: readonly BlockPromise[] = [
 /**
  * The first blocks a visitor sees after the hero, picked by hand: full sections that look like nothing
  * else on the page. No thin bar (navigation, footer), which leaves its frame empty, and none of the
- * three on the hero's shelf. Two are large; the grid places the others beside them in pairs.
+ * three on the hero's shelf. Two are large; the grid places the others beside them in pairs. The first
+ * one has to move on its own, because the heading above it says so: Hero Rail changes picture every
+ * few seconds while it is on screen (`EntryPreview` holds it still otherwise).
  */
 export const FEATURED_BLOCKS = [
-  { slug: 'hero-product', large: true },
+  { slug: 'hero-rail', large: true },
   { slug: 'light-threads', large: false },
   { slug: 'service-panels', large: false },
   { slug: 'feature-showcase', large: false },

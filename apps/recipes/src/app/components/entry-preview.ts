@@ -23,6 +23,7 @@ import { DEFAULT_FRAME, type PreviewFrame } from '../lib/preview-frame';
  *
  * What keeps a page of them light:
  * - each entry sits in its own `@defer`, so its code is a separate file, loaded when it is shown;
+ * - its CSS animations wait until it is on screen, so an entrance is seen and nothing plays unseen;
  * - only the ones near the screen exist. The others are an empty frame of the final size, so nothing
  *   moves when they arrive, and they are removed (with their animations) once they are far again.
  *   `eager` is for the first ones of a page: the server renders them and they stay.
@@ -43,7 +44,7 @@ import { DEFAULT_FRAME, type PreviewFrame } from '../lib/preview-frame';
   },
   template: `
     @if (shown()) {
-      <div class="stage" [style.--stage-width]="stageWidth()">
+      <div class="stage" [class.still]="!onScreen()" [style.--stage-width]="stageWidth()">
         <app-entry-view [id]="id()" />
       </div>
     }
@@ -58,6 +59,9 @@ export class EntryPreview {
   readonly eager = input<boolean, unknown>(false, { transform: booleanAttribute });
 
   private readonly near = signal(false);
+  /** Held still until it is on screen, and again when it leaves. Eager ones play from the server's HTML. */
+  private readonly visible = signal(false);
+  protected readonly onScreen = computed(() => this.eager() || this.visible());
   protected readonly shown = computed(() => this.eager() || this.near());
   protected readonly stageWidth = computed(() => `${this.frame().width}px`);
 
@@ -75,7 +79,15 @@ export class EntryPreview {
         { rootMargin: '500px 0px' }
       );
       observer.observe(host);
-      destroyRef.onDestroy(() => observer.disconnect());
+      const screen = new IntersectionObserver(
+        entries => this.visible.set(entries[entries.length - 1].isIntersecting),
+        { threshold: 0.25 }
+      );
+      screen.observe(host);
+      destroyRef.onDestroy(() => {
+        observer.disconnect();
+        screen.disconnect();
+      });
     });
   }
 }

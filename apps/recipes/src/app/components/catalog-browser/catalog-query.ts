@@ -70,30 +70,84 @@ const alternatives = (word: string): string[] => [
   ).flatMap(({ finds }) => finds),
 ];
 
+/** Shorter than this, one wrong letter makes too many other words. */
+const MIN_TYPO_LENGTH = 5;
+
+/** One slip apart: a letter missing, added or changed, or two neighbours swapped ("pircing"). */
+export function oneSlipApart(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let start = 0;
+  while (start < a.length && a[start] === b[start]) start++;
+  const restA = a.slice(start);
+  const restB = b.slice(start);
+  return (
+    restA.slice(1) === restB.slice(1) ||
+    restA.slice(1) === restB ||
+    restA === restB.slice(1) ||
+    (restA[0] === restB[1] && restA[1] === restB[0] && restA.slice(2) === restB.slice(2))
+  );
+}
+
+/**
+ * What a word nobody uses was probably meant to be: the catalog's own words and the synonyms, one
+ * slip away. Compared whole, so a word still being typed is not corrected into another one.
+ */
+const corrections = (word: string, vocabulary: ReadonlySet<string>): string[] => {
+  if (word.length < MIN_TYPO_LENGTH) return [];
+  // "presios" is one slip from "precio" once its plural is off.
+  const typed = [word, word.replace(/s$/, '')];
+  return [...vocabulary]
+    .filter(candidate => typed.some(form => oneSlipApart(form, candidate)))
+    .flatMap(alternatives);
+};
+
+/** Everything a word can match in an entry, folded. `VoltSwitch` is also there as "switch". */
+const searchable = (
+  entry: CatalogEntry,
+  { name, summary, group }: { name: string; summary: string; group: string }
+): string =>
+  fold(
+    [
+      name,
+      summary,
+      group,
+      entry.slug,
+      ...entry.atoms.flatMap(atom => [atom.name, atom.name.replace(/^Volt/, '')]),
+    ].join(' ')
+  );
+
 /**
  * The entries a query selects, in the order it asks for.
  *
  * Text matches the name and summary in the reader's language, the group, and the Volt atoms an
  * entry is built from — someone looking for "switch" wants every block that has one — and the
  * usual synonyms in the site's languages (catalog-synonyms.ts). Every word
- * must match somewhere, so adding a word narrows the result instead of widening it.
+ * must match somewhere, so adding a word narrows the result instead of widening it. A word that
+ * matches nothing in the whole catalog is read as a typo of one that does.
  */
 export function selectEntries(
   entries: readonly CatalogEntry[],
   query: CatalogQuery,
   translate: (entry: CatalogEntry) => { name: string; summary: string; group: string }
 ): CatalogEntry[] {
-  const words = fold(query.text).split(/\s+/).filter(Boolean).map(alternatives);
+  const typed = fold(query.text).split(/\s+/).filter(Boolean);
+  const texts = typed.length === 0 ? [] : entries.map(entry => searchable(entry, translate(entry)));
+  const matches = (options: readonly string[], text: string) =>
+    options.some(option => text.includes(option));
 
-  const selected = entries.filter(entry => {
+  const words = typed.map(word => {
+    const options = alternatives(word);
+    if (texts.some(text => matches(options, text))) return options;
+    const vocabulary = new Set([
+      ...texts.flatMap(text => text.split(/[^\p{L}\d]+/u)),
+      ...FOLDED_SYNONYMS.flatMap(group => group.words),
+    ]);
+    return [...options, ...corrections(word, vocabulary)];
+  });
+
+  const selected = entries.filter((entry, index) => {
     if (query.group && entry.groupId !== query.group) return false;
-    if (words.length === 0) return true;
-
-    const { name, summary, group } = translate(entry);
-    const haystack = fold(
-      [name, summary, group, entry.slug, ...entry.atoms.map(atom => atom.name)].join(' ')
-    );
-    return words.every(options => options.some(word => haystack.includes(word)));
+    return words.every(options => matches(options, texts[index]));
   });
 
   if (query.sort === 'name') {

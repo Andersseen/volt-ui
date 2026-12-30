@@ -86,4 +86,20 @@ export const SYNONYMS: readonly SynonymGroup[] = [
     words: ['search', 'buscar', 'búsqueda', 'buscador', 'пошук'],
     finds: ['search', 'command'],
   },
+  {
+    words: [
+      'modal',
+      'dialog',
+      'popup',
+      'overlay',
+      'lightbox',
+      'diálogo',
+      'ventana',
+      'emergente',
+      'модальне',
+      'діалог',
+      'вікно',
+    ],
+    finds: ['dialog', 'sheet', 'command'],
+  },
 ];

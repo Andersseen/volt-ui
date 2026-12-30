@@ -2,7 +2,14 @@ import { convertToParamMap } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import en from '@shared/i18n/__fixtures__/en.json';
 import { CATALOG, type CatalogEntry } from '../../lib/catalog';
-import { EMPTY_QUERY, isFiltered, readQuery, selectEntries, toParams } from './catalog-query';
+import {
+  EMPTY_QUERY,
+  isFiltered,
+  oneSlipApart,
+  readQuery,
+  selectEntries,
+  toParams,
+} from './catalog-query';
 
 const entry = (slug: string, groupId: string, atoms: string[] = []): CatalogEntry => ({
   id: `blocks/${slug}`,
@@ -114,12 +121,35 @@ describe('catalog synonyms', () => {
     [['table', 'tabla', 'tablas', 'таблиця'], 'recipes/data-table'],
     [['menu', 'menú', 'меню'], 'blocks/navbar-marketing'],
     [['testimonial', 'testimonio', 'testimonios', 'відгук', 'відгуки'], 'blocks/testimonials'],
+    [
+      ['modal', 'dialog', 'popup', 'diálogo', 'ventana', 'модальне', 'діалог', 'вікно'],
+      'blocks/gallery-tabs',
+    ],
+    [['pircing', 'princing', 'pricng', 'presios', 'precoi'], 'blocks/pricing'],
+    [['testimonail', 'testimonoi'], 'blocks/testimonials'],
   ])('%j finds %s, and is not everything', (words, id) => {
     for (const word of words) {
       const found = find(word);
       expect(found, word).toContain(id);
       expect(found.length, word).toBeLessThan(CATALOG.length / 3);
     }
+  });
+
+  it('does not guess: a short word, or one far from everything, finds nothing', () => {
+    expect(find('zzz')).toEqual([]);
+    expect(find('kubernetes')).toEqual([]);
+    expect(find('pircing kanban')).toEqual([]);
+  });
+
+  it.each([
+    ['pircing', 'pricing', true],
+    ['pricin', 'pricing', true],
+    ['priccing', 'pricing', true],
+    ['prising', 'pricing', true],
+    ['prcngi', 'pricing', false],
+    ['pricing', 'pricing', false],
+  ])('%s is one slip from %s: %s', (typed, word, expected) => {
+    expect(oneSlipApart(typed, word)).toBe(expected);
   });
 
   it('still narrows with every extra word', () => {
