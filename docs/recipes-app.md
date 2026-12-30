@@ -37,6 +37,16 @@ Findings for Doqs (to take to the voltui.dev adoption):
 1. Doqs only sets a generic head, so the host's SEO service must own titles/descriptions/JSON-LD (done in `seo.provider.ts`).
 1. Vitest 5's module cache breaks Angular JIT inline styles after the first run; `fsModuleCache: false` in `vitest.config.ts`.
 
+## Page cache
+
+A page's HTML is the same for every visitor: the language is in the path, and the theme and install choices are
+applied in the browser. So the worker keeps each rendered page for 5 minutes in Cloudflare's Cache API
+(`src/server/page-cache.ts`, `middleware/page-cache.ts`, `plugins/page-cache.ts`) and answers `x-page-cache: hit` or
+`miss`. Only plain addresses with a 200 are kept: no query, no 404, no redirect, nothing that sets a cookie. The key
+carries the build, so a deployment never serves the HTML of another. A text edited in Glossa can take about 10
+minutes to show (5 here and 5 in Etyma's catalog cache). **Never render something from a cookie or a request header
+in Recipes without excluding that page first;** `e2e/recipes/page-cache.spec.ts` compares the HTML with and without them.
+
 ## Listings
 
 `/blocks`, `/layouts` and `/patterns` share one `CatalogBrowser` (`components/catalog-browser/`): a

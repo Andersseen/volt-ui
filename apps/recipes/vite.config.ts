@@ -80,6 +80,8 @@ export default defineConfig(() => ({
       prerender: { routes: async () => doqPrerenderRoutes(doqPaths) },
       nitro: {
         preset: 'cloudflare-pages',
+        // Names this build in the page cache (src/server/page-cache.ts), so no deployment serves another's HTML.
+        replace: { __PAGE_CACHE_BUILD__: JSON.stringify(Date.now().toString(36)) },
         // The Patterns category was called Recipes: every old /recipes URL redirects, in every locale.
         routeRules: renamedSectionRouteRules({
           locales: I18N_PROJECT.locales,
