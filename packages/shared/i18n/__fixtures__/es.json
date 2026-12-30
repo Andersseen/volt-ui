@@ -1686,6 +1686,10 @@
       "description": "Un layout de aplicación {$name} para Angular montado con componentes de Volt UI, con estilos solo de tokens del tema para adaptarse a tu marca.",
       "title": "Layout {$name} para Angular — Volt UI"
     },
+    "layouts": {
+      "description": "Paneles, barras laterales, inicio de sesión, ajustes, chat y kanban: layouts para aplicaciones Angular hechos con componentes de Volt UI y listos para copiar.",
+      "title": "Layouts de aplicación para Angular — Volt UI"
+    },
     "mcp": {
       "description": "Tres formas de dar a los asistentes de IA el contexto correcto de Volt UI: una skill local, un servidor MCP alojado y un prompt de referencia en un solo archivo.",
       "title": "Volt UI para agentes de código con IA — MCP, skills y componentes Angular"
@@ -1694,6 +1698,10 @@
       "description": "Qué cambió entre Volt UI 0.x y 1.0, qué alias se eliminaron y qué actualizar en tu aplicación Angular.",
       "title": "Migrar desde Volt UI 0.x — Volt UI"
     },
+    "patterns": {
+      "description": "Flujos de Angular probados y hechos con componentes de Volt UI: tabla de datos, búsqueda asíncrona, formulario de ajustes y más, con sus estados de carga y error.",
+      "title": "Patrones de interfaz para Angular — Volt UI"
+    },
     "quickstart": {
       "description": "Instala Volt UI con la CLI o el paquete de npm, añade el tema y renderiza un Button en una aplicación Angular 21.2+ o 22.",
       "title": "Inicio rápido: tu primer componente de Volt UI en Angular"
@@ -1701,6 +1709,10 @@
     "recipe": {
       "description": "Un patrón {$name} probado para Angular que muestra el flujo con componentes de Volt UI, incluidos validación y estados de error.",
       "title": "Patrón {$name} para Angular — Volt UI"
+    },
+    "recipesHome": {
+      "description": "Secciones de página, layouts de aplicación y patrones probados para Angular, hechos con Volt UI. Mira cada uno en vivo y copia su código completo.",
+      "title": "Bloques y layouts de Angular para copiar | Volt UI Recipes"
     },
     "roadmap": {
       "description": "Lo que viene en Volt UI y lo que ya está publicado, con la versión que lo trajo.",

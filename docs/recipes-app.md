@@ -7,6 +7,7 @@ Second application in this workspace: https://recipes.voltui.dev. Blocks, layout
 ```bash
 pnpm dev:recipes        # http://localhost:4300
 pnpm build:recipes      # dist/apps/recipes/{client,ssr,analog}
+pnpm generate:entry-images   # after the build: the 1200x630 social card of every entry, into the output
 pnpm build:all          # docs (apps/web) + Recipes in parallel through Turborepo
 pnpm preview:recipes    # wrangler serves dist/apps/recipes/analog/public
 pnpm typecheck:recipes

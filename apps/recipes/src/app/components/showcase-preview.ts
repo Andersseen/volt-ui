@@ -17,6 +17,7 @@ import { ScrollRegion } from '@shared/components/scroll-region';
 import { injectAppI18n, type PlainTranslationKey } from '@shared/i18n/i18n';
 import { CATALOG, isolatedPath } from '../lib/catalog';
 import { PreviewEngine } from './preview-engine';
+import { PreviewHeadings } from './preview-headings';
 
 /** The attributes that carry the visitor's theme on `<html>` (see index.html). */
 const THEME_ATTRIBUTES = ['class', 'style', 'data-color', 'data-style', 'data-density'];
@@ -35,7 +36,14 @@ const FULL = 'full';
 @Component({
   selector: 'app-showcase-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PreviewEngine, ScrollRegion, VoltNativeButton, VoltToggleGroup, VoltToggleGroupItem],
+  imports: [
+    PreviewEngine,
+    PreviewHeadings,
+    ScrollRegion,
+    VoltNativeButton,
+    VoltToggleGroup,
+    VoltToggleGroupItem,
+  ],
   host: { class: 'block scroll-mt-24 space-y-2' },
   template: `
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -62,7 +70,7 @@ const FULL = 'full';
     </div>
 
     <!-- Hidden, not removed: what the visitor did in it is still there when they come back. -->
-    <div [hidden]="width() !== full">
+    <div [hidden]="width() !== full" appPreviewHeadings>
       <ng-content />
     </div>
     @if (width() !== full) {

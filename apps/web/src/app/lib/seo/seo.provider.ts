@@ -4,7 +4,12 @@ import {
   provideEnvironmentInitializer,
   inject,
 } from '@angular/core';
-import { NavigationEnd, NavigationError, Router } from '@angular/router';
+import {
+  type ActivatedRouteSnapshot,
+  NavigationEnd,
+  NavigationError,
+  Router,
+} from '@angular/router';
 import { filter } from 'rxjs';
 import { injectAppI18n, LOCALES } from '@shared/i18n/i18n';
 import { breadcrumbJsonLd, homeJsonLd, type JsonLd } from './json-ld';
@@ -30,12 +35,12 @@ export function provideSeo(): EnvironmentProviders {
       const { t } = injectAppI18n();
 
       /** Keeps a page out of the index. */
-      const keepOutOfIndex = (url: string) => {
+      const keepOutOfIndex = (url: string, missing = false) => {
         const path = url.split(/[?#]/)[0];
         const locale = localeOfPath(path);
         seo.apply({
-          title: `${t('notFound.title')} — ${SITE_NAME}`,
-          description: t('notFound.body'),
+          title: missing ? `${t('notFound.title')} — ${SITE_NAME}` : SITE_NAME,
+          description: missing ? t('notFound.body') : plainText(t('seo.home.description')),
           url: absoluteUrl(localizedPath(barePath(path), locale)),
           locale,
           locales: LOCALES,
@@ -63,7 +68,7 @@ export function provideSeo(): EnvironmentProviders {
           if (!entry) {
             // The not-found page, or a route left out of the catalog. Etyma answers 404 for the
             // first and drops canonical and hreflang; the noindex says the same in the page.
-            keepOutOfIndex(event.urlAfterRedirects);
+            keepOutOfIndex(event.urlAfterRedirects, isMissing(router.routerState.snapshot.root));
             return;
           }
 
@@ -80,6 +85,13 @@ export function provideSeo(): EnvironmentProviders {
         });
     }),
   ]);
+}
+
+/** Whether the page on screen is `[...not-found].page.ts`, the one for URLs no page claims. */
+function isMissing(root: ActivatedRouteSnapshot): boolean {
+  let route = root;
+  while (route.firstChild) route = route.firstChild;
+  return route.routeConfig?.path === '**';
 }
 
 type T = ReturnType<typeof injectAppI18n>['t'];

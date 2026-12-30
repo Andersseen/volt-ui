@@ -11,7 +11,13 @@ import { OG_LOCALES } from './paths';
 export interface SiteIdentity {
   readonly name: string;
   readonly origin: string;
-  readonly socialImage: { readonly path: string; readonly width: number; readonly height: number };
+  readonly socialImage: SocialImage;
+}
+
+export interface SocialImage {
+  readonly path: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export const SITE_IDENTITY = new InjectionToken<SiteIdentity>('SITE_IDENTITY');
@@ -24,6 +30,8 @@ export interface PageSeo {
   readonly locale: string;
   readonly locales: readonly string[];
   readonly imageAlt: string;
+  /** The page's own social card; the site's when it has none. */
+  readonly image?: SocialImage;
   readonly jsonLd?: readonly JsonLd[];
   /** Set only to keep a page out of the index (for example a 404); omitted pages are indexable. */
   readonly robots?: string;
@@ -47,7 +55,8 @@ export class SeoService {
   private readonly site = inject(SITE_IDENTITY);
 
   apply(page: PageSeo): void {
-    const { name, origin, socialImage } = this.site;
+    const { name, origin } = this.site;
+    const socialImage = page.image ?? this.site.socialImage;
     const image = `${origin}${socialImage.path}`;
 
     this.titleService.setTitle(page.title);

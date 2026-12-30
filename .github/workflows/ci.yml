@@ -439,7 +439,8 @@ jobs:
     name: Build Recipes app
     needs: changes
     if: needs.changes.outputs.recipes == 'true'
-    runs-on: ubuntu-latest
+    # Not `latest`: Playwright draws the social cards here.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     # The committed catalog snapshots instead of Glossa: an outage there must not fail this job.
@@ -460,6 +461,12 @@ jobs:
 
       - name: Prove the build reads the snapshots, server and client
         run: pnpm check:i18n-origin --app recipes
+
+      - name: Install Playwright Chromium
+        uses: ./.github/actions/setup-playwright
+
+      - name: Draw the social card of every entry
+        run: pnpm generate:entry-images
 
       - name: Upload build for the Recipes checks
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -785,7 +792,8 @@ jobs:
     name: Deploy Recipes to Cloudflare Pages
     needs: verify
     if: github.event_name != 'pull_request' && github.event_name != 'schedule' && github.ref == 'refs/heads/main' && vars.RECIPES_DEPLOY == 'true'
-    runs-on: ubuntu-latest
+    # Not `latest`: Playwright draws the social cards here.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     environment:
@@ -806,6 +814,12 @@ jobs:
       # A deployment never ships the test snapshots.
       - name: Require the live catalogs
         run: pnpm check:i18n-origin --app recipes --expect live
+
+      - name: Install Playwright Chromium
+        uses: ./.github/actions/setup-playwright
+
+      - name: Draw the social card of every entry
+        run: pnpm generate:entry-images
 
       # --branch must match the Pages project's production branch (main): wrangler only tags a
       # deployment "Production", the environment the custom domain serves, when they match.

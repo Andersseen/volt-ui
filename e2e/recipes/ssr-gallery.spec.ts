@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { lostClasses, watchClasses } from '../utils/hydration-classes';
 import { BLOCKS } from '../../apps/recipes/src/app/lib/blocks-metadata';
 import { LAYOUTS } from '../../apps/recipes/src/app/lib/layouts-metadata';
@@ -25,6 +25,20 @@ const ROUTES = [
   ...RECIPES.map(recipe => recipe.path),
 ];
 
+/**
+ * The first-level headings in the browser's own accessibility tree. (`getByRole` reads the level of
+ * an `<h1>` from its tag and ignores `aria-level`; browsers and screen readers do not.)
+ */
+async function mainTitles(page: Page): Promise<string[]> {
+  const session = await page.context().newCDPSession(page);
+  const { nodes } = await session.send('Accessibility.getFullAXTree');
+  await session.detach();
+  return nodes
+    .filter(node => !node.ignored && node.role?.value === 'heading')
+    .filter(node => node.properties?.some(p => p.name === 'level' && p.value.value === 1))
+    .map(node => String(node.name?.value));
+}
+
 const HYDRATION_PROBLEM = /NG0500|NG0501|NG0502|NG0503|NG0504|NG0505|NG0506|hydrat/i;
 
 for (const route of ROUTES) {
@@ -49,6 +63,8 @@ for (const route of ROUTES) {
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     // Hydration finishes asynchronously after load; give event replay and stable-state a beat.
     await page.waitForLoadState('networkidle');
+    // The title of a sample inside a preview does not compete with the page's own.
+    await expect.poll(() => mainTitles(page)).toHaveLength(1);
 
     expect(problems).toEqual([]);
     expect(await lostClasses(page), 'components that lose their styles while hydrating').toEqual(

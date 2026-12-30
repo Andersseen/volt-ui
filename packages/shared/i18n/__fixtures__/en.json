@@ -1686,6 +1686,10 @@
       "description": "A {$name} application layout for Angular assembled from Volt UI components, styled only with theme tokens so it fits your brand.",
       "title": "Angular {$name} Layout — Volt UI"
     },
+    "layouts": {
+      "description": "Dashboards, sidebars, sign-in, settings, chat and kanban layouts for Angular applications, built from Volt UI components and ready to copy.",
+      "title": "Angular Application Layouts — Volt UI"
+    },
     "mcp": {
       "description": "Three ways to give AI assistants correct Volt UI context: a local skill, a hosted MCP server and a single-file prompt reference.",
       "title": "Volt UI for AI Coding Agents — MCP, Skills and Angular Components"
@@ -1694,6 +1698,10 @@
       "description": "What changed between Volt UI 0.x and 1.0, which aliases were removed and what to update in your Angular application.",
       "title": "Migrating from Volt UI 0.x — Volt UI"
     },
+    "patterns": {
+      "description": "Tested Angular workflows built from Volt UI components: a data table, async search, a settings form and more, with their loading and error states.",
+      "title": "Angular UI Patterns — Volt UI"
+    },
     "quickstart": {
       "description": "Install Volt UI with the CLI or the npm package, add the theme and render one Button in an Angular 21.2+ or 22 application.",
       "title": "Quickstart: your first Volt UI component in Angular"
@@ -1701,6 +1709,10 @@
     "recipe": {
       "description": "A tested {$name} pattern for Angular showing the workflow with Volt UI components, including validation and failure states.",
       "title": "Angular {$name} Pattern — Volt UI"
+    },
+    "recipesHome": {
+      "description": "Page sections, application layouts and tested patterns for Angular, built with Volt UI. Preview each one live and copy its complete source.",
+      "title": "Angular blocks and layouts to copy | Volt UI Recipes"
     },
     "roadmap": {
       "description": "What comes next for Volt UI and what has already shipped, with the release that brought it.",
