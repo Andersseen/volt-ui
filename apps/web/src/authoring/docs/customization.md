@@ -1,6 +1,6 @@
 ---
 title: 'Customization'
-description: "Every component you add via `npx @voltui/cli add` is copied into your project as plain source. There is no package to eject from and no override API to learn — you edit the file the same way you'd edit any other component you wrote yourself."
+description: "Every component you add via npx @voltui/cli add is copied into your project as plain source. There is no package to eject from and no override API to learn — you edit the file the same way you'd edit any other component you wrote yourself."
 group: 'Getting Started'
 order: 3
 ---

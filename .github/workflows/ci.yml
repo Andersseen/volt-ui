@@ -630,7 +630,7 @@ jobs:
         run: pnpm check:seo
 
       - name: Hydrate the docs pages in the Cloudflare worker
-        run: pnpm exec playwright test e2e/ssr-docs.spec.ts e2e/not-found.spec.ts --project=chromium --shard=${{ matrix.shard }}/4
+        run: pnpm exec playwright test e2e/ssr-docs.spec.ts e2e/not-found.spec.ts e2e/raw-markdown.spec.ts --project=chromium --shard=${{ matrix.shard }}/4
         env:
           E2E_SERVER: wrangler
           E2E_PORT: 8799

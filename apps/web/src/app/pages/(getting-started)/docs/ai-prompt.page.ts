@@ -119,7 +119,7 @@ import { AiBackendsNote } from '../../../components/ai/backends-note';
           {{ t('guide.aiPromptPage.whenTitle') }}
         </h2>
         <p class="text-muted-foreground">{{ t('guide.aiPromptPage.whenBody') }}</p>
-        <p class="text-sm text-muted-foreground">{{ t('guide.aiPromptPage.whenAlt') }}</p>
+        <p class="text-sm text-muted-foreground"><app-prose key="guide.aiPromptPage.whenAlt" /></p>
       </div>
     </div>
   `,

@@ -43,7 +43,9 @@ import { Prose } from '@shared/components/prose';
             </p>
           </div>
         </div>
-        <p class="text-sm text-muted-foreground">{{ t('guide.versioningPage.frozenSurface') }}</p>
+        <p class="text-sm text-muted-foreground">
+          <app-prose key="guide.versioningPage.frozenSurface" />
+        </p>
       </div>
 
       <!-- Status labels -->
