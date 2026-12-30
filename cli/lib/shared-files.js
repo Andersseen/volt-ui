@@ -6,6 +6,7 @@
 const SHARED_LIB_FILES = [
   'utils.ts',
   'form-control-state.ts',
+  'host-classes.ts',
   'host-forwarding.ts',
   'focusable-host-warning.ts',
   'select-label-warning.ts',

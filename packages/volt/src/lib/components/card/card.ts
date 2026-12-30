@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 // Every part merges its `class` input over the defaults with `cn()`, so
@@ -15,7 +16,7 @@ import { cn } from '../../utils';
 export class VoltCard {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'block rounded-xl border-(length:--border-width) border-border bg-card text-card-foreground shadow-sm',
       this.class()
@@ -34,7 +35,9 @@ export class VoltCard {
 export class VoltCardHeader {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex flex-col gap-1.5 p-card', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('flex flex-col gap-1.5 p-card', this.class())
+  );
 }
 
 @Component({
@@ -48,7 +51,7 @@ export class VoltCardHeader {
 export class VoltCardTitle {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('block text-lg font-semibold leading-none tracking-tight', this.class())
   );
 }
@@ -64,7 +67,7 @@ export class VoltCardTitle {
 export class VoltCardDescription {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('block text-sm text-muted-foreground', this.class())
   );
 }
@@ -80,7 +83,7 @@ export class VoltCardDescription {
 export class VoltCardContent {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block p-card pt-0', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block p-card pt-0', this.class()));
 }
 
 @Component({
@@ -94,5 +97,7 @@ export class VoltCardContent {
 export class VoltCardFooter {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex items-center p-card pt-0', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('flex items-center p-card pt-0', this.class())
+  );
 }

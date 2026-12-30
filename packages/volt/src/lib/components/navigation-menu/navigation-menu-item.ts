@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, input } from '@angular/core';
 import {
   NgpNavigationMenuItem,
   provideNavigationMenuItemState,
 } from 'ng-primitives/navigation-menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltNavigationMenuTrigger } from './navigation-menu-trigger';
 
@@ -24,7 +25,7 @@ import { VoltNavigationMenuTrigger } from './navigation-menu-trigger';
 export class VoltNavigationMenuItem {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('relative', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('relative', this.class()));
 
   readonly value = input<string>();
 

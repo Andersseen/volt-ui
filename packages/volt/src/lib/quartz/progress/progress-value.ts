@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltProgress } from './progress';
 
@@ -20,7 +21,7 @@ export class VoltProgressValue {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'col-start-2 row-start-1 mb-1.5 block text-right text-sm tabular-nums text-muted-foreground',
       this.class()

@@ -1,4 +1,5 @@
-import { Directive, computed, inject, input } from '@angular/core';
+import { Directive, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_DIALOG_INSTANCE } from '../dialog/dialog-service';
 
@@ -16,5 +17,7 @@ export class VoltDrawerDescription {
 
   protected readonly dialog = inject(VOLT_DIALOG_INSTANCE, { optional: true });
 
-  protected readonly classes = computed(() => cn('text-sm text-muted-foreground', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('text-sm text-muted-foreground', this.class())
+  );
 }

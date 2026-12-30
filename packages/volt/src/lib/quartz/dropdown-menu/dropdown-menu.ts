@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MenuDirective } from '@quartz-headless/primitives';
 import { VoltThemeInherit } from '../../components/theme/theme-scope';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -20,7 +21,7 @@ import { cn } from '../../utils';
 export class VoltDropdownMenu {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-md outline-hidden',
       this.class()

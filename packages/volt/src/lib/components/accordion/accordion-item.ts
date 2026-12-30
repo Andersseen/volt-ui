@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpAccordionItem, provideAccordionItemState } from 'ng-primitives/accordion';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -21,7 +22,7 @@ import { cn } from '../../utils';
 export class VoltAccordionItem {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('border-b-(length:--volt-divider-width) border-border/50', this.class())
   );
 

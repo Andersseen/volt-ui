@@ -164,9 +164,10 @@ try {
   check(same(after, tree(tracked.ui)), 'installing the same components again changes nothing');
 
   before = tree(tracked.ui);
+  // The whole path: `button/native-button.ts` is untouched, and the refusal rightly says so.
   out = volt(NEW, tracked.dir, ['add', 'button'], 1);
   check(
-    same(before, tree(tracked.ui)) && !/button\.ts[^\n]*not edited/.test(out),
+    same(before, tree(tracked.ui)) && !/button\/button\.ts[^\n]*not edited/.test(out),
     'the customised Button is protected and never called untouched'
   );
   volt(NEW, tracked.dir, ['add', 'button', '--force']);

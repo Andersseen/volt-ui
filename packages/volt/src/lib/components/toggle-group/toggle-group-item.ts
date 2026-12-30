@@ -19,6 +19,7 @@ import {
 } from 'ng-primitives/toggle-group';
 import { toggleGroupItemVariants, type ToggleGroupItemVariants } from './variants';
 import { forwardAttributesFromHost } from '../../host-forwarding';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -45,7 +46,7 @@ import { cn } from '../../utils';
 export class VoltToggleGroupItem {
   readonly class = input<string>('');
 
-  protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
+  protected readonly hostClasses = injectHostClasses(() => cn('inline-flex', this.class()));
 
   private readonly toggleGroupState = injectToggleGroupState();
 

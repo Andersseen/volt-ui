@@ -1,6 +1,7 @@
-import { afterNextRender, computed, Directive, ElementRef, inject, input } from '@angular/core';
+import { afterNextRender, Directive, ElementRef, inject, input } from '@angular/core';
 import { injectDialogRef, NgpDialog } from 'ng-primitives/dialog';
 import { wrapAltTab } from '../../modal-tab-wrap';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
 
@@ -21,7 +22,7 @@ import { VoltThemeInherit } from '../theme/theme-scope';
 export class VoltDialogContent {
   readonly class = input<string>('');
 
-  protected computedClass = computed(() =>
+  protected computedClass = injectHostClasses(() =>
     cn(
       // Keyed off ng-primitives' `data-exit`; it never sets `data-state`.
       'fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border-(length:--border-width) border-border bg-popover text-popover-foreground p-card shadow-xl duration-200 ease-out animate-in fade-in-0 zoom-in-95 data-[exit]:animate-out data-[exit]:fade-out-0 data-[exit]:zoom-out-95',

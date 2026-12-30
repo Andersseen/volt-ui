@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpAccordionContent } from 'ng-primitives/accordion';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -20,7 +21,7 @@ import { cn } from '../../utils';
 export class VoltAccordionContent {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid grid-rows-[0fr] data-[open]:grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-in-out overflow-hidden text-sm w-full',
       this.class()

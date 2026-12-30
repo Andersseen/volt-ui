@@ -11,6 +11,7 @@ import {
 import { buttonVariants, type ButtonVariants } from '../../components/button/variants';
 import { forwardAttributesFromHost } from '../../host-forwarding';
 import { injectVoltInteractions } from '../../interactions';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /**
@@ -60,7 +61,7 @@ export class VoltNativeButton {
 
   protected readonly nativeDisabled = computed(() => this.isButton && this.disabled());
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(buttonVariants({ variant: this.variant(), size: this.size() }), this.class())
   );
 

@@ -1,11 +1,6 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  computed,
-} from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpPaginationPrevious } from 'ng-primitives/pagination';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -46,7 +41,7 @@ export class VoltPaginationPrevious {
   /** The button's accessible name; it shows only an icon. Set it in your app's language. */
   readonly label = input('Previous page');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });
 }

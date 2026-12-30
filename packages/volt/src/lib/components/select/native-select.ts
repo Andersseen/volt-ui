@@ -1,13 +1,8 @@
-import {
-  booleanAttribute,
-  computed,
-  Directive,
-  input,
-  type AfterContentChecked,
-} from '@angular/core';
+import { booleanAttribute, Directive, input, type AfterContentChecked } from '@angular/core';
 import { NgpNativeSelect, provideNativeSelectState } from 'ng-primitives/select';
 import { injectFormControlState, injectReplacementCheck } from '../../form-control-state';
 import { syncNgpControlStatus } from '../../ngp-control-status';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Directive({
@@ -27,7 +22,7 @@ export class VoltNativeSelect implements AfterContentChecked {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex h-control-md w-full cursor-pointer rounded-md border-(length:--volt-control-border-width) border-input bg-background px-inset-sm py-2 text-sm text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
       this.class()

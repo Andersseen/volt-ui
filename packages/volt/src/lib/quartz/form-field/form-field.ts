@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { statusAttributes, VoltFormFieldState } from './form-field-state';
 
@@ -26,7 +27,9 @@ import { statusAttributes, VoltFormFieldState } from './form-field-state';
 export class VoltFormField {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('space-y-stack w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('space-y-stack w-full block', this.class())
+  );
 
   private readonly field = inject(VoltFormFieldState, { self: true });
   protected readonly status = computed(() => statusAttributes(this.field.status()));

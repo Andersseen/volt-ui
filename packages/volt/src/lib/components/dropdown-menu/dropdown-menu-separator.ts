@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -13,5 +14,7 @@ import { cn } from '../../utils';
 export class VoltDropdownMenuSeparator {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('-mx-1 my-1 h-px bg-border', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('-mx-1 my-1 h-px bg-border', this.class())
+  );
 }

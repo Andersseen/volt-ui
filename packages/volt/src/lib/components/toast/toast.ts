@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -9,6 +8,7 @@ import {
 } from '@angular/core';
 import { NgpToast } from 'ng-primitives/toast';
 import { toastVariants, type ToastVariants } from './variants';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -64,7 +64,7 @@ export class VoltToast {
     this.toast.restart({ persistent: held || this.toast.options.persistent });
   }
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       toastVariants({ variant: this.variant() }),
       'data-[visible=false]:hidden data-[front=false]:mb-(--ngp-toast-gap)',

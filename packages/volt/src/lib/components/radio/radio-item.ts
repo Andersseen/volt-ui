@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { injectRadioGroupState, NgpRadioItem, NgpRadioIndicator } from 'ng-primitives/radio';
 import { forwardAttributesFromHost } from '../../host-forwarding';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 
@@ -52,7 +53,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltRadioItem {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex items-center gap-2', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('flex items-center gap-2', this.class()));
 
   private readonly radioGroupState = injectRadioGroupState<string>();
   protected readonly labelId = injectVoltId('volt-radio-label');

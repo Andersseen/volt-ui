@@ -1,6 +1,7 @@
-import { Directive, input, computed } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { NgpDialog } from 'ng-primitives/dialog';
 import { wrapAltTab } from '../../modal-tab-wrap';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
 
@@ -25,7 +26,7 @@ export class VoltDrawerContent {
   readonly side = input<DrawerSide>('right');
   readonly class = input<string>('');
 
-  protected computedClass = computed(() => {
+  protected computedClass = injectHostClasses(() => {
     // ng-primitives drives the open/close lifecycle with `data-enter` / `data-exit`
     // and keeps the element mounted until the exit animation finishes. It never sets
     // `data-state`, so keying animations off that attribute leaves them dead.

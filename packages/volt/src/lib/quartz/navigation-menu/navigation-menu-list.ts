@@ -3,13 +3,13 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   input,
 } from '@angular/core';
 import { NavigationMenuListDirective } from '@quartz-headless/primitives';
 import { injectAttributeWriter } from '../../quartz-attributes';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltNavigationMenu } from './navigation-menu';
 
@@ -36,7 +36,7 @@ export class VoltNavigationMenuList implements AfterViewChecked {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'group flex flex-1 list-none items-center justify-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
       this.class()

@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { injectReplacementCheck } from '../../form-control-state';
 import { injectVoltInteractions } from '../../interactions';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 import { injectVoltFormControl, statusAttributes } from '../form-field/form-field-state';
@@ -51,7 +52,7 @@ export class VoltNativeSelect implements AfterContentChecked {
     () => this.disabled() || !!this.formControl.status().disabled
   );
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex h-control-md w-full cursor-pointer rounded-md border-(length:--volt-control-border-width) border-input bg-background px-inset-sm py-2 text-sm text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-(length:--ring-width) focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
       this.class()

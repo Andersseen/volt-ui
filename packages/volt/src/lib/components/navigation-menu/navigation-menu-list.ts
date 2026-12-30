@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   input,
-  computed,
   afterRenderEffect,
   effect,
   ElementRef,
@@ -17,6 +16,7 @@ import {
   NgpNavigationMenuList,
   provideNavigationMenuListState,
 } from 'ng-primitives/navigation-menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -37,7 +37,7 @@ import { cn } from '../../utils';
 export class VoltNavigationMenuList {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'group flex flex-1 list-none items-center justify-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
       this.class()

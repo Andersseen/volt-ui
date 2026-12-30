@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { lostClasses, watchClasses } from '../utils/hydration-classes';
 import { BLOCKS } from '../../apps/recipes/src/app/lib/blocks-metadata';
 import { LAYOUTS } from '../../apps/recipes/src/app/lib/layouts-metadata';
 import { RECIPES } from '../../apps/recipes/src/app/lib/recipes-metadata';
@@ -43,12 +44,16 @@ for (const route of ROUTES) {
       }
     });
 
+    await watchClasses(page);
     await page.goto(route);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     // Hydration finishes asynchronously after load; give event replay and stable-state a beat.
     await page.waitForLoadState('networkidle');
 
     expect(problems).toEqual([]);
+    expect(await lostClasses(page), 'components that lose their styles while hydrating').toEqual(
+      []
+    );
   });
 }
 

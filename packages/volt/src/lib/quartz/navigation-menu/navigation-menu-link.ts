@@ -4,7 +4,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   effect,
   ElementRef,
   inject,
@@ -15,6 +14,7 @@ import {
 } from '@angular/core';
 import { NavigationMenuLinkDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { navigationMenuItemVariants } from '../../components/navigation-menu/variants';
 import { VoltNavigationMenu } from './navigation-menu';
@@ -57,7 +57,7 @@ export class VoltNavigationMenuLink {
     ? null
     : inject(VoltNavigationMenuItem, { optional: true });
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(navigationMenuItemVariants({ variant: this.menu?.variant() ?? 'subtle' }), this.class())
   );
 

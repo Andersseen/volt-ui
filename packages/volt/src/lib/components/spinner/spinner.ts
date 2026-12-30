@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { spinnerVariants, type SpinnerVariants } from './variants';
 
@@ -46,7 +47,7 @@ export class VoltSpinner {
   readonly label = input<string>('');
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(spinnerVariants({ size: this.size() }), this.class())
   );
 }

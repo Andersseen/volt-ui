@@ -1,11 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  numberAttribute,
-  computed,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
 import { NgpMeter, provideMeterState } from 'ng-primitives/meter';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -31,7 +26,7 @@ import { cn } from '../../utils';
 export class VoltMeter {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block w-full', this.class()));
 
   readonly value = input<number, unknown>(0, { transform: numberAttribute });
   readonly min = input<number, unknown>(0, { transform: numberAttribute });

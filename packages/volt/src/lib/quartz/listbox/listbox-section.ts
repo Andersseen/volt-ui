@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -19,7 +20,7 @@ import { cn } from '../../utils';
 export class VoltListboxSection {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('grid gap-1', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('grid gap-1', this.class()));
 
   protected readonly labelledBy = signal<string | undefined>(undefined);
 

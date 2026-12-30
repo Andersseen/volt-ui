@@ -2,13 +2,13 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   Injector,
   input,
 } from '@angular/core';
 import { injectMenuState, injectMenuTriggerState, NgpMenu } from 'ng-primitives/menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltThemeInherit } from '../theme/theme-scope';
 
@@ -35,7 +35,7 @@ export class VoltDropdownMenu {
   /** Whether focus has entered this menu's items since it opened. */
   private entered = false;
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-(length:--border-width) border-border bg-popover p-1 text-popover-foreground shadow-md outline-hidden',
       this.class()

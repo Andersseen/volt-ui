@@ -1,11 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  computed,
-  numberAttribute,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
 import { NgpAvatarFallback } from 'ng-primitives/avatar';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -25,7 +20,7 @@ import { cn } from '../../utils';
 export class VoltAvatarFallback {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex h-full w-full items-center justify-center rounded-full bg-muted font-medium text-foreground',
       this.class()

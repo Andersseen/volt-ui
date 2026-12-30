@@ -13,6 +13,7 @@ import {
 import { PaginationDirective } from '@quartz-headless/primitives';
 import { overrideQuartzInput } from '../../quartz-ids';
 import { currentPage, keepPaginationFocus } from '../../pagination-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 type PaginationAction = 'first' | 'previous' | 'next' | 'last';
@@ -45,7 +46,7 @@ type PaginationAction = 'first' | 'previous' | 'next' | 'last';
 export class VoltPagination {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('flex w-full items-center justify-center gap-1', this.class())
   );
 

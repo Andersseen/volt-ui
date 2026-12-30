@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltMeter } from './meter';
 
@@ -17,7 +18,7 @@ export class VoltMeterIndicator {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'block h-full rounded-pill bg-primary transition-[width] duration-300 ease-in-out motion-reduce:transition-none',
       this.class()

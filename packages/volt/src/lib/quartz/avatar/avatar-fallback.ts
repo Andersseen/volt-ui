@@ -8,6 +8,7 @@ import {
   signal,
   numberAttribute,
 } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltAvatar } from './avatar';
 
@@ -26,7 +27,7 @@ export class VoltAvatarFallback {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'flex h-full w-full items-center justify-center rounded-full bg-muted font-medium text-foreground',
       this.class()

@@ -11,6 +11,7 @@ import {
   paginationButtonVariants,
   type PaginationButtonVariants,
 } from '../../components/pagination/variants';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltPagination } from './pagination';
 
@@ -42,7 +43,7 @@ export class VoltPaginationButton {
 
   readonly class = input<string>('');
 
-  protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
+  protected readonly hostClasses = injectHostClasses(() => cn('inline-flex', this.class()));
 
   readonly page = input.required<number, unknown>({ transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });

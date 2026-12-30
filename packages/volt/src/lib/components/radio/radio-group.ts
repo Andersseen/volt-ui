@@ -17,6 +17,7 @@ import type { NgpOrientation } from 'ng-primitives/common';
 import { injectFormControlState } from '../../form-control-state';
 import { mirrorValue } from '../../mirror-value';
 import { ownRovingFocusGroup, provideOwnRovingFocusGroup } from '../../roving-focus';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectFormFieldState } from 'ng-primitives/form-field';
 import { forwardDescribedBy } from '../../host-forwarding';
@@ -64,7 +65,7 @@ export class VoltRadioGroup implements ControlValueAccessor {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex gap-stack', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('flex gap-stack', this.class()));
 
   private readonly state = injectRadioGroupState<string>();
   protected readonly formControlState = injectFormControlState();

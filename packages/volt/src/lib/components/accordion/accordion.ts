@@ -4,12 +4,12 @@ import {
   Component,
   input,
   model,
-  computed,
   ElementRef,
   inject,
 } from '@angular/core';
 import type { NgpAccordionType } from 'ng-primitives/accordion';
 import { NgpAccordion, provideAccordionState } from 'ng-primitives/accordion';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -38,7 +38,7 @@ import { cn } from '../../utils';
 export class VoltAccordion {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('w-full block', this.class()));
 
   readonly type = input<NgpAccordionType>('single');
   readonly collapsible = input<boolean, unknown>(false, { transform: booleanAttribute });

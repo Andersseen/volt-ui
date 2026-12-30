@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   input,
   type AfterViewInit,
   ElementRef,
@@ -9,6 +8,7 @@ import {
   Renderer2,
 } from '@angular/core';
 import { NgpDatePickerCell } from 'ng-primitives/date-picker';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -23,7 +23,7 @@ import { cn } from '../../utils';
 export class VoltDatePickerCell implements AfterViewInit {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('relative size-control-dense p-0 text-center text-sm', this.class())
   );
 

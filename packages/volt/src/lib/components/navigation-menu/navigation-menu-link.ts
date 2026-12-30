@@ -5,7 +5,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   input,
-  computed,
   effect,
   ElementRef,
   inject,
@@ -16,6 +15,7 @@ import {
   NgpNavigationMenuLink,
   provideNavigationMenuLinkState,
 } from 'ng-primitives/navigation-menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltNavigationMenu } from './navigation-menu';
 import { navigationMenuItemVariants } from './variants';
@@ -47,7 +47,7 @@ export class VoltNavigationMenuLink {
 
   private readonly menu = inject(VoltNavigationMenu, { optional: true });
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(navigationMenuItemVariants({ variant: this.menu?.variant() ?? 'subtle' }), this.class())
   );
 

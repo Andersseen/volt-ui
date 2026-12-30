@@ -9,6 +9,7 @@ import {
 import { injectPaginationState, NgpPaginationButton } from 'ng-primitives/pagination';
 import { paginationButtonVariants, type PaginationButtonVariants } from './variants';
 import { pageTotal } from '../../pagination-state';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -33,7 +34,7 @@ import { cn } from '../../utils';
 export class VoltPaginationButton {
   readonly class = input<string>('');
 
-  protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
+  protected readonly hostClasses = injectHostClasses(() => cn('inline-flex', this.class()));
 
   readonly page = input.required<number, unknown>({ transform: numberAttribute });
   readonly disabled = input<boolean, unknown>(false, { transform: booleanAttribute });

@@ -1,12 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  computed,
-  numberAttribute,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model, numberAttribute } from '@angular/core';
 import { NgpNavigationMenu, provideNavigationMenuState } from 'ng-primitives/navigation-menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import {
   navigationMenuVariants,
@@ -50,7 +44,7 @@ export class VoltNavigationMenu {
   /** `inline` sits in the application's header; `contained` draws its own self-sized surface. */
   readonly layout = input<VoltNavigationMenuLayout>('inline');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(navigationMenuVariants({ layout: this.layout(), variant: this.variant() }), this.class())
   );
 

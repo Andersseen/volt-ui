@@ -20,6 +20,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputOtpComponent } from '@quartz-headless/primitives';
 import { injectFormControlState } from '../../form-control-state';
 import { forwardAttributesFromHost, forwardDescribedBy } from '../../host-forwarding';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VOLT_INPUT_OTP_CONTEXT, type VoltInputOtpContext } from './input-otp-context';
 import { VoltInputOtpSlot } from './input-otp-slot';
@@ -78,7 +79,9 @@ export class VoltInputOtp implements ControlValueAccessor, VoltInputOtpContext {
 
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex items-center gap-stack', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('flex items-center gap-stack', this.class())
+  );
 
   protected readonly formControlState = injectFormControlState();
 

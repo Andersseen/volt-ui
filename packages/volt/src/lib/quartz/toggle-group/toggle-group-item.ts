@@ -20,6 +20,7 @@ import {
 } from '../../components/toggle-group/variants';
 import { injectAttributeWriter } from '../../quartz-attributes';
 import { forwardAttributesFromHost } from '../../host-forwarding';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltToggleGroup } from './toggle-group';
 
@@ -49,7 +50,7 @@ import { VoltToggleGroup } from './toggle-group';
 export class VoltToggleGroupItem implements AfterViewInit, AfterViewChecked {
   readonly class = input<string>('');
 
-  protected readonly hostClasses = computed(() => cn('inline-flex', this.class()));
+  protected readonly hostClasses = injectHostClasses(() => cn('inline-flex', this.class()));
 
   private readonly group = inject(VoltToggleGroup);
   private readonly writeAttributes = injectAttributeWriter();

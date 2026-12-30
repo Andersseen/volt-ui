@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /* Quartz-entry value text: hidden from assistive technology, which reads `aria-valuetext`. */
@@ -14,7 +15,7 @@ import { cn } from '../../utils';
 export class VoltMeterValue {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('block text-sm text-muted-foreground', this.class())
   );
 }

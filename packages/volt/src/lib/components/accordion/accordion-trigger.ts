@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpAccordionTrigger } from 'ng-primitives/accordion';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -37,5 +38,5 @@ import { cn } from '../../utils';
 export class VoltAccordionTrigger {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('block w-full', this.class()));
 }

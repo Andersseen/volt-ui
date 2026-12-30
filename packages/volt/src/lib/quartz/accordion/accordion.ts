@@ -2,7 +2,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  computed,
   effect,
   inject,
   input,
@@ -10,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { AccordionDirective } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /** Volt's accordion `type`. */
@@ -48,7 +48,7 @@ const NONE = '\u0000volt-none';
 export class VoltAccordion {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('w-full block', this.class()));
 
   private readonly accordion = inject(AccordionDirective, { self: true });
 

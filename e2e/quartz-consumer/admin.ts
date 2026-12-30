@@ -17,6 +17,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import {
   VoltAlert,
   VoltBadge,
+  VoltCard,
   VoltNativeButton,
   VoltCombobox,
   VoltDialogContent,
@@ -125,12 +126,13 @@ const SAVE_DELAY = 200;
 const SEARCH_DELAY = 150;
 
 @Component({
-  selector: 'app-demo',
+  selector: 'app-admin',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
     VoltAlert,
     VoltBadge,
+    VoltCard,
     VoltNativeButton,
     VoltCombobox,
     VoltDialogContent,
@@ -174,8 +176,16 @@ const SEARCH_DELAY = 150;
     <main class="mx-auto flex max-w-4xl flex-col gap-4 p-4">
       <header class="flex flex-wrap items-center justify-between gap-2">
         <h1 #heading tabindex="-1" class="text-xl font-semibold">{{ t().title }}</h1>
-        <div class="flex flex-wrap gap-2">
-          <button voltButton type="button" variant="outline" size="sm" (click)="toggleDark()">
+        <!-- The static classes are the point: hydration must not strip the styles beside them. -->
+        <volt-card class="flex flex-wrap gap-2 p-2">
+          <button
+            voltButton
+            class="shrink-0"
+            type="button"
+            variant="outline"
+            size="sm"
+            (click)="toggleDark()"
+          >
             Dark mode
           </button>
           <button voltButton type="button" variant="outline" size="sm" (click)="nextColor()">
@@ -187,7 +197,7 @@ const SEARCH_DELAY = 150;
           <button voltButton type="button" variant="outline" size="sm" (click)="toggleDirection()">
             Text direction
           </button>
-        </div>
+        </volt-card>
       </header>
 
       <volt-tabs value="customers">

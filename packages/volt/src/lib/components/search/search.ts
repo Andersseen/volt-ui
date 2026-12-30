@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgpSearch } from 'ng-primitives/search';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -14,5 +15,5 @@ import { cn } from '../../utils';
 export class VoltSearch {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('relative block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('relative block w-full', this.class()));
 }

@@ -12,6 +12,7 @@ import { NgControl } from '@angular/forms';
 import { ngpFormField, provideFormFieldState } from 'ng-primitives/form-field';
 import { injectReplacementCheck } from '../../form-control-state';
 import { followNgControl } from '../../ngp-control-status';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -26,7 +27,9 @@ import { cn } from '../../utils';
 export class VoltFormField implements AfterContentChecked {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('space-y-stack w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() =>
+    cn('space-y-stack w-full block', this.class())
+  );
 
   private readonly ngControl = contentChild(NgControl, { descendants: true });
   private readonly followed = followNgControl(

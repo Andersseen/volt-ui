@@ -14,6 +14,7 @@ import {
 import { RadioDirective } from '@quartz-headless/primitives';
 import { injectAttributeWriter } from '../../quartz-attributes';
 import { forwardAttributesFromHost } from '../../host-forwarding';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { VoltRadioGroup } from './radio-group';
 import { injectVoltId } from '../../volt-ids';
@@ -57,7 +58,7 @@ import { injectVoltId } from '../../volt-ids';
 export class VoltRadioItem implements AfterViewChecked {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('flex items-center gap-2', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('flex items-center gap-2', this.class()));
 
   private readonly group = inject(VoltRadioGroup);
   private readonly writeAttributes = injectAttributeWriter();

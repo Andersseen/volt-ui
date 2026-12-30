@@ -1,13 +1,7 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-} from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { NgpListboxOption } from 'ng-primitives/listbox';
 import { listboxOptionVariants, type ListboxOptionVariants } from './variants';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -34,7 +28,7 @@ export class VoltListboxOption<T = unknown> {
   readonly inset = input<ListboxOptionVariants['inset']>(false);
 
   readonly class = input<string>('');
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(listboxOptionVariants({ inset: this.inset() }), this.class())
   );
 }

@@ -4,12 +4,12 @@ import {
   Component,
   input,
   model,
-  computed,
   inject,
   signal,
 } from '@angular/core';
 import { NgpTabset, provideTabsetState } from 'ng-primitives/tabs';
 import { ownRovingFocusGroup, provideOwnRovingFocusGroup } from '../../roving-focus';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -37,7 +37,7 @@ import { cn } from '../../utils';
 export class VoltTabs {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('w-full block', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('w-full block', this.class()));
 
   readonly value = model<string | undefined>(undefined);
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');

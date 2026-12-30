@@ -12,6 +12,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NavigationMenuTriggerDirective } from '@quartz-headless/primitives';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 import { injectVoltId } from '../../volt-ids';
 import { navigationMenuItemVariants } from '../../components/navigation-menu/variants';
@@ -71,7 +72,7 @@ export type NavigationMenuPlacement =
 export class VoltNavigationMenuTrigger {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('inline-flex', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('inline-flex', this.class()));
 
   private readonly menu = inject(VoltNavigationMenu, { optional: true });
   private readonly item = inject(VoltNavigationMenuItem);

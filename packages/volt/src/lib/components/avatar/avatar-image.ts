@@ -1,5 +1,6 @@
-import { Directive, computed, input } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { NgpAvatarImage } from 'ng-primitives/avatar';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Directive({
@@ -16,7 +17,7 @@ import { cn } from '../../utils';
 export class VoltAvatarImage {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn('aspect-square h-full w-full object-cover', this.class())
   );
 }

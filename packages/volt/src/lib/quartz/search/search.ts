@@ -8,6 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -31,7 +32,7 @@ import { cn } from '../../utils';
 export class VoltSearch {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('relative block w-full', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('relative block w-full', this.class()));
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly value = signal('');

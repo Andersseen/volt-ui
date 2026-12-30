@@ -5,9 +5,9 @@ import {
   ElementRef,
   inject,
   input,
-  computed,
 } from '@angular/core';
 import { NgpMenuItem } from 'ng-primitives/menu';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 @Component({
@@ -25,7 +25,7 @@ import { cn } from '../../utils';
 export class VoltDropdownMenuItem {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'relative flex w-full cursor-default select-none items-center gap-2 rounded-sm px-inset-xs py-item-y text-sm outline-hidden data-[hover]:bg-accent data-[hover]:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       this.class()

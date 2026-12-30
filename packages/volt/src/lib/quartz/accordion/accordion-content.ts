@@ -2,13 +2,13 @@ import {
   type AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   input,
 } from '@angular/core';
 import { AccordionItemDirective, AccordionPanelDirective } from '@quartz-headless/primitives';
 import { injectAttributeWriter } from '../../quartz-attributes';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -39,7 +39,7 @@ export class VoltAccordionContent implements AfterViewChecked {
 
   protected readonly item = inject(AccordionItemDirective);
 
-  protected readonly classes = computed(() =>
+  protected readonly classes = injectHostClasses(() =>
     cn(
       'grid grid-rows-[0fr] data-[open]:grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-200 ease-in-out motion-reduce:transition-none overflow-hidden text-sm w-full invisible data-[open]:visible',
       this.class()

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { injectHostClasses } from '../../host-classes';
 import { cn } from '../../utils';
 
 /*
@@ -19,7 +20,7 @@ import { cn } from '../../utils';
 export class VoltDatePickerLabel {
   readonly class = input<string>('');
 
-  protected readonly classes = computed(() => cn('text-sm font-medium', this.class()));
+  protected readonly classes = injectHostClasses(() => cn('text-sm font-medium', this.class()));
 
   readonly id = input<string>();
   readonly ariaLive = input<string>('polite', { alias: 'aria-live' });
