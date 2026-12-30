@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-30
+
+### Component styles survive hydration (`@voltui/components`, minor; `@voltui/cli`, minor)
+
 - **Fixed (both entries, every component that styles its own element): styles lost while a server-rendered page hydrates.**
   `<a voltButton class="w-full">` or `<volt-card class="p-2">` lost its background, padding and height until Angular's next
   change detection, up to a second on a slow phone. The server now repeats the component's classes in a `data-volt-class`
@@ -18,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   per select, none in production, and nothing it renders changes.
 - **Upgrade note (copied source):** Select imports a new shared file, `select-label-warning.ts`; `volt add select` copies it.
 - **Recipes: the contact block shows its placeholder and the label of the chosen topic** instead of a blank and the value.
+- **Recipes, as `volt composition add` installs them: no photos from another site.** Hero Rail, Swap Story and Gallery Tabs
+  bring their own drawings in a data file beside the block, and each block has its own sample copy.
 
 ## [1.11.0] - 2026-12-24
 
