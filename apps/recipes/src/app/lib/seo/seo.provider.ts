@@ -45,8 +45,8 @@ export function provideSeo(): EnvironmentProviders {
         const path = url.split(/[?#]/)[0];
         const locale = localeOfPath(path);
         seo.apply({
-          title: SITE_NAME,
-          description: homeDescription(t),
+          title: titled(t('notFound.title')),
+          description: t('notFound.body'),
           url: absoluteUrl(localizedPath(barePath(path), locale)),
           locale,
           locales: LOCALES,
@@ -55,7 +55,7 @@ export function provideSeo(): EnvironmentProviders {
         });
       };
 
-      // A path no route claims: the router raises NG04002 and the shell renders with nothing in it.
+      // A page that could not load. (A path no page claims ends in `[...not-found].page.ts`, below.)
       router.events
         .pipe(filter((event): event is NavigationError => event instanceof NavigationError))
         .subscribe(event => {
