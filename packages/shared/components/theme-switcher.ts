@@ -264,10 +264,14 @@ export class ThemeSwitcher {
     view?.addEventListener('pageshow', refresh);
     view?.addEventListener('focus', refresh);
     this.document.addEventListener('visibilitychange', onVisible);
+    // Until the visitor chooses, the page follows the operating system, also while it is open.
+    const system = view?.matchMedia('(prefers-color-scheme: dark)');
+    system?.addEventListener('change', refresh);
     this.destroyRef.onDestroy(() => {
       view?.removeEventListener('pageshow', refresh);
       view?.removeEventListener('focus', refresh);
       this.document.removeEventListener('visibilitychange', onVisible);
+      system?.removeEventListener('change', refresh);
     });
   }
 
