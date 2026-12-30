@@ -1534,6 +1534,12 @@
     "themeLabel": "Tema: paleta {$color}, forma {$style}",
     "toggleDark": "Cambiar a modo oscuro"
   },
+  "notFound": {
+    "body": "Puede que la dirección esté mal escrita o que la página se haya movido.",
+    "search": "Buscar",
+    "startFrom": "Bloques para empezar",
+    "title": "Esta página no existe"
+  },
   "recipes": {
     "browse": "Ver patrones",
     "browser": {
