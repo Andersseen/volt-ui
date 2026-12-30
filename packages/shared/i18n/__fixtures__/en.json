@@ -1534,6 +1534,12 @@
     "themeLabel": "Theme: {$color} palette, {$style} shape",
     "toggleDark": "Toggle dark mode"
   },
+  "notFound": {
+    "body": "The address may be mistyped, or the page may have moved.",
+    "search": "Search",
+    "startFrom": "Blocks to start from",
+    "title": "This page does not exist"
+  },
   "recipes": {
     "browse": "Browse Patterns",
     "browser": {

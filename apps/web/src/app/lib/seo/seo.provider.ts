@@ -34,8 +34,8 @@ export function provideSeo(): EnvironmentProviders {
         const path = url.split(/[?#]/)[0];
         const locale = localeOfPath(path);
         seo.apply({
-          title: SITE_NAME,
-          description: plainText(t('seo.home.description')),
+          title: `${t('notFound.title')} — ${SITE_NAME}`,
+          description: t('notFound.body'),
           url: absoluteUrl(localizedPath(barePath(path), locale)),
           locale,
           locales: LOCALES,
@@ -44,8 +44,7 @@ export function provideSeo(): EnvironmentProviders {
         });
       };
 
-      // A path no route claims: the router raises NG04002 and the shell renders with nothing in it.
-      // Etyma answers 404 and drops canonical and hreflang; the noindex says the same in the page.
+      // A page that could not load. (A path no page claims ends in `[...not-found].page.ts`, below.)
       router.events
         .pipe(filter((event): event is NavigationError => event instanceof NavigationError))
         .subscribe(event => {
@@ -62,7 +61,8 @@ export function provideSeo(): EnvironmentProviders {
           const url = absoluteUrl(localizedPath(bare, locale));
 
           if (!entry) {
-            // Reached through a route, but not catalogued (a redirect source, for instance).
+            // The not-found page, or a route left out of the catalog. Etyma answers 404 for the
+            // first and drops canonical and hreflang; the noindex says the same in the page.
             keepOutOfIndex(event.urlAfterRedirects);
             return;
           }
