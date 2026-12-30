@@ -20,6 +20,10 @@ import {
   rawTypeScriptPlugin,
   serverModeChunksPlugin,
 } from '../../packages/shared/vite-plugins.ts';
+import {
+  pureMovementListPlugin,
+  splitIconsPlugin,
+} from '../../packages/shared/split-dependencies.ts';
 
 /**
  * Volt UI Recipes (https://recipes.voltui.dev).
@@ -55,6 +59,8 @@ export default defineConfig(() => ({
     noMarkdownDepsPlugin(),
     serverModeChunksPlugin(),
     rawTypeScriptPlugin(),
+    splitIconsPlugin(),
+    pureMovementListPlugin(),
     // The same Glossa project as the docs site (see packages/shared/i18n/project.ts), so one contract file
     // serves both applications and neither can be built against a different catalog.
     etymaRemoteContract({

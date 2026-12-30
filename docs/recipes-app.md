@@ -47,6 +47,13 @@ carries the build, so a deployment never serves the HTML of another. A text edit
 minutes to show (5 here and 5 in Etyma's catalog cache). **Never render something from a cookie or a request header
 in Recipes without excluding that page first;** `e2e/recipes/page-cache.spec.ts` compares the HTML with and without them.
 
+## What the main file carries
+
+About 234 KB compressed; half of it is Angular. `packages/shared/split-dependencies.ts` keeps two packages from adding
+what the first screen does not use: it cuts `lumen-icons` into one module per icon (a bundler never splits a module, so
+every block's icons travelled together), and lets the unused directives of `angular-movement` be dropped. Both fall back
+to the published file, with a build warning, if the package changes shape.
+
 ## Listings
 
 `/blocks`, `/layouts` and `/patterns` share one `CatalogBrowser` (`components/catalog-browser/`): a
