@@ -17,10 +17,18 @@ import { HomeStats } from '../components/home/home-stats';
   template: `
     <div class="overflow-x-clip">
       <app-home-hero />
-      <app-home-stats />
-      <app-home-blocks />
-      <app-home-shells />
-      <app-home-cta />
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-home-stats />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-home-blocks />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-home-shells />
+      }
+      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+        <app-home-cta />
+      }
     </div>
   `,
 })

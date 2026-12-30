@@ -204,12 +204,14 @@ import {
             <div [class]="grid + (kind() === 'layouts' ? ' sm:auto-rows-fr' : '')">
               @for (entry of section.entries; track entry.id; let i = $index) {
                 @let width = widthOf(i, section.entries.length);
-                <app-catalog-card
-                  [entry]="entry"
-                  [eager]="firstSection && i < firstRow"
-                  [class]="width.column"
-                  [frameClass]="frameClass(width)"
-                />
+                @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+                  <app-catalog-card
+                    [entry]="entry"
+                    [eager]="firstSection && i < firstRow"
+                    [class]="width.column"
+                    [frameClass]="frameClass(width)"
+                  />
+                }
               }
             </div>
           </section>
@@ -218,13 +220,15 @@ import {
         <div [class]="grid + (kind() === 'blocks' ? '' : ' sm:auto-rows-fr')">
           @for (entry of results(); track entry.id; let i = $index) {
             @let width = widthOf(i, results().length);
-            <app-catalog-card
-              [entry]="entry"
-              [showGroup]="true"
-              [eager]="i < firstRow"
-              [class]="width.column"
-              [frameClass]="frameClass(width)"
-            />
+            @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
+              <app-catalog-card
+                [entry]="entry"
+                [showGroup]="true"
+                [eager]="i < firstRow"
+                [class]="width.column"
+                [frameClass]="frameClass(width)"
+              />
+            }
           }
         </div>
       }

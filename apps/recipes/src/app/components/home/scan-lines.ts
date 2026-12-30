@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { whenIdle } from '@shared/lib/when-idle';
 
 const FALLBACK_COLOR = '#7c5cff';
 /** How quickly the bend follows the pointer (per second): slow, so it reads as a current, not a cursor. */
@@ -81,7 +82,13 @@ export class ScanLines {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => destroyRef.onDestroy(this.start()));
+    // The CSS lines are already there, so the canvas waits for the page to be done with everything else.
+    afterNextRender(() => {
+      const view = this.document.defaultView;
+      if (!view) return;
+      let stop: () => void = whenIdle(view, () => (stop = this.start()));
+      destroyRef.onDestroy(() => stop());
+    });
   }
 
   /** Sets everything up and returns the teardown. */

@@ -81,6 +81,34 @@ export class App {}
 
 Run `ng serve`: the hero looks like its preview. You do not need a `@source` line: the package theme registers its own classes, and Tailwind already reads the files under `src/`.
 
+## Adding several blocks
+
+A new Angular project warns when the first download passes 500 kB, before compression (`bundle initial exceeded maximum budget`), and fails the build at 1 MB. Two or three blocks on one page can reach the warning: it does not mean that something is broken. Load the blocks below the first screen when they come into view, and their code stops counting:
+
+:::code src/app/app.ts
+
+```ts
+import { Component } from '@angular/core';
+import { HeroSpotlight } from './hero-spotlight/hero-spotlight';
+import { PricingTiers } from './pricing-tiers/pricing-tiers';
+
+@Component({
+  selector: 'app-root',
+  imports: [HeroSpotlight, PricingTiers],
+  template: `
+    <app-hero-spotlight />
+    @defer (on viewport) {
+      <app-pricing-tiers />
+    } @placeholder {
+      <div class="min-h-screen"></div>
+    }
+  `,
+})
+export class App {}
+```
+
+If your page needs more than that from the start, raise `budgets` in `angular.json` to a size you accept.
+
 ## 1. Install what it needs
 
 Run the commands shown under the source. They are read from the source itself, so they cannot go out of date:
