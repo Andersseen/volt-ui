@@ -26,7 +26,9 @@ import {
  * <pre appScrollRegion="Install command" class="overflow-x-auto">…</pre>
  * ```
  *
- * Server rendering emits no tabindex; the browser adds it after measuring.
+ * The server cannot measure, so its HTML marks every box as reachable and the browser corrects that when it
+ * hydrates it. That can be long after the first paint: a section wired only as it comes near
+ * (`@defer (hydrate on viewport)`) has to work from the keyboard until then.
  */
 @Directive({
   selector: '[appScrollRegion]',
@@ -42,10 +44,11 @@ export class ScrollRegion {
   /** The region's accessible name, e.g. "Code sample, install". Pass a translated string. */
   readonly label = input.required<string>({ alias: 'appScrollRegion' });
 
-  protected readonly scrolls = signal(false);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  protected readonly scrolls = signal(!this.isBrowser);
 
   constructor() {
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    if (!this.isBrowser) return;
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
