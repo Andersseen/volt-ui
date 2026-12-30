@@ -4,8 +4,13 @@ import { BackendStore } from '@shared/services/backend-choice';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { INSTALL_COMMAND, InstallCommand } from './install-command';
+import { copyCommandFor, packageInstalls } from '@shared/lib/install-commands';
+import { HeroInstall } from './hero-install';
+import { InstallCommand } from './install-command';
 import { LandingHero } from './landing-hero';
+
+const PACKAGE = packageInstalls('ng-primitives')[0].command;
+const COPY = copyCommandFor('ng-primitives');
 
 describe('landing hero', () => {
   afterEach(() => {
@@ -14,22 +19,25 @@ describe('landing hero', () => {
     vi.restoreAllMocks();
   });
 
-  it('advertises the same install command its copy button writes', async () => {
+  it('offers the npm package first and the CLI copy second', async () => {
     await render(LandingHero, { providers: [provideRouter([])] });
 
-    expect(screen.getByText(INSTALL_COMMAND)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Copy the install command' })).toBeInTheDocument();
+    const commands = screen.getAllByText(/^(npm|npx) /).map(code => code.textContent);
+    expect(commands).toEqual([PACKAGE, COPY]);
+    expect(screen.getAllByRole('button', { name: 'Copy the install command' })).toHaveLength(2);
+    // Without the CDK's major npm cannot resolve the install on the older Angular.
+    expect(screen.getByText('@angular/cdk@21')).toBeInTheDocument();
   });
 
-  it('copies the CLI command and exposes a temporary success label', async () => {
+  it('copies the command it shows and exposes a temporary success label', async () => {
     vi.useFakeTimers();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
 
-    const { fixture } = await render(InstallCommand);
+    const { fixture } = await render(InstallCommand, { inputs: { command: PACKAGE } });
     await fixture.componentInstance.copy();
     fixture.detectChanges();
-    expect(writeText).toHaveBeenCalledWith(INSTALL_COMMAND);
+    expect(writeText).toHaveBeenCalledWith(PACKAGE);
     expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
 
     await vi.advanceTimersByTimeAsync(1800);
@@ -37,21 +45,22 @@ describe('landing hero', () => {
     expect(screen.getByRole('button', { name: 'Copy the install command' })).toBeInTheDocument();
   });
 
-  it('says which backend the command is for, and offers the recommended setup back', async () => {
+  it('says which backend the commands are for, and offers the recommended setup back', async () => {
     const user = userEvent.setup();
-    const { fixture } = await render(InstallCommand);
+    const { fixture } = await render(HeroInstall);
     expect(screen.getByTestId('hero-backend')).toHaveTextContent('ng-primitives (default)');
     expect(screen.queryByRole('button', { name: 'Use the recommended setup' })).toBeNull();
 
-    // A Quartz choice persisted from an earlier visit changes the command it copies.
+    // A Quartz choice persisted from an earlier visit changes both commands.
     TestBed.inject(BackendStore).set('quartz');
     await fixture.whenStable();
-    expect(screen.getByText(`${INSTALL_COMMAND} --base=quartz`)).toBeInTheDocument();
+    expect(screen.getByText(`${COPY} --base=quartz`)).toBeInTheDocument();
+    expect(screen.getByText(packageInstalls('quartz')[0].command)).toBeInTheDocument();
     expect(screen.getByTestId('hero-backend')).toHaveTextContent('Quartz Headless (experimental)');
 
     await user.click(screen.getByRole('button', { name: 'Use the recommended setup' }));
     expect(TestBed.inject(BackendStore).backend()).toBe('ng-primitives');
-    expect(screen.getByText(INSTALL_COMMAND)).toBeInTheDocument();
+    expect(screen.getByText(COPY)).toBeInTheDocument();
   });
 
   it('shows the source next to the real component, and keeps them in step', async () => {
@@ -59,7 +68,7 @@ describe('landing hero', () => {
     const { container } = await render(LandingHero, { providers: [provideRouter([])] });
     const card = container.querySelector('.hero-source')!;
 
-    expect(card.querySelector('pre')).toHaveTextContent('<ui-button variant="solid">');
+    expect(card.querySelector('pre')).toHaveTextContent('<volt-button variant="solid">');
     expect(card.querySelector('.stage volt-button')).not.toBeNull();
 
     await user.click(screen.getByRole('radio', { name: 'outline' }));
@@ -69,9 +78,9 @@ describe('landing hero', () => {
     await user.click(screen.getByRole('radio', { name: 'switch' }));
     expect(card.querySelector('pre')).toHaveTextContent('[checked]="true"');
     expect(card.querySelector('.stage volt-switch')).not.toBeNull();
-    expect(card).toHaveTextContent('npx @voltui/cli add switch');
-    // The card advertises the CLI copy, so its markup is the copy's: `ui-*`, never `volt-*`.
-    expect(card.querySelector('pre')).toHaveTextContent('<ui-switch');
+    // The page recommends the package, so the markup and the import are the package's.
+    expect(card.querySelector('pre')).toHaveTextContent('<volt-switch');
+    expect(card).toHaveTextContent("import { VoltSwitch } from '@voltui/components';");
   });
 
   it('draws the threads behind the hero, hidden from assistive tech', async () => {

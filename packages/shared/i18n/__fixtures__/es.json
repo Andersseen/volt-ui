@@ -1315,6 +1315,9 @@
       "copied": "Copiado",
       "copyCommand": "Copiar el comando de instalación",
       "headline": "Componentes de UI para Angular que puedes instalar o hacer tuyos.",
+      "installCopy": "O copia el código en tu proyecto con la CLI",
+      "installOlder": "En Angular {$major}, termina el comando con `@angular/cdk@{$major}`.",
+      "installPackage": "Instala el paquete de npm (recomendado)",
       "lede": "Instala el paquete e importa componentes personalizables que se manejan con el teclado, o copia su código con la CLI y haz tuya cada línea. Los mismos componentes y los mismos temas, elijas lo que elijas.",
       "live": "en vivo",
       "migration": "Progreso de la migración",
@@ -2134,6 +2137,7 @@
       "modeCopy": "Copia con la CLI",
       "modeLabel": "Cómo usas Volt UI",
       "modePackage": "Paquete npm",
+      "modePackageRecommended": "Paquete npm (recomendado)",
       "preview": "Vista previa",
       "usage": "Uso"
     },

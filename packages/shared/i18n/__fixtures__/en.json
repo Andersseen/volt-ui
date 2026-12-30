@@ -1315,6 +1315,9 @@
       "copied": "Copied",
       "copyCommand": "Copy the install command",
       "headline": "Angular UI components you can install or own.",
+      "installCopy": "Or copy the source into your project with the CLI",
+      "installOlder": "On Angular {$major}, end the command with `@angular/cdk@{$major}`.",
+      "installPackage": "Install the npm package (recommended)",
       "lede": "Install the package and import themeable components with keyboard support built in, or copy their source with the CLI and own every line. Same components and same themes, either way.",
       "live": "live",
       "migration": "Migration progress",
@@ -2134,6 +2137,7 @@
       "modeCopy": "CLI copy",
       "modeLabel": "How you use Volt UI",
       "modePackage": "npm package",
+      "modePackageRecommended": "npm package (recommended)",
       "preview": "Preview",
       "usage": "Usage"
     },

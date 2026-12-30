@@ -19,6 +19,7 @@ import { SearchDemo } from '../../../../demos/search.demo';
 
       <app-code-panel
         distribution
+        [showModeToggle]="false"
         [title]="t('ui.codePanel.usage')"
         [code]="usageCode"
         [tabbed]="true"

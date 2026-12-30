@@ -1,14 +1,14 @@
 ---
 title: 'Швидкий старт'
-description: 'Відрендерте перший Button з Volt UI в Angular-застосунку: вимоги, команди, глобальні стилі та компонент — через копіювання CLI або пакет npm.'
+description: 'Відрендерте перший Button з Volt UI в Angular-застосунку: вимоги, команди, глобальні стилі та компонент — через пакет npm або копіювання CLI.'
 group: 'Перші кроки'
 order: 2
 ---
 
 Ця сторінка доводить Angular-застосунок до одного стилізованого Button. Оберіть, як код потрапить у ваш проєкт. Обидва способи дають той самий компонент і ту саму тему за замовчуванням:
 
-- **Скопіювати через CLI** (рекомендовано). Код опиняється в `src/app/ui`, а CSS теми — в `src/styles/volt`. Кожен рядок належить вам, і застосунок не залежить від `@voltui/components`.
-- **Встановити пакет**. Імпортуйте компоненти з `@voltui/components` й отримуйте виправлення з кожним релізом.
+- **Встановити пакет** (рекомендовано). Імпортуйте компоненти з `@voltui/components` й отримуйте виправлення з кожним релізом.
+- **Скопіювати через CLI**. Код опиняється в `src/app/ui`, а CSS теми — в `src/styles/volt`. Кожен рядок належить вам, і застосунок не залежить від `@voltui/components`.
 
 Усі команди нижче використовують headless-бекенд за замовчуванням — **ng-primitives**. Експериментальний бекенд Quartz Headless описано [наприкінці сторінки](#headless-бекенд).
 
@@ -35,41 +35,6 @@ npm install -D tailwindcss @tailwindcss/postcss
 ## Встановіть і відрендерте Button
 
 :::tabs Спосіб розповсюдження
-
-:::tab Скопіювати через CLI
-
-Виконайте три команди з кореня проєкту:
-
-```bash
-npx @voltui/cli init
-npx @voltui/cli add button --install
-npx @voltui/cli theme add volt-sharp
-```
-
-`init` створює `src/app/ui`. `add button --install` копіює Button і потрібні йому файли, а потім встановлює пакети часу виконання: `ng-primitives`, `class-variance-authority`, `clsx` і `tailwind-merge`. `theme add` копіює тему за замовчуванням (палітру `volt` і стиль `sharp`) у `src/styles/volt`. CLI ніколи не редагує вашу таблицю стилів, тож імпортуйте тему самостійно, після Tailwind:
-
-:::code src/styles.css
-
-```css
-@import 'tailwindcss';
-@import './styles/volt/presets/volt-sharp.css';
-```
-
-Потім імпортуйте скопійований Button. Його селектор — `ui-button`, клас — `UiButton`:
-
-:::code src/app/app.ts
-
-```ts
-import { Component } from '@angular/core';
-import { UiButton } from './ui/button';
-
-@Component({
-  selector: 'app-root',
-  imports: [UiButton],
-  template: `<ui-button>Save changes</ui-button>`,
-})
-export class App {}
-```
 
 :::tab Встановити пакет
 
@@ -110,6 +75,41 @@ import { VoltButton } from '@voltui/components';
   selector: 'app-root',
   imports: [VoltButton],
   template: `<volt-button>Save changes</volt-button>`,
+})
+export class App {}
+```
+
+:::tab Скопіювати через CLI
+
+Виконайте три команди з кореня проєкту:
+
+```bash
+npx @voltui/cli init
+npx @voltui/cli add button --install
+npx @voltui/cli theme add volt-sharp
+```
+
+`init` створює `src/app/ui`. `add button --install` копіює Button і потрібні йому файли, а потім встановлює пакети часу виконання: `ng-primitives`, `class-variance-authority`, `clsx` і `tailwind-merge`. `theme add` копіює тему за замовчуванням (палітру `volt` і стиль `sharp`) у `src/styles/volt`. CLI ніколи не редагує вашу таблицю стилів, тож імпортуйте тему самостійно, після Tailwind:
+
+:::code src/styles.css
+
+```css
+@import 'tailwindcss';
+@import './styles/volt/presets/volt-sharp.css';
+```
+
+Потім імпортуйте скопійований Button. Його селектор — `ui-button`, клас — `UiButton`:
+
+:::code src/app/app.ts
+
+```ts
+import { Component } from '@angular/core';
+import { UiButton } from './ui/button';
+
+@Component({
+  selector: 'app-root',
+  imports: [UiButton],
+  template: `<ui-button>Save changes</ui-button>`,
 })
 export class App {}
 ```

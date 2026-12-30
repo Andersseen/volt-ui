@@ -20,7 +20,9 @@ const DEFAULT_HOST = 'app-switch-live-demo';
 const demo = (page: Page): Locator => page.locator('app-backend-demo').first();
 const picker = (page: Page) => page.locator('app-implementation-picker').first();
 const pick = (page: Page, label: RegExp) =>
-  picker(page).getByRole('radio', { name: label }).click();
+  picker(page)
+    .getByRole('combobox')
+    .selectOption(label === QUARTZ ? 'quartz' : 'ng-primitives');
 const QUARTZ = /^Quartz/;
 const DEFAULT = /ng-primitives/;
 

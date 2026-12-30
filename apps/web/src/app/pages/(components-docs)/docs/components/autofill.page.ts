@@ -21,6 +21,7 @@ import { AutofillDemo } from '../../../../demos/autofill.demo';
 
       <app-code-panel
         distribution
+        [showModeToggle]="false"
         [title]="t('ui.codePanel.usage')"
         [code]="usageCode"
         [tabbed]="true"

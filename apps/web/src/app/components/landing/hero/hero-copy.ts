@@ -7,12 +7,12 @@ import { injectAppI18n } from '@shared/i18n/i18n';
 import { BACKEND_ANGULAR } from '@shared/lib/backend-support.generated';
 import { SITE_STATS } from '../../../lib/generated/site-stats';
 import { HOVER_LIFT, TAP_PRESS } from '@shared/lib/motion';
-import { InstallCommand } from './install-command';
+import { HeroInstall } from './hero-install';
 
 const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
 
 /**
- * The hero's words: release badge, headline, lede, the two journeys and the install command.
+ * The hero's words: release badge, headline, lede, the two journeys and the two installs.
  *
  * The two journeys are the first things a newcomer needs: a verified Quickstart that renders one
  * Button, and the catalog. Theme Studio stays one click away in the header and in the playground
@@ -30,7 +30,7 @@ const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
     VoltNativeButton,
     LmnArrowRightIcon,
     LmnGridIcon,
-    InstallCommand,
+    HeroInstall,
   ],
   host: { class: 'block min-w-0' },
   template: `
@@ -84,7 +84,7 @@ const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
       </a>
     </div>
 
-    <app-install-command class="reveal-up reveal-delay-4 mt-7" />
+    <app-hero-install class="reveal-up reveal-delay-4 mt-7" />
 
     <!-- What an evaluator checks before trusting a library they have never used. -->
     <ul

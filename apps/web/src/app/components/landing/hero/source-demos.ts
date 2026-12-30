@@ -5,15 +5,16 @@ export type DemoId = 'button' | 'badge' | 'switch';
 /** One component the hero shows as code and as the real thing. */
 export interface SourceDemo {
   readonly id: DemoId;
+  /** What the package exports it as. */
+  readonly symbol: string;
   /** The attribute the visitor can change, and its values (first is the default). */
   readonly attribute: string;
   readonly options: readonly string[];
   /** The label rendered inside the component, also echoed in the code. */
   readonly labelKey: PlainTranslationKey;
   /**
-   * The template, with `$value` where the chosen option goes and `$label` for the label. Written as
-   * the CLI copy (`ui-*`): the card advertises `volt add` and the file it writes, so the markup is
-   * what that file declares, not the package's `volt-*` selector.
+   * The template, with `$value` where the chosen option goes and `$label` for the label. Written for
+   * the npm package, the install the page recommends first.
    */
   readonly template: string;
 }
@@ -21,24 +22,27 @@ export interface SourceDemo {
 export const SOURCE_DEMOS: readonly SourceDemo[] = [
   {
     id: 'button',
+    symbol: 'VoltButton',
     attribute: 'variant',
     options: ['solid', 'outline', 'ghost', 'link'],
     labelKey: 'landing.hero.save',
-    template: '<ui-button variant="$value">\n  $label\n</ui-button>',
+    template: '<volt-button variant="$value">\n  $label\n</volt-button>',
   },
   {
     id: 'badge',
+    symbol: 'VoltBadge',
     attribute: 'variant',
     options: ['solid', 'secondary', 'outline', 'success'],
     labelKey: 'landing.hero.live',
-    template: '<ui-badge variant="$value">\n  $label\n</ui-badge>',
+    template: '<volt-badge variant="$value">\n  $label\n</volt-badge>',
   },
   {
     id: 'switch',
+    symbol: 'VoltSwitch',
     attribute: 'checked',
     options: ['true', 'false'],
     labelKey: 'landing.hero.autoSync',
-    template: '<ui-switch\n  [checked]="$value"\n  aria-label="$label" />',
+    template: '<volt-switch\n  [checked]="$value"\n  aria-label="$label" />',
   },
 ];
 
