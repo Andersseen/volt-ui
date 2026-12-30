@@ -47,7 +47,7 @@ const GITHUB_REPOSITORY = 'https://github.com/Andersseen/volt-ui';
     </volt-badge>
 
     <h1
-      class="landing-ink landing-display reveal-up reveal-delay-1 mt-6 text-balance text-5xl font-bold sm:text-6xl xl:text-7xl"
+      class="landing-ink landing-display reveal-up reveal-delay-1 mt-6 text-balance text-[2.75rem] font-bold min-[360px]:text-5xl sm:text-6xl xl:text-7xl"
     >
       {{ t('landing.hero.headline') }}
     </h1>
