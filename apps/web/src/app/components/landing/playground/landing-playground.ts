@@ -58,7 +58,10 @@ const TICK_MS = 50;
           [lede]="t('landing.playground.subtitle')"
         />
 
-        <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start">
+        <!-- grid-cols-1 is minmax(0, 1fr): the unwrapped line of code scrolls in its box, not the page. -->
+        <div
+          class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start"
+        >
           <div class="space-y-8">
             <app-palette-picker
               [selected]="color()"

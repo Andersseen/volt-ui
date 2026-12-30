@@ -33,10 +33,19 @@ interface ProofPoint {
       >
         @for (proof of proofPoints; track proof.id; let i = $index) {
           <li [appReveal]="i * stagger" class="px-4 py-9 sm:px-6" [attr.data-proof]="proof.id">
-            <p class="landing-display text-4xl font-bold sm:text-5xl">
-              {{ proof.valueKey ? t(proof.valueKey) : proof.value }}
-            </p>
-            <p class="mt-1 text-sm text-muted-foreground">{{ t(proof.key) }}</p>
+            <div class="@container">
+              <p class="landing-display text-4xl font-bold sm:text-5xl">
+                @if (proof.valueKey; as key) {
+                  <!-- A word is wider than a figure: it takes the size its own cell allows. -->
+                  <span class="text-[length:min(17cqw,1em)]">{{ t(key) }}</span>
+                } @else {
+                  {{ proof.value }}
+                }
+              </p>
+              <p class="mt-1 text-sm wrap-break-word hyphens-auto text-muted-foreground">
+                {{ t(proof.key) }}
+              </p>
+            </div>
           </li>
         }
       </ul>

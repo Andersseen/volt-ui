@@ -1,4 +1,5 @@
 import { expect, test } from './fixtures';
+import { clippedContent } from './utils/clipped';
 
 /**
  * No page scrolls sideways at the widths people have, in the language with the longest words as well.
@@ -39,5 +40,23 @@ for (const path of PAGES) {
       if (extra > 1) overflowing.push(`${width}px: ${extra}px too wide`);
     }
     expect(overflowing).toEqual([]);
+  });
+}
+
+/** A section that is cut off, or a word over its neighbour, does not widen the document. */
+for (const path of ['/', '/es', '/uk']) {
+  test(`${path} cuts nothing off and overlaps nothing on a small screen`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const problems: string[] = [];
+    for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(
+        () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      );
+      problems.push(...(await clippedContent(page)).map(problem => `${width}px: ${problem}`));
+    }
+    expect(problems).toEqual([]);
   });
 }
