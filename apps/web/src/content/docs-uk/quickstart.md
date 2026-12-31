@@ -125,7 +125,109 @@ export class App {}
 
 Якщо вона показується простим текстом без відступів і кольору, Tailwind не обробляє таблицю стилів. Перевірте, що `.postcssrc.json` існує і що `@import 'tailwindcss'` стоїть перед темою.
 
+## Процес, що закінчується редагованим Angular, а не залежністю від постачальника
+
+CLI розв’язує залежності між компонентами, пише читабельні файли й тримає селектори узгодженими з процесом, у центрі якого код.
+
+### Додавайте компоненти однією командою
+
+CLI розв'язує залежності між компонентами й записує читабельні файли в `src/app/ui`. `volt theme add` копіює ще й CSS теми, тож застосунок, що лише копіює, ніколи не залежить від пакета.
+
+```bash
+$ npx @voltui/cli init
+$ npx @voltui/cli add dialog form-field theme
+$ npx @voltui/cli theme add ember-soft
+
+✓ dialog       src/app/ui/dialog
+✓ form-field   src/app/ui/form-field
+✓ theme        src/app/ui/theme
+✓ button       src/app/ui/button   (dependency)
+✓ ember-soft   src/styles/volt     (theme CSS)
+```
+
+### Використовуйте їх як власний код Angular
+
+Standalone-компоненти, сигнальні inputs і OnPush усюди. Імпортуйте їх із `./ui`, і вони поводяться як решта вашого застосунку.
+
+:::code settings.page.html
+
+```html
+<!-- imports: [UiFormField, UiLabel, UiInput, UiButton] -->
+<ui-form-field>
+  <ui-label>Workspace</ui-label>
+  <ui-input [(value)]="name" />
+</ui-form-field>
+
+<ui-button (click)="save()">Save</ui-button>
+```
+
+### Поведінка вже всередині
+
+ng-primitives відповідає за фокус, навігацію клавіатурою, оверлеї та контракти ARIA, а Volt UI — за стилі, готові до продукту.
+
+```text
+# ui-select. Keys: ↑ ↓ Enter Esc
+- combobox "City" [expanded]
+- listbox:
+  - option "Kyiv"
+  - option "Madrid" [selected]
+  - option "Valencia" [disabled]
+```
+
+### Задайте бренд один раз, під час запуску
+
+`provideVoltTheme()` зі скопійованого `./ui/theme` задає палітру, форму й темний режим на сервері та в браузері, тож уже перший кадр має ваш бренд.
+
+:::code app.config.ts
+
+```ts
+// styles.css: @import './styles/volt/presets/ember-soft.css';
+import { provideVoltTheme } from './ui/theme';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideVoltTheme({ color: 'ember', style: 'soft', dark: false })],
+};
+```
+
+### Змінюйте будь-який рядок. Нічого не треба «виймати»
+
+Варіанти лежать у CVA-файлі поруч із кожним компонентом, а класи об’єднуються через `cn()`. Додайте розмір, перейменуйте input, видаліть зайве.
+
+:::code ui/button/variants.ts
+
+```ts
+export const buttonVariants = cva('inline-flex items-center', {
+  variants: {
+    size: {
+      sm: 'h-8 px-3 text-sm',
+      md: 'h-10 px-4',
+      xl: 'h-14 px-8 text-lg', // yours now
+    },
+  },
+});
+```
+
+### Нехай ваш агент пише у стилі Volt
+
+`npx @voltui/agent` встановлює MCP-сервер, skill і правила для редактора, тож Claude Code, Cursor чи Copilot одразу беруть правильний селектор.
+
+```bash
+$ npx @voltui/agent claude
+
+Claude Code
+  created   .mcp.json
+  created   .claude/skills/volt-ui/SKILL.md
+  → Restart Claude Code for the MCP server and skill to load.
+```
+
 ## Headless-бекенд
+
+Бекенд змінює те, що працює всередині, а не вигляд Volt чи його гарантії. Обирайте його незалежно від того, як код потрапляє у ваш проєкт.
+
+- **ng-primitives** (типовий). Усі компоненти (44), на Angular 21.2+, 22.
+- **Quartz Headless** (експериментальний). 44 із 44 компонентів: 34 мають реалізацію на Quartz, а 10 не використовують жодного рушія. Чисто встановлюється на Angular 21.2+, 22.
+
+Обидва бекенди мають ті самі класи й читають ті самі дизайн-токени, тож тема виглядає однаково на кожному. Де API рушія справді відрізняється, сторінка компонента каже про це поруч із відповідним API. Сторінки компонентів запускають живі демо на бекенді, який ви оберете в їхньому меню Headless-бекенд.
 
 ng-primitives — бекенд за замовчуванням, він охоплює всі компоненти на Angular 21.2+ і 22. Quartz Headless — **експериментальний**. Щоб спробувати його, додайте `--base=quartz` до `volt init` і `volt add` або встановіть `@quartz-headless/core` і `@quartz-headless/primitives` поруч із пакетом та імпортуйте з `@voltui/components/quartz`. Quartz Headless підтримує ті самі версії Angular. [Зафіксовані відмінності](https://github.com/Andersseen/volt-ui/blob/main/docs/headless-backends.md) показують, чого в ньому ще немає.
 

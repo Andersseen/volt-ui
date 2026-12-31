@@ -56,23 +56,22 @@ const FIXTURES = {
 } as const;
 
 test.describe('landing page rendered contrast', () => {
-  test('keeps step content legible while the scroll entrance moves the card', async ({ page }) => {
+  test('keeps the install code legible as soon as it scrolls into view', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
-    await expect(page.locator('#step-install app-step-item h3')).toBeVisible();
+    await expect(page.locator('#install h2')).toBeVisible();
 
-    const opacity = await page.locator('#step-install').evaluate(async step => {
+    const opacity = await page.locator('#install').evaluate(async step => {
       document.documentElement.style.scrollBehavior = 'auto';
       const y = window.scrollY + step.getBoundingClientRect().top - window.innerHeight + 24;
       window.scrollTo(0, y);
       await new Promise(resolve => setTimeout(resolve, 100));
-      return Number(getComputedStyle(step.querySelector('app-step-item')!).opacity);
+      return Number(getComputedStyle(step.querySelector('app-code-window')!).opacity);
     });
 
-    expect(
-      opacity,
-      'step text must remain legible throughout its scroll entrance'
-    ).toBeGreaterThanOrEqual(0.95);
+    expect(opacity, 'the code must not wait for an entrance to be readable').toBeGreaterThanOrEqual(
+      0.95
+    );
   });
 
   test('keeps visible workflow text at WCAG AA across official color and style presets', async ({
@@ -80,7 +79,7 @@ test.describe('landing page rendered contrast', () => {
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('#step-install app-step-item h3')).toBeVisible();
+    await expect(page.locator('#install h2')).toBeVisible();
     await page.addStyleTag({
       content:
         '*, *::before, *::after { transition: none !important; animation: none !important; }',
@@ -120,15 +119,16 @@ test.describe('landing page rendered contrast', () => {
         };
 
         const samples = [
-          { selector: '#step-behavior h3', minimum: 3 },
-          { selector: '#step-behavior app-prose', minimum: 4.5 },
-          { selector: '#step-behavior app-code-window pre', minimum: 4.5 },
-          { selector: '#step-install p.flex', minimum: 4.5 },
-          { selector: '#step-install h3', minimum: 3 },
-          { selector: '#step-install app-prose', minimum: 4.5 },
-          { selector: '#step-install app-prose code.bg-muted', minimum: 4.5 },
-          { selector: '#step-install app-code-window volt-card-header span', minimum: 4.5 },
-          { selector: '#step-install app-code-window pre code', minimum: 4.5 },
+          { selector: 'app-landing-live h2', minimum: 3 },
+          { selector: 'app-landing-live app-prose', minimum: 4.5 },
+          { selector: 'app-settings-screen volt-label', minimum: 4.5 },
+          { selector: 'app-settings-screen volt-error', minimum: 4.5 },
+          { selector: '#install p.text-sm', minimum: 4.5 },
+          { selector: '#install h2', minimum: 3 },
+          { selector: '#install app-prose', minimum: 4.5 },
+          { selector: '#install app-prose code.bg-muted', minimum: 4.5 },
+          { selector: '#install app-code-window volt-card-header span', minimum: 4.5 },
+          { selector: '#install app-code-window pre code', minimum: 4.5 },
         ];
         const failures: string[] = [];
 
@@ -196,7 +196,7 @@ test.describe('landing page rendered contrast', () => {
   test('supports conforming custom light and dark semantic token fixtures', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('#step-install app-step-item h3')).toBeVisible();
+    await expect(page.locator('#install h2')).toBeVisible();
     await page.addStyleTag({
       content:
         '*, *::before, *::after { transition: none !important; animation: none !important; }',
@@ -208,9 +208,9 @@ test.describe('landing page rendered contrast', () => {
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d', { willReadFrequently: true })!;
         const samples = [
-          ['#step-install p.flex', 4.5],
-          ['#step-install h3', 3],
-          ['#step-install app-prose', 4.5],
+          ['#install p.text-sm', 4.5],
+          ['#install h2', 3],
+          ['#install app-prose', 4.5],
         ] as const;
         const parse = (value: string) => {
           if (!CSS.supports('color', value)) return null;

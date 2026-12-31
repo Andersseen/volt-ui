@@ -1,37 +1,26 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { LandingBackends } from '../components/landing/backends/landing-backends';
 import { LandingCta } from '../components/landing/landing-cta';
 import { LandingHero } from '../components/landing/hero/landing-hero';
+import { LandingInstall } from '../components/landing/install/landing-install';
+import { LandingLive } from '../components/landing/live/landing-live';
 import { LandingPlayground } from '../components/landing/playground/landing-playground';
-import { LandingProofPoints } from '../components/landing/landing-proof-points';
-import { LandingRecipes } from '../components/landing/recipes/landing-recipes';
-import { LandingShowcase } from '../components/landing/showcase/landing-showcase';
-import { LandingSteps } from '../components/landing/steps/landing-steps';
 
 /**
  * The landing page is a running order, nothing more. Each section owns its own copy,
  * data and motion in `src/app/components/landing/`, so a change to one of them never
  * means reading — or re-testing — the others.
  *
- * The order answers a visitor's questions: what is it, what does it look like (real components), why
- * trust it, how it works. The choice of headless backend has a good default, so it comes last.
+ * Five sections that answer a visitor's questions: what is it, how does it feel to use, can it look like
+ * my brand, how do I install it, where next. How the CLI copy works step by step and the choice of
+ * headless backend are in the Quickstart.
  *
  * Everything under the hero is in the server's HTML and wired up only when it is about to be seen, so a
- * phone does not hydrate 17 screens before it answers the first tap.
+ * phone does not hydrate them all before it answers the first tap.
  */
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    LandingHero,
-    LandingShowcase,
-    LandingProofPoints,
-    LandingPlayground,
-    LandingSteps,
-    LandingRecipes,
-    LandingBackends,
-    LandingCta,
-  ],
+  imports: [LandingHero, LandingLive, LandingPlayground, LandingInstall, LandingCta],
   template: `
     <!-- Ambient light: landing only, so documentation reads on a plain background. -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -45,22 +34,13 @@ import { LandingSteps } from '../components/landing/steps/landing-steps';
     <div class="relative z-10 overflow-x-clip">
       <app-landing-hero />
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-landing-showcase />
-      }
-      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-landing-proof-points />
+        <app-landing-live />
       }
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
         <app-landing-playground />
       }
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-landing-steps />
-      }
-      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-landing-recipes />
-      }
-      @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
-        <app-landing-backends />
+        <app-landing-install />
       }
       @defer (on immediate; hydrate on viewport({ rootMargin: '600px 0px' })) {
         <app-landing-cta />

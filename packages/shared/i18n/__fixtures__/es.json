@@ -1291,6 +1291,7 @@
     "cta": {
       "body": "Explora {$components} componentes, {$themes} combinaciones de tema y un flujo listo para IA.",
       "browse": "Ver componentes",
+      "recipes": "Ver pantallas ya hechas",
       "source": "Ver el código en GitHub",
       "star": "Dar una estrella en GitHub",
       "title": "Construye la interfaz de Angular que querías."
@@ -1340,6 +1341,28 @@
       "trustStability": "Angular {$angular} · política de estabilidad",
       "useDefault": "Usar la configuración recomendada",
       "workspace": "Nombre del espacio"
+    },
+    "install": {
+      "title": "Instálalo e impórtalo."
+    },
+    "live": {
+      "builtWith": "Componentes de esta pantalla",
+      "cancel": "Cancelar",
+      "delete": "Eliminar proyecto",
+      "deleteBody": "Es un ejemplo, así que no se elimina nada de verdad.",
+      "deleteTitle": "¿Eliminar este proyecto?",
+      "deleted": "Proyecto eliminado",
+      "email": "Correo de contacto",
+      "emailError": "Completa la dirección, por ejemplo ana@example.com",
+      "eyebrow": "Pruébalo aquí",
+      "lede": "Este formulario está hecho con Volt UI. Corrige el correo, elige una región y guarda. Puedes hacerlo todo con el teclado.",
+      "notify": "Avisar al equipo de los cambios",
+      "region": "Región",
+      "regionAmerica": "América",
+      "regionAsia": "Asia",
+      "regionEurope": "Europa",
+      "saved": "Cambios guardados",
+      "title": "Úsalo antes de instalarlo."
     },
     "pillars": {
       "aiBody": "Un comando da a Claude Code, Cursor, Windsurf o Copilot el catálogo de componentes, los selectores y las reglas, para que el código generado use Volt como lo harías tú.",

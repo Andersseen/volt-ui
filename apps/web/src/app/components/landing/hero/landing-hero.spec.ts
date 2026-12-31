@@ -19,12 +19,12 @@ describe('landing hero', () => {
     vi.restoreAllMocks();
   });
 
-  it('offers the npm package first and the CLI copy second', async () => {
+  it('offers the npm package, and leaves the CLI copy to the install section', async () => {
     await render(LandingHero, { providers: [provideRouter([])] });
 
     const commands = screen.getAllByText(/^(npm|npx) /).map(code => code.textContent);
-    expect(commands).toEqual([PACKAGE, COPY]);
-    expect(screen.getAllByRole('button', { name: 'Copy the install command' })).toHaveLength(2);
+    expect(commands).toEqual([PACKAGE]);
+    expect(screen.getByRole('button', { name: 'Copy the install command' })).toBeInTheDocument();
     // Without the CDK's major npm cannot resolve the install on the older Angular.
     expect(screen.getByText('@angular/cdk@21')).toBeInTheDocument();
   });
@@ -47,8 +47,10 @@ describe('landing hero', () => {
 
   it('says which backend the commands are for, and offers the recommended setup back', async () => {
     const user = userEvent.setup();
-    const { fixture } = await render(HeroInstall);
-    expect(screen.getByTestId('hero-backend')).toHaveTextContent('ng-primitives (default)');
+    const { fixture } = await render(HeroInstall, { inputs: { copy: true } });
+    const commands = screen.getAllByText(/^(npm|npx) /).map(code => code.textContent);
+    expect(commands, 'the package first').toEqual([PACKAGE, COPY]);
+    expect(screen.queryByTestId('hero-backend')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Use the recommended setup' })).toBeNull();
 
     // A Quartz choice persisted from an earlier visit changes both commands.

@@ -1291,6 +1291,7 @@
     "cta": {
       "body": "Explore {$components} components, {$themes} theme combinations, and an AI-ready workflow.",
       "browse": "Browse components",
+      "recipes": "See ready-made screens",
       "source": "View source on GitHub",
       "star": "Star on GitHub",
       "title": "Build the Angular interface you wanted."
@@ -1340,6 +1341,28 @@
       "trustStability": "Angular {$angular} · stability policy",
       "useDefault": "Use the recommended setup",
       "workspace": "Workspace name"
+    },
+    "install": {
+      "title": "Install it and import it."
+    },
+    "live": {
+      "builtWith": "Components on this screen",
+      "cancel": "Cancel",
+      "delete": "Delete project",
+      "deleteBody": "This is an example, so nothing is really deleted.",
+      "deleteTitle": "Delete this project?",
+      "deleted": "Project deleted",
+      "email": "Contact email",
+      "emailError": "Finish the address, for example ana@example.com",
+      "eyebrow": "Try it here",
+      "lede": "This form is built with Volt UI. Fix the email, choose a region and save. The keyboard is enough for all of it.",
+      "notify": "Email the team about changes",
+      "region": "Region",
+      "regionAmerica": "America",
+      "regionAsia": "Asia",
+      "regionEurope": "Europe",
+      "saved": "Changes saved",
+      "title": "Use it before you install it."
     },
     "pillars": {
       "aiBody": "One command gives Claude Code, Cursor, Windsurf or Copilot the component catalog, the selectors and the rules, so generated code uses Volt the way you would.",

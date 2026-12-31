@@ -40,20 +40,22 @@ describe('official landing page', () => {
         name: 'Angular UI components you can install or own.',
       })
     ).toBeInTheDocument();
-    // Asserted against the generated stats rather than literals, so the page and the
-    // repo can never disagree the way hand-written numbers did. Static: no count-up animation
-    // shows a wrong number on the way to the right one.
-    const proof = (id: string) => document.querySelector(`[data-proof="${id}"]`);
-    expect(proof('components')).toHaveTextContent(`${SITE_STATS.components}`);
-    expect(proof('themes')).toHaveTextContent(`${SITE_STATS.themeCombos}`);
-    expect(proof('license')).toHaveTextContent('MIT');
-    expect(document.querySelector('app-count-up')).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Behavior built in' })).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        name: 'A workflow that ends in editable Angular, not vendor lock-in.',
-      })
-    ).toBeInTheDocument();
+    for (const name of [
+      'Use it before you install it.',
+      'One set of components. Every look your brand needs.',
+      'Install it and import it.',
+      'Build the Angular interface you wanted.',
+    ]) {
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    }
+    // Asserted against the generated stats rather than literals, so the page and the repo agree.
+    expect(document.querySelector('app-landing-cta')).toHaveTextContent(
+      `Explore ${SITE_STATS.components} components, ${SITE_STATS.themeCombos} theme combinations`
+    );
+    expect(screen.getByRole('link', { name: 'See ready-made screens' })).toHaveAttribute(
+      'href',
+      'https://recipes.voltui.dev/'
+    );
     // Navigation is a link, and the link is the only tab stop: no focusable host around it
     // (audit 20261211 H-02, six empty `volt-button[tabindex=0]` hosts from `routerLink`).
     expect(screen.getByRole('link', { name: 'Quickstart' })).toHaveAttribute(
@@ -85,14 +87,19 @@ describe('official landing page', () => {
     expect(targets).toContain('/create-theme');
   });
 
-  it('shows real components right after the hero, and the choice of backend last', async () => {
+  it('has five sections, and a screen to use comes right after the hero', async () => {
     const { container } = await renderHome();
     const sections = [...container.querySelectorAll('app-landing-hero, app-landing-hero ~ *')].map(
       section => section.localName
     );
 
-    expect(sections.slice(0, 2)).toEqual(['app-landing-hero', 'app-landing-showcase']);
-    expect(sections.slice(-2)).toEqual(['app-landing-backends', 'app-landing-cta']);
+    expect(sections).toEqual([
+      'app-landing-hero',
+      'app-landing-live',
+      'app-landing-playground',
+      'app-landing-install',
+      'app-landing-cta',
+    ]);
   });
 
   it('names the facts an evaluator checks: license, stability policy and release notes', async () => {

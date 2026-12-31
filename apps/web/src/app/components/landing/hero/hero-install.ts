@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { VoltButton } from 'volt';
 import { Prose } from '@shared/components/prose';
 import { injectAppI18n } from '@shared/i18n/i18n';
@@ -7,8 +14,8 @@ import { BackendStore } from '@shared/services/backend-choice';
 import { InstallCommand } from './install-command';
 
 /**
- * The two ways to get Volt UI, in the order the site recommends them: the npm package, then the CLI
- * copy. Both commands are for the headless backend the visitor picked.
+ * How to get Volt UI, in the order the site recommends it: the npm package and, with `copy`, the CLI
+ * copy after it. The commands are for the headless backend the visitor picked.
  */
 @Component({
   selector: 'app-hero-install',
@@ -24,27 +31,29 @@ import { InstallCommand } from './install-command';
       </p>
     }
 
-    <p class="mt-5 mb-2 text-sm text-muted-foreground">{{ t('landing.hero.installCopy') }}</p>
-    <app-install-command [command]="copyCommand()" data-testid="hero-copy" />
+    @if (copy()) {
+      <p class="mt-5 mb-2 text-sm text-muted-foreground">{{ t('landing.hero.installCopy') }}</p>
+      <app-install-command [command]="copyCommand()" data-testid="hero-copy" />
+    }
 
     <!--
-      The visitor's backend choice persists across visits, so the hero says which one these commands
-      are for, and offers the recommended setup back when it is not the default.
+      The visitor's backend choice persists across visits, so whoever left the default is told which one
+      these commands are for, and offered the recommended setup back.
     -->
-    <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-      <span data-testid="hero-backend">{{
-        backend() === 'quartz' ? t('landing.hero.backendQuartz') : t('landing.hero.backendDefault')
-      }}</span>
-      @if (backend() === 'quartz') {
+    @if (backend() === 'quartz') {
+      <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+        <span data-testid="hero-backend">{{ t('landing.hero.backendQuartz') }}</span>
         <volt-button variant="link" size="sm" class="h-auto p-0 text-xs" (click)="useDefault()">
           {{ t('landing.hero.useDefault') }}
         </volt-button>
-      }
-    </p>
+      </p>
+    }
   `,
 })
 export class HeroInstall {
   protected readonly t = injectAppI18n().t;
+  /** Offer the CLI copy too. The hero shows the recommended way only; the install section, both. */
+  readonly copy = input<boolean, unknown>(false, { transform: booleanAttribute });
   private readonly backends = inject(BackendStore);
   protected readonly backend = this.backends.backend;
 

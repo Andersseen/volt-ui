@@ -51,7 +51,7 @@ const TICK_MS = 50;
   ],
   template: `
     <section class="border-y border-border/60 bg-muted/30">
-      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-28">
         <app-landing-section-header
           [eyebrow]="t('landing.playground.eyebrow')"
           [title]="t('landing.playground.title')"
@@ -60,7 +60,7 @@ const TICK_MS = 50;
 
         <!-- grid-cols-1 is minmax(0, 1fr): the unwrapped line of code scrolls in its box, not the page. -->
         <div
-          class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start"
+          class="mt-10 grid sm:mt-14 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start"
         >
           <div class="space-y-8">
             <app-palette-picker

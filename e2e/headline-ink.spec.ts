@@ -12,7 +12,6 @@ import { test, expect } from './fixtures';
  */
 const HEADLINES = [
   { path: '/', name: 'hero', selector: 'app-hero-copy h1' },
-  { path: '/', name: 'recipes', selector: 'app-landing-recipes h2' },
   { path: '/create-theme', name: 'theme studio', selector: 'main h1' },
 ];
 
