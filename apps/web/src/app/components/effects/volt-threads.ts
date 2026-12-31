@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { whenIdle } from '@shared/lib/when-idle';
 
 interface Thread {
   readonly amplitude: number;
@@ -76,7 +77,13 @@ export class VoltThreads {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => destroyRef.onDestroy(this.start()));
+    // Decoration: it waits until the page has nothing more urgent to do.
+    afterNextRender(() => {
+      const view = this.document.defaultView;
+      if (!view) return;
+      let stop: () => void = whenIdle(view, () => (stop = this.start()));
+      destroyRef.onDestroy(() => stop());
+    });
   }
 
   /** Sets everything up and returns the teardown. */

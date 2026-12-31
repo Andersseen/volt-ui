@@ -1,10 +1,21 @@
+import { DeferBlockBehavior } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { EtymaI18n } from '@etyma/angular';
 import { provideRouter, RouterLink } from '@angular/router';
-import { render, screen } from '@testing-library/angular';
+import { render, screen, waitFor } from '@testing-library/angular';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SITE_STATS } from '../lib/generated/site-stats';
 import Home from './index.page';
+
+/** The sections under the hero arrive in their own `@defer`: the page is whole once the last one is there. */
+async function renderHome() {
+  const view = await render(Home, {
+    providers: [provideRouter([])],
+    deferBlockBehavior: DeferBlockBehavior.Playthrough,
+  });
+  await waitFor(() => expect(document.querySelector('app-landing-cta')).not.toBeNull());
+  return view;
+}
 
 describe('official landing page', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -20,7 +31,7 @@ describe('official landing page', () => {
           removeEventListener: () => undefined,
         }) as unknown as MediaQueryList
     );
-    await render(Home, { providers: [provideRouter([])] });
+    await renderHome();
 
     // The page itself only composes sections, so this asserts the running order holds:
     // one landmark from each, top to bottom.
@@ -56,7 +67,7 @@ describe('official landing page', () => {
   });
 
   it('leads with the Quickstart and the catalog, and keeps Theme Studio a click away', async () => {
-    const { fixture } = await render(Home, { providers: [provideRouter([])] });
+    const { fixture } = await renderHome();
 
     /*
      * Read from the directive rather than from a `routerlink` attribute. The link is a
@@ -75,7 +86,7 @@ describe('official landing page', () => {
   });
 
   it('shows real components right after the hero, and the choice of backend last', async () => {
-    const { container } = await render(Home, { providers: [provideRouter([])] });
+    const { container } = await renderHome();
     const sections = [...container.querySelectorAll('app-landing-hero, app-landing-hero ~ *')].map(
       section => section.localName
     );
@@ -85,7 +96,7 @@ describe('official landing page', () => {
   });
 
   it('names the facts an evaluator checks: license, stability policy and release notes', async () => {
-    await render(Home, { providers: [provideRouter([])] });
+    await renderHome();
     const facts = screen.getByRole('list', { name: 'Project facts' });
 
     expect(facts).toHaveTextContent('MIT license');

@@ -103,3 +103,23 @@ export function renamedSectionRouteRules(
     ])
   );
 }
+
+/**
+ * `/docs` is the introduction, in every locale. The page there redirects too, for links followed inside the
+ * site, but a redirect made while rendering answers 200 with a second copy of the introduction: a crawler
+ * and a shared link need the real 301.
+ */
+export function docsIndexRouteRules({
+  locales,
+  sourceLocale,
+}: Pick<LegacyRedirectInput, 'locales' | 'sourceLocale'>): Record<
+  string,
+  { redirect: { to: string; statusCode: 301 } }
+> {
+  return Object.fromEntries(
+    locales.map(locale => {
+      const docs = `${locale === sourceLocale ? '' : `/${locale}`}/docs`;
+      return [docs, { redirect: { to: `${docs}/introduction`, statusCode: 301 as const } }];
+    })
+  );
+}

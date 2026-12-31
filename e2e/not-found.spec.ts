@@ -42,6 +42,9 @@ for (const { path, title, prefix } of MISSING) {
 // The catch-all must stay behind every other route: these redirects depend on it.
 for (const prefix of ['', '/es', '/uk']) {
   test(`${prefix}/docs still leads to the introduction`, async ({ page }) => {
+    const answer = await page.request.get(`${prefix}/docs`, { maxRedirects: 0 });
+    expect(answer.status()).toBe(301);
+    expect(answer.headers()['location']).toMatch(new RegExp(`${prefix}/docs/introduction$`));
     await page.goto(`${prefix}/docs`);
     await expect(page).toHaveURL(new RegExp(`${prefix}/docs/introduction$`));
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
