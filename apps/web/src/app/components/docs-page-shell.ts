@@ -15,7 +15,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { injectAppI18n } from '@shared/i18n/i18n';
-import { currentIndex, flattenLinks, slugFor, type TocItem } from '../lib/docs-nav';
+import {
+  currentIndex,
+  flattenLinks,
+  nameHeadings,
+  TOC_IGNORE,
+  type TocItem,
+} from '../lib/docs-nav';
 import { DocsBreadcrumbs } from './docs/docs-breadcrumbs';
 import { DocsMobileNav } from './docs/docs-mobile-nav';
 import { DocsNavList, type DocsSidebarGroup, type DocsSidebarLink } from './docs/docs-nav-list';
@@ -27,9 +33,6 @@ import { recipesUrl } from '../lib/recipes-site';
 import { DocsToc } from './docs/docs-toc';
 
 export type { DocsSidebarGroup, DocsSidebarLink } from './docs/docs-nav-list';
-
-/** Headings inside a live demo are part of the exhibit, not the page outline. */
-const TOC_IGNORE = '[data-toc-ignore]';
 
 /**
  * The outline's depth. Guide pages structure with `h2` and use `h3` for card titles, so with
@@ -199,18 +202,13 @@ export class DocsPageShell {
       view?.addEventListener('scroll', onScroll, { passive: true });
 
       const collect = () => {
-        const taken = new Set<string>();
-        const elements = outlineLevels(
-          [...article.querySelectorAll<HTMLElement>('h2, h3')].filter(
-            heading => !heading.closest(TOC_IGNORE) && heading.textContent?.trim()
-          )
+        const all = [...article.querySelectorAll<HTMLElement>('h2, h3')].filter(
+          heading => !heading.closest(TOC_IGNORE) && heading.textContent?.trim()
         );
+        // Every heading, also the ones the outline leaves out: search results link to them.
+        nameHeadings(all);
+        const elements = outlineLevels(all);
         const items = elements.map(heading => {
-          if (!heading.id || taken.has(heading.id)) {
-            heading.id = slugFor(heading.textContent ?? '', taken);
-          } else {
-            taken.add(heading.id);
-          }
           return {
             id: heading.id,
             text: heading.textContent!.trim(),
@@ -225,7 +223,7 @@ export class DocsPageShell {
         if (!hash) {
           pendingHash = false;
         }
-        if (pendingHash && hash && elements.some(heading => heading.id === hash)) {
+        if (pendingHash && hash && all.some(heading => heading.id === hash)) {
           pendingHash = false;
           this.document.getElementById(hash)?.scrollIntoView({ block: 'start' });
           this.activeHeading.set(hash);

@@ -23,6 +23,7 @@ const APPS = {
     nitroDir: 'dist/apps/web/analog',
     staticRoutes: [
       '/assets/*',
+      '/search/*',
       '/favicon.svg',
       '/manifest.json',
       '/robots.txt',

@@ -1643,6 +1643,16 @@
     },
     "title": "Recipes"
   },
+  "search": {
+    "browse": "Browse all components",
+    "close": "Close search",
+    "empty": "Nothing found for “{$query}”",
+    "open": "Search",
+    "placeholder": "A component, a guide or a section",
+    "results": "Results: {$count}",
+    "start": "Start here",
+    "title": "Search the documentation"
+  },
   "seo": {
     "aiMcp": {
       "description": "A hosted Model Context Protocol server that exposes Volt UI components, usage examples, theme information and CLI commands to any compatible AI agent.",

@@ -311,6 +311,13 @@ The site's search metadata is written during server rendering from one catalog, 
 - A path no page claims ends in `apps/web/src/app/pages/[...not-found].page.ts`: a page in the language of the URL that answers 404 without canonical or hreflang links (Etyma's `notFoundPage` guard) and with a `noindex, follow` robots tag. Etyma keeps the catch-all behind every other route, so its localized redirects (`/es/docs` → `/es/docs/introduction`) still win; `e2e/not-found.spec.ts` proves both. `/en/…` is a 301 to the unprefixed URL. All of it needs the request and response that `src/main.server.ts` hands over with `provideServerContext`.
 - `apps/web/public/og.png` (1200×630) is rendered by `node scripts/generate-og-image.mjs`; re-run it only if the card changes. Every Recipes block, layout and pattern has its own card, drawn from its preview after each build (`pnpm generate:entry-images`, in CI and in the deployment; never committed). A build without that step answers `/og/*` with the site's card.
 
+## Site search
+
+`apps/web/src/app/components/search/` (Ctrl/⌘ + K) searches page names, one list of synonyms in the three languages (`COMPONENT_SEARCH_TERMS`
+in `lib/component-search.ts`, shared with the component listing; guides in `lib/search/search-pages.ts`) and the sections of every page. The
+sections are `/search/<locale>.json`, written by `scripts/generate-search-index.mjs` at the end of `pnpm build` from the pages the worker renders;
+the dev server has none and still finds pages. A new component needs its synonyms there and nothing else.
+
 ## Storybook
 
 Storybook (`@storybook/angular-vite`, Storybook 10) is the component **reference**: every public component, its states, accessibility notes and API, rendered from the real library. voltui.dev stays the main documentation site (guides, blocks, recipes, theme builder, localisation); Storybook complements it and is English-only.

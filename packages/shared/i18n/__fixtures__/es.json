@@ -1643,6 +1643,16 @@
     },
     "title": "Recetas"
   },
+  "search": {
+    "browse": "Ver todos los componentes",
+    "close": "Cerrar la búsqueda",
+    "empty": "No hay nada para «{$query}»",
+    "open": "Buscar",
+    "placeholder": "Un componente, una guía o una sección",
+    "results": "Resultados: {$count}",
+    "start": "Empieza por aquí",
+    "title": "Buscar en la documentación"
+  },
   "seo": {
     "aiMcp": {
       "description": "Un servidor Model Context Protocol alojado que expone los componentes de Volt UI, ejemplos de uso, información de temas y comandos de la CLI a cualquier agente de IA compatible.",
