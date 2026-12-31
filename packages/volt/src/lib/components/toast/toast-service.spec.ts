@@ -49,7 +49,7 @@ describe('VoltToastService', () => {
     expect(toast).not.toHaveAttribute('role');
     expect(toast).toHaveTextContent('Changes saved');
     expect(toast).toHaveTextContent('Workspace updated.');
-    expect(toast).toHaveClass('bg-success/10');
+    expect(toast).toHaveClass('bg-background', 'from-success/10');
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 

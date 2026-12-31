@@ -206,7 +206,7 @@ export function describeToastContract(
       const title = await screen.findByText('Changes saved');
       const toast = title.closest('volt-toast') as HTMLElement;
       expect(toast).toHaveTextContent('Workspace updated.');
-      expect(toast).toHaveClass('bg-success/10');
+      expect(toast).toHaveClass('bg-background', 'from-success/10');
       expect(within(toast).getByRole('button', { name: 'Close' })).toBeInTheDocument();
     });
 
