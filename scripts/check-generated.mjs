@@ -13,6 +13,8 @@
  *   mcp/content.generated.ts   installer content served by /api/mcp/setup     (pnpm generate:mcp-content)
  *   mcp/responsibilities.generated.ts, the skill catalog, .agents/skills/volt-ui*  (pnpm generate:agent-skills)
  *   public/{robots.txt,sitemap.xml,llms.txt}  crawler files                    (pnpm generate:seo-files)
+ *   apps/recipes/src/app/blocks/{hero-rail,swap-story,gallery-tabs}/*.data.ts  the drawn pictures
+ *                                                                              (pnpm generate:scenes)
  *   shared/lib/compositions.generated.ts  every Recipes composition: files, components, packages
  *                                                                              (pnpm generate:compositions)
  *   shared/lib/backend-support.generated.ts and the backend tables in docs/headless-backends.md and
@@ -40,6 +42,7 @@ const CHECKS = [
   ['scripts/generate-agent-skills.mjs', 'pnpm generate:agent-skills'],
   ['scripts/generate-storybook-docs.mjs', 'pnpm generate:storybook-docs'],
   ['scripts/generate-seo-files.mjs', 'pnpm generate:seo-files'],
+  ['scripts/generate-scenes.mjs', 'pnpm generate:scenes'],
   ['scripts/generate-compositions.mjs', 'pnpm generate:compositions'],
   ['scripts/generate-backend-support.mjs', 'pnpm generate:backend-support'],
   ['scripts/generate-package-readmes.mjs', 'pnpm generate:package-readmes'],

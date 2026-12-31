@@ -14,7 +14,7 @@ describe('BgLightThreads', () => {
     await render(BgLightThreads);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Ship interfaces you can own.' })
+      screen.getByRole('heading', { level: 2, name: 'Every loose thread ends in one plan' })
     ).toBeVisible();
   });
 
@@ -22,7 +22,7 @@ describe('BgLightThreads', () => {
     await render(WithContent);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Our own headline' })).toBeVisible();
-    expect(screen.queryByText('Ship interfaces you can own.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Every loose thread ends in one plan')).not.toBeInTheDocument();
   });
 
   it('draws one rail and one pulse per thread, hidden from assistive technology', async () => {

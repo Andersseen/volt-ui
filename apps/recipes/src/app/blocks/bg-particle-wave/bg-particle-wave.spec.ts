@@ -34,7 +34,7 @@ describe('BgParticleWave', () => {
     await render(WithContent);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Our own headline' })).toBeVisible();
-    expect(screen.queryByText('Motion that follows your state.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Roasted at low tide, on the noon boat')).not.toBeInTheDocument();
   });
 
   it('hides the field from assistive technology', async () => {

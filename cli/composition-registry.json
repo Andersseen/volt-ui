@@ -97,7 +97,11 @@
       "files": [
         {
           "path": "hero-rail.ts",
-          "sha256": "bb8c63715f6bc151e4fef546a8c2f77fc744157b66ba9bdf9a104626191806ec"
+          "sha256": "cbfbc695f106e724007c785a1f8f5eba704f78c62f84a5a67de33ec309cf4a21"
+        },
+        {
+          "path": "hero-rail.data.ts",
+          "sha256": "f0fcfd17b591291f005223c657273bf59c5a404bfb4b227e1e06d276b57ad437"
         }
       ],
       "compositions": [],
@@ -211,7 +215,7 @@
       "files": [
         {
           "path": "hero-glyphs.ts",
-          "sha256": "73fae1741b5cc135f94123ac493ecad2bc3aa9f544e95e107f0db3871b22b416"
+          "sha256": "b587a07398a888ede63efb1ee32a9bb63ddaad3fa9351bee34766938ea41de46"
         }
       ],
       "compositions": [],
@@ -433,7 +437,11 @@
       "files": [
         {
           "path": "swap-story.ts",
-          "sha256": "76b457b3ec1f0ef9419e247c34aa42caa5bc141258cffb93f277cf0b6d34c046"
+          "sha256": "889fcf91132ae26a2b33ddad2a4430feba0b500c851ce3aa94db8e6a3aceec0b"
+        },
+        {
+          "path": "swap-story.data.ts",
+          "sha256": "3534a60c8cdb92eef024a64cbfc10a0e016584287b5174e8b5215852337d5980"
         }
       ],
       "compositions": [],
@@ -470,7 +478,11 @@
       "files": [
         {
           "path": "gallery-tabs.ts",
-          "sha256": "e2d5c443bc4d0ac9951d920e01e535efb475e4368d8eb0841f7019f8a00f2e02"
+          "sha256": "0a35030876d58b4f3cdda5e6e4ccf88138aa4a4ffa0ab4daeb2f07a8d10e1c5f"
+        },
+        {
+          "path": "gallery-tabs.data.ts",
+          "sha256": "879fede628570fb62b5c70946da325dfb34c803e2e85564a4684240d924b8277"
         }
       ],
       "compositions": [],
@@ -507,7 +519,7 @@
       "files": [
         {
           "path": "source-preview.ts",
-          "sha256": "56210a45c9cf7459fc2cd89c6e32ec5629178e7fde849cfa3dae7545d3746b82"
+          "sha256": "9d3d9f568d387f264704d4d656cd2f26d811ef99fd901bc50c0e1fb646c22032"
         }
       ],
       "compositions": [],
@@ -544,7 +556,7 @@
       "files": [
         {
           "path": "feature-tour.ts",
-          "sha256": "da1dd189766ad3bc5d042bd13806fb0c386832d45d8e4487f85a46884fd32ea7"
+          "sha256": "c1d0380bd214b7ea5ba8e5095449ea91197194ba503690619c9fbb33af9ca1ce"
         }
       ],
       "compositions": [],
@@ -618,7 +630,7 @@
       "files": [
         {
           "path": "config-playground.ts",
-          "sha256": "f1987885861722546ab370ef8ce5dc07aa41095522933786c3a20a460472b7de"
+          "sha256": "8f319b78d2061a68ecedb66e97ee1f930b8f89993d33b5813b88b522942dff2c"
         }
       ],
       "compositions": [],
@@ -695,11 +707,11 @@
       "files": [
         {
           "path": "bg-particle-wave.ts",
-          "sha256": "31cadcc618ce532b22a9918820e184331a88717bcfb4fcfd482837c0f63f45a2"
+          "sha256": "3d06335bfca3cc26eb7a530d950bfaf9253b66a10fa4d4e632542bb016b84516"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button"],
+      "components": ["button"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -717,7 +729,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/light-threads",
@@ -732,11 +744,11 @@
       "files": [
         {
           "path": "bg-light-threads.ts",
-          "sha256": "97dafd7ade1e1c2d8b334e8c771ccf1a42634487ca40abd180ccb866c022e356"
+          "sha256": "6b2fb45668043e3f487a71b5b820d4b4a422596585609cc1ae722d98c0aad894"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button"],
+      "components": ["button"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -754,7 +766,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/glyph-field",
@@ -769,11 +781,11 @@
       "files": [
         {
           "path": "bg-glyph-field.ts",
-          "sha256": "f5ac1b07a479a5c5a9a1fd6b49c077cb755b2e8fdbe15fa1905f1ab4c7e8f5dd"
+          "sha256": "1a7b31cacb61e35e5e4ccffa64b5b67ca2e4cae4955d9081a40b7523a6f43980"
         }
       ],
       "compositions": [],
-      "components": ["badge", "button"],
+      "components": ["button"],
       "packages": [],
       "requires": {
         "@voltui/components": {
@@ -791,7 +803,7 @@
       },
       "modes": ["package", "copy"],
       "backends": ["ng-primitives", "quartz"],
-      "componentClosure": ["badge", "button"]
+      "componentClosure": ["button"]
     },
     {
       "id": "blocks/dot-ripple",
@@ -806,7 +818,7 @@
       "files": [
         {
           "path": "bg-dot-ripple.ts",
-          "sha256": "be9b47caac2315cd181221bf1dc6ac4cf7d03f7d679d8d361715e29daaf101b9"
+          "sha256": "b56d16b422a71dbac1e45f5d10bdbeaa42249b84440aa388d90035efb0f4d98d"
         }
       ],
       "compositions": [],
@@ -880,7 +892,7 @@
       "files": [
         {
           "path": "service-steps.ts",
-          "sha256": "c3f5c805013bfc4cbf7cb7e5dddf97058b985009b1abe5d8fbb2688f7ee4099e"
+          "sha256": "6913c2de1329ba74457e5dfa31087f0018e56677079bbf56d1d078ce42423261"
         }
       ],
       "compositions": [],
@@ -1216,7 +1228,7 @@
       "files": [
         {
           "path": "contact-map.ts",
-          "sha256": "56a4488818ad13331d7d347114e29cab45f93c2cb1b291df08a7d2fe7f1c1c73"
+          "sha256": "797e01c12062214c521ad8e18fcd916a5e5b4c89552b05db567add6a154d8184"
         },
         {
           "path": "contact-map.data.ts",
@@ -1970,7 +1982,7 @@
       "files": [
         {
           "path": "settings.ts",
-          "sha256": "9d8a90b8028e811695f297ee69974274ad3d1a263645a833eb1093b2282777ad"
+          "sha256": "8091def4c277bbfca054f142a5b6d12fa15056339ec5fc87ac26d640d8c153b4"
         }
       ],
       "compositions": [],
@@ -2044,7 +2056,7 @@
       "files": [
         {
           "path": "kanban.ts",
-          "sha256": "7d0af27720cb8e6710bb56dba26fe5431db57139b5520707efd5e90104fc449a"
+          "sha256": "b53446c2b51ae84b7d3fcd21ce20d9cb03ae9ce1482a6c203e3b6e1960a7ee64"
         }
       ],
       "compositions": [],
@@ -2081,7 +2093,7 @@
       "files": [
         {
           "path": "chat.ts",
-          "sha256": "3fd321c17375396112c84157d121c27ca0175b59d223bb783310de3043c5a3ab"
+          "sha256": "e7b2e39365bba99ce613a6623487051db7a290244ae9f2e0850aeba66bc17b88"
         }
       ],
       "compositions": [],

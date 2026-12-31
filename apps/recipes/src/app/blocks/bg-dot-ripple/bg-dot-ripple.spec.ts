@@ -9,7 +9,7 @@ describe('BgDotRipple', () => {
 
     expect(host.querySelector('.field')).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'One change, everywhere at once'
+      'Deploy once, live in fourteen regions'
     );
     expect(screen.getAllByRole('button')).toHaveLength(2);
   });

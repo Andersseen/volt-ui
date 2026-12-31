@@ -7,6 +7,7 @@ Second application in this workspace: https://recipes.voltui.dev. Blocks, layout
 ```bash
 pnpm dev:recipes        # http://localhost:4300
 pnpm build:recipes      # dist/apps/recipes/{client,ssr,analog}
+pnpm generate:entry-images   # after the build: the 1200x630 social card of every entry, into the output
 pnpm build:all          # docs (apps/web) + Recipes in parallel through Turborepo
 pnpm preview:recipes    # wrangler serves dist/apps/recipes/analog/public
 pnpm typecheck:recipes
@@ -41,7 +42,9 @@ Findings for Doqs (to take to the voltui.dev adoption):
 `/blocks`, `/layouts` and `/patterns` share one `CatalogBrowser` (`components/catalog-browser/`): a
 three-catalog explainer, search (name, summary, category and the Volt atoms an entry uses), category
 chips and an A–Z sort. The query lives in the URL (`?q=`, `?category=`, `?sort=name`), so filtered
-views can be linked and are server-rendered as-is; `catalog-query.ts` holds the pure filtering. The
+views can be linked and are server-rendered as-is; `catalog-query.ts` holds the pure filtering, which reads a
+word that matches nothing as a typo of one that does, and `catalog-synonyms.ts` what people call things in the
+three languages. `catalog-rows.ts` widens the last cards so that no row ends with one alone. The
 gallery layout adds `CatalogSidebar` from `lg` up, built on `volt-sidebar-item`. Categories come from
 `groupsOf(kind)` in `lib/catalog.ts`; a new block category only needs its entry in
 `BLOCK_CATEGORIES` and its Glossa keys.
@@ -73,6 +76,9 @@ gallery stay out of the source and are kept here:
   (sitemap).
 - **The sample brands** are Fieldline (project work), Tramo (deploys), Harbor Roasters (coffee by post) and Saltworks
   (an art centre). A new block takes one of them and says something concrete about it.
+- **No headline and no pair of buttons appears in two blocks**, and no composition loads a picture from another
+  server: `blocks/gallery-copy.spec.ts` checks both. The photo blocks show drawings from `<block>.data.ts`, written
+  by `pnpm generate:scenes`, which the page, the CLI and the docs deliver like any other sibling file.
 - Drag and drop is left out of the kanban layout, and state handling out of the settings layout, because both are
   behaviour: they belong in patterns.
 

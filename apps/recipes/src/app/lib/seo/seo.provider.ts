@@ -25,7 +25,7 @@ import {
 import { breadcrumbJsonLd, homeJsonLd, type JsonLd } from './json-ld';
 import type { DocPage } from './docs-pages';
 import { DOC_PAGES_DATA, docEntry, seoEntryFor, type SeoEntry } from './seo-catalog';
-import { absoluteUrl, barePath, localeOfPath, localizedPath, SITE_NAME } from '../site';
+import { absoluteUrl, barePath, entryImage, localeOfPath, localizedPath, SITE_NAME } from '../site';
 
 /**
  * Keeps the search metadata in step with the router: after every navigation, the page's title,
@@ -41,12 +41,13 @@ export function provideSeo(): EnvironmentProviders {
       const seo = inject(SeoService);
       const { t } = injectAppI18n();
 
-      const keepOutOfIndex = (url: string) => {
+      const keepOutOfIndex = (url: string, missing = false) => {
         const path = url.split(/[?#]/)[0];
         const locale = localeOfPath(path);
         seo.apply({
-          title: titled(t('notFound.title')),
-          description: t('notFound.body'),
+          // `**` is `[...not-found].page.ts`; the other uncatalogued pages exist (`/preview/…`).
+          title: missing ? titled(t('notFound.title')) : SITE_NAME,
+          description: missing ? t('notFound.body') : homeDescription(t),
           url: absoluteUrl(localizedPath(barePath(path), locale)),
           locale,
           locales: LOCALES,
@@ -71,7 +72,7 @@ export function provideSeo(): EnvironmentProviders {
           const entry = seoEntryFor(bare) ?? guideFor(bare, router.routerState.snapshot.root);
 
           if (!entry) {
-            keepOutOfIndex(event.urlAfterRedirects);
+            keepOutOfIndex(event.urlAfterRedirects, isMissing(router.routerState.snapshot.root));
             return;
           }
 
@@ -82,12 +83,21 @@ export function provideSeo(): EnvironmentProviders {
             url: absoluteUrl(localizedPath(bare, locale)),
             locale,
             locales: LOCALES,
-            imageAlt: homeTitle(t),
+            imageAlt: entry.kind === 'entry' ? title : homeTitle(t),
+            ...(entry.kind === 'entry' && { image: entryImage(entry.id) }),
             jsonLd: structuredData(entry, locale, t),
           });
         });
     }),
   ]);
+}
+
+/** Whether the page on screen is the one for URLs no page claims. */
+function isMissing(root: ActivatedRouteSnapshot): boolean {
+  // The page component sits in a child of the `**` route, so the whole chain is read.
+  let route: ActivatedRouteSnapshot | null = root;
+  while (route && route.routeConfig?.path !== '**') route = route.firstChild;
+  return route !== null;
 }
 
 /** The guide at `path`, from the pages the documentation region put in its route data. */
@@ -101,14 +111,14 @@ function guideFor(path: string, root: ActivatedRouteSnapshot): SeoEntry | undefi
 
 type T = ReturnType<typeof injectAppI18n>['t'];
 
-/** The home page's own lede: what the site publishes and what every example comes with. */
+/** What the site publishes, for a search result. */
 function homeDescription(t: T): string {
-  return t('recipes.home.lede');
+  return t('seo.recipesHome.description');
 }
 
-/** `Volt UI Recipes — Whole screens, built from Volt UI`: the name alone says nothing to a searcher. */
+/** Says "Angular" and what is on offer: the name alone says nothing to a searcher. */
 function homeTitle(t: T): string {
-  return `${SITE_NAME} — ${t('recipes.home.title').replace(/[.。]$/, '')}`;
+  return t('seo.recipesHome.title');
 }
 
 function nameOf(entry: CatalogEntry, t: T): string {
@@ -146,16 +156,9 @@ function describe(entry: SeoEntry, t: T, locale: string): { title: string; descr
             description: plainText(t('seo.blocks.description')),
           };
         case 'layouts':
-          // The one-line description alone is too short to be a search snippet; the source note finishes it.
-          return {
-            title: titled(t('gallery.layouts.title')),
-            description: `${t('gallery.layouts.description')} ${t('gallery.layoutSourceNote')}`,
-          };
+          return { title: t('seo.layouts.title'), description: t('seo.layouts.description') };
         case 'patterns':
-          return {
-            title: titled(t(KIND_TITLE_KEY.patterns)),
-            description: t('recipes.description'),
-          };
+          return { title: t('seo.patterns.title'), description: t('seo.patterns.description') };
       }
     // falls through: the switch above is exhaustive
     case 'entry': {

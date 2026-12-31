@@ -279,6 +279,10 @@ async function sample(browser: Browser, url: string, theme: (typeof THEMES)[numb
   await expect
     .poll(async () => (await page.getByRole('option', { name: 'Next' }).boundingBox())?.width ?? 0)
     .toBeGreaterThan(300);
+  // The mouse still rests where it clicked; a popup placed under it, even for a frame, leaves an option hovered.
+  // The resting paint is what this compares, so the pointer leaves, as the accordion trigger is blurred above.
+  await page.mouse.move(0, 0);
+  await expect(page.locator('[role="option"]:hover')).toHaveCount(0);
   out['Popup Next'] = await paint(page.getByRole('option', { name: 'Next', exact: true }));
   out['Popup panel'] = await paint(
     page

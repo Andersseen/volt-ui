@@ -23,6 +23,10 @@ export const GITHUB_URL = 'https://github.com/Andersseen/volt-ui';
 /** 1200 × 630, served from this app's `public/`. */
 export const SOCIAL_IMAGE = { path: '/og.png', width: 1200, height: 630 } as const;
 
+/** An entry's own card, made from its preview by `pnpm generate:entry-images` after the build. */
+export const entryImage = (id: string) =>
+  ({ ...SOCIAL_IMAGE, path: `/og/${id.replace('/', '-')}.jpg` }) as const;
+
 export const SITE_IDENTITY_VALUE = {
   name: SITE_NAME,
   origin: SITE_ORIGIN,

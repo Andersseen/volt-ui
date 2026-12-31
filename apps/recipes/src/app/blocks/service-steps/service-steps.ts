@@ -28,13 +28,13 @@ interface Step {
       <div class="mx-auto max-w-6xl">
         <div class="flex flex-col gap-6 @3xl:flex-row @3xl:items-end @3xl:justify-between">
           <div class="max-w-xl">
-            <p class="text-sm font-medium text-primary">How we work</p>
+            <p class="text-sm font-medium text-primary">Showing at Saltworks</p>
             <h2 class="mt-2 text-balance text-3xl font-bold tracking-tight @2xl:text-4xl">
-              From first call to launch in six weeks
+              From first sketch to opening night in six weeks
             </h2>
           </div>
           <volt-button variant="outline" class="self-start @3xl:self-auto">
-            Book a discovery call
+            Propose an exhibition
           </volt-button>
         </div>
 
@@ -137,28 +137,28 @@ interface Step {
 export class ServiceSteps {
   protected readonly steps: readonly Step[] = [
     {
-      title: 'Discover',
+      title: 'Visit',
       duration: 'Week 1',
-      body: 'Interviews with your team and customers, and a read through what already exists.',
-      outcome: 'a one-page brief everyone has signed.',
+      body: 'Walk the boiling house with a curator, measure the walls and see the light at the hour you would open.',
+      outcome: 'a floor plan with your works drawn on it.',
     },
     {
-      title: 'Design',
+      title: 'Plan',
       duration: 'Weeks 2–3',
-      body: 'Flows and screens in your design system, tested with five real users.',
-      outcome: 'a clickable prototype and the test notes.',
+      body: 'Hanging order, lighting and wall texts, tried out at full size on paper.',
+      outcome: 'an agreed layout and a loan list.',
     },
     {
-      title: 'Build',
+      title: 'Install',
       duration: 'Weeks 4–5',
-      body: 'Production code in your repository, reviewed by your engineers as it lands.',
-      outcome: 'a feature behind a flag, with tests.',
+      body: 'Our two technicians paint, hang and light the rooms while you are there to change your mind.',
+      outcome: 'the finished rooms, photographed.',
     },
     {
-      title: 'Launch',
+      title: 'Open',
       duration: 'Week 6',
-      body: 'A staged rollout, the dashboards to watch it and a handover session.',
-      outcome: 'a shipped feature your team owns.',
+      body: 'A preview for lenders in the afternoon, the doors open at seven, and a talk in the first week.',
+      outcome: 'an opening night and eight weeks on show.',
     },
   ];
 }

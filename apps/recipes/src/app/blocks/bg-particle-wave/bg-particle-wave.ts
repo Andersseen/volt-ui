@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { VoltBadge, VoltButton } from 'volt';
+import { VoltButton } from 'volt';
 
 /** Strands per ribbon, and the gap between them, in CSS pixels. */
 const STRANDS = 14;
@@ -59,7 +59,7 @@ const RIBBONS: readonly Ribbon[] = [
 @Component({
   selector: 'app-bg-particle-wave',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VoltBadge, VoltButton],
+  imports: [VoltButton],
   host: { class: 'block' },
   template: `
     <section
@@ -74,20 +74,18 @@ const RIBBONS: readonly Ribbon[] = [
 
       <div class="relative mx-auto w-full max-w-3xl text-center">
         <ng-content>
-          <volt-badge variant="outline" class="bg-background/80 font-mono backdrop-blur"
-            >Background · particle wave</volt-badge
-          >
+          <p class="text-sm font-medium text-primary">Harbor Roasters</p>
           <h2
             class="mt-4 text-balance text-4xl font-bold tracking-tight text-foreground @3xl:text-6xl"
           >
-            Motion that follows your state.
+            Roasted at low tide, on the noon boat
           </h2>
           <p class="mx-auto mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-            Put any content here. The field stays behind it, quiet enough to read over.
+            This week it is a washed Ethiopian from Kochere: apricot, black tea and a long finish.
           </p>
           <div class="mt-8 flex flex-wrap gap-3 justify-center">
-            <volt-button size="lg">Get started</volt-button>
-            <volt-button size="lg" variant="outline">See the source</volt-button>
+            <volt-button size="lg">Order a bag</volt-button>
+            <volt-button size="lg" variant="outline">Meet the growers</volt-button>
           </div>
         </ng-content>
       </div>

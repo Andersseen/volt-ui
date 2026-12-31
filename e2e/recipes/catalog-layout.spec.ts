@@ -62,3 +62,86 @@ for (const path of ['/patterns', '/layouts?sort=name']) {
     expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
   });
 }
+
+for (const width of [820, 1440]) {
+  test(`no listing row ends in a hole at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/blocks', '/blocks?category=hero', '/layouts', '/patterns']) {
+      await page.goto(path);
+      const cards = page.locator('app-catalog-browser app-catalog-card');
+      await expect(cards.nth(3)).toBeVisible();
+      const holes = await cards.evaluateAll(elements => {
+        const last = new Map<string, { right: number; edge: number; name: string }>();
+        for (const element of elements) {
+          const box = element.getBoundingClientRect();
+          const grid = element.parentElement!;
+          const row = `${[...document.querySelectorAll('app-catalog-browser .grid')].indexOf(grid)}-${Math.round(box.top)}`;
+          last.set(row, {
+            right: box.right,
+            edge: grid.getBoundingClientRect().right,
+            name: element.querySelector('a')!.textContent!,
+          });
+        }
+        return [...last.values()].filter(row => row.edge - row.right > 2).map(row => row.name);
+      });
+      expect(holes, path).toEqual([]);
+    }
+  });
+}
+
+test('the search forgives a typo and knows what people call a dialog', async ({ page }) => {
+  await page.goto('/blocks?q=pircing');
+  await expect(page.locator('app-catalog-card a[href="/blocks/pricing"]')).toBeVisible();
+  await page.goto('/es/blocks?q=ventana');
+  await expect(page.locator('app-catalog-card a[href="/es/blocks/gallery-tabs"]')).toBeVisible();
+});
+
+test.describe('the section that says it moves', () => {
+  const states = (page: import('@playwright/test').Page) =>
+    page
+      .getByTestId('home-featured')
+      .locator('app-entry-preview')
+      .first()
+      .evaluate(host => [
+        ...new Set(
+          host
+            .getAnimations({ subtree: true })
+            .filter(animation => animation.playState !== 'finished')
+            .map(animation => animation.playState)
+        ),
+      ]);
+
+  test('plays its large block on screen and holds it still off screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    const block = page.getByTestId('home-featured').locator('app-entry-preview').first();
+
+    // Loaded, but still below the screen.
+    await block.evaluate(host =>
+      window.scrollTo(0, host.getBoundingClientRect().top + window.scrollY - innerHeight - 200)
+    );
+    await expect(block.locator('.progress')).toBeAttached();
+    await expect.poll(() => states(page)).toEqual(['paused']);
+
+    await block.scrollIntoViewIfNeeded();
+    await expect.poll(() => states(page)).toContain('running');
+    // It moves by itself: another picture arrives without a touch.
+    await expect(block.locator('[data-selected] .progress')).toBeAttached();
+    const first = await block.locator('img').first().getAttribute('src');
+    await expect
+      .poll(() => block.locator('.slide img').last().getAttribute('src'), { timeout: 12_000 })
+      .not.toBe(first);
+
+    await page.evaluate(() => window.scrollBy(0, innerHeight + 100));
+    await expect.poll(() => states(page)).toEqual(['paused']);
+  });
+
+  test('does not move for somebody who asked for less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const block = page.getByTestId('home-featured').locator('app-entry-preview').first();
+    await block.scrollIntoViewIfNeeded();
+    await expect(block.getByText('We read the land', { exact: false })).toBeAttached();
+    expect(await states(page)).toEqual([]);
+  });
+});

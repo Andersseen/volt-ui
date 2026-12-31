@@ -357,10 +357,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.particleWave.tagline',
     motionKey: 'blocks.items.particleWave.motion',
     frame: { fit: 'center', width: 1000 },
-    atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
-      { name: 'VoltButton', path: '/docs/components/button' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'light-threads',
@@ -370,10 +367,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.lightThreads.tagline',
     motionKey: 'blocks.items.lightThreads.motion',
     frame: { fit: 'center', width: 1000 },
-    atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
-      { name: 'VoltButton', path: '/docs/components/button' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'glyph-field',
@@ -383,10 +377,7 @@ const CATALOG_BLOCKS = [
     taglineKey: 'blocks.items.glyphField.tagline',
     motionKey: 'blocks.items.glyphField.motion',
     frame: { fit: 'center', width: 1000 },
-    atoms: [
-      { name: 'VoltBadge', path: '/docs/components/badge' },
-      { name: 'VoltButton', path: '/docs/components/button' },
-    ],
+    atoms: [{ name: 'VoltButton', path: '/docs/components/button' }],
   },
   {
     slug: 'dot-ripple',

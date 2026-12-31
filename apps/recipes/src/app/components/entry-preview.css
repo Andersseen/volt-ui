@@ -47,3 +47,10 @@
   transform-origin: 0 50%;
   translate: 0 -50%;
 }
+
+/* Off the screen its animations hold where they are, so an entrance is still to come when it arrives. */
+.stage.still ::ng-deep *,
+.stage.still ::ng-deep *::before,
+.stage.still ::ng-deep *::after {
+  animation-play-state: paused !important;
+}

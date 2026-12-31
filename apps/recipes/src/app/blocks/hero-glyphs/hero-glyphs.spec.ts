@@ -38,8 +38,8 @@ describe('HeroGlyphs', () => {
     const secondary = vi.fn();
     await render(HeroGlyphs, { on: { primary, secondary } });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Start building' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Explore the live demo' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Connect a repository' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open a sample preview' }));
 
     expect(primary).toHaveBeenCalledTimes(1);
     expect(secondary).toHaveBeenCalledTimes(1);

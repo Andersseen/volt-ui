@@ -119,18 +119,18 @@ interface Cell {
   `,
 })
 export class HeroGlyphs {
-  readonly eyebrow = input('Open source · 1.0 · stable');
+  readonly eyebrow = input('Tramo 4 · now with preview databases');
   /** One entry per line; the break is part of the rhythm, so it is not left to wrapping. */
-  readonly headline = input<readonly string[]>(['Your content.', 'Your code. Your stack.']);
+  readonly headline = input<readonly string[]>(['Push the branch.', 'Send the link.']);
   readonly description = input(
-    'The code-first platform that feels at home in your application. Model in TypeScript, give editors a real admin, and keep the site yours.'
+    'Tramo builds every branch and gives it an address of its own, with its own data, so a review starts from a page and not from a diff.'
   );
-  readonly primaryLabel = input('Start building');
-  readonly secondaryLabel = input('Explore the live demo');
+  readonly primaryLabel = input('Connect a repository');
+  readonly secondaryLabel = input('Open a sample preview');
   readonly stack = input<readonly string[]>([
-    'Angular + Analog',
-    'Edge database',
-    'Portable storage',
+    'Free for public repositories',
+    'Removed when the branch is merged',
+    'No card needed',
   ]);
 
   readonly primary = output<void>();

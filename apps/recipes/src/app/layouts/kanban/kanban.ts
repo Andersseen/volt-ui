@@ -33,8 +33,8 @@ interface Column {
         class="flex shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-6 py-4"
       >
         <div>
-          <h1 class="text-lg font-semibold tracking-tight">Platform board</h1>
-          <p class="text-sm text-muted-foreground">Sprint 24 · 12 open</p>
+          <h1 class="text-lg font-semibold tracking-tight">Elm Street shop opening</h1>
+          <p class="text-sm text-muted-foreground">Opens 14 March · 7 tasks left</p>
         </div>
         <volt-button size="sm">
           <lmn-plus slot="leading" [size]="16" />
@@ -94,32 +94,32 @@ interface Column {
 export class KanbanLayout {
   protected readonly columns: readonly Column[] = [
     {
-      title: 'Backlog',
+      title: 'To do',
       tasks: [
-        { title: 'Split the deploy pipeline per environment', tag: 'infra', assignee: 'NH' },
-        { title: 'Audit the icon bundle size', tag: 'perf', assignee: 'MK' },
-        { title: 'Document the rollback procedure', tag: 'docs', assignee: 'DO' },
+        { title: 'Order the outdoor sign', tag: 'shopfront', assignee: 'NH' },
+        { title: 'Choose who works the first weekend', tag: 'team', assignee: 'MK' },
+        { title: 'Print the opening-week menu', tag: 'print', assignee: 'DO' },
       ],
     },
     {
       title: 'In progress',
       tasks: [
-        { title: 'Move the router to standalone APIs', tag: 'refactor', assignee: 'NH' },
-        { title: 'Add container queries to the footer', tag: 'ui', assignee: 'PR' },
+        { title: 'Fit the counter and the sinks', tag: 'building', assignee: 'NH' },
+        { title: 'Train two people on the till', tag: 'team', assignee: 'PR' },
       ],
     },
     {
-      title: 'In review',
+      title: 'Waiting on others',
       tasks: [
-        { title: 'Fix hydration mismatch on the gallery', tag: 'bug', assignee: 'TV' },
-        { title: 'Theme popover keyboard path', tag: 'a11y', assignee: 'SL' },
+        { title: 'Fire inspection on the 2nd', tag: 'permits', assignee: 'TV' },
+        { title: 'Quote for the front window', tag: 'building', assignee: 'SL' },
       ],
     },
     {
       title: 'Done',
       tasks: [
-        { title: 'Generate the version from package.json', tag: 'chore', assignee: 'IF' },
-        { title: 'Collapse blocks and layouts into one tab', tag: 'ui', assignee: 'NH' },
+        { title: 'Sign the lease', tag: 'permits', assignee: 'IF' },
+        { title: 'Paint the back room', tag: 'building', assignee: 'NH' },
       ],
     },
   ];

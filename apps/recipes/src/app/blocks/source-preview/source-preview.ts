@@ -161,8 +161,8 @@ interface Token {
   `,
 })
 export class SourcePreview {
-  readonly eyebrow = input('Source to result');
-  readonly heading = input('Read the config. See the component.');
+  readonly eyebrow = input('Tramo status notices');
+  readonly heading = input('Write the notice once, see what customers read');
   readonly notices = input<readonly Notice[]>(DEFAULT_NOTICES);
   /** Id of the notice on show; bindable as `[(selected)]`. Falls back to the first notice. */
   readonly selected = model<string | undefined>(undefined);

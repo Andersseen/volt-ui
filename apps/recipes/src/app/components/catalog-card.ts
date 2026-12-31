@@ -39,7 +39,7 @@ import { SAMPLE_CONTENT } from '../lib/sample-content';
     >
       <div
         class="thumb relative aspect-[16/9] overflow-hidden border-b border-border"
-        [class]="large() ? 'lg:aspect-auto lg:flex-1' : ''"
+        [class]="large() ? 'lg:aspect-auto lg:flex-1' : frameClass()"
         [attr.data-fit]="entry().frame.fit"
       >
         <!-- Out of the flow: the frame sets the height, never the full-size entry inside it. -->
@@ -102,6 +102,9 @@ export class CatalogCard {
 
   /** The card spans two rows of its grid: the preview takes the height the text leaves. */
   readonly large = input<boolean, unknown>(false, { transform: booleanAttribute });
+
+  /** Classes for the preview's frame, when the card is wider than its neighbours. */
+  readonly frameClass = input('');
 
   /** One of the first cards of the page: its preview is in the server's HTML. */
   readonly eager = input<boolean, unknown>(false, { transform: booleanAttribute });
