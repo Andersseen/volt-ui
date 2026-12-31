@@ -41,7 +41,7 @@ describe('landing backends', () => {
     expect(command()[1]).toHaveTextContent('npm install @voltui/components @angular/cdk@21');
     expect(selected()).toEqual(['ng-primitives', 'Package']);
 
-    await user.click(screen.getByRole('radio', { name: /^Quartz/ }));
+    await user.selectOptions(screen.getByRole('combobox'), 'quartz');
     expect(command()[0]).toHaveTextContent(
       'npm install @voltui/components @angular/cdk@22 @quartz-headless/core @quartz-headless/primitives'
     );
