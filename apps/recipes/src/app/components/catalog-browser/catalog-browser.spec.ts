@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { render, screen, waitFor, within } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
@@ -10,6 +10,8 @@ const listing = async (kind: 'blocks' | 'layouts' | 'patterns' = 'blocks', url =
   const view = await render(CatalogBrowser, {
     inputs: { kind, titleKey: 'gallery.blocks.title', ledeKey: 'gallery.blocks.lede' },
     providers: [provideRouter([])],
+    // The cards are deferred blocks; the default here would leave them as placeholders.
+    deferBlockBehavior: DeferBlockBehavior.Playthrough,
   });
   const router = TestBed.inject(Router);
   await router.navigateByUrl(url);
@@ -69,8 +71,10 @@ describe('CatalogBrowser', () => {
 
     // No category headings in a filtered view; each card names its category instead.
     expect(sectionHeadings(container)).toEqual([]);
-    expect(screen.getAllByText('Backgrounds', { selector: 'app-catalog-card p' })).toHaveLength(
-      entriesOf('blocks').filter(entry => entry.groupId === 'backgrounds').length
+    await waitFor(() =>
+      expect(screen.getAllByText('Backgrounds', { selector: 'app-catalog-card p' })).toHaveLength(
+        entriesOf('blocks').filter(entry => entry.groupId === 'backgrounds').length
+      )
     );
     expect(screen.getByRole('radio', { name: /^Backgrounds/ })).toHaveAttribute(
       'aria-checked',
