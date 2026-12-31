@@ -181,6 +181,7 @@ ng-primitives відповідає за фокус, навігацію клав�
 
 ```ts
 // styles.css: @import './styles/volt/presets/ember-soft.css';
+import { ApplicationConfig } from '@angular/core';
 import { provideVoltTheme } from './ui/theme';
 
 export const appConfig: ApplicationConfig = {
