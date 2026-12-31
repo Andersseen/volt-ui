@@ -87,13 +87,13 @@
         "open": [
           {
             "click": "role=button[name=\"Toggle dropdown\"]",
-            "expect": "role=option >> nth=0"
+            "expect": "role=listbox >> role=option >> nth=0"
           }
         ],
         "filtered": [
           {
             "click": "role=combobox",
-            "expect": "role=option >> nth=0"
+            "expect": "role=listbox >> role=option >> nth=0"
           },
           {
             "fill": "role=combobox",
@@ -103,7 +103,7 @@
         "active option": [
           {
             "click": "role=combobox",
-            "expect": "role=option >> nth=0"
+            "expect": "role=listbox >> role=option >> nth=0"
           },
           {
             "press": "ArrowDown"

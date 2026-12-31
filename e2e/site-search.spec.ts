@@ -55,25 +55,31 @@ test.describe('site search', () => {
     });
   }
 
-  test('a section opens at its heading, by keyboard alone', async ({ page }) => {
-    await open(page, '/docs/themes');
-    await field(page).fill('quickstart requirements');
-    await expect(results(page)).toHaveCount(1);
-    await page.keyboard.press('ArrowDown');
-    await expect(results(page).first()).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/docs\/quickstart#requirements$/);
-    await expect(dialog(page)).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Requirements' })).toBeInViewport();
-  });
+  // The sections are a file the build writes next to the worker; `vite preview` does not have it. CI
+  // runs this file again on the worker, in the SSR job.
+  test.describe('sections', () => {
+    test.skip(process.env['E2E_SERVER'] !== 'wrangler', 'the sections are served by the worker');
 
-  test('a section whose id is made in the browser opens too, on a first visit', async ({
-    page,
-  }) => {
-    const index = await (await page.request.get('/search/es.json')).json();
-    const [id, text] = index['/docs/components/tabs'].at(-1) as [string, string];
-    await page.goto(`/es/docs/components/tabs#${encodeURIComponent(id)}`);
-    await expect(page.locator('article').getByRole('heading', { name: text })).toBeInViewport();
+    test('a section opens at its heading, by keyboard alone', async ({ page }) => {
+      await open(page, '/docs/themes');
+      await field(page).fill('quickstart requirements');
+      await expect(results(page)).toHaveCount(1);
+      await page.keyboard.press('ArrowDown');
+      await expect(results(page).first()).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/\/docs\/quickstart#requirements$/);
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Requirements' })).toBeInViewport();
+    });
+
+    test('a section whose id is made in the browser opens too, on a first visit', async ({
+      page,
+    }) => {
+      const index = await (await page.request.get('/search/es.json')).json();
+      const [id, text] = index['/docs/components/tabs'].at(-1) as [string, string];
+      await page.goto(`/es/docs/components/tabs#${encodeURIComponent(id)}`);
+      await expect(page.locator('article').getByRole('heading', { name: text })).toBeInViewport();
+    });
   });
 
   test('says when there is nothing, and offers the list of components', async ({ page }) => {
