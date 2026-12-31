@@ -61,6 +61,15 @@ test.describe('Official landing page', () => {
     await page.getByRole('option', { name: 'Asia' }).click();
     await screen.getByRole('button', { name: 'Save changes' }).press('Enter');
     await expect(page.getByText('ana@example.com · Asia')).toBeVisible();
+    // The page's own text must not show through a toast that floats over it.
+    const saved = page.locator('volt-toast', { hasText: 'Asia' });
+    const solid = await saved.evaluate(toast => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.fillStyle = getComputedStyle(toast).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data[3];
+    });
+    expect(solid).toBe(255);
 
     const remove = screen.getByRole('button', { name: 'Delete project' });
     await remove.press('Enter');

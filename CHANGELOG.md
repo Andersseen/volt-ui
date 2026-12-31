@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Fixed (both entries): the page's text showed through success, error, warning and info toasts.** Their 10% tint now lies on
+  the theme's background colour. The tint, borders and API do not change.
+
 ## [1.12.0] - 2026-12-30
 
 ### Component styles survive hydration (`@voltui/components`, minor; `@voltui/cli`, minor)
