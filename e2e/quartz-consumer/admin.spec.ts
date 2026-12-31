@@ -22,6 +22,9 @@ async function open(page: Page, url: string): Promise<string[]> {
   });
   await page.goto(url);
   await expect(page.getByRole('heading', { name: 'Customers' })).toBeVisible();
+  // This application has no event replay, so what is typed before it hydrates reaches nobody. The
+  // components drop this attribute when they hydrate.
+  await expect(page.locator('[data-volt-class], [data-ui-class]')).toHaveCount(0);
   return problems;
 }
 
