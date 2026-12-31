@@ -383,7 +383,7 @@ export function describeTextareaContract(label: string, imports: Imports): void 
 }
 
 const NAVIGATION = `
-  <volt-navigation-menu aria-label="Primary" [variant]="variant()">
+  <volt-navigation-menu aria-label="Primary" [variant]="variant()" [showDelay]="showDelay">
     <volt-navigation-menu-list>
       <volt-navigation-menu-item value="docs">
         <a voltNavigationMenuLink [active]="current() === 'docs'" href="/docs">Documentation</a>
@@ -419,7 +419,9 @@ const NAVIGATION = `
 
 export function describeNavigationMenuContract(label: string, imports: Imports): void {
   const setup = () => {
-    const props = { variant: signal('subtle'), current: signal('docs') };
+    // The tests click, and a click also points: past `showDelay` the hover opens the menu and the click
+    // closes it, which a busy machine reaches. A delay no test lasts keeps the click the only actor.
+    const props = { variant: signal('subtle'), current: signal('docs'), showDelay: 60_000 };
     return render(NAVIGATION, { imports, componentProperties: props }).then(r => ({ ...r, props }));
   };
   const trigger = (name: RegExp) => screen.getByRole('button', { name });
