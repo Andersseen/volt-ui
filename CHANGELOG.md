@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-31
+
+### Quartz 0.22 and readable toasts (`@voltui/components`, patch; `@voltui/cli`, patch)
+
+- **Changed (Quartz entry): the optional peers accept Quartz Headless 0.22** (`^0.20.0 || ^0.21.0 || ^0.22.0`), and the CLI
+  installs `^0.22.0` with `--base=quartz`. Quartz 0.22 keeps the focus inside a dialog, popover or menu when the focused
+  element is removed, and its default Combobox filter ignores accents. No Volt API changes.
 - **Fixed (both entries): the page's text showed through success, error, warning and info toasts.** Their 10% tint now lies on
   the theme's background colour. The tint, borders and API do not change.
 
