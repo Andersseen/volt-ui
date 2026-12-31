@@ -9,6 +9,10 @@ test.describe('Official landing page', () => {
     await expect(
       page.getByRole('heading', { name: 'Angular UI components you can install or own.' })
     ).toBeVisible();
+    // The npm package first, the CLI copy second.
+    await expect(page.getByTestId('hero-package')).toContainText(
+      'npm install @voltui/components @angular/cdk@22'
+    );
     await expect(page.getByText('npx @voltui/cli add button dialog form-field')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Quickstart' }).first()).toHaveAttribute(
       'href',
@@ -24,7 +28,7 @@ test.describe('Official landing page', () => {
 
     // The card's point is that the code and the rendered component are the same thing, so
     // change the attribute and assert on both, not on decorative copy.
-    await expect(card.locator('pre')).toContainText('<ui-button variant="solid">');
+    await expect(card.locator('pre')).toContainText('<volt-button variant="solid">');
     await expect(card.locator('.stage volt-button')).toBeVisible();
 
     await card.getByRole('radio', { name: 'outline' }).click();
@@ -32,7 +36,7 @@ test.describe('Official landing page', () => {
 
     await card.getByRole('radio', { name: 'switch' }).click();
     await expect(card.locator('.stage volt-switch')).toBeVisible();
-    await expect(card).toContainText('npx @voltui/cli add switch');
+    await expect(card).toContainText("import { VoltSwitch } from '@voltui/components'");
   });
 
   test('keeps decorative catalog previews out of keyboard focus', async ({ page }) => {
