@@ -136,6 +136,9 @@ try {
   await startWorker();
   console.log(`${app}: a text edited since the build`);
   await visit(PAGES.at(-1), FIRST_LIMIT_MS, 'first visit');
+  // This worker has just started. Warm it as the runs above are, so the limit below measures the promise
+  // and not how fast the machine compiles the application.
+  for (const path of PAGES) await (await fetch(`http://127.0.0.1:${port}${path}`)).text();
   await sleep(RENEWAL_DELAY_MS + 1_000);
   await visit(PAGES.at(-1), LIMIT_MS, 'after it', EDITED);
 } finally {
