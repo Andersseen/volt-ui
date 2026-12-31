@@ -59,8 +59,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
       '@etyma/core':
-        specifier: 1.2.0
-        version: 1.2.0
+        specifier: 1.2.1
+        version: 1.2.1
       '@floating-ui/dom':
         specifier: ^1.6.0
         version: 1.8.0
@@ -1236,8 +1236,8 @@ packages:
       '@angular/common': ^21.0.0 || ^22.0.0
       '@angular/core': ^21.0.0 || ^22.0.0
 
-  '@etyma/core@1.2.0':
-    resolution: {integrity: sha512-YJ84WdMIR/i5Anz5U5sYAHmZMvMeA/d1KNGOReXhoqZ8O0br2tjseWIMeN2r5ojh0YlrGgOj8rsXxzXlxILmfQ==}
+  '@etyma/core@1.2.1':
+    resolution: {integrity: sha512-GwGgClgnFQA3wWoRxYX9+odl57neW2t1uyr6PVxgyTeYUlTYZvDQh1S2/3DeFbM1rprIJLJIoUO8z8Vm8TmNcA==}
     engines: {node: '>=22.22.0'}
 
   '@etyma/tooling@1.2.0':
@@ -7833,23 +7833,23 @@ snapshots:
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
       '@angular/router': 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@etyma/angular': 1.2.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
-      '@etyma/core': 1.2.0
+      '@etyma/core': 1.2.1
       tslib: 2.9.1
 
   '@etyma/angular@1.2.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))':
     dependencies:
       '@angular/common': 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
-      '@etyma/core': 1.2.0
+      '@etyma/core': 1.2.1
       tslib: 2.9.1
 
-  '@etyma/core@1.2.0':
+  '@etyma/core@1.2.1':
     dependencies:
       messageformat: 4.1.0
 
   '@etyma/tooling@1.2.0(@angular/compiler@22.3.3)':
     dependencies:
-      '@etyma/core': 1.2.0
+      '@etyma/core': 1.2.1
       messageformat: 4.1.0
       typescript: 5.9.3
     optionalDependencies:
