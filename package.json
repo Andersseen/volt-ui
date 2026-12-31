@@ -167,7 +167,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@agentyx/cli": "^0.28.1",
+    "@agentyx/cli": "^0.29.0",
     "@analogjs/vite-plugin-angular": "^2.9.7",
     "@angular-eslint/eslint-plugin": "^22.8.0",
     "@angular-eslint/eslint-plugin-template": "^22.8.0",
