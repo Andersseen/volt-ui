@@ -45,7 +45,7 @@ test.describe('Button Demo Page', () => {
     ]);
     await page.getByRole('radio', { name: 'CLI copy' }).first().click();
     await expect(command).toHaveText(['npx @voltui/cli add button']);
-    await page.getByRole('radio', { name: 'Quartz (experimental)' }).click();
+    await page.getByLabel('Headless backend').selectOption('quartz');
     await expect(command).toHaveText('npx @voltui/cli add button --base=quartz');
     await page.reload();
     await expect(command).toHaveText('npx @voltui/cli add button --base=quartz');

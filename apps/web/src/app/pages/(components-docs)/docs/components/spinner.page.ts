@@ -25,7 +25,13 @@ import { SpinnerDemo } from '../../../../demos/spinner.demo';
         </p>
       </div>
 
-      <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
+      <app-code-panel
+        distribution
+        [showModeToggle]="false"
+        [title]="t('ui.codePanel.usage')"
+        [code]="usage"
+        [tabbed]="true"
+      >
         <app-backend-demo name="spinner" [host]="demoHost" />
       </app-code-panel>
 

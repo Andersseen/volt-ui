@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COMPONENT_GROUPS, type ComponentMetadata } from './component-metadata';
-import { COMPONENT_SEARCH_TERMS, filterComponentGroups, foldSearchText } from './component-search';
+import { COMPONENT_SEARCH_TERMS, filterComponentGroups } from './component-search';
+import { foldSearchText } from './search/search-text';
 
 /** The catalog as an English reader sees it, enough for matching: name and slug. */
 const describe_ = (component: ComponentMetadata) => ({
@@ -24,6 +25,18 @@ describe('component search', () => {
 
   it('matches every word, so a longer query narrows the result', () => {
     expect(names('select').length).toBeGreaterThan(names('searchable select').length);
+  });
+
+  it('finds a component by its everyday name in Spanish and Ukrainian', () => {
+    expect(names('ventana modal')).toEqual(['dialog']);
+    expect(names('fecha')).toEqual(['date-picker']);
+    expect(names('вкладки')).toEqual(['tabs']);
+  });
+
+  it('forgives one wrong letter, only when nothing matches as typed', () => {
+    expect(names('dialgo')).toEqual(['dialog']);
+    expect(names('calendaro')).toEqual(['date-picker']);
+    expect(names('modal')).toEqual(['dialog']);
   });
 
   it('ignores case and accents, and treats a slug like its words', () => {

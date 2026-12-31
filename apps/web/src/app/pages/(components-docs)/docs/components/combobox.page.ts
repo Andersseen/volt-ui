@@ -28,7 +28,13 @@ import { COMBOBOX_VIRTUAL_USAGE } from '../../../../lib/snippets/usage';
         </p>
       </div>
       <div class="w-full h-px bg-border"></div>
-      <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
+      <app-code-panel
+        distribution
+        [showModeToggle]="false"
+        [title]="t('ui.codePanel.usage')"
+        [code]="usage"
+        [tabbed]="true"
+      >
         <app-backend-demo name="combobox" [host]="demoHost" />
       </app-code-panel>
       <div class="space-y-3">
@@ -39,6 +45,7 @@ import { COMBOBOX_VIRTUAL_USAGE } from '../../../../lib/snippets/usage';
         <app-availability-note [capabilities]="virtualCapabilities" />
         <app-code-panel
           distribution
+          [showModeToggle]="false"
           [title]="t('ui.codePanel.usage')"
           [code]="virtualUsage"
           [tabbed]="true"

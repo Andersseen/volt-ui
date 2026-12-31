@@ -9,14 +9,22 @@ test.describe('Official landing page', () => {
     await expect(
       page.getByRole('heading', { name: 'Angular UI components you can install or own.' })
     ).toBeVisible();
-    await expect(page.getByText('npx @voltui/cli add button dialog form-field')).toBeVisible();
+    // The npm package first, the CLI copy second.
+    await expect(page.getByTestId('hero-package').first()).toContainText(
+      'npm install @voltui/components @angular/cdk@22'
+    );
+    await expect(page.getByTestId('hero-copy').first()).toContainText(
+      'npx @voltui/cli add button dialog form-field'
+    );
     await expect(page.getByRole('link', { name: 'Quickstart' }).first()).toHaveAttribute(
       'href',
       '/docs/quickstart'
     );
     await expect(page.getByRole('link', { name: 'Browse components' }).first()).toBeVisible();
     await expect(page.getByRole('list', { name: 'Project facts' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Behavior built in' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Use it before you install it.' })
+    ).toBeVisible();
   });
 
   test('shows the source next to the real component it renders', async ({ page }) => {
@@ -24,7 +32,7 @@ test.describe('Official landing page', () => {
 
     // The card's point is that the code and the rendered component are the same thing, so
     // change the attribute and assert on both, not on decorative copy.
-    await expect(card.locator('pre')).toContainText('<ui-button variant="solid">');
+    await expect(card.locator('pre')).toContainText('<volt-button variant="solid">');
     await expect(card.locator('.stage volt-button')).toBeVisible();
 
     await card.getByRole('radio', { name: 'outline' }).click();
@@ -32,11 +40,40 @@ test.describe('Official landing page', () => {
 
     await card.getByRole('radio', { name: 'switch' }).click();
     await expect(card.locator('.stage volt-switch')).toBeVisible();
-    await expect(card).toContainText('npx @voltui/cli add switch');
+    await expect(card).toContainText("import { VoltSwitch } from '@voltui/components'");
+  });
+
+  test('has a settings screen that works with the keyboard alone', async ({ page }) => {
+    const screen = page.locator('app-settings-screen');
+    await screen.scrollIntoViewIfNeeded();
+    const email = screen.getByRole('textbox', { name: 'Contact email' });
+    await expect(screen.getByText(/Finish the address/)).toBeVisible();
+    // Hydrated when it comes near: what is typed before that would reach nobody.
+    await expect(screen.locator('[jsaction]')).toHaveCount(0);
+    await email.focus();
+    await page.keyboard.press('End');
+    await page.keyboard.type('.com');
+    await expect(screen.getByText(/Finish the address/)).toHaveCount(0);
+
+    await page.keyboard.press('Tab');
+    await expect(screen.getByRole('combobox', { name: 'Region' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.getByRole('option', { name: 'Asia' }).click();
+    await screen.getByRole('button', { name: 'Save changes' }).press('Enter');
+    await expect(page.getByText('ana@example.com · Asia')).toBeVisible();
+
+    const remove = screen.getByRole('button', { name: 'Delete project' });
+    await remove.press('Enter');
+    const dialog = page.getByRole('alertdialog', { name: 'Delete this project?' });
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(remove).toBeFocused();
   });
 
   test('keeps decorative catalog previews out of keyboard focus', async ({ page }) => {
-    const preview = page.locator('app-showcase-card app-component-preview').first();
+    await page.goto('/docs/components');
+    const preview = page.locator('app-component-preview').first();
     const focusable = preview.locator('button, a, input, [tabindex]:not([tabindex="-1"])').first();
 
     await expect(preview).toHaveAttribute('aria-hidden', 'true');
@@ -68,7 +105,7 @@ test.describe('Official landing page', () => {
     // silently clipped by `overflow-hidden` on <main> — which is exactly how the
     // hero column used to run past the right edge on a phone. Assert the far edge
     // of the install command bar stays inside the viewport instead.
-    // The hero's bar: the backends section further down has an install command of its own.
+    // The hero's bar: the install section further down has the same one.
     const copyCommand = page.getByRole('button', { name: 'Copy the install command' }).first();
     const box = await copyCommand.boundingBox();
     expect(box).not.toBeNull();

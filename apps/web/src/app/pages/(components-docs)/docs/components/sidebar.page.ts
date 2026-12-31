@@ -25,6 +25,7 @@ import { SidebarDemo } from '../../../../demos/sidebar.demo';
       <div class="mt-16 space-y-6">
         <app-code-panel
           distribution
+          [showModeToggle]="false"
           [title]="t('ui.codePanel.usage')"
           [code]="sidebarUsage"
           [description]="t('layouts.sidebarDocs.minimalShape')"

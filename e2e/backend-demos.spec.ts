@@ -62,7 +62,11 @@ const QUARTZ = /^Quartz/;
 const PACKAGE = /package/i;
 const COPY = /copy/i;
 const pick = (page: Page, label: RegExp) =>
-  picker(page).getByRole('radio', { name: label }).click();
+  label === QUARTZ || label === DEFAULT
+    ? picker(page)
+        .getByRole('combobox')
+        .selectOption(label === QUARTZ ? 'quartz' : 'ng-primitives')
+    : picker(page).getByRole('radio', { name: label }).click();
 
 test.describe('every component page mounts the selected backend', () => {
   for (const name of PAGES) {

@@ -5,7 +5,13 @@
   </div>
 
   <!-- Usage Example -->
-  <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="cardUsage" [tabbed]="true">
+  <app-code-panel
+    distribution
+    [showModeToggle]="false"
+    [title]="t('ui.codePanel.usage')"
+    [code]="cardUsage"
+    [tabbed]="true"
+  >
     <app-backend-demo name="card" [host]="demoHost" />
   </app-code-panel>
 

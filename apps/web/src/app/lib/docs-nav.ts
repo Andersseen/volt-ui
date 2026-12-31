@@ -62,3 +62,22 @@ export function slugFor(text: string, taken: Set<string>): string {
   taken.add(slug);
   return slug;
 }
+
+/**
+ * Gives every heading of a page the id its link uses: the one it has, or one made from its text. The
+ * page does it in the browser and `scripts/generate-search-index.mjs` on the same HTML, so a search
+ * result opens the section it names.
+ */
+export function nameHeadings(headings: Iterable<{ id: string; textContent: string | null }>): void {
+  const taken = new Set<string>();
+  for (const heading of headings) {
+    if (!heading.id || taken.has(heading.id)) {
+      heading.id = slugFor(heading.textContent ?? '', taken);
+    } else {
+      taken.add(heading.id);
+    }
+  }
+}
+
+/** Headings inside a live demo are part of the exhibit, not the page outline. */
+export const TOC_IGNORE = '[data-toc-ignore]';

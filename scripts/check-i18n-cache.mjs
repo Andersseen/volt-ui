@@ -100,7 +100,8 @@ async function visit(
   text = catalog[path.startsWith('/es') ? 'es' : 'en'].nav.docs
 ) {
   const begun = performance.now();
-  const response = await fetch(`http://127.0.0.1:${port}${path}`);
+  // A query keeps the visit out of the page cache of Recipes: this check is about the render behind it.
+  const response = await fetch(`http://127.0.0.1:${port}${path}?rendered`);
   const html = await response.text();
   const ms = Math.round(performance.now() - begun);
   console.log(`  ${label.padEnd(12)} ${path.padEnd(30)} ${response.status} ${ms} ms`);

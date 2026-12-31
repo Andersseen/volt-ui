@@ -101,7 +101,7 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
           }
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1 min-[360px]:gap-2 sm:gap-3">
           <nav [class]="navClasses[collapse()]" [attr.aria-label]="t('nav.main')">
             @for (link of links(); track link.label) {
               @if (link.path !== undefined) {
@@ -138,6 +138,9 @@ const ACTIVE = 'bg-accent text-accent-foreground ring-1 ring-inset ring-primary/
               }
             }
           </nav>
+
+          <!-- What only one of the sites has: the docs' search. -->
+          <ng-content select="[headerAction]" />
 
           <!--
             Below sm the GitHub link moves into the menu drawer: at 320px the row was 329px wide and

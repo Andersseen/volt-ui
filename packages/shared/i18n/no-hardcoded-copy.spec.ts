@@ -47,11 +47,6 @@ const EXEMPT = [
   // Miniature live renders of every component and block, for the catalog and gallery cards.
   'apps/web/src/app/components/component-preview.ts',
   'apps/recipes/src/app/components/entry-view.ts',
-  // Miniatures of a Recipes block, layout and recipe on the landing's signpost: sample data.
-  'apps/web/src/app/components/landing/recipes/block-mini.ts',
-  'apps/web/src/app/components/landing/recipes/layout-mini.ts',
-  'apps/web/src/app/components/landing/recipes/recipe-mini.ts',
-  'apps/web/src/app/components/landing/recipes/recipes-stage.ts',
   // The theme studio's preview canvas: sample applications (dashboard, settings form, data and
   // overlays) drawn in the theme being edited. The controls around them use `t()`.
   'apps/web/src/app/components/theme-studio/theme-studio-preview.ts',

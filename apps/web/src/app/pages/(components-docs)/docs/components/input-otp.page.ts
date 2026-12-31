@@ -24,7 +24,13 @@ import { InputOtpDemo } from '../../../../demos/input-otp.demo';
         </p>
       </div>
       <div class="w-full h-px bg-border"></div>
-      <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
+      <app-code-panel
+        distribution
+        [showModeToggle]="false"
+        [title]="t('ui.codePanel.usage')"
+        [code]="usage"
+        [tabbed]="true"
+      >
         <app-backend-demo name="input-otp" [host]="demoHost" />
       </app-code-panel>
       <!-- API Reference -->

@@ -9,8 +9,7 @@ import {
 } from 'volt';
 import { ScrollRegion } from '@shared/components/scroll-region';
 import { injectAppI18n } from '@shared/i18n/i18n';
-import { copyCommandFor } from '@shared/lib/install-commands';
-import { BackendStore } from '@shared/services/backend-choice';
+import { BackendStore, packageSourceFor } from '@shared/services/backend-choice';
 import { SOURCE_DEMOS, codeParts, type DemoId, type SourceDemo } from './source-demos';
 
 type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'link';
@@ -18,8 +17,8 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
 
 /**
  * The hero's right-hand side: Volt's whole idea in one card. Pick a component, change one
- * attribute, and both the source you would own and the real component update together — with
- * the CLI command and the file it lands in underneath.
+ * attribute, and both the code you would write and the real component update together, with the
+ * import it needs underneath.
  */
 @Component({
   selector: 'app-hero-source',
@@ -107,10 +106,9 @@ type BadgeVariant = 'solid' | 'secondary' | 'outline' | 'success';
 
       <!-- Where it comes from -->
       <div
-        class="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/30 px-5 py-3 font-mono text-[11px] text-muted-foreground"
+        class="border-t border-border/70 bg-muted/30 px-5 py-3 font-mono text-[11px] text-muted-foreground"
       >
-        <span><span class="text-primary">$</span> {{ command() }}</span>
-        <span>src/app/ui/{{ demo().id }}/{{ demo().id }}.ts</span>
+        <code class="min-w-0 break-words">{{ importLine() }}</code>
       </div>
     </volt-card>
   `,
@@ -187,8 +185,10 @@ export class HeroSource {
   readonly value = computed(() => this.values()[this.demoId()]);
   protected readonly label = computed(() => this.t(this.demo().labelKey));
   protected readonly code = computed(() => codeParts(this.demo(), this.value(), this.label()));
-  /** The same command the hero's copy button writes, for the backend the visitor picked. */
-  protected readonly command = computed(() => copyCommandFor(this.backend(), [this.demo().id]));
+  /** The import the snippet needs, from the entry point of the backend the visitor picked. */
+  protected readonly importLine = computed(() =>
+    packageSourceFor(`import { ${this.demo().symbol} } from '@voltui/components';`, this.backend())
+  );
   private readonly backend = inject(BackendStore).backend;
   protected readonly buttonVariant = computed(() => this.value() as ButtonVariant);
   protected readonly badgeVariant = computed(() => this.value() as BadgeVariant);

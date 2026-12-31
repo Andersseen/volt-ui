@@ -86,6 +86,27 @@ import { UiButton } from '../ui/button';
 })
 export class GuideHost {}`,
   },
+  {
+    match: '<ui-input [(value)]="name" />',
+    mode: 'copy',
+    host: code => `import { Component, signal } from '@angular/core';
+import { UiButton } from '../ui/button';
+import { UiFormField, UiLabel } from '../ui/form-field';
+import { UiInput } from '../ui/input';
+
+@Component({
+  selector: 'guide-settings',
+  imports: [UiFormField, UiLabel, UiInput, UiButton],
+  template: \`
+${code}
+\`,
+})
+export class GuideSettings {
+  readonly name = signal('');
+  save(): void {}
+}
+`,
+  },
 ];
 
 /** Blocks that show where something goes, not code that runs. */

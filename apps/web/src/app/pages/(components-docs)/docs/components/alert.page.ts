@@ -17,7 +17,13 @@ import { AlertDemo } from '../../../../demos/alert.demo';
     <div class="space-y-6">
       <h1 class="text-3xl font-bold tracking-tight text-foreground">Alert</h1>
 
-      <app-code-panel distribution [title]="t('ui.codePanel.usage')" [code]="usage" [tabbed]="true">
+      <app-code-panel
+        distribution
+        [showModeToggle]="false"
+        [title]="t('ui.codePanel.usage')"
+        [code]="usage"
+        [tabbed]="true"
+      >
         <app-backend-demo name="alert" [host]="demoHost" />
       </app-code-panel>
 

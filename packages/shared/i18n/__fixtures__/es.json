@@ -1291,6 +1291,7 @@
     "cta": {
       "body": "Explora {$components} componentes, {$themes} combinaciones de tema y un flujo listo para IA.",
       "browse": "Ver componentes",
+      "recipes": "Ver pantallas ya hechas",
       "source": "Ver el código en GitHub",
       "star": "Dar una estrella en GitHub",
       "title": "Construye la interfaz de Angular que querías."
@@ -1315,6 +1316,9 @@
       "copied": "Copiado",
       "copyCommand": "Copiar el comando de instalación",
       "headline": "Componentes de UI para Angular que puedes instalar o hacer tuyos.",
+      "installCopy": "O copia el código en tu proyecto con la CLI",
+      "installOlder": "En Angular {$major}, termina el comando con `@angular/cdk@{$major}`.",
+      "installPackage": "Instala el paquete de npm (recomendado)",
       "lede": "Instala el paquete e importa componentes personalizables que se manejan con el teclado, o copia su código con la CLI y haz tuya cada línea. Los mismos componentes y los mismos temas, elijas lo que elijas.",
       "live": "en vivo",
       "migration": "Progreso de la migración",
@@ -1337,6 +1341,28 @@
       "trustStability": "Angular {$angular} · política de estabilidad",
       "useDefault": "Usar la configuración recomendada",
       "workspace": "Nombre del espacio"
+    },
+    "install": {
+      "title": "Instálalo e impórtalo."
+    },
+    "live": {
+      "builtWith": "Componentes de esta pantalla",
+      "cancel": "Cancelar",
+      "delete": "Eliminar proyecto",
+      "deleteBody": "Es un ejemplo, así que no se elimina nada de verdad.",
+      "deleteTitle": "¿Eliminar este proyecto?",
+      "deleted": "Proyecto eliminado",
+      "email": "Correo de contacto",
+      "emailError": "Completa la dirección, por ejemplo ana@example.com",
+      "eyebrow": "Pruébalo aquí",
+      "lede": "Este formulario está hecho con Volt UI. Corrige el correo, elige una región y guarda. Puedes hacerlo todo con el teclado.",
+      "notify": "Avisar al equipo de los cambios",
+      "region": "Región",
+      "regionAmerica": "América",
+      "regionAsia": "Asia",
+      "regionEurope": "Europa",
+      "saved": "Cambios guardados",
+      "title": "Úsalo antes de instalarlo."
     },
     "pillars": {
       "aiBody": "Un comando da a Claude Code, Cursor, Windsurf o Copilot el catálogo de componentes, los selectores y las reglas, para que el código generado use Volt como lo harías tú.",
@@ -1579,6 +1605,10 @@
     "home": {
       "badge": "Copia el código, no una dependencia",
       "blocksTitle": "Secciones que ya se mueven.",
+      "catalogCounts": "{$blocks} bloques, {$layouts} layouts y {$patterns} patrones, hechos con {$components} componentes de Volt.",
+      "commandBody": "El código llega a tu proyecto, listo para editar. La vista previa es el bloque real, con el tema que tengas puesto.",
+      "commandTitle": "Una orden y la sección es tuya",
+      "commandWrites": "Se escribe en tu proyecto",
       "ctaBody": "Cada entrada importa desde `@voltui/components`, así que sigue tu tema y conserva la accesibilidad de los componentes que lleva dentro.",
       "ctaComponents": "Ver los componentes",
       "ctaTitle": "Cópialo y hazlo tuyo.",
@@ -1635,6 +1665,16 @@
       "settingsForm": "Valida al guardar, envía una sola petición a la vez y conserva lo escrito si falla."
     },
     "title": "Recetas"
+  },
+  "search": {
+    "browse": "Ver todos los componentes",
+    "close": "Cerrar la búsqueda",
+    "empty": "No hay nada para «{$query}»",
+    "open": "Buscar",
+    "placeholder": "Un componente, una guía o una sección",
+    "results": "Resultados: {$count}",
+    "start": "Empieza por aquí",
+    "title": "Buscar en la documentación"
   },
   "seo": {
     "aiMcp": {
@@ -2130,6 +2170,7 @@
       "modeCopy": "Copia con la CLI",
       "modeLabel": "Cómo usas Volt UI",
       "modePackage": "Paquete npm",
+      "modePackageRecommended": "Paquete npm (recomendado)",
       "preview": "Vista previa",
       "usage": "Uso"
     },

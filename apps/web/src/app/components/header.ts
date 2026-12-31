@@ -3,13 +3,14 @@ import { SiteHeader } from '@shared/components/site-header';
 import type { SiteNavLink } from '@shared/components/site-nav';
 import { injectAppI18n } from '@shared/i18n/i18n';
 import { SITE_STATS } from '../lib/generated/site-stats';
+import { SearchButton } from './search/search-button';
 import { recipesUrl } from '../lib/recipes-site';
 
 /** The docs site's links and release badge, in the header both sites share. */
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SiteHeader],
+  imports: [SearchButton, SiteHeader],
   template: `
     <app-site-header
       name="Volt UI"
@@ -19,7 +20,9 @@ import { recipesUrl } from '../lib/recipes-site';
       [links]="links()"
       github="https://github.com/andersseen/volt-ui"
       collapse="xl"
-    />
+    >
+      <app-search-button headerAction />
+    </app-site-header>
   `,
 })
 export class Header {
